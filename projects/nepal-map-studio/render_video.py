@@ -373,6 +373,29 @@ def _find_bgm(preferred: str = "") -> Optional[str]:
     return None
 
 
+def _launch_chromium(p):
+    launch_args = [
+        "--use-gl=angle",
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+    ]
+    if sys.platform.startswith("linux"):
+        launch_args.append("--use-angle=swiftshader")
+    # Prefer system Chrome/Edge on Windows/Mac (full GPU WebGL, no extra Playwright download needed),
+    # then fall back to bundled Playwright Chromium (e.g. Google Colab Linux).
+    for ch in ("chrome", "msedge", None):
+        try:
+            kwargs = {"headless": True, "args": launch_args}
+            if ch:
+                kwargs["channel"] = ch
+            return p.chromium.launch(**kwargs)
+        except Exception:
+            continue
+    return p.chromium.launch(headless=True, args=launch_args)
+
+
 def export_mp4_gpu(
     story_rel: str,
     timeline_rel: str,
@@ -428,16 +451,7 @@ def export_mp4_gpu(
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--use-gl=angle",
-                    "--enable-webgl",
-                    "--ignore-gpu-blocklist",
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                ],
-            )
+            browser = _launch_chromium(p)
             page = browser.new_page(viewport={"width": 720, "height": 1280}, device_scale_factor=1)
             page.goto(url, wait_until="networkidle", timeout=90000)
             page.wait_for_function("() => window.__STUDIO_READY__ === true", timeout=60000)
