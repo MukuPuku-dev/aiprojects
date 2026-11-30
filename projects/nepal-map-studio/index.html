@@ -257,6 +257,44 @@
       align-items: center;
       pointer-events: none;
       transform: translateY(-12px);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .pin-marker.crowd-label {
+      transform: translateY(-6px);
+      z-index: 2;
+    }
+    .pin-marker.crowd-label .pin-label {
+      font-size: 13.5px;
+      padding: 2px 8px;
+      border-width: 1.5px;
+      border-radius: 8px;
+      margin-bottom: 3px;
+      background: rgba(8, 13, 21, 0.78);
+    }
+    .pin-marker.crowd-label .pin-dot {
+      width: 9px;
+      height: 9px;
+      border-width: 2px;
+      box-shadow: 0 0 0 3px rgba(245,184,46,0.24), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .pin-marker.dimmed {
+      opacity: 0.78;
+      z-index: 1;
+    }
+    .pin-marker.spoken {
+      opacity: 1;
+      transform: translateY(-10px) scale(1.18);
+      z-index: 30;
+    }
+    .pin-marker.spoken .pin-label {
+      background: #FF2D55;
+      color: #FFFFFF;
+      border-color: #FDE047 !important;
+      box-shadow: 0 0 20px rgba(255,45,85,0.85), 0 6px 18px rgba(0,0,0,0.75);
+    }
+    .pin-marker.spoken .pin-dot {
+      background: #FDE047 !important;
+      box-shadow: 0 0 0 8px rgba(255,45,85,0.48), 0 4px 12px rgba(0,0,0,0.7);
     }
     .pin-label {
       background: rgba(8, 13, 21, 0.92);
@@ -323,6 +361,7 @@
       flex-direction: column;
       gap: 14px;
     }
+    #controlsPanel > * { flex-shrink: 0; }
     .ctrl-h { font-size: 19px; font-weight: 800; color: #F8FAFC; }
     .ctrl-sub { font-size: 13px; color: #94A3B8; line-height: 1.45; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -581,6 +620,7 @@
 
     <div class="ep-bar">
       <select class="ep-select" id="episodeSelect" title="Switch Episode"></select>
+      <button class="btn compact" id="btnRefreshProject" type="button" title="Reload episode list and current project JSON from disk">↻</button>
       <button class="btn primary compact" id="btnToggleNewEp" type="button">➕ New Ep</button>
     </div>
 
@@ -632,6 +672,24 @@
       <button class="btn primary" id="btnPlay">▶ Play Preview</button>
       <button class="btn" id="btnRestart">⏮ Restart</button>
     </div>
+    <div class="btn-row" style="align-items:center;">
+      <button class="btn" id="btnGenTts" type="button" title="Makes 1 single Gemini TTS call for the whole episode and syncs word-level timestamps">🎙️ Generate 1-Shot TTS</button>
+      <span id="ttsBadge" style="font-size:11.5px;font-weight:700;color:#94A3B8;padding:0 4px;">⏱ Estimated timing</span>
+    </div>
+    <details class="motion-box" id="publishBox">
+      <summary><span>🚀 Export &amp; Publish (Colab / MP4 / YT / FB)</span><span style="font-size:11px;color:#94A3B8;">Open</span></summary>
+      <div class="motion-body">
+        <div class="btn-row">
+          <button class="btn primary compact" id="btnOpenColab" type="button" style="flex:1;" title="Creates this episode's Colab notebook, pushes to GitHub, and opens it directly in Google Colab">📓 Create &amp; Open in Colab</button>
+          <button class="btn compact" id="btnRenderMp4" type="button" style="flex:1;" title="Render 9:16 MP4 locally using cached 1-shot TTS">🎬 Render MP4 Locally</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn compact" id="btnPostYouTube" type="button" style="flex:1;">📺 Post YouTube</button>
+          <button class="btn compact" id="btnPostFacebook" type="button" style="flex:1;">📘 Post Facebook</button>
+        </div>
+        <div class="ed-status" id="publishStatus">Recommended: click 📓 Create &amp; Open in Colab for fast GPU rendering, or 🎬 Render MP4 Locally then post directly to YouTube/Facebook.</div>
+      </div>
+    </details>
     <div>
       <div class="time-readout">
         <span id="curTimeTxt">00:00.0</span>
@@ -714,7 +772,9 @@
       border_width: 3.2,
       card_anim_style: 'pop',
       caption_chunk_size: 5,
-      mist_opacity: 0.22
+      mist_opacity: 0.22,
+      spoken_district_spotlight: true,
+      spotlight_color: '#FF2D55'
     };
 
     function getMotion(beat) {
@@ -748,6 +808,7 @@
     let totalNickBeats = 18;
     let activeMarkers = [];
     let lastHighlightKey = '';
+    let lastSpokenDistrictKey = '';
     let lastPinKey = '';
     let lastRiverKey = '';
     let isPlaying = false;
@@ -756,6 +817,58 @@
     let lastPerf = 0;
     let activeBeatIdx = -1;
     let hasUnsavedChanges = false;
+    let pinPickTarget = null; // { bIdx, pIdx } when user clicks "Pick on Map"
+
+    function findDistrictByKey(key) {
+      if (!districtsGeo || !key) return null;
+      const k = String(key).trim().toLowerCase();
+      for (const f of districtsGeo.features || []) {
+        const p = f.properties || {};
+        if (String(p.key || '').toLowerCase() === k) return p;
+      }
+      return null;
+    }
+
+    function getAllLocationOptions() {
+      const items = [];
+      for (const f of districtsGeo?.features || []) {
+        const p = f.properties || {};
+        if (!p.key) continue;
+        const lon = Number(p.centroid_lon ?? p.centroid?.[0] ?? 84.15);
+        const lat = Number(p.centroid_lat ?? p.centroid?.[1] ?? 28.32);
+        items.push({
+          type: 'district',
+          key: String(p.key),
+          districtKey: String(p.key),
+          ne: String(p.ne || p.en || p.key),
+          en: String(p.en || p.key),
+          sub: String(p.province_ne || 'जिल्ला'),
+          lon: Number(lon.toFixed(4)),
+          lat: Number(lat.toFixed(4)),
+          search: `${p.key} ${p.en || ''} ${p.ne || ''} ${p.province_ne || ''}`.toLowerCase()
+        });
+      }
+      items.sort((a, b) => a.en.localeCompare(b.en));
+      for (const c of placesData?.cities_and_landmarks || []) {
+        items.push({
+          type: 'place',
+          key: `place:${c.key}`,
+          districtKey: String(c.district || ''),
+          ne: String(c.ne || c.en || c.key),
+          en: String(c.en || c.key),
+          sub: 'स्थान / सहर',
+          lon: Number(Number(c.lon).toFixed(4)),
+          lat: Number(Number(c.lat).toFixed(4)),
+          search: `${c.key} ${c.en || ''} ${c.ne || ''} ${c.district || ''} place city`.toLowerCase()
+        });
+      }
+      return items;
+    }
+
+    function cancelPinPick() {
+      pinPickTarget = null;
+      if (map) map.getCanvas().style.cursor = '';
+    }
 
     function markDirty(dirty) {
       hasUnsavedChanges = dirty;
@@ -1011,31 +1124,273 @@
           sBeat.fact_chip = val;
           tBeat.fact_chip = val;
         });
-        if (Array.isArray(sBeat.pins) && sBeat.pins.length) {
-          sBeat.pins.forEach((pin, pIdx) => {
-            addField(
-              sBeat.pins.length > 1 ? `Map Pin Label #${pIdx + 1}` : 'Map Pin Label',
-              pin.ne || '',
-              val => {
-                sBeat.pins[pIdx].ne = val;
-                if (tBeat.pins && tBeat.pins[pIdx]) tBeat.pins[pIdx].ne = val;
-                lastPinKey = '';
-              }
-            );
+        // Smart Searchable 77-District & Landmark Picker (no need to guess coordinates!)
+        const locBox = document.createElement('div');
+        locBox.style.background = 'rgba(14,23,38,0.85)';
+        locBox.style.border = '1px solid rgba(56,189,248,0.35)';
+        locBox.style.borderRadius = '12px';
+        locBox.style.padding = '9px 11px';
+        locBox.style.display = 'flex';
+        locBox.style.flexDirection = 'column';
+        locBox.style.gap = '7px';
+
+        const locTitle = document.createElement('div');
+        locTitle.className = 'ed-label';
+        locTitle.style.color = '#7DD3FC';
+        locTitle.style.fontSize = '12.5px';
+        locTitle.textContent = '🗺️ Select District or Landmark (Auto Camera + Highlight + Pin)';
+        locBox.appendChild(locTitle);
+
+        const allLocs = getAllLocationOptions();
+        const locSearch = document.createElement('input');
+        locSearch.type = 'text';
+        locSearch.className = 'ed-input';
+        locSearch.placeholder = 'Search 77 districts or places (e.g. Achham, अछाम, Jiri)...';
+        locBox.appendChild(locSearch);
+
+        const locSelect = document.createElement('select');
+        locSelect.className = 'ed-input';
+        const renderLocOptions = (q = '') => {
+          const term = q.trim().toLowerCase();
+          const filtered = term ? allLocs.filter(x => x.search.includes(term)) : allLocs;
+          locSelect.innerHTML = '';
+          if (!filtered.length) {
+            const o = document.createElement('option');
+            o.value = '';
+            o.textContent = 'No matching district/place';
+            locSelect.appendChild(o);
+            return;
+          }
+          filtered.forEach(item => {
+            const o = document.createElement('option');
+            o.value = item.key;
+            o.textContent = `${item.ne} (${item.en}) — ${item.sub}`;
+            if (!term && (sBeat.highlight_districts || [])[0] === item.key) o.selected = true;
+            locSelect.appendChild(o);
           });
-        }
-        addField(
-          'Highlighted Districts (comma-separated keys)',
-          (sBeat.highlight_districts || []).join(', '),
-          val => {
-            const keys = val.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-            sBeat.highlight_districts = keys;
-            tBeat.highlight_districts = keys;
+        };
+        renderLocOptions('');
+        locSearch.addEventListener('input', () => renderLocOptions(locSearch.value));
+        locBox.appendChild(locSelect);
+
+        const applyPickedLocation = (replaceExisting) => {
+          const picked = allLocs.find(x => x.key === locSelect.value);
+          if (!picked) return;
+          if (replaceExisting) {
+            sBeat.highlight_districts = picked.districtKey ? [picked.districtKey] : [];
+            sBeat.pins = [{ ne: picked.ne, lon: picked.lon, lat: picked.lat }];
+            sBeat.camera.lon = Number(picked.lon.toFixed(3));
+            sBeat.camera.lat = Number(picked.lat.toFixed(3));
+          } else {
+            if (!Array.isArray(sBeat.highlight_districts)) sBeat.highlight_districts = [];
+            if (picked.districtKey && !sBeat.highlight_districts.includes(picked.districtKey)) {
+              sBeat.highlight_districts.push(picked.districtKey);
+            }
+            if (!Array.isArray(sBeat.pins)) sBeat.pins = [];
+            sBeat.pins.push({ ne: picked.ne, lon: picked.lon, lat: picked.lat });
+            const avgLon = sBeat.pins.reduce((s, p) => s + Number(p.lon), 0) / sBeat.pins.length;
+            const avgLat = sBeat.pins.reduce((s, p) => s + Number(p.lat), 0) / sBeat.pins.length;
+            sBeat.camera.lon = Number(avgLon.toFixed(3));
+            sBeat.camera.lat = Number(avgLat.toFixed(3));
+          }
+          tBeat.highlight_districts = [...sBeat.highlight_districts];
+          tBeat.pins = sBeat.pins.map(p => ({ ...p }));
+          tBeat.camera.lon = sBeat.camera.lon;
+          tBeat.camera.lat = sBeat.camera.lat;
+          lastHighlightKey = '';
+          lastPinKey = '';
+          markDirty(true);
+          populateBeatEditor(bIdx);
+          applyStateAt(currentT);
+          setSaveStatus(`📍 ${replaceExisting ? 'Moved beat to' : 'Added'} ${picked.ne} (${picked.en})! Click Save Changes to keep.`, 'ok');
+        };
+
+        const locBtns = document.createElement('div');
+        locBtns.className = 'btn-row';
+        const setLocBtn = document.createElement('button');
+        setLocBtn.type = 'button';
+        setLocBtn.className = 'btn primary compact';
+        setLocBtn.style.flex = '1';
+        setLocBtn.textContent = '🎯 Set as Location';
+        setLocBtn.onclick = () => applyPickedLocation(true);
+
+        const addLocBtn = document.createElement('button');
+        addLocBtn.type = 'button';
+        addLocBtn.className = 'btn compact';
+        addLocBtn.style.flex = '1';
+        addLocBtn.textContent = '➕ Add to Beat';
+        addLocBtn.onclick = () => applyPickedLocation(false);
+
+        locBtns.appendChild(setLocBtn);
+        locBtns.appendChild(addLocBtn);
+        locBox.appendChild(locBtns);
+
+        // Active highlighted district chips (1-click remove)
+        const chipRow = document.createElement('div');
+        chipRow.style.display = 'flex';
+        chipRow.style.flexWrap = 'wrap';
+        chipRow.style.gap = '6px';
+        (sBeat.highlight_districts || []).forEach((dk, dIdx) => {
+          const dInfo = findDistrictByKey(dk);
+          const chip = document.createElement('span');
+          chip.style.display = 'inline-flex';
+          chip.style.alignItems = 'center';
+          chip.style.gap = '6px';
+          chip.style.padding = '3px 9px';
+          chip.style.borderRadius = '999px';
+          chip.style.background = 'rgba(245,184,46,0.16)';
+          chip.style.border = '1px solid rgba(245,184,46,0.5)';
+          chip.style.fontSize = '12px';
+          chip.style.fontWeight = '700';
+          chip.style.color = '#FDE68A';
+          chip.textContent = dInfo ? `${dInfo.ne} (${dInfo.en})` : dk;
+          const x = document.createElement('button');
+          x.type = 'button';
+          x.textContent = '✕';
+          x.style.background = 'none';
+          x.style.border = 'none';
+          x.style.color = '#FDE68A';
+          x.style.cursor = 'pointer';
+          x.style.fontWeight = '900';
+          x.onclick = () => {
+            sBeat.highlight_districts.splice(dIdx, 1);
+            tBeat.highlight_districts = [...sBeat.highlight_districts];
             lastHighlightKey = '';
-          },
-          false,
-          'e.g. sankhuwasabha or manang, mustang'
-        );
+            markDirty(true);
+            populateBeatEditor(bIdx);
+            applyStateAt(currentT);
+          };
+          chip.appendChild(x);
+          chipRow.appendChild(chip);
+        });
+        if ((sBeat.highlight_districts || []).length) locBox.appendChild(chipRow);
+        fieldsEl.appendChild(locBox);
+
+        // Full Pinned Locations Editor (Label, Lon, Lat, Pick on Map, Add, Remove)
+        const pinsBox = document.createElement('div');
+        pinsBox.className = 'motion-box';
+        pinsBox.style.background = 'rgba(255,255,255,0.03)';
+        pinsBox.style.border = '1px solid var(--border)';
+        pinsBox.style.borderRadius = '12px';
+        pinsBox.style.padding = '9px 11px';
+        pinsBox.style.display = 'flex';
+        pinsBox.style.flexDirection = 'column';
+        pinsBox.style.gap = '8px';
+
+        const pinsHdr = document.createElement('div');
+        pinsHdr.className = 'ed-header';
+        pinsHdr.innerHTML = `<span class="ed-label" style="color:#FDE68A;font-size:12.5px;">📍 Pinned Locations (${(sBeat.pins || []).length})</span>`;
+        const addPinBtn = document.createElement('button');
+        addPinBtn.type = 'button';
+        addPinBtn.className = 'btn compact';
+        addPinBtn.style.padding = '4px 9px';
+        addPinBtn.textContent = '➕ Add Pin';
+        addPinBtn.onclick = () => {
+          if (!Array.isArray(sBeat.pins)) sBeat.pins = [];
+          if (!Array.isArray(tBeat.pins)) tBeat.pins = [];
+          const c = map ? map.getCenter() : { lng: sBeat.camera.lon, lat: sBeat.camera.lat };
+          const np = {
+            ne: sBeat.target || 'नयाँ स्थान',
+            lon: Number(c.lng.toFixed(4)),
+            lat: Number(c.lat.toFixed(4))
+          };
+          sBeat.pins.push(np);
+          tBeat.pins.push({ ...np });
+          lastPinKey = '';
+          markDirty(true);
+          populateBeatEditor(bIdx);
+          applyStateAt(currentT);
+        };
+        pinsHdr.appendChild(addPinBtn);
+        pinsBox.appendChild(pinsHdr);
+
+        (sBeat.pins || []).forEach((pin, pIdx) => {
+          const item = document.createElement('div');
+          item.style.display = 'flex';
+          item.style.flexDirection = 'column';
+          item.style.gap = '6px';
+          item.style.padding = '8px';
+          item.style.borderRadius = '9px';
+          item.style.background = 'rgba(15,23,42,0.75)';
+          item.style.border = '1px solid rgba(255,255,255,0.08)';
+
+          const topRow = document.createElement('div');
+          topRow.style.display = 'flex';
+          topRow.style.gap = '6px';
+          topRow.style.alignItems = 'center';
+
+          const lblInp = document.createElement('input');
+          lblInp.type = 'text';
+          lblInp.className = 'ed-input';
+          lblInp.value = pin.ne || '';
+          lblInp.placeholder = 'Pin Nepali label';
+          lblInp.addEventListener('input', () => {
+            sBeat.pins[pIdx].ne = lblInp.value;
+            if (tBeat.pins && tBeat.pins[pIdx]) tBeat.pins[pIdx].ne = lblInp.value;
+            lastPinKey = '';
+            markDirty(true);
+            applyStateAt(currentT);
+          });
+
+          const pickBtn = document.createElement('button');
+          pickBtn.type = 'button';
+          pickBtn.className = 'btn compact';
+          pickBtn.title = 'Click this, then click anywhere on the 2.5D map to move this pin';
+          pickBtn.textContent = '🎯 Pick';
+          pickBtn.onclick = () => {
+            pinPickTarget = { bIdx, pIdx };
+            if (map) map.getCanvas().style.cursor = 'crosshair';
+            setSaveStatus(`🎯 Click anywhere on the 2.5D map to move pin "${pin.ne || '#' + (pIdx + 1)}"...`, 'ok');
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn compact';
+          delBtn.style.padding = '6px 9px';
+          delBtn.title = 'Remove this pin';
+          delBtn.textContent = '✕';
+          delBtn.onclick = () => {
+            cancelPinPick();
+            sBeat.pins.splice(pIdx, 1);
+            if (Array.isArray(tBeat.pins)) tBeat.pins.splice(pIdx, 1);
+            lastPinKey = '';
+            markDirty(true);
+            populateBeatEditor(bIdx);
+            applyStateAt(currentT);
+          };
+
+          topRow.appendChild(lblInp);
+          topRow.appendChild(pickBtn);
+          topRow.appendChild(delBtn);
+          item.appendChild(topRow);
+
+          const coordRow = document.createElement('div');
+          coordRow.className = 'ed-grid2';
+          [['Lon', 'lon'], ['Lat', 'lat']].forEach(([lbl, key]) => {
+            const w = document.createElement('div');
+            w.className = 'ed-field';
+            w.innerHTML = `<label class="ed-label">${lbl}</label>`;
+            const ci = document.createElement('input');
+            ci.type = 'number';
+            ci.step = '0.005';
+            ci.className = 'ed-input';
+            ci.value = String(Number(pin[key] ?? 0));
+            ci.addEventListener('input', () => {
+              const v = parseFloat(ci.value);
+              if (!Number.isFinite(v)) return;
+              sBeat.pins[pIdx][key] = v;
+              if (tBeat.pins && tBeat.pins[pIdx]) tBeat.pins[pIdx][key] = v;
+              lastPinKey = '';
+              markDirty(true);
+              applyStateAt(currentT);
+            });
+            w.appendChild(ci);
+            coordRow.appendChild(w);
+          });
+          item.appendChild(coordRow);
+          pinsBox.appendChild(item);
+        });
+        fieldsEl.appendChild(pinsBox);
       }
 
       addField(
@@ -1243,9 +1598,109 @@
       const rKey = showRiver || '';
       if (rKey !== lastRiverKey) {
         lastRiverKey = rKey;
+        const rVis = rKey === 'koshi' ? 'visible' : 'none';
         if (map.getLayer('koshi-river-glow')) {
-          map.setLayoutProperty('koshi-river-glow', 'visibility', rKey === 'koshi' ? 'visible' : 'none');
-          map.setLayoutProperty('koshi-river-core', 'visibility', rKey === 'koshi' ? 'visible' : 'none');
+          map.setLayoutProperty('koshi-river-glow', 'visibility', rVis);
+        }
+        if (map.getLayer('koshi-river-body')) {
+          map.setLayoutProperty('koshi-river-body', 'visibility', rVis);
+        }
+        if (map.getLayer('koshi-river-core')) {
+          map.setLayoutProperty('koshi-river-core', 'visibility', rVis);
+        }
+      }
+    }
+
+    function normNeWord(w) {
+      return String(w || '').replace(/[।,?!.\-—'"()\[\]]+/g, '').trim();
+    }
+
+    function detectSpokenDistrictKey(beat, t) {
+      const keys = beat?.highlight_districts || [];
+      if (keys.length < 2) return '';
+      const words = beat?.words || [];
+      if (!words.length) return '';
+
+      // Map Nepali district names (and common endings like "लाई") for this beat's highlighted districts
+      const candidates = keys.map(k => {
+        const info = findDistrictByKey(k);
+        return { key: k, ne: normNeWord(info?.ne || '') };
+      }).filter(c => c.ne);
+      if (!candidates.length) return '';
+
+      let activeIdx = -1;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start) activeIdx = i;
+      }
+      if (activeIdx < 0) return '';
+
+      // Scan backward from activeIdx so the last spoken district stays highlighted smoothly
+      for (let i = activeIdx; i >= 0; i--) {
+        const w1 = normNeWord(words[i].word);
+        const w2 = i > 0 ? (normNeWord(words[i - 1].word) + ' ' + w1) : '';
+        for (const c of candidates) {
+          if (w2 && (w2 === c.ne || w2.startsWith(c.ne))) return c.key;
+          if (w1 && (w1 === c.ne || (c.ne.length >= 3 && w1.startsWith(c.ne)))) return c.key;
+        }
+      }
+      return '';
+    }
+
+    function updateSpokenDistrictSpotlight(spokenKey, beatAccent, spotlightHex) {
+      if (!map || !map.isStyleLoaded()) return;
+      // Pick high-contrast spotlight color (vivid crimson-red by default; bright neon cyan if province is already red/pink)
+      const accentLower = String(beatAccent || '').toLowerCase();
+      let color = spotlightHex || '#FF2D55';
+      const redAccents = ['#f43f5e', '#ef4444', '#ec4899', '#ff2d55', '#dc2626'];
+      if (redAccents.includes(accentLower) && redAccents.includes(color.toLowerCase())) {
+        color = '#00E5FF';
+      }
+      const sKey = `${spokenKey}|${color}|${activeMarkers.length}`;
+      if (sKey === lastSpokenDistrictKey) return;
+      lastSpokenDistrictKey = sKey;
+
+      const filterExpr = spokenKey
+        ? ['==', ['get', 'key'], spokenKey]
+        : ['==', ['get', 'key'], '__none__'];
+
+      // Dim the surrounding province highlight slightly when spotlighting 1 spoken district so it pops dramatically!
+      if (map.getLayer('district-hl-fill')) {
+        map.setPaintProperty('district-hl-fill', 'fill-opacity', spokenKey ? 0.24 : 0.54);
+      }
+      if (map.getLayer('district-hl-glow')) {
+        map.setPaintProperty('district-hl-glow', 'line-opacity', spokenKey ? 0.28 : 0.82);
+      }
+
+      if (map.getLayer('district-spoken-fill')) {
+        map.setFilter('district-spoken-fill', filterExpr);
+        map.setPaintProperty('district-spoken-fill', 'fill-color', color);
+        map.setPaintProperty('district-spoken-fill', 'fill-opacity', 0.88);
+      }
+      if (map.getLayer('district-spoken-glow')) {
+        map.setFilter('district-spoken-glow', filterExpr);
+        map.setPaintProperty('district-spoken-glow', 'line-color', '#FDE047');
+      }
+      if (map.getLayer('district-spoken-line')) {
+        map.setFilter('district-spoken-line', filterExpr);
+      }
+
+      // Keep all district names visible (compact when 4+ pins), pop the spoken one on top
+      const info = spokenKey ? findDistrictByKey(spokenKey) : null;
+      const targetNe = normNeWord(info?.ne || '');
+      const isCrowded = activeMarkers.length >= 4;
+      for (const m of activeMarkers) {
+        const el = m.getElement();
+        if (!el) continue;
+        el.classList.toggle('crowd-label', isCrowded);
+        const pNe = normNeWord(el.dataset.pinNe || '');
+        if (!spokenKey || !targetNe) {
+          el.classList.remove('spoken', 'dimmed');
+        } else if (pNe === targetNe) {
+          el.classList.add('spoken');
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.remove('spoken');
+          el.classList.add('dimmed');
         }
       }
     }
@@ -1254,12 +1709,15 @@
       const pKey = JSON.stringify(pins || []) + '|' + accentHex;
       if (pKey === lastPinKey) return;
       lastPinKey = pKey;
+      lastSpokenDistrictKey = '';
       for (const m of activeMarkers) m.remove();
       activeMarkers = [];
       if (!pins || !pins.length || !map) return;
+      const isCrowded = pins.length >= 4;
       for (const p of pins) {
         const el = document.createElement('div');
-        el.className = 'pin-marker';
+        el.className = isCrowded ? 'pin-marker crowd-label' : 'pin-marker';
+        el.dataset.pinNe = p.ne || '';
         el.innerHTML = `<div class="pin-label" style="border-color:${accentHex || '#F5B82E'}">${p.ne}</div><div class="pin-dot" style="background:${accentHex || '#F5B82E'}"></div>`;
         const mk = new maplibregl.Marker({ element: el, anchor: 'bottom' })
           .setLngLat([p.lon, p.lat])
@@ -1399,11 +1857,13 @@
       mist.style.opacity = String(clamp01(Number(m.mist_opacity ?? 0.22)));
       mist.style.transform = `translate3d(${Math.sin(currentT * 0.45) * 28}px, ${Math.cos(currentT * 0.32) * 14}px, 0)`;
 
-      // Map camera + highlights + pins
+      // Map camera + highlights + pins + spoken-district spotlight
       const cam = evalCameraAt(bIdx, localT);
       if (map) map.jumpTo(cam);
       updateMapHighlights(beat.highlight_districts || [], accent, beat.show_river || '');
       updatePins(beat.pins || [], accent);
+      const spokenKey = (m.spoken_district_spotlight !== false) ? detectSpokenDistrictKey(beat, currentT) : '';
+      updateSpokenDistrictSpotlight(spokenKey, accent, m.spotlight_color || '#FACC15');
 
       // Kinetic UI cards
       const heroEl = document.getElementById('heroCard');
@@ -1516,6 +1976,7 @@
       timelineFile = targetTimelineFile;
       activeBeatIdx = -1;
       lastHighlightKey = '';
+      lastSpokenDistrictKey = '';
       lastPinKey = '';
       lastRiverKey = '';
       markDirty(false);
@@ -1528,17 +1989,44 @@
       totalNickBeats = Math.max(1, (story.beats || []).filter(b => b.kind === 'nickname').length);
       document.getElementById('brandText').textContent = story.brand_pill || 'नेपाल चिनौं • भूगोल';
 
-      if (timelineFile) {
-        const tl = await fetch(timelineFile, { cache: 'no-store' }).then(r => r.json());
-        timelineBeats = tl.beats;
-        totalDuration = tl.total_duration;
-        if (tl.audio_url && audioEl) {
-          audioEl.src = tl.audio_url;
+      let loadedTimeline = null;
+      const autoTlPath = timelineFile || (story.id ? `renders/${story.id}/timeline.json` : '');
+      if (autoTlPath) {
+        try {
+          const tlRes = await fetch(autoTlPath, { cache: 'no-store' });
+          if (tlRes.ok) {
+            loadedTimeline = await tlRes.json();
+          }
+        } catch {}
+      }
+
+      const ttsBadge = document.getElementById('ttsBadge');
+      if (loadedTimeline && Array.isArray(loadedTimeline.beats) && loadedTimeline.beats.length === story.beats.length) {
+        // Merge latest visual/camera/motion fields from story.beats while keeping exact TTS word timings!
+        timelineBeats = loadedTimeline.beats.map((tb, idx) => ({
+          ...tb,
+          ...story.beats[idx],
+          start: tb.start,
+          end: tb.end,
+          duration: tb.duration,
+          words: tb.words || []
+        }));
+        totalDuration = loadedTimeline.total_duration;
+        if (loadedTimeline.audio_url && audioEl) {
+          audioEl.src = `${loadedTimeline.audio_url}?v=${Date.now()}`;
+        }
+        if (ttsBadge) {
+          ttsBadge.textContent = '🎙️ Voice Synced';
+          ttsBadge.style.color = '#34D399';
         }
       } else {
         const est = buildEstimatedTimeline(story);
         timelineBeats = est.beats;
         totalDuration = est.total_duration;
+        if (ttsBadge) {
+          ttsBadge.textContent = '⏱ Estimated timing';
+          ttsBadge.style.color = '#94A3B8';
+        }
       }
 
       if (!isRenderMode) {
@@ -1604,9 +2092,9 @@
 
     async function initStudio() {
       const [distRes, borderRes, placesRes] = await Promise.all([
-        fetch('nepal_data/nepal_districts_enriched.geojson').then(r => r.json()),
-        fetch('nepal_data/nepal_border.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch('nepal_data/nepal_places.json').then(r => r.json()),
+        fetch('nepal_data/nepal_districts_enriched.geojson', { cache: 'no-store' }).then(r => r.json()),
+        fetch('nepal_data/nepal_border.geojson', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('nepal_data/nepal_places.json', { cache: 'no-store' }).then(r => r.json()),
       ]);
       districtsGeo = distRes;
       borderGeo = borderRes || { type: 'FeatureCollection', features: [] };
@@ -1659,8 +2147,12 @@
             { id: 'nepal-border-line', type: 'line', source: 'nepalBorder', layout: { visibility: m.show_nepal_border !== false ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': m.border_color || '#FDE047', 'line-width': Number(m.border_width ?? 3.2), 'line-opacity': 0.98 } },
             { id: 'district-hl-glow', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#F5B82E', 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.82 } },
             { id: 'district-hl-line', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#FFFDF0', 'line-width': 2.6 } },
-            { id: 'koshi-river-glow', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#38BDF8', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.85 } },
-            { id: 'koshi-river-core', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#E0F2FE', 'line-width': 4.5 } }
+            { id: 'district-spoken-fill', type: 'fill', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'fill-color': '#FACC15', 'fill-opacity': 0.78 } },
+            { id: 'district-spoken-glow', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#FACC15', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.95 } },
+            { id: 'district-spoken-line', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#FFFFFF', 'line-width': 3.4 } },
+            { id: 'koshi-river-glow', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#EF4444', 'line-width': 20, 'line-blur': 8, 'line-opacity': 0.90 } },
+            { id: 'koshi-river-body', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#DC2626', 'line-width': 9, 'line-opacity': 0.98 } },
+            { id: 'koshi-river-core', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FDE047', 'line-width': 3.6, 'line-opacity': 1.0 } }
           ]
         },
         center: [84.15, 28.32],
@@ -1670,9 +2162,38 @@
       });
 
       map.on('load', () => {
+        lastHighlightKey = '';
+        lastSpokenDistrictKey = '';
+        lastPinKey = '';
+        lastRiverKey = '';
         applyVisualStyleFromMotion();
         applyStateAt(0);
         window.__STUDIO_READY__ = true;
+      });
+
+      map.on('click', ev => {
+        if (!pinPickTarget || isRenderMode) return;
+        const { bIdx, pIdx } = pinPickTarget;
+        const sBeat = story?.beats?.[bIdx];
+        const tBeat = timelineBeats?.[bIdx];
+        if (sBeat?.pins?.[pIdx]) {
+          const lon = Number(ev.lngLat.lng.toFixed(4));
+          const lat = Number(ev.lngLat.lat.toFixed(4));
+          sBeat.pins[pIdx].lon = lon;
+          sBeat.pins[pIdx].lat = lat;
+          if (tBeat?.pins?.[pIdx]) {
+            tBeat.pins[pIdx].lon = lon;
+            tBeat.pins[pIdx].lat = lat;
+          }
+          lastPinKey = '';
+          markDirty(true);
+          cancelPinPick();
+          populateBeatEditor(bIdx);
+          applyStateAt(currentT);
+          setSaveStatus(`🎯 Moved pin to [${lon}, ${lat}]! Click Save Changes to keep it.`, 'ok');
+        } else {
+          cancelPinPick();
+        }
       });
     }
 
@@ -1685,6 +2206,25 @@
       }
       await loadStoryData(nextFile, '');
       setSaveStatus(`Loaded ${nextFile}.`, 'ok');
+    };
+
+    document.getElementById('btnRefreshProject').onclick = async () => {
+      if (hasUnsavedChanges && !confirm('You have unsaved edits. Reload project from disk and discard them?')) {
+        return;
+      }
+      const btn = document.getElementById('btnRefreshProject');
+      const prevT = currentT;
+      btn.disabled = true;
+      setSaveStatus('↻ Refreshing project & episodes from disk...', '');
+      try {
+        await loadStoryData(storyFile, timelineFile);
+        applyStateAt(Math.min(prevT, totalDuration));
+        setSaveStatus(`✅ Refreshed ${storyFile} from disk.`, 'ok');
+      } catch (err) {
+        setSaveStatus(`⚠️ Refresh failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
     };
 
     document.getElementById('btnToggleNewEp').onclick = () => {
@@ -1783,11 +2323,115 @@
       document.getElementById('btnPlay').textContent = '▶ Play Preview';
       applyStateAt(0);
     };
+
+    document.getElementById('btnGenTts').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnGenTts');
+      const badge = document.getElementById('ttsBadge');
+      btn.disabled = true;
+      if (badge) { badge.textContent = '⏳ Calling 1-shot TTS...'; badge.style.color = '#F5B82E'; }
+      setSaveStatus('🎙️ Saving edits & generating 1-shot TTS for the entire episode (1 single API call)...', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/generate-tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, regen: true }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        markDirty(false);
+        await loadStoryData(storyFile, data.timelineFile || '');
+        setSaveStatus(`✅ 1-Shot TTS ready (${Number(data.totalDuration || 0).toFixed(1)}s, ${data.beatCount} beats word-synced)! Hit ▶ Play Preview to listen.`, 'ok');
+      } catch (err) {
+        if (badge) { badge.textContent = '⚠️ TTS failed'; badge.style.color = '#F87171'; }
+        setSaveStatus(`⚠️ 1-Shot TTS failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
     document.getElementById('scrubber').oninput = e => {
       isPlaying = false;
       document.getElementById('btnPlay').textContent = '▶ Play Preview';
       applyStateAt(parseFloat(e.target.value) || 0);
     };
+
+    function setPublishStatus(msg, kind = '') {
+      const el = document.getElementById('publishStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'ed-status' + (kind ? ` ${kind}` : '');
+    }
+
+    document.getElementById('btnOpenColab').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnOpenColab');
+      btn.disabled = true;
+      setPublishStatus('⏳ Building Colab notebook & pushing latest episode to GitHub...', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/create-colab', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, pushToGithub: true }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        markDirty(false);
+        if (data.colabUrl) window.open(data.colabUrl, '_blank', 'noopener');
+        setPublishStatus(`✅ Notebook ready (${data.notebookRel}). ${data.pushNote || ''} Opened Google Colab!`, 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ Colab creation failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnRenderMp4').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnRenderMp4');
+      btn.disabled = true;
+      setPublishStatus('⏳ Rendering 9:16 MP4 locally (reusing cached 1-shot TTS)... This takes ~1–2 min on CPU.', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/render-mp4', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, regenTts: false }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        markDirty(false);
+        setPublishStatus(`🎉 Rendered ${data.mp4Url} (${data.sizeMB} MB)! Ready to post to YouTube or Facebook.`, 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ Render failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    async function postToPlatform(platform) {
+      if (!story) return;
+      const endpoint = platform === 'youtube' ? '/api/nepal-map-studio/upload-youtube' : '/api/nepal-map-studio/upload-facebook';
+      setPublishStatus(`⏳ Queuing ${platform === 'youtube' ? 'YouTube' : 'Facebook'} upload for ${story.id}...`, '');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            storyFile,
+            episodeId: story.id,
+            title: story.title_ne || story.id,
+            caption: `${story.title_ne || ''}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        setPublishStatus(`🚀 Queued ${platform === 'youtube' ? 'YouTube' : 'Facebook'} upload (job ${data.id})! Watch your browser window.`, 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ ${err.message}`, 'err');
+      }
+    }
+
+    document.getElementById('btnPostYouTube').onclick = () => postToPlatform('youtube');
+    document.getElementById('btnPostFacebook').onclick = () => postToPlatform('facebook');
 
     document.getElementById('btnSaveStory').onclick = async () => {
       if (!story) return;

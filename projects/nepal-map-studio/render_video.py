@@ -462,6 +462,7 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--regen-tts", action="store_true")
+    ap.add_argument("--tts-only", action="store_true", help="Generate 1-shot TTS + word-synced timeline.json only (no MP4 export)")
     ap.add_argument("--no-music", action="store_true")
     ap.add_argument("--preview", action="store_true", help="Start live 60fps browser preview instead of exporting MP4")
     args = ap.parse_args()
@@ -475,6 +476,17 @@ def main():
 
     story_rel = os.path.relpath(story_path, STUDIO_DIR).replace("\\", "/")
     timeline_rel = os.path.relpath(timeline_json, STUDIO_DIR).replace("\\", "/")
+
+    if args.tts_only:
+        print(json.dumps({
+            "ok": True,
+            "story_id": story["id"],
+            "timeline_rel": timeline_rel,
+            "audio_rel": tl_obj.get("audio_url", ""),
+            "total_duration": tl_obj.get("total_duration", 0),
+            "beat_count": len(tl_obj.get("beats") or []),
+        }, ensure_ascii=False))
+        return
 
     if args.preview:
         httpd, port = _start_static_server(STUDIO_DIR, port=8765)
