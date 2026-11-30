@@ -1923,6 +1923,58 @@
 
     window.getStudioMeta = () => ({ totalDuration, fps: story?.fps || 24, beatCount: timelineBeats.length });
 
+    // Fast HTML Canvas MediaRecorder capture used by Colab & render_video.py (replaces slow per-frame screenshots!)
+    window.recordFastBlob = async function(uploadUrl = '/api/nepal-map-studio/upload-capture', fps = 24) {
+      const expCanvas = document.createElement('canvas');
+      expCanvas.width = 720;
+      expCanvas.height = 1280;
+      const ctx = expCanvas.getContext('2d');
+      const fmt = pickBrowserExportFormat();
+      const stream = expCanvas.captureStream(fps);
+      const chunks = [];
+      const rec = new MediaRecorder(
+        stream,
+        fmt.mimeType ? { mimeType: fmt.mimeType, videoBitsPerSecond: 10_000_000 } : { videoBitsPerSecond: 10_000_000 }
+      );
+      rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      const stopped = new Promise(resolve => { rec.onstop = resolve; });
+
+      applyStateAt(0);
+      await new Promise(r => setTimeout(r, 600));
+      rec.start(250);
+      const tStart = performance.now();
+      let lastPctLog = -10;
+
+      await new Promise(resolve => {
+        function step() {
+          const elapsed = (performance.now() - tStart) / 1000;
+          const cur = Math.min(totalDuration, elapsed);
+          applyStateAt(cur);
+          drawExportOverlayFrame(ctx, cur);
+          const pct = Math.min(100, Math.round((cur / Math.max(0.1, totalDuration)) * 100));
+          if (pct >= lastPctLog + 10) {
+            lastPctLog = pct;
+            console.log(`[FAST_REC] ${pct}% (${cur.toFixed(1)}s / ${totalDuration.toFixed(1)}s)`);
+          }
+          if (elapsed >= totalDuration) return resolve();
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      rec.stop();
+      await stopped;
+      stream.getTracks().forEach(tr => tr.stop());
+      const blob = new Blob(chunks, { type: fmt.mimeType || 'video/webm' });
+      const res = await fetch(`${uploadUrl}?ext=${fmt.ext}`, {
+        method: 'POST',
+        headers: { 'Content-Type': fmt.mimeType || 'video/webm' },
+        body: blob,
+      });
+      if (!res.ok) throw new Error(`Upload capture failed: HTTP ${res.status}`);
+      return { ok: true, ext: fmt.ext, bytes: blob.size };
+    };
+
     function tickPlay(now) {
       if (!isPlaying) return;
       const dt = Math.min(0.1, (now - lastPerf) / 1000);

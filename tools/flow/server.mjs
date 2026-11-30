@@ -4441,6 +4441,77 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const sizeMB = fs.existsSync(outMp4Abs) ? Number((fs.statSync(outMp4Abs).size / (1024 * 1024)).toFixed(2)) : 0;
       return send(res, 200, { ok: true, mp4Url: outMp4Rel, sizeMB });
     }
+    if (url.pathname === '/api/nepal-map-studio/save-export') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const epId = String(url.searchParams.get('episodeId') || '').trim();
+      const rawExt = String(url.searchParams.get('ext') || 'webm').toLowerCase() === 'mp4' ? 'mp4' : 'webm';
+      const useBgm = url.searchParams.get('bgm') !== '0';
+      if (!epId || !/^[a-z0-9._-]+$/i.test(epId)) {
+        return send(res, 400, { ok: false, error: 'Invalid episodeId.' });
+      }
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const renderDir = path.resolve(studioRoot, 'renders', epId);
+      fs.mkdirSync(renderDir, { recursive: true });
+      const tmpIn = path.join(renderDir, `browser_capture.${Date.now()}.${rawExt}`);
+      const outMp4Abs = path.join(renderDir, `${epId}.mp4`);
+      const outMp4Rel = `renders/${epId}/${epId}.mp4`;
+
+      const ws = fs.createWriteStream(tmpIn);
+      await new Promise((resolve, reject) => {
+        req.pipe(ws);
+        ws.on('finish', resolve);
+        ws.on('error', reject);
+        req.on('error', reject);
+      });
+
+      const voiceWav = path.join(renderDir, 'master_voice.wav');
+      const hasVoice = fs.existsSync(voiceWav) && fs.statSync(voiceWav).size > 1000;
+      let bgmPath = '';
+      if (useBgm) {
+        const musicDir = path.join(studioRoot, 'music');
+        if (fs.existsSync(musicDir)) {
+          const tracks = fs.readdirSync(musicDir).filter(f => /\.(mp3|m4a|wav)$/i.test(f)).sort();
+          if (tracks.length) bgmPath = path.join(musicDir, tracks[0]);
+        }
+      }
+
+      const ffArgs = ['-y', '-hide_banner', '-loglevel', 'error', '-i', tmpIn];
+      if (hasVoice && bgmPath) {
+        ffArgs.push(
+          '-i', voiceWav,
+          '-stream_loop', '-1', '-i', bgmPath,
+          '-filter_complex', '[2:a]volume=0.12,afade=t=in:st=0:d=1.2[b];[1:a][b]amix=inputs=2:duration=first[a]',
+          '-map', '0:v:0', '-map', '[a]'
+        );
+      } else if (hasVoice) {
+        ffArgs.push('-i', voiceWav, '-map', '0:v:0', '-map', '1:a:0');
+      } else if (bgmPath) {
+        ffArgs.push('-stream_loop', '-1', '-i', bgmPath, '-map', '0:v:0', '-map', '1:a:0');
+      } else {
+        ffArgs.push('-map', '0:v:0', '-map', '0:a?');
+      }
+      ffArgs.push(
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+        '-shortest', '-movflags', '+faststart',
+        outMp4Abs
+      );
+
+      try {
+        await new Promise((resolve, reject) => {
+          const child = spawn('ffmpeg', ffArgs, { cwd: studioRoot });
+          let err = '';
+          child.stderr.on('data', d => { err += d.toString(); });
+          child.on('error', reject);
+          child.on('close', code => code === 0 ? resolve() : reject(new Error(err.trim() || `ffmpeg exited ${code}`)));
+        });
+      } finally {
+        try { fs.unlinkSync(tmpIn); } catch {}
+      }
+
+      const sizeMB = fs.existsSync(outMp4Abs) ? Number((fs.statSync(outMp4Abs).size / (1024 * 1024)).toFixed(2)) : 0;
+      return send(res, 200, { ok: true, mp4Url: outMp4Rel, sizeMB });
+    }
     if (url.pathname === '/api/nepal-map-studio/upload-youtube' || url.pathname === '/api/nepal-map-studio/upload-facebook') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
       const body = await readBody(req, 2e6);

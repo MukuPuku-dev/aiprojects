@@ -268,7 +268,7 @@ def synthesize_story_audio_and_timeline(
     return voice_wav, timeline_json, tl_obj
 
 
-def _start_static_server(directory: str, port: int = 0):
+def _start_static_server(directory: str, port: int = 0, capture_dir: str = "", capture_holder: Optional[Dict[str, Any]] = None):
     stories_root = os.path.abspath(os.path.join(directory, "stories"))
 
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -311,7 +311,34 @@ def _start_static_server(directory: str, port: int = 0):
             super().do_GET()
 
         def do_POST(self):
-            if self.path.split("?", 1)[0] == "/api/nepal-map-studio/save-story":
+            path_only = self.path.split("?", 1)[0]
+            if path_only == "/api/nepal-map-studio/upload-capture" and capture_dir:
+                try:
+                    qs = self.path.split("?", 1)[1] if "?" in self.path else ""
+                    ext = "mp4" if "ext=mp4" in qs else "webm"
+                    length = int(self.headers.get("Content-Length", "0"))
+                    raw = self.rfile.read(length)
+                    os.makedirs(capture_dir, exist_ok=True)
+                    out_p = os.path.join(capture_dir, f"fast_capture.{ext}")
+                    with open(out_p, "wb") as f:
+                        f.write(raw)
+                    if capture_holder is not None:
+                        capture_holder["path"] = out_p
+                    resp = json.dumps({"ok": True, "bytes": len(raw)}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Length", str(len(resp)))
+                    self.end_headers()
+                    self.wfile.write(resp)
+                except Exception as exc:
+                    resp = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self.send_response(400)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Length", str(len(resp)))
+                    self.end_headers()
+                    self.wfile.write(resp)
+                return
+            if path_only == "/api/nepal-map-studio/save-story":
                 try:
                     length = int(self.headers.get("Content-Length", "0"))
                     raw = self.rfile.read(length)
@@ -483,6 +510,88 @@ def export_mp4_gpu(
     print(f"🎉 Video exported in {time.time() - t0:.1f}s -> {out_mp4}")
 
 
+def export_mp4_fast_html(
+    story_rel: str,
+    timeline_rel: str,
+    voice_wav: str,
+    total_dur: float,
+    out_mp4: str,
+    fps: int = 24,
+    enable_music: bool = True,
+):
+    """Fast 1x HTML Canvas MediaRecorder capture + FFmpeg GPU/CPU muxing (works in Colab & locally)."""
+    from playwright.sync_api import sync_playwright
+
+    render_dir = os.path.dirname(voice_wav)
+    final_audio = voice_wav
+    bgm = _find_bgm() if enable_music else None
+    if bgm:
+        mixed = os.path.join(render_dir, "final_audio_mixed.wav")
+        fade_out = max(0.0, total_dur - 2.4)
+        flt = f"[1:a]volume=0.12,afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out:.2f}:d=2.2[b];[0:a][b]amix=inputs=2:duration=first[a]"
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav, "-stream_loop", "-1", "-i", bgm, "-filter_complex", flt, "-map", "[a]", "-ar", "48000", "-ac", "2", mixed]
+        )
+        if r.returncode == 0 and os.path.exists(mixed):
+            final_audio = mixed
+
+    use_nvenc = _has_nvenc()
+    vcodec_args = (
+        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "20"]
+        if use_nvenc
+        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19"]
+    )
+    print(f"🚀 Fast HTML MediaRecorder + FFmpeg ({'NVIDIA h264_nvenc' if use_nvenc else 'CPU libx264'}) | {fps}fps | {total_dur:.1f}s", flush=True)
+
+    holder: Dict[str, Any] = {}
+    httpd, port = _start_static_server(STUDIO_DIR, capture_dir=render_dir, capture_holder=holder)
+    url = f"http://127.0.0.1:{port}/studio.html?render=1&story={story_rel}&timeline={timeline_rel}"
+    t0 = time.time()
+
+    try:
+        with sync_playwright() as p:
+            browser = _launch_chromium(p)
+            page = browser.new_page(viewport={"width": 720, "height": 1280}, device_scale_factor=1)
+            page.on("console", lambda msg: print("  ", msg.text, flush=True) if "[FAST_REC]" in msg.text else None)
+            page.goto(url, wait_until="domcontentloaded", timeout=90000)
+            page.wait_for_function("() => window.__STUDIO_READY__ === true", timeout=90000)
+            # Warm initial satellite & terrain tiles briefly
+            page.wait_for_timeout(1500)
+            # Run real-time HTML canvas MediaRecorder & upload blob to local server
+            timeout_ms = int(max(120, total_dur * 3.5) * 1000)
+            page.set_default_timeout(timeout_ms)
+            res = page.evaluate(f"window.recordFastBlob('/api/nepal-map-studio/upload-capture', {int(fps)})")
+            print(f"✅ Captured HTML stream: {res}", flush=True)
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    cap_path = holder.get("path")
+    if not cap_path or not os.path.exists(cap_path):
+        raise RuntimeError("HTML MediaRecorder capture did not produce a video file.")
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)) or ".", exist_ok=True)
+    ffmpeg_cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", cap_path,
+        "-i", final_audio,
+        "-map", "0:v:0", "-map", "1:a:0",
+        *vcodec_args,
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-shortest", "-movflags", "+faststart",
+        out_mp4,
+    ]
+    r = subprocess.run(ffmpeg_cmd, capture_output=True, text=True)
+    try:
+        os.unlink(cap_path)
+    except Exception:
+        pass
+    if r.returncode != 0:
+        raise RuntimeError(f"FFmpeg mux failed ({r.returncode}): {(r.stderr or '')[-1200:]}")
+    print(f"🎉 Video exported in {time.time() - t0:.1f}s -> {out_mp4}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Nepal 2.5D Map Video Studio Exporter")
     ap.add_argument("--story", default="stories/geographical_nicknames.json")
@@ -490,6 +599,7 @@ def main():
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--regen-tts", action="store_true")
     ap.add_argument("--tts-only", action="store_true", help="Generate 1-shot TTS + word-synced timeline.json only (no MP4 export)")
+    ap.add_argument("--frame-by-frame", action="store_true", help="Use legacy frame-by-frame screenshot mode instead of fast HTML MediaRecorder")
     ap.add_argument("--no-music", action="store_true")
     ap.add_argument("--preview", action="store_true", help="Start live 60fps browser preview instead of exporting MP4")
     args = ap.parse_args()
@@ -527,7 +637,8 @@ def main():
         return
 
     out_mp4 = args.out or os.path.join(render_dir, f"{story['id']}.mp4")
-    export_mp4_gpu(
+    exporter = export_mp4_gpu if args.frame_by_frame else export_mp4_fast_html
+    exporter(
         story_rel=story_rel,
         timeline_rel=timeline_rel,
         voice_wav=voice_wav,
