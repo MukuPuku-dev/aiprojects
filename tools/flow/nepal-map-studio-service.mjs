@@ -384,3 +384,126 @@ export function normalizeAndSaveNepalEpisode(root, rawAiText, { episodeNumber = 
     storyFile: `stories/${fname}`
   };
 }
+
+function nbCell(cellType, lines) {
+  const source = lines.map((line, i) => (i < lines.length - 1 ? `${line}\n` : line));
+  if (cellType === 'markdown') {
+    return { cell_type: 'markdown', metadata: {}, source };
+  }
+  return { cell_type: 'code', execution_count: null, metadata: {}, outputs: [], source };
+}
+
+export function buildAndSaveNepalColabNotebook(root, storyRel, story) {
+  const cleanId = slugifyId(story?.id || path.basename(storyRel, '.json'), 'nepal_episode');
+  const epNum = Number(story?.episode) > 0 ? Math.floor(Number(story.episode)) : 1;
+  const titleNe = String(story?.title_ne || cleanId);
+  const titleEn = String(story?.title_en || titleNe);
+  const hashtags = '#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels #GK';
+  const caption = `${titleNe}\n\n${titleEn}\n${hashtags}`;
+  const relStory = String(storyRel || 'stories/geographical_nicknames.json').replace(/\\/g, '/').replace(/^\/+/, '');
+  const nbRel = `notebooks/${cleanId}.ipynb`;
+  const nbAbs = path.resolve(studioDir(root), nbRel);
+
+  const notebook = {
+    nbformat: 4,
+    nbformat_minor: 5,
+    metadata: {
+      colab: {
+        name: `${cleanId}.ipynb`,
+        provenance: [],
+        gpuType: 'T4'
+      },
+      kernelspec: {
+        name: 'python3',
+        display_name: 'Python 3'
+      },
+      language_info: {
+        name: 'python'
+      },
+      accelerator: 'GPU'
+    },
+    cells: [
+      nbCell('markdown', [
+        `# 🎬 2.5D Nepal Map Video Studio — Episode ${epNum}`,
+        `## ${titleNe}`,
+        '',
+        'Click **Runtime → Run all** (with **T4 / L4 GPU** enabled) to:',
+        '1. Sync the latest `aiprojects` repo & install Playwright Chromium',
+        '2. Generate **1-Shot Gemini TTS** with word-level timestamps & render the **9:16 2.5D Map MP4** on GPU (`h264_nvenc`)',
+        '3. Save the finished MP4 to **Google Drive** and preview/download it for **YouTube Shorts & Facebook Reels**'
+      ]),
+      nbCell('code', [
+        '#@title 1. Clone / Pull Repo & Install Dependencies (Run once per session)',
+        'import os, subprocess',
+        '',
+        'REPO_URL = "https://github.com/MukuPuku-dev/aiprojects.git"',
+        'REPO_DIR = "/content/aiprojects"',
+        'if not os.path.exists(REPO_DIR):',
+        '    subprocess.run(["git", "clone", "--depth", "1", REPO_URL, REPO_DIR], check=True)',
+        'else:',
+        '    subprocess.run(["git", "-C", REPO_DIR, "pull", "--ff-only"], check=True)',
+        '',
+        'subprocess.run(["pip", "install", "-q", "playwright", "requests", "gtts"], check=True)',
+        'subprocess.run(["playwright", "install", "chromium"], check=True)',
+        'subprocess.run(["playwright", "install-deps", "chromium"], check=False)',
+        'print("✅ Environment ready!")'
+      ]),
+      nbCell('code', [
+        `#@title 2. Generate 1-Shot TTS + Render 2.5D Nepal Map MP4 on GPU (Episode ${epNum})`,
+        'import os, subprocess',
+        '',
+        `STORY_REL = ${JSON.stringify(relStory)}`,
+        `EPISODE_ID = ${JSON.stringify(cleanId)}`,
+        'FPS = 24 #@param {type:"integer"}',
+        'REGEN_TTS = True #@param {type:"boolean"}',
+        'ENABLE_MUSIC = True #@param {type:"boolean"}',
+        '',
+        'STUDIO_DIR = "/content/aiprojects/projects/nepal-map-studio"',
+        'OUT_MP4 = f"{STUDIO_DIR}/renders/{EPISODE_ID}/{EPISODE_ID}.mp4"',
+        'cmd = ["python", f"{STUDIO_DIR}/render_video.py", "--story", STORY_REL, "--out", OUT_MP4, "--fps", str(FPS)]',
+        'if REGEN_TTS: cmd.append("--regen-tts")',
+        'if not ENABLE_MUSIC: cmd.append("--no-music")',
+        '',
+        'print("🚀 Running:", " ".join(cmd))',
+        'subprocess.run(cmd, check=True)',
+        'print(f"🎉 Finished MP4: {OUT_MP4} ({os.path.getsize(OUT_MP4)/(1024*1024):.1f} MB)")'
+      ]),
+      nbCell('code', [
+        '#@title 3. Save MP4 to Google Drive + Preview / Download',
+        'import os, shutil',
+        'from google.colab import drive, files',
+        'from IPython.display import HTML, display',
+        'import base64',
+        '',
+        'drive.mount("/content/drive")',
+        'DRIVE_DIR = "/content/drive/MyDrive/NepalMapStudio"',
+        'os.makedirs(DRIVE_DIR, exist_ok=True)',
+        `DRIVE_MP4 = os.path.join(DRIVE_DIR, f"${cleanId}.mp4")`,
+        'shutil.copy2(OUT_MP4, DRIVE_MP4)',
+        'print(f"☁️ Saved to Google Drive: {DRIVE_MP4}")',
+        '',
+        '# Ready-to-copy YouTube Shorts / Facebook Reels metadata:',
+        `VIDEO_TITLE = ${JSON.stringify(titleNe)}`,
+        `VIDEO_CAPTION = ${JSON.stringify(caption)}`,
+        'print("\\n📋 Title:\\n", VIDEO_TITLE)',
+        'print("\\n📋 Caption / Description:\\n", VIDEO_CAPTION)',
+        '',
+        'AUTO_DOWNLOAD = False #@param {type:"boolean"}',
+        'if AUTO_DOWNLOAD:',
+        '    files.download(OUT_MP4)'
+      ])
+    ]
+  };
+
+  fs.mkdirSync(path.dirname(nbAbs), { recursive: true });
+  fs.writeFileSync(nbAbs, JSON.stringify(notebook, null, 2) + '\n', 'utf8');
+
+  const githubRepo = 'MukuPuku-dev/aiprojects';
+  const colabUrl = `https://colab.research.google.com/github/${githubRepo}/blob/main/projects/nepal-map-studio/${nbRel}`;
+  return {
+    notebookRel: nbRel,
+    notebookAbs: nbAbs,
+    colabUrl,
+    episodeId: cleanId
+  };
+}

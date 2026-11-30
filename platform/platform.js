@@ -40,6 +40,36 @@ function projectIdFromCard(project) {
   return m ? m[1] : "";
 }
 
+const RECENT_WORKSPACES_KEY = "story_studio_recent_workspaces_v1";
+
+function getRecentWorkspaceIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_WORKSPACES_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter(id => typeof id === "string" && id.trim()) : [];
+  } catch {
+    return [];
+  }
+}
+
+function recordWorkspaceClick(pid) {
+  if (!pid) return;
+  try {
+    const next = [pid, ...getRecentWorkspaceIds().filter(id => id !== pid)];
+    localStorage.setItem(RECENT_WORKSPACES_KEY, JSON.stringify(next));
+  } catch {}
+}
+
+function getOrderedProjects() {
+  const recent = getRecentWorkspaceIds();
+  if (!recent.length) return PROJECTS;
+  const rank = new Map(recent.map((id, idx) => [id, idx]));
+  return [...PROJECTS].sort((a, b) => {
+    const ra = rank.has(projectIdFromCard(a)) ? rank.get(projectIdFromCard(a)) : Number.MAX_SAFE_INTEGER;
+    const rb = rank.has(projectIdFromCard(b)) ? rank.get(projectIdFromCard(b)) : Number.MAX_SAFE_INTEGER;
+    return ra - rb;
+  });
+}
+
 function pushGkCloudProgress(doneIndices) {
   const checked = {};
   (doneIndices || []).forEach(n => {
@@ -247,7 +277,7 @@ async function generateNextGk() {
 
 function renderProjects(query = "") {
   const term = query.trim().toLowerCase();
-  const matches = PROJECTS.filter(project =>
+  const matches = getOrderedProjects().filter(project =>
     [project.name, project.type, project.description].some(value => value.toLowerCase().includes(term))
   );
 
@@ -314,6 +344,13 @@ function renderProjects(query = "") {
     open.href = project.href;
     open.textContent = "Open workspace";
     open.setAttribute("aria-label", `Open ${project.name} workspace`);
+    const bumpWorkspace = () => recordWorkspaceClick(pid);
+    open.addEventListener("click", bumpWorkspace);
+    open.addEventListener("auxclick", bumpWorkspace);
+    card.addEventListener("click", ev => {
+      if (ev.target && ev.target.closest("a, button")) return;
+      bumpWorkspace();
+    });
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "↗";
@@ -678,10 +715,15 @@ async function initCharacterVault() {
 search.addEventListener("input", () => renderProjects(search.value));
 try { gkJob = readGkJob(); } catch (error) { gkMessage = error.message; }
 window.addEventListener("storage", event => {
+  if (event.key === RECENT_WORKSPACES_KEY) {
+    renderProjects(search.value);
+    return;
+  }
   if (event.key !== gkJobKey) return;
   try { gkJob = readGkJob(); gkMessage = ""; pollGkJob(); }
   catch (error) { gkMessage = error.message; updateGkCard(); }
 });
+window.addEventListener("pageshow", () => renderProjects(search.value));
 renderProjects();
 pollGkJob();
 hydrateCloudProgress();

@@ -269,10 +269,12 @@ def synthesize_story_audio_and_timeline(
 
 
 def _start_static_server(directory: str, port: int = 0):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=directory)
     stories_root = os.path.abspath(os.path.join(directory, "stories"))
 
-    class QuietHandler(handler):
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=directory, **kwargs)
+
         def log_message(self, format, *args):
             pass
 
@@ -349,7 +351,18 @@ def _start_static_server(directory: str, port: int = 0):
     return httpd, actual_port
 
 
-def _find_bgm() -> Optional[str]:
+def _find_bgm(preferred: str = "") -> Optional[str]:
+    music_dir = os.path.join(STUDIO_DIR, "music")
+    if preferred:
+        pref_path = os.path.join(music_dir, preferred) if not os.path.isabs(preferred) else preferred
+        if os.path.exists(pref_path) and os.path.getsize(pref_path) > 1000:
+            return pref_path
+    if os.path.isdir(music_dir):
+        for fn in sorted(os.listdir(music_dir)):
+            if fn.lower().endswith((".mp3", ".m4a", ".wav")):
+                p = os.path.join(music_dir, fn)
+                if os.path.getsize(p) > 1000:
+                    return p
     for cand in (
         os.path.join(REPO_ROOT, "assets", "music", "music1.m4a"),
         os.path.join(REPO_ROOT, "musics", "1.m4a"),

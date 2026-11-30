@@ -18,7 +18,7 @@ import { searchAndSaveImageBatchInBrowser, searchAndSaveImageInBrowser } from '.
 import { callClaudeInBrowser } from './claude-browser.mjs';
 import { GEMINI_VIDEO_TEMPLATES, callGeminiInBrowser, generateVideoInGeminiBrowser } from './gemini-browser.mjs';
 import { callChatGptInBrowser, openAiTabsInDebugChrome } from './chatgpt-browser.mjs';
-import { buildNepalMapStoryPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
+import { buildAndSaveNepalColabNotebook, buildNepalMapStoryPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
 import {
   FORMAT_PRESETS as TP_FORMAT_PRESETS,
   STATUSES as TP_STATUSES,
@@ -381,7 +381,12 @@ function serveStatic(req, res, pathname) {
   if (!file.startsWith(ROOT + path.sep) && file !== ROOT) { res.writeHead(403); return res.end('Forbidden'); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end('Not found'); }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+  const ext = path.extname(file).toLowerCase();
+  const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+  if (['.html', '.js', '.mjs', '.css', '.json'].includes(ext)) {
+    headers['Cache-Control'] = 'no-store';
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(file).pipe(res);
 }
 
@@ -4298,6 +4303,180 @@ async function handleNepalMapStudioRoute(req, res, url) {
       fs.mkdirSync(path.dirname(targetPath), { recursive: true });
       fs.writeFileSync(targetPath, JSON.stringify(body.story, null, 2) + '\n', 'utf8');
       return send(res, 200, { ok: true, saved: path.relative(studioRoot, targetPath).replace(/\\/g, '/') });
+    }
+    if (url.pathname === '/api/nepal-map-studio/generate-tts') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const storiesRoot = path.resolve(studioRoot, 'stories');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+        return send(res, 400, { ok: false, error: 'Invalid story file path.' });
+      }
+      if (body.story && typeof body.story === 'object' && Array.isArray(body.story.beats)) {
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        fs.writeFileSync(targetPath, JSON.stringify(body.story, null, 2) + '\n', 'utf8');
+      }
+      if (!fs.existsSync(targetPath)) {
+        return send(res, 404, { ok: false, error: 'Story file not found.' });
+      }
+      const storyRel = path.relative(studioRoot, targetPath).replace(/\\/g, '/');
+      const args = [path.join(studioRoot, 'render_video.py'), '--story', storyRel, '--tts-only'];
+      if (body.regen !== false) args.push('--regen-tts');
+
+      const result = await new Promise((resolve, reject) => {
+        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+        let out = '';
+        let err = '';
+        child.stdout.on('data', d => { out += d.toString(); });
+        child.stderr.on('data', d => { err += d.toString(); });
+        child.on('error', reject);
+        child.on('close', code => {
+          if (code !== 0) return reject(new Error((err || out || `python exited with code ${code}`).trim().slice(-600)));
+          const lines = out.trim().split(/\r?\n/).filter(Boolean);
+          for (let i = lines.length - 1; i >= 0; i--) {
+            try {
+              const parsed = JSON.parse(lines[i]);
+              if (parsed && parsed.ok) return resolve(parsed);
+            } catch {}
+          }
+          reject(new Error('TTS completed but could not parse timeline summary.'));
+        });
+      });
+
+      return send(res, 200, {
+        ok: true,
+        timelineFile: result.timeline_rel,
+        audioUrl: result.audio_rel,
+        totalDuration: result.total_duration,
+        beatCount: result.beat_count
+      });
+    }
+    if (url.pathname === '/api/nepal-map-studio/create-colab') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const storiesRoot = path.resolve(studioRoot, 'stories');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+        return send(res, 400, { ok: false, error: 'Invalid story file path.' });
+      }
+      let storyObj = body.story;
+      if (storyObj && typeof storyObj === 'object' && Array.isArray(storyObj.beats)) {
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        fs.writeFileSync(targetPath, JSON.stringify(storyObj, null, 2) + '\n', 'utf8');
+      } else if (fs.existsSync(targetPath)) {
+        storyObj = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
+      } else {
+        return send(res, 404, { ok: false, error: 'Story file not found.' });
+      }
+      const storyRel = path.relative(studioRoot, targetPath).replace(/\\/g, '/');
+      const nb = buildAndSaveNepalColabNotebook(ROOT, storyRel, storyObj);
+
+      // Push latest nepal-map-studio changes + notebook to GitHub so Colab opens the exact latest version!
+      let pushed = false;
+      let pushNote = '';
+      if (body.pushToGithub !== false) {
+        const runGit = (gitArgs) => new Promise((resolve, reject) => {
+          const child = spawn('git', gitArgs, { cwd: ROOT });
+          let out = '';
+          let err = '';
+          child.stdout.on('data', d => { out += d.toString(); });
+          child.stderr.on('data', d => { err += d.toString(); });
+          child.on('error', reject);
+          child.on('close', code => resolve({ code, out: out.trim(), err: err.trim() }));
+        });
+        try {
+          await runGit(['add', 'projects/nepal-map-studio/stories', 'projects/nepal-map-studio/notebooks', 'projects/nepal-map-studio/index.html', 'projects/nepal-map-studio/studio.html', 'projects/nepal-map-studio/render_video.py', 'projects/nepal-map-studio/nepal_data']);
+          const cRes = await runGit(['commit', '-m', `Update Nepal Map Studio Colab notebook for ${nb.episodeId}`]);
+          const pRes = await runGit(['push', 'origin', 'main']);
+          if (pRes.code === 0) {
+            pushed = true;
+            pushNote = cRes.code === 0 ? 'Committed & pushed to GitHub.' : 'Already up-to-date on GitHub.';
+          } else {
+            pushNote = pRes.err || 'Could not push to GitHub.';
+          }
+        } catch (err) {
+          pushNote = err.message;
+        }
+      }
+      return send(res, 200, { ok: true, ...nb, pushed, pushNote });
+    }
+    if (url.pathname === '/api/nepal-map-studio/render-mp4') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const storiesRoot = path.resolve(studioRoot, 'stories');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+        return send(res, 400, { ok: false, error: 'Invalid story file path.' });
+      }
+      let storyObj = body.story;
+      if (storyObj && typeof storyObj === 'object' && Array.isArray(storyObj.beats)) {
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        fs.writeFileSync(targetPath, JSON.stringify(storyObj, null, 2) + '\n', 'utf8');
+      } else {
+        storyObj = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
+      }
+      const storyRel = path.relative(studioRoot, targetPath).replace(/\\/g, '/');
+      const outMp4Rel = `renders/${storyObj.id}/${storyObj.id}.mp4`;
+      const outMp4Abs = path.resolve(studioRoot, outMp4Rel);
+      const args = [path.join(studioRoot, 'render_video.py'), '--story', storyRel, '--out', outMp4Abs];
+      if (body.regenTts) args.push('--regen-tts');
+      await new Promise((resolve, reject) => {
+        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+        let out = '';
+        let err = '';
+        child.stdout.on('data', d => { out += d.toString(); });
+        child.stderr.on('data', d => { err += d.toString(); });
+        child.on('error', reject);
+        child.on('close', code => {
+          if (code !== 0) return reject(new Error((err || out || `render_video.py exited ${code}`).trim().slice(-600)));
+          resolve();
+        });
+      });
+      const sizeMB = fs.existsSync(outMp4Abs) ? Number((fs.statSync(outMp4Abs).size / (1024 * 1024)).toFixed(2)) : 0;
+      return send(res, 200, { ok: true, mp4Url: outMp4Rel, sizeMB });
+    }
+    if (url.pathname === '/api/nepal-map-studio/upload-youtube' || url.pathname === '/api/nepal-map-studio/upload-facebook') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 2e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      const storyObj = fs.existsSync(targetPath) ? JSON.parse(fs.readFileSync(targetPath, 'utf8')) : (body.story || {});
+      const epId = String(body.episodeId || storyObj.id || '').trim();
+      const filePath = path.resolve(studioRoot, 'renders', epId, `${epId}.mp4`);
+      if (!epId || !fs.existsSync(filePath)) {
+        return send(res, 400, { ok: false, error: `Rendered MP4 not found at renders/${epId}/${epId}.mp4. Click "🎬 Render MP4" first (or render in Colab).` });
+      }
+      const titleNe = String(body.title || storyObj.title_ne || epId);
+      const caption = String(body.caption || `${titleNe}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`);
+      const jobId = randomUUID();
+      if (url.pathname === '/api/nepal-map-studio/upload-youtube') {
+        const tracked = queue.submit(jobId, {
+          mode: 'youtube',
+          day: 1,
+          filePath,
+          title: titleNe,
+          description: caption,
+          visibility: body.visibility || 'public',
+          channelUrl: typeof body.channelUrl === 'string' ? body.channelUrl.trim() : '',
+          log: m => console.log(`[nepal-map-youtube ${epId}] ${m}`)
+        });
+        return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, platform: 'youtube' });
+      }
+      const tracked = queue.submit(jobId, {
+        mode: 'facebook-direct',
+        day: 1,
+        filePath,
+        caption,
+        log: m => console.log(`[nepal-map-facebook ${epId}] ${m}`)
+      });
+      return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, platform: 'facebook' });
     }
     return send(res, 404, { ok: false, error: 'Not found.' });
   } catch (err) {
