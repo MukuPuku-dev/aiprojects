@@ -28,5 +28,11 @@
     "name": "Rich Grandpa",
     "refPrompt": "Character reference: clean full-body 2D vector cartoon stickman character turnaround sheet of OLD_RICH (Rich Grandpa / Elder): Clean 2D vector cartoon stickman with a stylized cartoon older man's head (bald top, fluffy white side hair tufts, gentle laugh lines, warm expressive eyes), thick crisp black outlines, and a thin solid black stickman body and limbs. Plain clean white background, thick crisp black outlines, vibrant royal-purple (#8B3DFF) round head (unless specified otherwise), huge expressive eyes showing happy, smug, shocked, and angry expressions, no text.",
     "updatedAt": "2026-11-22T05:21:38.380Z"
+  },
+  "PURP_DOC": {
+    "code": "PURP_DOC",
+    "name": "PurpleStick Pro",
+    "refPrompt": "Character reference: clean full-body 2D vector cartoon stickman character turnaround sheet of PURP_DOC (PurpleStick Doctor / Waiter): Clean 2D vector cartoon stickman with a large round vibrant royal-purple (#8B3DFF) head, glasses perched on face, big expressive white eyes, wearing a crisp white doctor coat with a black stethoscope (or neat server bowtie) over a thin black stickman body. Plain clean white background, thick crisp black outlines, vibrant royal-purple (#8B3DFF) round head (unless specified otherwise), huge expressive eyes showing happy, smug, shocked, and angry expressions, no text.",
+    "updatedAt": "2026-11-24T15:16:42.031Z"
   }
 }

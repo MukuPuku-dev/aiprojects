@@ -1,0 +1,792 @@
+{
+  "id": "the-theorem-that-built-the-world",
+  "title": "The Theorem That Built the World",
+  "subtitle": "9 Chapters · Pythagorean Theorem Documentary",
+  "hook": "Take a triangle. Build a square on each of its three sides.",
+  "niche": "Mathematics & History Documentary",
+  "language": "en",
+  "characters": [],
+  "blocks": [
+    {
+      "blockId": 1,
+      "title": "1. Cold Open",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "Take a triangle. Any triangle with one perfect right angle, like the corner of a book.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "Now build a square on each of its three sides.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "Here is something strange. The area of the two smaller squares, added together, is exactly the area of the biggest square. Not roughly. Not almost. Exactly. Every single time. For every right triangle that has ever existed, or ever will.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "This fact is more than two and a half thousand years old. It is carved into clay tablets, written on bamboo strips, drawn in the sand, and printed in every school textbook on Earth. It guides the ship that crosses the ocean and the phone in your pocket.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "It carries the name of a man who may never have written a single word of it down.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, intriguing, resonant NOVA science documentary narrator at a steady natural pace, clear full voice",
+          "characters": [],
+          "narration": "This is the story of the Pythagorean Theorem. And it begins long before Pythagoras.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 2,
+      "title": "2. A Triangle and a Square",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "Let us first say exactly what the theorem claims.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "A right triangle has two short sides, and one long side that sits opposite the right angle. The long side is called the hypotenuse. Call the two short sides a and b, and call the hypotenuse c.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "The theorem says this: a squared, plus b squared, equals c squared.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "Squaring a number means building a square from it. So if a side is three units long, the square on that side has an area of nine. If another side is four units long, its square has an area of sixteen. Add them together and you get twenty-five. And twenty-five is exactly five times five.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "So a triangle with sides three, four, and five is a perfect right triangle. Check it yourself. Nine plus sixteen is twenty-five.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "These special sets of whole numbers have a name. We call them Pythagorean triples. Three, four, five. Five, twelve, thirteen. Eight, fifteen, seventeen. And there are infinitely many more, hiding in the number line like buried treasure.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "But the real power of the theorem is not in the whole numbers. It is in what it lets you do with any right triangle. If you know two sides, the theorem hands you the third. No measuring. No guessing. Just logic.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "clear, articulate, engaging math documentary narrator at a steady natural pace, full voice",
+          "characters": [],
+          "narration": "And that is a very big deal, because the world is full of right angles.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 3,
+      "title": "3. Before Pythagoras",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Here is the first surprise of our story. Pythagoras did not discover this idea.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Go back almost four thousand years, to ancient Babylon, in what is now Iraq. Scribes there pressed wedge-shaped marks into soft clay. One famous tablet, known today as Plimpton three twenty-two, lists columns of numbers that turn out to be Pythagorean triples. Some of them are enormous. Nobody stumbles onto such numbers by accident. Those scribes understood the pattern.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Another Babylonian tablet shows a square with its two diagonals drawn across it. Written beside it is an astonishingly accurate approximation of the square root of two. That number is the length of the diagonal of a square with sides of length one. And it was measured, in clay, around eighteen hundred years before the common era.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "In ancient Egypt, the story goes, surveyors known as rope stretchers marked out fields after the Nile flooded each year. Many writers say they tied twelve evenly spaced knots in a loop of rope, and pulled it into a triangle with sides of three, four, and five. That triangle gives a perfect right angle. Historians still debate how much evidence supports this tale. But it is a lovely picture of the idea at work.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "In India, a text called the Baudhayana Sulba Sutra, written around eight hundred years before the common era, states the rule clearly. It was used to design the altars for sacred fire rituals, where exact shapes mattered.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "And in China, an ancient mathematical classic describes the same relationship. Chinese scholars called it the gougu theorem, named for the two legs of the triangle.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Four civilizations. Four continents of thought. One truth.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious, expansive, storytelling history documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "So why do we say Pythagoras? To answer that, we have to meet the man.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 4,
+      "title": "4. The Man and the Brotherhood",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "Pythagoras was born around five hundred and seventy years before the common era, on the Greek island of Samos, in the Aegean Sea. Ancient writers say he traveled widely as a young man, perhaps to Egypt, perhaps to Babylon, soaking up the knowledge of older worlds.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "Around the year five hundred and thirty, he settled in Croton, a Greek city in southern Italy. There he founded something between a school, a religious order, and a secret society.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "His followers lived by strict rules. They shared their property. They kept a particular diet. They studied together, and they swore to keep their discoveries secret. Within the brotherhood, the greatest discoveries were credited not to individuals, but to the master himself.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "That last detail matters. It means we truly cannot know who among them first proved the theorem. Pythagoras left no writings that survive. Everything we know about him comes from accounts written long after his death, mixed with legend and admiration.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "But one idea stood at the very center of his teaching, and it changed the course of human thought. Pythagoras believed that all things are number.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "He noticed that musical harmony follows simple ratios. A string half as long sounds an octave higher. Strings in the ratio of three to two sound a perfect fifth. Beauty, he thought, was mathematics. And if music was number, perhaps the whole universe was number too.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "thoughtful, vivid, authoritative biographical documentary narrator, clear full resonant voice",
+          "characters": [],
+          "narration": "That belief was bold, beautiful, and about to run straight into a crisis.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 5,
+      "title": "5. The Proof",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "But first, how do you actually prove the theorem? Not by measuring a few triangles. Measurement can never be certain. A proof must show that the claim holds for every right triangle, forever.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "One of the most beautiful proofs uses nothing but rearranging shapes.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "Take four identical right triangles. Each has short sides a and b, and hypotenuse c. Now take a large square whose side is a plus b.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "Arrange the four triangles inside that large square in one way, with their hypotenuses facing inward. The triangles leave an empty space in the middle. That space is a perfect tilted square, and its side is c. So its area is c squared.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "Now rearrange the very same four triangles inside the very same large square, in a different way. This time they huddle into two corners, and the empty space splits into two squares. One has side a. The other has side b. Their areas are a squared and b squared.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "Here is the key. The large square has not changed. The four triangles have not changed. So the empty space left over must be the same in both pictures.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "Therefore c squared equals a squared plus b squared.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "No calculation needed. Just a picture, and a moment of quiet understanding.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 9,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm, crystal-clear, illuminating science explainer narrator with quiet delight, full resonant voice",
+          "characters": [],
+          "narration": "That is the heart of mathematics. Not memorizing a formula. Seeing, with certainty, why it must be true.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 6,
+      "title": "6. The Crisis of the Irrational",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "Now we return to the Pythagorean belief that all things are number. By number, they meant whole numbers, and ratios of whole numbers. Fractions.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "But the theorem itself carried a hidden bomb.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "Draw a square with sides of length one. Draw its diagonal. By the theorem, the diagonal squared equals one squared plus one squared. That is two. So the diagonal is the number whose square is two. The square root of two.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "The Pythagoreans naturally asked: what fraction is that?",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "The answer, discovered by someone in their circle, was devastating. It is no fraction at all.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "The proof is short and brilliant. Suppose the square root of two could be written as a fraction in its simplest form. Square both sides, and you discover that the top of the fraction must be even. But then the bottom must be even too. And that contradicts the claim that the fraction was in simplest form. The assumption collapses.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "The square root of two cannot be written as a ratio. Its decimal digits run on forever without repeating. We call such numbers irrational.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "A famous legend says that a Pythagorean named Hippasus revealed this secret, and that his furious brothers threw him from a ship into the sea. Historians doubt the story. The details differ from teller to teller, and nobody can be sure it happened at all.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 9,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "But the shock behind the legend was real. A simple triangle had just shown that the universe contains lengths that whole numbers can never capture.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 10,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic, intense, compelling documentary narrator building tension, clear full resonant voice",
+          "characters": [],
+          "narration": "The theorem had broken the dream of its own creators. And in doing so, it opened the door to modern mathematics.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 7,
+      "title": "7. Euclid and the Endless Proofs",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "Around three hundred years before the common era, a mathematician in Alexandria named Euclid gathered the knowledge of Greek geometry into a single work called the Elements. It became one of the most influential books ever written.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "In Book One, Proposition forty-seven, Euclid gives a careful proof of the Pythagorean Theorem, built step by step from simpler truths. For more than two thousand years, students learned geometry from this book.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "But the story does not stop there. Mathematicians never tire of this theorem. Over the centuries, they have found hundreds of different proofs. In the early twentieth century, a teacher named Elisha Loomis collected three hundred and seventy-one of them in a single book.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "Some proofs use area. Some use similar triangles. Some use algebra. Some came from professors, some from schoolchildren, and one from a future president of the United States.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "In eighteen seventy-six, James Garfield, then a member of the House of Representatives, published an elegant proof based on a trapezoid. A few years later, he became the twentieth president.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, admiring, articulate history of science narrator, steady engaging pace, full voice",
+          "characters": [],
+          "narration": "A theorem so simple a child can grasp it. A theorem so deep that mathematicians are still finding new ways to see it.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 8,
+      "title": "8. The Theorem in Your Pocket",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Now let us leave the ancient world, and look at the one you live in.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "When a carpenter checks that a wall is square, she measures three units along one side, four along the other, and confirms that the diagonal is five. That is the Pythagorean Theorem, in a toolbelt.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "When a video game decides how far apart two characters are, it uses a version of the theorem. The distance between two points on a flat map or screen is nothing more than the hypotenuse of a right triangle. Extend the idea into three dimensions, and it still works. Computers do this calculation billions of times every second.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "When your phone finds its location using satellites, it relies on distances, and on geometry that grows from the same root. Navigation, mapping, architecture, engineering, computer graphics, and machine learning all lean on this ancient idea.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "And the theorem kept inspiring new mathematics. In the seventeenth century, Pierre de Fermat wondered what happens if you change the exponent. Squares work. But do any whole numbers satisfy a cubed plus b cubed equals c cubed? Or any higher power?",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "Fermat scribbled a note in a book margin claiming he had a marvelous proof that the answer is no, but that the margin was too small to hold it. For more than three and a half centuries, the world's best mathematicians tried to find it.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic, modern, awe-inspired documentary narrator, clear full resonant voice and steady pace",
+          "characters": [],
+          "narration": "In nineteen ninety-four, Andrew Wiles finally completed a proof, using mathematics Fermat could never have imagined. A single triangle had launched a quest that lasted three hundred and fifty years.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 9,
+      "title": "9. Closing",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, reflective, deeply resonant documentary finale narrator, clear full voice, never whispering",
+          "characters": [],
+          "narration": "Two and a half thousand years ago, a Greek teacher and his followers looked at a triangle and saw something eternal.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, reflective, deeply resonant documentary finale narrator, clear full voice, never whispering",
+          "characters": [],
+          "narration": "The Babylonians had seen it first, the Indians and the Chinese had seen it too, and Euclid made it rigorous. Generation after generation found new ways to prove it, and each time, the answer came out the same.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, reflective, deeply resonant documentary finale narrator, clear full voice, never whispering",
+          "characters": [],
+          "narration": "That is the quiet miracle of mathematics. A truth, once proven, stays true. In a world that changes constantly, here is something that never will.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, reflective, deeply resonant documentary finale narrator, clear full voice, never whispering",
+          "characters": [],
+          "narration": "And it all began with a triangle, and a square on each of its sides.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm, reflective, deeply resonant documentary finale narrator, clear full voice, never whispering",
+          "characters": [],
+          "narration": "Thank you for watching.",
+          "visual": "",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-28T00:17:48.533Z"
+}

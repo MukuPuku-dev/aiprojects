@@ -6,7 +6,7 @@
   <title>Loksewa Sheet Studio · Story Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0d0d10;
@@ -291,11 +291,11 @@
 
     /* Workspace Mode Switcher */
     .mode-switcher {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px; background: var(--card); border: 1px solid var(--line);
       border-radius: 14px; padding: 8px;
     }
-    @media (max-width: 640px) { .mode-switcher { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .mode-switcher { grid-template-columns: 1fr; } }
     .mode-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
       padding: 11px 14px; border-radius: 10px; border: 1px solid transparent;
@@ -312,6 +312,394 @@
     .mode-btn.active strong { color: var(--gold); }
     .mode-section { display: none; flex-direction: column; gap: 16px; }
     .mode-section.active { display: flex; }
+    .extra-info-details {
+      margin-top: 8px; background: #14131b; border: 1px dashed #2e2c3e;
+      border-radius: 10px; padding: 6px 10px;
+    }
+    .extra-info-details[open] { border-style: solid; border-color: #3e3a56; }
+    .extra-info-details summary {
+      cursor: pointer; font-size: 12px; color: var(--mut); user-select: none;
+      display: flex; align-items: center; gap: 6px; list-style: none;
+    }
+    .extra-info-details summary::-webkit-details-marker { display: none; }
+    .extra-info-details summary .ei-badge {
+      font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      background: #232132; color: var(--mut);
+    }
+    .extra-info-details summary .ei-badge.has-facts {
+      background: #143326; color: #52e59e;
+    }
+    .extra-info-body {
+      margin-top: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .extra-info-body input, .extra-info-body textarea {
+      width: 100%; font-size: 12px; background: #0f0f15; color: var(--ink);
+      border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+      font-family: inherit;
+    }
+    .extra-info-body textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+
+    /* Gorkhapatra Online & Datewise Question Manager */
+    .gp-grid {
+      display: grid; grid-template-columns: 300px minmax(0, 1fr);
+      gap: 14px; align-items: start;
+    }
+    @media (max-width: 860px) { .gp-grid { grid-template-columns: 1fr; } }
+    .gp-sidebar {
+      background: #121218; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .gp-date-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 520px; overflow-y: auto; padding-right: 2px;
+    }
+    .gp-date-row {
+      display: flex; align-items: center; gap: 6px;
+      background: #181822; border: 1px solid var(--line); border-radius: 10px;
+      padding: 6px 8px; transition: border-color .15s, background .15s;
+    }
+    .gp-date-row:hover { border-color: #4f4c63; }
+    .gp-date-row.active { border-color: var(--coral); background: #24161e; }
+    .gp-date-main {
+      flex: 1; min-width: 0; text-align: left; background: transparent;
+      border: none; padding: 2px 4px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .gp-date-main:hover { border-color: transparent; }
+    .gp-date-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .gp-date-top strong { font-size: 13px; color: var(--ink); font-family: ui-monospace, Consolas, monospace; }
+    .gp-date-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .gp-date-meta small { font-size: 11px; color: var(--mut); }
+    .gp-date-acts { display: flex; gap: 4px; flex-shrink: 0; }
+    .gp-tag {
+      font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px;
+      border: 1px solid var(--line); background: #21202c; color: var(--mut);
+    }
+    .gp-tag.saved { background: #133122; border-color: #2d7952; color: var(--ok); }
+    .gp-tag.online { background: #14253a; border-color: #2c5280; color: var(--blue); }
+    .gp-tag.used { background: #2b2112; border-color: #6b5224; color: var(--warn); }
+    .gp-picked-badge {
+      font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 99px;
+      background: #3a1930; color: #ff95d5; border: 1px solid #752a5c;
+    }
+    .gp-main {
+      background: #121218; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .gp-q-list {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 520px; overflow-y: auto; padding-right: 4px;
+    }
+    .gp-q-item {
+      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+      background: #181822; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; transition: border-color .15s, background .15s;
+    }
+    .gp-q-item:hover { border-color: #504d66; }
+    .gp-q-item.selected { border-color: var(--coral); background: #24161e; }
+    .gp-q-item.used { opacity: .86; }
+    .gp-q-item input[type="checkbox"] {
+      width: 17px; height: 17px; margin-top: 3px; accent-color: var(--coral); flex-shrink: 0;
+    }
+    .gp-q-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .gp-q-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .gp-q-num {
+      font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px;
+      background: #2b1826; color: #ff8ed0; border: 1px solid #592548;
+    }
+    .gp-q-text { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+    .gp-q-ans { font-size: 13px; color: var(--ok); }
+    .gp-q-detail { font-size: 12px; color: var(--mut); line-height: 1.45; }
+    .gp-basket-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 240px; overflow-y: auto; margin-top: 8px;
+    }
+    .gp-basket-row {
+      display: flex; align-items: center; gap: 8px;
+      background: #13131b; border: 1px solid var(--line); border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .gp-basket-text {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;
+    }
+    .gp-basket-text strong {
+      font-size: 13px; color: var(--ink);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .gp-basket-text small {
+      font-size: 12px; color: var(--ok);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Real Public Archive Photo Picker Strip (Kinetic Studio) */
+    .archive-drawer {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: #0e0e15; border: 1px solid #353348;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .archive-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px; max-height: 230px; overflow-y: auto; padding-right: 2px;
+    }
+    .archive-thumb {
+      position: relative; border-radius: 8px; overflow: hidden; padding: 0;
+      background: #171722; border: 1px solid var(--line); cursor: pointer;
+      display: flex; flex-direction: column; text-align: left;
+    }
+    .archive-thumb:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .archive-thumb img {
+      width: 100%; height: 84px; object-fit: cover; display: block; background: #0a0a0f;
+    }
+    .archive-thumb-meta {
+      padding: 4px 5px; font-size: 10px; color: var(--mut);
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .archive-src {
+      font-weight: 800; color: var(--blue);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    mark.gp-hl {
+      background: #facc15;
+      color: #0b1020;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .gk-select-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px; padding: 9px 12px; border-radius: 10px;
+      background: #13131b; border: 1px solid var(--line);
+    }
+    .q-card.q-picked {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(246, 200, 95, 0.25);
+    }
+    .q-select-cb {
+      width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer;
+    }
+    .tab-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(6, 6, 10, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .tab-modal.open { display: flex; }
+    .tab-modal-card {
+      width: min(1040px, 96vw); max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid #3c3a50; border-radius: 16px;
+      padding: 18px 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .tab-modal-card > * { flex-shrink: 0; }
+    .tab-hint-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-hint-chips button { font-size: 11.5px; padding: 4px 9px; }
+    .tab-result-head { margin-bottom: 10px; }
+    .tab-result-title {
+      font-size: 17px; font-weight: 800; color: var(--gold); outline: none;
+    }
+    .tab-table-scroll {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: 11px;
+      background: #0f0f15;
+    }
+    .tab-study-table {
+      width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45;
+    }
+    .tab-study-table th {
+      text-align: left; padding: 10px 12px; background: #1d1b28; color: var(--gold);
+      border-bottom: 1px solid #3a3750; font-weight: 800; white-space: nowrap;
+    }
+    .tab-study-table td {
+      padding: 9px 12px; border-bottom: 1px solid #232231; color: var(--ink);
+      vertical-align: top;
+    }
+    .tab-study-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .tab-study-table tbody tr:hover { background: rgba(246, 200, 95, 0.06); }
+    .tab-study-table th:focus, .tab-study-table td:focus {
+      outline: 2px solid var(--gold); outline-offset: -2px; background: #222030;
+    }
+    .tab-notes {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: #171923; border: 1px solid #2e3348; color: #dbeafe; font-size: 13px;
+    }
+
+    /* Realistic Nepali Notebook ("Copy") Handwritten Table Theme */
+    .tab-notebook-sheet {
+      position: relative;
+      background-color: #fcf8ec;
+      background-image:
+        linear-gradient(90deg, transparent 46px, rgba(220, 38, 38, 0.42) 46px, rgba(220, 38, 38, 0.42) 47.5px, transparent 47.5px, transparent 50.5px, rgba(220, 38, 38, 0.34) 50.5px, rgba(220, 38, 38, 0.34) 52px, transparent 52px),
+        repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(59, 130, 246, 0.16) 31px, rgba(59, 130, 246, 0.16) 32px);
+      background-position: 0 0, 0 58px;
+      border-radius: 10px;
+      border: 1px solid #d6cbb2;
+      box-shadow:
+        inset 18px 0 24px -16px rgba(120, 95, 60, 0.28),
+        0 10px 28px rgba(0, 0, 0, 0.38);
+      padding: 18px 20px 20px 66px;
+      color: #1a3a7a;
+      font-family: "Kalam", "Noto Sans Devanagari", cursive, sans-serif;
+    }
+    .tab-notebook-sheet.ink-black {
+      color: #1f242d;
+    }
+    .tab-notebook-meta {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 2px solid rgba(220, 38, 38, 0.38);
+    }
+    .tab-notebook-sheet .tab-result-title {
+      font-family: "Kalam", "Noto Sans Devanagari", cursive, sans-serif;
+      font-size: 24px; font-weight: 700; line-height: 1.25;
+      color: #b91c1c;
+      display: inline-block;
+      padding: 0 6px 2px 2px;
+      background: linear-gradient(180deg, transparent 56%, rgba(254, 240, 138, 0.72) 58%, rgba(254, 240, 138, 0.72) 94%, transparent 96%);
+    }
+    .tab-notebook-sheet.ink-black .tab-result-title {
+      color: #111827;
+    }
+    .tab-notebook-sheet .tab-result-sub {
+      color: #475569; font-size: 14.5px; margin-top: 3px; line-height: 1.35;
+    }
+    .tab-copy-stamp {
+      flex-shrink: 0;
+      border: 1.5px solid rgba(220, 38, 38, 0.45);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px; line-height: 1.35;
+      color: #991b1b;
+      background: rgba(255, 252, 242, 0.85);
+      text-align: left;
+      min-width: 112px;
+    }
+    .tab-notebook-sheet .tab-table-scroll {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+    }
+    .tab-notebook-sheet .tab-study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Kalam", "Noto Sans Devanagari", cursive, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.48;
+      border: 2px solid rgba(26, 58, 122, 0.62);
+      background: rgba(255, 253, 246, 0.45);
+    }
+    .tab-notebook-sheet.ink-black .tab-study-table {
+      border-color: rgba(31, 36, 45, 0.62);
+    }
+    .tab-notebook-sheet .tab-study-table th {
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.55) 0%, rgba(253, 224, 71, 0.45) 100%);
+      color: #991b1b;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border: 1.6px solid rgba(26, 58, 122, 0.55);
+      white-space: nowrap;
+    }
+    .tab-notebook-sheet.ink-black .tab-study-table th {
+      color: #0f172a;
+      border-color: rgba(31, 36, 45, 0.55);
+    }
+    .tab-notebook-sheet .tab-study-table td {
+      padding: 8px 12px;
+      border: 1.4px solid rgba(26, 58, 122, 0.42);
+      color: #1a3a7a;
+      font-weight: 400;
+    }
+    .tab-notebook-sheet.ink-black .tab-study-table td {
+      border-color: rgba(31, 36, 45, 0.42);
+      color: #1f242d;
+    }
+    .tab-notebook-sheet .tab-study-table td:nth-child(2) {
+      font-weight: 700;
+      color: #0f2a60;
+    }
+    .tab-notebook-sheet.ink-black .tab-study-table td:nth-child(2) {
+      color: #111827;
+    }
+    .tab-notebook-sheet .tab-study-table tbody tr:nth-child(even) {
+      background: rgba(254, 249, 195, 0.16);
+    }
+    .tab-notebook-sheet .tab-study-table tbody tr:hover {
+      background: rgba(254, 240, 138, 0.32);
+    }
+    .tab-notebook-sheet .tab-study-table th:focus,
+    .tab-notebook-sheet .tab-study-table td:focus {
+      outline: 2px dashed #b91c1c;
+      outline-offset: -2px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .tab-notebook-sheet .tab-notes {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(254, 240, 138, 0.35);
+      border: 1.5px dashed rgba(185, 28, 28, 0.45);
+      color: #7f1d1d;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tab-notebook-sheet .tab-edit-tip {
+      margin-top: 8px;
+      font-family: var(--font);
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+    .tab-png-settings {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #12121a;
+      border: 1px solid var(--line);
+    }
+    .tab-png-settings label.field { font-size: 11.5px; gap: 4px; }
+    .tab-png-settings select, .tab-png-settings input { padding: 5px 8px; font-size: 12px; }
+    .tab-png-preview-strip {
+      display: none;
+      flex-shrink: 0;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0d0d13;
+      border: 1px solid #353348;
+    }
+    .tab-png-preview-strip.open { display: flex; align-items: flex-start; }
+    .tab-png-card {
+      flex: 0 0 auto;
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+      background: #161620; border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+    }
+    .tab-png-card img {
+      max-height: 440px; max-width: 300px; width: auto; height: auto;
+      border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); display: block;
+      cursor: zoom-in;
+    }
+    .tab-saved-bar {
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 9px 11px; border-radius: 10px;
+      background: #12121a; border: 1px solid var(--line);
+    }
+    .tab-saved-list {
+      display: flex; flex-wrap: wrap; gap: 6px; max-height: 92px; overflow-y: auto;
+    }
+    .tab-saved-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 8px; border-radius: 99px;
+      background: #1b1b26; border: 1px solid var(--line);
+      color: var(--ink); font-size: 12px; cursor: pointer;
+    }
+    .tab-saved-chip:hover { border-color: var(--gold); }
+    .tab-saved-chip.active {
+      background: #2b2316; border-color: var(--gold); color: var(--gold); font-weight: 700;
+    }
+    .tab-saved-chip .chip-del {
+      background: none; border: none; color: #f87171; cursor: pointer;
+      padding: 0 3px; font-size: 12px; line-height: 1; border-radius: 4px;
+    }
+    .tab-saved-chip .chip-del:hover { background: rgba(248, 113, 113, 0.18); }
   </style>
 </head>
 <body>
@@ -335,6 +723,10 @@
         <strong>📝 GK List Videos Setup</strong>
         <small>Loksewa &amp; GK MCQ exam-sheet videos (3-per-page + circular photos + timer)</small>
       </button>
+      <button id="tabModeGorkhapatra" class="mode-btn" type="button">
+        <strong>📰 Get Gorkhapatra Questions Online</strong>
+        <small>Download Wednesday QA JSON datewise, pick custom questions across dates &amp; send to video studio</small>
+      </button>
       <button id="tabModeKinetic" class="mode-btn" type="button">
         <strong>⚡ Viral Kinetic Text Videos</strong>
         <small>Hook-driven narrated kinetic typography reels ("5 Beautiful Things About Nepal") + optional photos</small>
@@ -348,9 +740,11 @@
       <div class="panel-head">
         <div>
           <h2 class="panel-title">📚 Question Sets (Nepali &amp; English)</h2>
-          <p class="panel-sub">Pick a built-in Loksewa/GK set, edit freely, create a custom set, or generate new ones with Gemini.</p>
+          <p class="panel-sub">Pick a built-in Loksewa/GK set, edit freely, create a custom set, or import from Gorkhapatra Online.</p>
         </div>
         <div class="row">
+          <button id="btnGkSavedTables" class="ghost sm" type="button" title="Open your saved handwritten study tables for editing or PNG export">📊 Saved Tables (0)</button>
+          <button id="btnOpenGorkhapatra" class="primary sm" type="button">📰 Get Gorkhapatra Questions Online</button>
           <button id="btnNewCustomSet" class="gold sm" type="button">+ New Custom Set</button>
           <button id="btnResetSet" class="ghost sm" type="button" title="Restore original built-in questions for this set">↺ Reset Preset</button>
         </div>
@@ -402,10 +796,14 @@
           </select>
         </label>
       </div>
-      <div class="row" style="margin-top:11px;">
+      <div class="row" style="margin-top:11px; flex-wrap:wrap; align-items:center;">
         <button id="btnClaudeGen" class="magenta" type="button">🤖 Generate with Claude (Default)</button>
         <button id="btnGeminiBrowserGen" class="gold" type="button">🌐 Generate with Gemini (Local Browser)</button>
         <button id="btnGeminiGen" class="ghost sm" type="button" title="Fast remote Gemini API">⚡ Gemini API</button>
+        <label class="check-inline" style="margin-left:auto; font-size:12px;" title="Also generate 3-4 short bonus facts per question for GK Knowledge Quiz videos">
+          <input id="gemIncludeRelated" type="checkbox">
+          🧠 Include Extra Info
+        </label>
       </div>
       <div id="gemStatus" class="status-line" style="margin-top:8px;"></div>
     </section>
@@ -421,6 +819,7 @@
           <button id="btnVerifyClaude" class="gold sm" type="button" title="Default: Open Claude in debug Chrome to fact-check all questions & answers">🤖 Verify in Claude</button>
           <button id="btnVerifyGeminiBrowser" class="ghost sm" type="button" title="Open Gemini in local debug Chrome to fact-check all questions & answers">🌐 Verify in Gemini (Browser)</button>
           <button id="btnAddQuestion" class="ghost sm" type="button">+ Add Question</button>
+          <button id="btnShuffleQuestions" class="ghost sm" type="button" title="Randomly shuffle question order so a different question comes first">🔀 Shuffle Order</button>
           <button id="btnGenMissing" class="primary" type="button">🎨 Generate Missing Images in Flow</button>
           <button id="btnRegenAll" class="ghost sm" type="button">🔄 Regenerate All</button>
           <button id="btnStopBatch" class="danger sm" type="button" style="display:none;">⏹ Stop</button>
@@ -434,6 +833,19 @@
 
       <!-- Claude Fact-Check Results Drawer -->
       <div id="verifyBox" class="verify-box"></div>
+
+      <!-- Selection bar for copying Q&As or converting selected Q&As into a study table -->
+      <div class="gk-select-bar">
+        <div class="row" style="gap:6px;">
+          <button id="btnGkSelectAll" class="ghost sm" type="button">☑ Select All</button>
+          <button id="btnGkClearSelected" class="ghost sm" type="button" disabled>☐ Unselect All</button>
+          <span id="gkSelectedPill" class="pill">0 selected</span>
+        </div>
+        <div class="row" style="gap:7px;">
+          <button id="btnGkCopySelected" class="ghost sm" type="button" disabled title="Copy selected questions and answers as clean text">📋 Copy Selected Q&amp;A</button>
+          <button id="btnGkTabularize" class="gold sm" type="button" disabled title="Use AI (Gemini API, Claude, or Gemini Browser) to turn selected Q&amp;As into a memorization table">📊 Turn Selected into Table (AI)</button>
+        </div>
+      </div>
 
       <div id="qList" class="q-list" style="margin-top:14px;"></div>
     </section>
@@ -478,6 +890,8 @@
           <div class="token-wrap">
             <select id="vidEndpoint" style="flex:1;">
               <option value="loksewa_sheet" selected>📝 Loksewa Sheet QA (/texttovideo-loksewa)</option>
+              <option value="gk_knowledge">🧠 GK Knowledge Quiz + Extra Info (/texttovideo-gk-knowledge)</option>
+              <option value="marker_quiz">🖍️ Marker Underline Quiz Shorts (/texttovideo-marker-quiz)</option>
               <option value="loksewa_kinetic">⚡ Loksewa Kinetic QA (/texttovideo-loksewa-kinetic)</option>
             </select>
             <button id="btnSyncEndpoints" class="ghost sm" type="button" title="Fetch latest endpoints &amp; parameters from server /client-manifest">🔄 Sync</button>
@@ -592,6 +1006,8 @@
           </div>
           <div class="row">
             <button id="btnKinAddSlide" class="ghost sm" type="button">+ Add Slide</button>
+            <button id="btnKinFindArchives" class="gold sm" type="button" title="Ask Gemini for real-world keywords and search Wikimedia Commons, Wikipedia & Openverse for every slide">🏛 Find Real Archive Photos</button>
+            <button id="btnKinGoogleBatch" class="ok sm" type="button" title="Auto-fetch real photos from Google Images in debug Chrome for all missing slides">🌐 Auto-Fetch Google Images</button>
             <button id="btnKinGenAllPhotos" class="primary sm" type="button">🎨 Generate Optional Photos in Flow</button>
           </div>
         </div>
@@ -664,6 +1080,158 @@
       </section>
     </div> <!-- /#modeKinetic -->
 
+    <!-- ===================== MODE 3: GET GORKHAPATRA QUESTIONS ONLINE ===================== -->
+    <div id="modeGorkhapatra" class="mode-section">
+      <!-- 1. ONLINE FETCH & SYNC CONTROLS -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📰 Get Gorkhapatra Questions Online (QA JSON · Datewise)</h2>
+            <p class="panel-sub">Fetches Wednesday Vastugat Q&amp;A JSON from your Gorkhapatra API and saves each date locally in <code>projects/loksewa-sheet/gorkhapatra/YYYY-MM-DD.json</code>.</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button id="btnGpSavedTables" class="ghost sm" type="button" title="Open your saved handwritten study tables for editing or PNG export">📊 Saved Tables (0)</button>
+            <span id="gpStatsPill" class="pill warn">💾 0 date(s) saved locally</span>
+            <span id="gpSelectedPill" class="pill">0 picked (0 dates)</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field" style="grid-column: span 2;">
+            Gorkhapatra API Base URL
+            <input id="gpBaseUrl" type="url" value="https://mukeshpokharel-testing.hf.space" placeholder="https://mukeshpokharel-testing.hf.space">
+          </label>
+          <label class="field">
+            Download Specific Wednesday (Wednesdays Only)
+            <div class="row" style="gap:6px; flex-wrap:nowrap;">
+              <button id="btnGpPrevWed" class="ghost sm" type="button" title="Previous Wednesday">◀</button>
+              <input id="gpCustomDate" type="date" min="2020-01-01" step="7" style="flex:1;" title="Only Wednesdays are allowed">
+              <button id="btnGpNextWed" class="ghost sm" type="button" title="Next Wednesday">▶</button>
+              <button id="btnGpDownloadCustomDate" class="ghost sm" type="button" title="Download &amp; save this Wednesday">⬇ Fetch</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:11px; gap:8px;">
+          <button id="btnGpCheckOnline" class="primary" type="button">🔄 Check Online Dates</button>
+          <button id="btnGpSyncPool" class="gold" type="button" title="Fetch all pre-parsed Q&amp;A pairs from /api/question-pool/questions and save datewise">📥 Sync All QA Pool (JSON)</button>
+          <button id="btnGpDownloadLatest" class="ok sm" type="button" title="Download up to 5 newest online Wednesdays not yet saved locally">⬇ Download Latest 5 Missing</button>
+        </div>
+        <div id="gpStatus" class="status-line" style="margin-top:8px;">Ready. Click "Check Online Dates" or "Sync All QA Pool (JSON)".</div>
+      </section>
+
+      <!-- 2. DATEWISE BROWSER + QUESTION PICKER -->
+      <section class="panel">
+        <div class="gp-grid">
+          <!-- Left: Dates list -->
+          <div class="gp-sidebar">
+            <div class="row" style="gap:6px;">
+              <select id="gpDateFilter" style="flex:1; padding:5px 8px; font-size:12.5px;">
+                <option value="all">All Dates</option>
+                <option value="saved">Saved Locally</option>
+                <option value="online">Online Only</option>
+              </select>
+              <input id="gpDateSearch" type="text" placeholder="Filter date..." style="flex:1; padding:5px 8px; font-size:12.5px;">
+            </div>
+            <div id="gpDateList" class="gp-date-list">
+              <div class="panel-sub" style="padding:12px;">Loading saved dates...</div>
+            </div>
+          </div>
+
+          <!-- Right: Questions for selected date / global search -->
+          <div class="gp-main">
+            <div class="row between" style="gap:8px;">
+              <div>
+                <strong id="gpActiveDateTitle" style="font-size:15px; color:var(--gold);">Select a Wednesday date on the left</strong>
+                <div id="gpActiveDateSub" class="panel-sub">Click any saved date to browse its Q&amp;A, or click an online date to download &amp; save it locally.</div>
+              </div>
+              <div class="row" style="gap:6px;">
+                <button id="btnGpSelectAllVisible" class="gold sm" type="button" title="Select all currently shown/filtered questions into your basket">☑ Select All Shown</button>
+                <button id="btnGpUnselectAllTop" class="danger sm" type="button" disabled title="Unselect all picked questions across every date">☐ Unselect All (0)</button>
+                <button id="btnGpSelectEntireDate" class="ghost sm" type="button" title="Blindly select every question in this date's paper (then uncheck any you don't want)">☑ Entire Paper</button>
+                <button id="btnGpDeselectAllVisible" class="ghost sm" type="button">☐ Clear Shown</button>
+              </div>
+            </div>
+
+            <div class="row" style="gap:10px;">
+              <input id="gpQuestionSearch" type="text" placeholder="Smart search (e.g. दिवस or दिवस, पुरस्कार)..." style="flex:1; min-width:200px;">
+              <button id="btnGpClearSearch" class="ghost sm" type="button" title="Clear search filter">✕</button>
+              <label class="check-inline" title="Match search term inside the question text only">
+                <input id="gpSearchQuestionOnly" type="checkbox">
+                Questions only
+              </label>
+              <label class="check-inline">
+                <input id="gpSearchAllDates" type="checkbox">
+                Search all saved dates
+              </label>
+              <label class="check-inline">
+                <input id="gpHideUsed" type="checkbox">
+                Hide used
+              </label>
+            </div>
+
+            <div id="gpQuestionList" class="gp-q-list">
+              <div class="panel-sub" style="padding:18px; text-align:center;">No date selected yet.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CROSS-DATE SELECTION BASKET -> SEND FOR VIDEO PROCESSING -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🧺 Selected Questions Basket (Across Dates)</h2>
+            <p id="gpBasketCount" class="panel-sub">0 question(s) selected from 0 date(s)</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <label class="check-inline">
+              <input id="gpAppendToActive" type="checkbox">
+              Append to active set
+            </label>
+            <button id="btnGpShuffleSelection" class="ghost sm" type="button" disabled title="Randomly shuffle selected questions across dates">🔀 Shuffle</button>
+            <button id="btnGpClearSelection" class="danger sm" type="button" disabled>🗑 Clear Selection</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field" style="grid-column: span 2;">
+            New Question Set Name / Banner Title
+            <input id="gpBasketSetName" type="text" placeholder="e.g. गोरखापत्र संकलन · 2026-11-18">
+          </label>
+          <label class="field">
+            AI Provider (for 4-Option MCQs + Photo Prompts)
+            <select id="gpEnrichProvider">
+              <option value="gemini-api">⚡ Gemini API (Fastest)</option>
+              <option value="claude">🤖 Claude (Local Browser)</option>
+              <option value="gemini-browser">🌐 Gemini (Local Browser)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="gpBasketList" class="gp-basket-list">
+          <div class="panel-sub" style="padding:8px 0;">Check questions from any date(s) above to build your custom video batch.</div>
+        </div>
+
+        <div class="row between" style="margin-top:12px; gap:10px; flex-wrap:wrap;">
+          <div class="row" style="gap:8px; flex-wrap:wrap;">
+            <button id="btnGpCopySelection" class="ghost sm" type="button" disabled title="Copy all selected Gorkhapatra Q&amp;As to clipboard">
+              📋 Copy Selected Q&amp;A
+            </button>
+            <button id="btnGpTabularize" class="primary sm" type="button" disabled title="Use your chosen AI provider above to turn these selected Q&amp;As into a memorization table">
+              📊 Turn into Table (AI)
+            </button>
+            <button id="btnGpSendDirect" class="gold" type="button" disabled>
+              📝 Send Direct as Q&amp;A Set → Video Studio
+            </button>
+          </div>
+          <button id="btnGpSendAi" class="magenta" type="button" disabled style="padding:10px 20px; font-size:14.5px;">
+            ✨ Send to Video Studio (+ Auto 4-Options &amp; Flow Photo Prompts)
+          </button>
+        </div>
+      </section>
+    </div> <!-- /#modeGorkhapatra -->
+
     <!-- 5. GENERATED VIDEO PREVIEW & HISTORY -->
     <section class="panel">
       <div class="panel-head">
@@ -708,16 +1276,154 @@
     </section>
   </main>
 
+  <!-- TABULAR STUDY SHEET MODAL -->
+  <div id="tabularModal" class="tab-modal" role="dialog" aria-modal="true" aria-labelledby="tabModalTitle">
+    <div class="tab-modal-card">
+      <div class="row between" style="gap:10px;">
+        <div>
+          <h2 id="tabModalTitle" class="panel-title">📊 AI Tabular Study Sheet Studio</h2>
+          <p id="tabInputSummary" class="panel-sub">0 Q&amp;A item(s) loaded</p>
+        </div>
+        <div class="row" style="gap:6px;">
+          <span id="tabSaveBadge" class="pill" style="display:none;">💾 Saved</span>
+          <button id="btnTabDeleteCurrent" class="danger sm" type="button" style="display:none;" title="Delete this saved table permanently">🗑 Delete Table</button>
+          <button id="btnTabClose" class="ghost sm" type="button" title="Close (Esc)">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- Saved Study Tables Library -->
+      <div class="tab-saved-bar">
+        <div class="row between" style="gap:6px;">
+          <strong style="font-size:12px; color:var(--gold);">📚 Saved Study Tables <span id="tabSavedCount">(0)</span></strong>
+          <span class="panel-sub" style="font-size:11.5px;">Auto-saved locally in <code>projects/loksewa-sheet/tables.json</code> · click any table to edit or export</span>
+        </div>
+        <div id="tabSavedList" class="tab-saved-list">
+          <span class="panel-sub" style="font-size:12px;">No saved tables yet. Generate one below and it will be saved automatically!</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field" style="grid-column: span 2;">
+          Table Focus / Column Hint (Optional — leave blank for Auto-Detect)
+          <input id="tabFocusHint" type="text" placeholder="e.g. पुरस्कार, विजेता, वर्ष, क्षेत्र  OR  दिवस, मिति, नारा  OR  सूचकाङ्क, नेपालको स्थान, शीर्ष देश">
+        </label>
+        <label class="field">
+          AI Provider
+          <select id="tabProvider">
+            <option value="gemini-api">⚡ Gemini API (Fastest)</option>
+            <option value="claude">🤖 Claude (Local Browser)</option>
+            <option value="gemini-browser">🌐 Gemini (Local Browser)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row between" style="gap:8px; flex-wrap:wrap;">
+        <div class="tab-hint-chips">
+          <button type="button" class="ghost sm" data-tab-hint="">✨ Auto-Detect</button>
+          <button type="button" class="ghost sm" data-tab-hint="पुरस्कार / सम्मान, विजेता / प्राप्तकर्ता, क्षेत्र / विवरण">🏆 पुरस्कार (Prizes)</button>
+          <button type="button" class="ghost sm" data-tab-hint="दिवस, मिति, नारा / मुख्य तथ्य">📅 दिवस (Dates/Days)</button>
+          <button type="button" class="ghost sm" data-tab-hint="सूचकाङ्क (वर्ष सहित), नेपालको स्थान, स्कोर / शीर्ष देश">📈 सूचकाङ्क (Indexes)</button>
+          <button type="button" class="ghost sm" data-tab-hint="पद / निकाय, व्यक्ति, मिति / विवरण">👤 नियुक्ति (Appointments)</button>
+        </div>
+        <button id="btnTabGenerate" class="magenta" type="button">✨ Convert to Table with AI</button>
+      </div>
+
+      <label class="field">
+        <div class="row between" style="gap:6px;">
+          <span>💬 User Demands / Extra Instructions for AI (appended to prompt · saved automatically)</span>
+          <button id="btnTabClearDemand" class="ghost sm" type="button" style="padding:2px 7px; font-size:11px;">✕ Clear</button>
+        </div>
+        <textarea id="tabUserDemand" rows="2" style="min-height:52px; font-size:12.5px;" placeholder="e.g. Attach year/date right next to the index/award name (विश्व खुसी सूचकाङ्क 2026), keep only 2–3 short columns, sort newest first..."></textarea>
+      </label>
+
+      <div id="tabStatus" class="status-line">Ready.</div>
+
+      <div id="tabPreviewWrap">
+        <div class="panel-sub" style="padding:20px; text-align:center;">Click <strong>✨ Convert to Table with AI</strong> to organize your selected Q&amp;As into a handwritten copy-style study table.</div>
+      </div>
+
+      <!-- Mobile PNG Export & Copy Layout Adjustments -->
+      <div class="tab-png-settings">
+        <label class="field">
+          📐 Aspect Ratio
+          <select id="tabAspectRatio">
+            <option value="9:16" selected>📱 9:16 Mobile / Reels (1080×1920)</option>
+            <option value="4:5">📲 4:5 FB / IG Portrait (1080×1350)</option>
+            <option value="1:1">⬜ 1:1 Square Post (1080×1080)</option>
+            <option value="16:9">🖥 16:9 Landscape / YT (1920×1080)</option>
+            <option value="auto">📜 Auto (Single Tall Sheet)</option>
+          </select>
+        </label>
+        <label class="field">
+          📓 Copy Style
+          <select id="tabThemeStyle">
+            <option value="copy-blue" selected>📓 Copy · Blue Pen</option>
+            <option value="copy-black">📓 Copy · Black Pen</option>
+            <option value="dark">🌙 Dark Studio</option>
+          </select>
+        </label>
+        <label class="field">
+          🔠 Font Size
+          <select id="tabFontScale">
+            <option value="0.88">Small (More rows/page)</option>
+            <option value="1" selected>Medium (Balanced)</option>
+            <option value="1.15">Large (Mobile Hook)</option>
+            <option value="1.3">XL (Ultra Readable)</option>
+          </select>
+        </label>
+        <label class="field">
+          📄 Rows / Page
+          <select id="tabRowsPerPage">
+            <option value="auto" selected>✨ Auto Split Pages</option>
+            <option value="4">4 rows / page</option>
+            <option value="5">5 rows / page</option>
+            <option value="6">6 rows / page</option>
+            <option value="8">8 rows / page</option>
+            <option value="10">10 rows / page</option>
+          </select>
+        </label>
+        <label class="field">
+          🏷 Watermark / Page Footer
+          <input id="tabWatermark" type="text" placeholder="e.g. @GK_IQ · Follow for Loksewa">
+        </label>
+        <label class="field" style="justify-content:center;">
+          <span>🗓 Notebook Stamp</span>
+          <label class="check-inline" style="margin-top:4px; font-size:12px;">
+            <input id="tabShowStamp" type="checkbox" checked>
+            Show Date &amp; Page No.
+          </label>
+        </label>
+      </div>
+
+      <div id="tabPngPreviewStrip" class="tab-png-preview-strip"></div>
+
+      <div class="row between" style="gap:8px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--line);">
+        <div class="row" style="gap:6px; flex-wrap:wrap;">
+          <button id="btnTabPreviewPng" class="primary sm" type="button" disabled title="Preview exact mobile PNG page(s) before downloading">👁 Preview PNG Pages</button>
+          <button id="btnTabDownloadPng" class="magenta sm" type="button" disabled title="Download all handwritten notebook copy PNG page(s)">📸 Save Copy PNG</button>
+          <button id="btnTabCopyMd" class="gold sm" type="button" disabled>📋 Copy Markdown</button>
+          <button id="btnTabCopyTsv" class="ok sm" type="button" disabled>📊 Copy Excel / Sheets</button>
+          <button id="btnTabCopyPlain" class="ghost sm" type="button" disabled>📝 Copy Text</button>
+          <button id="btnTabDownloadCsv" class="ghost sm" type="button" disabled>💾 CSV</button>
+          <button id="btnTabAddRow" class="ghost sm" type="button" disabled>+ Row</button>
+        </div>
+        <button id="btnTabCopyRaw" class="ghost sm" type="button" disabled>📋 Copy Raw Q&amp;A</button>
+      </div>
+    </div>
+  </div>
+
   <input id="hiddenFileInput" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
   <input id="kinFileInput" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
   <script src="sample-sets.js"></script>
   <script src="kinetic-samples.js"></script>
   <script src="kinetic-ui.js"></script>
+  <script src="tabular-ui.js"></script>
+  <script src="gorkhapatra-ui.js"></script>
   <script>
     (() => {
       const STORAGE_SETS_KEY = 'loksewa_sheet_sets_v3';
       const STORAGE_CFG_KEY = 'loksewa_sheet_cfg_v1';
-      const STORAGE_MANIFEST_KEY = 'loksewa_server_manifest_v1';
+      const STORAGE_MANIFEST_KEY = 'loksewa_server_manifest_v3';
       const LETTERS = ['A', 'B', 'C', 'D'];
 
       const DEFAULT_ENDPOINTS = [
@@ -731,7 +1437,7 @@
           include_images: true,
           images_required: true,
           output_prefix: 'loksewa',
-          default_params: { design_variant: 'hand' },
+          default_params: { design_variant: 'hand', timer_style: 'classic' },
           params: [
             {
               key: 'design_variant',
@@ -743,6 +1449,136 @@
                 { value: 'classic', label: 'Classic Highlight + Flashcards' },
                 { value: 'random', label: 'Random' }
               ]
+            },
+            {
+              key: 'timer_style',
+              label: 'Timer Effect',
+              type: 'select',
+              default: 'classic',
+              options: [
+                { value: 'classic', label: '⏱️ Classic Circle Timer' },
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'gk_knowledge',
+          label: 'GK Knowledge Quiz + Extra Info',
+          short_label: 'GK Knowledge',
+          description: '5-style GK quiz (Loksewa Sheet + Answer Callout, Mindmap, Radar, Chronometer, 3D Holo) with visual-only extra info.',
+          path: '/texttovideo-gk-knowledge',
+          include_options: true,
+          include_images: true,
+          images_required: false,
+          output_prefix: 'gk_knowledge_quiz',
+          default_params: {
+            style: 'loksewa_sheet_callout',
+            aspect_ratio: '9:16',
+            design_variant: 'hand',
+            timer_style: 'classic',
+            show_hand_images: true,
+            auto_generate_related: true,
+            bgm_enabled: true,
+            allow_fewer: true
+          },
+          params: [
+            {
+              key: 'style',
+              label: 'Visual Style',
+              type: 'select',
+              default: 'loksewa_sheet_callout',
+              options: [
+                { value: 'loksewa_sheet_callout', label: '📄 Loksewa Sheet + Answer Callout (Recommended)' },
+                { value: 'mix', label: '✨ Auto Mix All 5 Styles' },
+                { value: 'emerald_mindmap', label: '🌿 Emerald Neon Mindmap (Cosmic Dark)' },
+                { value: 'architect_radar', label: '🎯 Swiss Radar Dial (Minimal White)' },
+                { value: 'architect_chronometer', label: '⏱️ Precision Chronometer (Minimal White)' },
+                { value: 'aurora_holo', label: '🌌 Aurora Cyber 3D Holo (Neon Navy)' }
+              ]
+            },
+            {
+              key: 'aspect_ratio',
+              label: 'Aspect Ratio',
+              type: 'select',
+              default: '9:16',
+              options: [
+                { value: '9:16', label: '9:16 Reels / Shorts (720x1280)' },
+                { value: '4:5', label: '4:5 Portrait Feed (720x900)' },
+                { value: '16:9', label: '16:9 Landscape (1280x720)' }
+              ]
+            },
+            {
+              key: 'design_variant',
+              label: 'Loksewa Sheet Variant',
+              type: 'select',
+              default: 'hand',
+              options: [
+                { value: 'hand', label: 'Hand Marker + Callout (Recommended)' },
+                { value: 'classic', label: 'Classic Highlight + Callout' },
+                { value: 'random', label: 'Random' }
+              ]
+            },
+            {
+              key: 'timer_style',
+              label: 'Timer Effect',
+              type: 'select',
+              default: 'classic',
+              options: [
+                { value: 'classic', label: '⏱️ Classic Circle Timer' },
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+              ]
+            },
+            {
+              key: 'show_hand_images',
+              label: 'Show Circular Photos',
+              type: 'bool',
+              default: true
+            },
+            {
+              key: 'auto_generate_related',
+              label: 'Auto-Generate Extra Info if Missing',
+              type: 'bool',
+              default: true
+            },
+            {
+              key: 'bgm_enabled',
+              label: 'Background Music (BGM)',
+              type: 'bool',
+              default: true
+            }
+          ]
+        },
+        {
+          id: 'marker_quiz',
+          label: 'Marker Underline Quiz Shorts',
+          short_label: 'Marker Quiz',
+          description: '9:16 scrolling white quiz sheet with gloved red marker hand, 3 options, optional 3D Brain Hammer Shatter timer, and Comment CTA on last question.',
+          path: '/texttovideo-marker-quiz',
+          include_options: true,
+          include_images: false,
+          images_required: false,
+          output_prefix: 'marker_quiz',
+          default_params: {
+            timer_style: 'classic',
+            use_cloudflare_if_needed: true
+          },
+          params: [
+            {
+              key: 'timer_style',
+              label: 'Timer Effect',
+              type: 'select',
+              default: 'classic',
+              options: [
+                { value: 'classic', label: '⏱️ Classic Circle Timer' },
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+              ]
+            },
+            {
+              key: 'use_cloudflare_if_needed',
+              label: 'Generate Cloudflare AI Illustrations',
+              type: 'bool',
+              default: true
             }
           ]
         },
@@ -777,6 +1613,39 @@
 
       let serverManifest = loadManifest();
       let endpointParamValues = {};
+      let gkSelectedIndices = new Set();
+
+      function syncGkSelectionUI() {
+        const set = getActiveSet();
+        const total = Array.isArray(set?.questions) ? set.questions.length : 0;
+        for (const i of Array.from(gkSelectedIndices)) {
+          if (i < 0 || i >= total) gkSelectedIndices.delete(i);
+        }
+        const count = gkSelectedIndices.size;
+        if ($('gkSelectedPill')) {
+          $('gkSelectedPill').textContent = `${count} selected`;
+          $('gkSelectedPill').className = `pill ${count > 0 ? 'ready' : ''}`;
+        }
+        if ($('btnGkClearSelected')) $('btnGkClearSelected').disabled = count === 0;
+        if ($('btnGkCopySelected')) $('btnGkCopySelected').disabled = count === 0;
+        if ($('btnGkTabularize')) $('btnGkTabularize').disabled = count === 0;
+        if ($('btnGkSelectAll')) $('btnGkSelectAll').disabled = total === 0;
+      }
+
+      function getSelectedGkQaItems() {
+        const set = getActiveSet();
+        if (!set || !Array.isArray(set.questions)) return [];
+        return Array.from(gkSelectedIndices)
+          .sort((a, b) => a - b)
+          .map(idx => set.questions[idx])
+          .filter(Boolean)
+          .map(q => ({
+            question: String(q.question || '').trim(),
+            answer: String(q.answer || '').trim(),
+            detail: Array.isArray(q.relatedFacts) && q.relatedFacts.length ? q.relatedFacts.join(' | ') : '',
+            source_date: q.source_date || ''
+          }));
+      }
 
       const $ = id => document.getElementById(id);
 
@@ -843,6 +1712,12 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.endpoints) && parsed.endpoints.length) {
+              const existingIds = new Set(parsed.endpoints.map(ep => ep && ep.id));
+              for (const defEp of DEFAULT_ENDPOINTS) {
+                if (!existingIds.has(defEp.id)) {
+                  parsed.endpoints.push(clone(defEp));
+                }
+              }
               return parsed;
             }
           }
@@ -871,7 +1746,9 @@
         for (const ep of eps) {
           const opt = document.createElement('option');
           opt.value = ep.id;
-          const prefix = ep.path?.includes('kinetic') ? '⚡' : (ep.path?.includes('viral') ? '🔥' : '📝');
+          const prefix = (ep.id === 'gk_knowledge' || ep.path?.includes('gk-knowledge'))
+            ? '🧠'
+            : (ep.path?.includes('kinetic') ? '⚡' : (ep.path?.includes('viral') ? '🔥' : '📝'));
           opt.textContent = `${prefix} ${ep.label || ep.id} (${ep.path})`;
           sel.appendChild(opt);
         }
@@ -1013,6 +1890,41 @@
         return ep.id === 'loksewa_sheet' || ep.path === '/texttovideo-loksewa';
       }
 
+      function isGkKnowledgeEndpoint() {
+        const ep = getSelectedEndpointDef();
+        return ep.id === 'gk_knowledge' || Boolean(ep.path && ep.path.includes('gk-knowledge'));
+      }
+
+      function formatRelatedInfoLines(arr) {
+        if (!Array.isArray(arr) || !arr.length) return '';
+        return arr.map(item => {
+          if (typeof item === 'string') return item.trim();
+          if (item && typeof item === 'object') {
+            const t = String(item.title || item.label || '').trim();
+            const d = String(item.detail || item.text || '').trim();
+            if (t && d) return `${t}: ${d}`;
+            return t || d;
+          }
+          return '';
+        }).filter(Boolean).join('\n');
+      }
+
+      function parseRelatedInfoLines(text) {
+        return String(text || '')
+          .split(/\r?\n/)
+          .map(line => line.replace(/^[\-\*\u2022\d\.\)\s]+/, '').trim())
+          .filter(Boolean)
+          .map(line => {
+            const sepIdx = line.search(/[:：—\-]\s+/);
+            if (sepIdx > 0) {
+              const title = line.slice(0, sepIdx).trim();
+              const detail = line.slice(sepIdx).replace(/^[:：—\-]\s+/, '').trim();
+              if (title && detail) return { title, detail };
+            }
+            return { title: line, detail: '' };
+          });
+      }
+
       function getActiveSet() {
         return sets.find(s => s.id === activeSetId) || sets[0];
       }
@@ -1049,11 +1961,16 @@
       function syncEndpointModeUI() {
         const ep = getSelectedEndpointDef();
         const strictSheet = isLoksewaSheetStrictImages();
+        const isGk = isGkKnowledgeEndpoint();
         renderDynamicEndpointParams();
         $('chkAllowFallbackWrap').style.display = strictSheet ? 'inline-flex' : 'none';
+        const incRel = $('gemIncludeRelated');
+        if (incRel) incRel.checked = isGk;
         $('serverPanelSub').innerHTML = `${escapeHtml(ep.description || 'Sends your questions to the selected endpoint.')} (<code>${escapeHtml(ep.path)}</code>)`;
         updateEndpointPreview();
+        renderQuestions();
         updateReadinessUI();
+        syncGkSelectionUI();
       }
 
       function updateEndpointPreview() {
@@ -1155,8 +2072,9 @@
         set.questions.forEach((q, idx) => {
           const fname = imageFileForIndex(idx);
           const savedImg = imageMap.get(fname);
+          const isPicked = gkSelectedIndices.has(idx);
           const card = document.createElement('div');
-          card.className = `q-card ${savedImg ? 'has-img' : ''}`;
+          card.className = `q-card ${savedImg ? 'has-img' : ''} ${isPicked ? 'q-picked' : ''}`;
 
           const vItem = verifyByIdx.get(idx);
           const vProv = escapeHtml(lastVerifyMeta?.provider || 'Claude');
@@ -1169,6 +2087,7 @@
           const left = document.createElement('div');
           left.innerHTML = `
             <div class="q-head">
+              <input type="checkbox" class="q-select-cb" data-sel-idx="${idx}" ${isPicked ? 'checked' : ''} title="Select this question to copy or turn into a study table">
               <span class="q-num">Q${idx + 1}</span>
               <span class="pill" style="font-family:monospace;">${fname}</span>
               ${vBadge}
@@ -1180,6 +2099,12 @@
               </div>
             </div>
           `;
+          left.querySelector('.q-select-cb')?.addEventListener('change', e => {
+            if (e.target.checked) gkSelectedIndices.add(idx);
+            else gkSelectedIndices.delete(idx);
+            card.classList.toggle('q-picked', e.target.checked);
+            syncGkSelectionUI();
+          });
 
           const qInput = document.createElement('input');
           qInput.className = 'q-input';
@@ -1242,6 +2167,53 @@
             persistSets();
           });
           left.appendChild(pArea);
+
+          const hasExtraFacts = Array.isArray(q.related_info) && q.related_info.length > 0;
+          if (isGkKnowledgeEndpoint() || hasExtraFacts) {
+            const det = document.createElement('details');
+            det.className = 'extra-info-details';
+            const sum = document.createElement('summary');
+            const badge = document.createElement('span');
+            const updateBadge = () => {
+              const cnt = Array.isArray(q.related_info) ? q.related_info.length : 0;
+              badge.className = `ei-badge ${cnt ? 'has-facts' : ''}`;
+              badge.textContent = cnt ? `${cnt} fact${cnt === 1 ? '' : 's'}` : 'Auto on server if empty';
+            };
+            updateBadge();
+            sum.innerHTML = '<span>▸ 🧠 Extra Info</span>';
+            sum.appendChild(badge);
+            det.appendChild(sum);
+
+            const body = document.createElement('div');
+            body.className = 'extra-info-body';
+
+            const titleInp = document.createElement('input');
+            titleInp.type = 'text';
+            titleInp.value = q.related_title || '';
+            titleInp.placeholder = 'Optional heading (e.g. विश्वका अन्य अग्ला हिमालहरू)';
+            titleInp.addEventListener('input', () => {
+              const v = titleInp.value.trim();
+              if (v) q.related_title = v;
+              else delete q.related_title;
+              persistSets();
+            });
+
+            const factsArea = document.createElement('textarea');
+            factsArea.value = formatRelatedInfoLines(q.related_info);
+            factsArea.placeholder = '1 fact per line (Title: Detail). Leave empty to auto-generate on server.\nExample:\nके-टु (K2): ८,६११ मिटर (विश्वको दोस्रो)\nकञ्चनजङ्घा: ८,५८६ मिटर (नेपालको दोस्रो)';
+            factsArea.addEventListener('input', () => {
+              const parsed = parseRelatedInfoLines(factsArea.value);
+              if (parsed.length) q.related_info = parsed;
+              else delete q.related_info;
+              updateBadge();
+              persistSets();
+            });
+
+            body.appendChild(titleInp);
+            body.appendChild(factsArea);
+            det.appendChild(body);
+            left.appendChild(det);
+          }
 
           left.querySelector('[data-act="google"]').addEventListener('click', () => openGoogleVerify(q));
           left.querySelector('[data-act="up"]').addEventListener('click', () => {
@@ -1323,6 +2295,7 @@
         });
 
         updateReadinessUI();
+        syncGkSelectionUI();
       }
 
       let loadedVideoName = '';
@@ -1478,11 +2451,13 @@
 
       async function selectSet(id) {
         activeSetId = id;
+        gkSelectedIndices = new Set();
         verifyByIdx = new Map();
         lastVerifyMeta = null;
         renderVerifyPanel();
         renderSetTabs();
         syncSetMetaInputs();
+        syncGkSelectionUI();
         await refreshServerState();
       }
 
@@ -1860,6 +2835,7 @@
         const language = $('gemLang').value;
         const count = Number($('gemCount').value) || 10;
         const difficulty = $('gemDifficulty').value;
+        const includeRelated = Boolean($('gemIncludeRelated')?.checked);
 
         const endpointMap = {
           claude: '/api/loksewa/claude-generate',
@@ -1877,12 +2853,12 @@
 
         const genBtns = [$('btnClaudeGen'), $('btnGeminiBrowserGen'), $('btnGeminiGen')];
         genBtns.forEach(b => { b.disabled = true; });
-        $('gemStatus').textContent = `${prefixMap[mode] || '✨'} Asking ${label} to generate ${count} ${language} MCQs on "${topic}"...`;
+        $('gemStatus').textContent = `${prefixMap[mode] || '✨'} Asking ${label} to generate ${count} ${language} MCQs${includeRelated ? ' + Extra Info' : ''} on "${topic}"...`;
         try {
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ topic, language, count, difficulty })
+            body: JSON.stringify({ topic, language, count, difficulty, includeRelated })
           });
           const data = await res.json();
           if (!data.ok) throw new Error(data.error || `${label} generation failed.`);
@@ -1931,7 +2907,10 @@
             question: q.question,
             options: ep.include_options === false ? undefined : (q.options || []).map(o => String(o || '').trim()).filter(Boolean),
             answer: q.answer,
-            imageFile: ep.include_images === false ? undefined : imageFileForIndex(idx)
+            imageFile: ep.include_images === false ? undefined : imageFileForIndex(idx),
+            ...(Array.isArray(q.related_info) && q.related_info.length ? { related_info: q.related_info } : {}),
+            ...(q.related_title ? { related_title: q.related_title } : {}),
+            ...(q.hub_label ? { hub_label: q.hub_label } : {})
           }));
 
           const res = await fetch('/api/loksewa/send-to-server', {
@@ -2012,6 +2991,24 @@
           syncSetMetaInputs();
           renderQuestions();
         }
+      });
+
+      $('btnShuffleQuestions')?.addEventListener('click', () => {
+        const set = getActiveSet();
+        if (!set || !Array.isArray(set.questions) || set.questions.length < 2) return;
+        const firstBefore = set.questions[0];
+        for (let i = set.questions.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [set.questions[i], set.questions[j]] = [set.questions[j], set.questions[i]];
+        }
+        if (set.questions[0] === firstBefore) {
+          const swapIdx = 1 + Math.floor(Math.random() * (set.questions.length - 1));
+          [set.questions[0], set.questions[swapIdx]] = [set.questions[swapIdx], set.questions[0]];
+        }
+        persistSets();
+        renderQuestions();
+        updateReadinessUI();
+        syncGkSelectionUI();
       });
 
       $('btnAddQuestion').addEventListener('click', () => {
@@ -2098,16 +3095,62 @@
         if (file) handleManualUpload(file);
       });
 
-      // Mode switcher (GK List Videos Setup vs Viral Kinetic Text Videos)
+      // Mode switcher (GK List Videos Setup vs Gorkhapatra Online vs Viral Kinetic Text Videos)
       function switchStudioMode(mode) {
         const isKin = mode === 'kinetic';
-        $('modeGk').classList.toggle('active', !isKin);
+        const isGp = mode === 'gorkhapatra';
+        const isGk = !isKin && !isGp;
+        $('modeGk').classList.toggle('active', isGk);
+        $('modeGorkhapatra').classList.toggle('active', isGp);
         $('modeKinetic').classList.toggle('active', isKin);
-        $('tabModeGk').classList.toggle('active', !isKin);
+        $('tabModeGk').classList.toggle('active', isGk);
+        $('tabModeGorkhapatra').classList.toggle('active', isGp);
         $('tabModeKinetic').classList.toggle('active', isKin);
+        if (isGp && typeof window.__gorkhapatraOnTabOpen === 'function') {
+          window.__gorkhapatraOnTabOpen();
+        }
       }
       $('tabModeGk').addEventListener('click', () => switchStudioMode('gk'));
+      $('tabModeGorkhapatra').addEventListener('click', () => switchStudioMode('gorkhapatra'));
       $('tabModeKinetic').addEventListener('click', () => switchStudioMode('kinetic'));
+      $('btnOpenGorkhapatra')?.addEventListener('click', () => switchStudioMode('gorkhapatra'));
+
+      window.__loksewaSwitchMode = switchStudioMode;
+      window.__loksewaImportQuestions = async ({ name, bannerTitle, lang = 'Nepali', partLabel = 'भाग-१', voice = 'Kore', questions = [], appendToActive = false }) => {
+        if (!Array.isArray(questions) || !questions.length) return;
+        if (appendToActive) {
+          const cur = getActiveSet();
+          if (cur) {
+            cur.questions.push(...questions);
+            persistSets();
+            switchStudioMode('gk');
+            renderSetTabs();
+            renderQuestions();
+            $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
+        const slug = String(name || 'gorkhapatra')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 28) || 'gorkhapatra';
+        const newId = `gp-${slug}-${Date.now().toString(36).slice(-4)}`;
+        const newSet = {
+          id: newId,
+          name: name || '📰 Gorkhapatra Selection',
+          lang,
+          bannerTitle: bannerTitle || name || 'गोरखापत्र लोकसेवा सामान्यज्ञान',
+          partLabel,
+          voice,
+          questions
+        };
+        sets.unshift(newSet);
+        persistSets();
+        switchStudioMode('gk');
+        await selectSet(newId);
+        $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
 
       window.__loksewaOnVideoRendered = async (url, filename, size, caption) => {
         await refreshServerState();
@@ -2115,15 +3158,57 @@
         $('videoPlayer').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
+      $('btnGkSelectAll')?.addEventListener('click', () => {
+        const set = getActiveSet();
+        gkSelectedIndices = new Set((set?.questions || []).map((_, i) => i));
+        renderQuestions();
+        syncGkSelectionUI();
+      });
+
+      $('btnGkClearSelected')?.addEventListener('click', () => {
+        gkSelectedIndices.clear();
+        renderQuestions();
+        syncGkSelectionUI();
+      });
+
+      $('btnGkCopySelected')?.addEventListener('click', async () => {
+        const items = getSelectedGkQaItems();
+        if (!items.length || !window.LoksewaTabular) return;
+        const set = getActiveSet();
+        const res = await window.LoksewaTabular.copyQaText(items, set?.bannerTitle || set?.name || '');
+        if (res.ok) {
+          $('flowStatus').textContent = `📋 Copied ${res.count} selected Q&A item(s) to clipboard!`;
+        }
+      });
+
+      $('btnGkTabularize')?.addEventListener('click', () => {
+        const items = getSelectedGkQaItems();
+        if (!items.length || !window.LoksewaTabular) return;
+        const set = getActiveSet();
+        window.LoksewaTabular.open({
+          items,
+          title: set?.bannerTitle || set?.name || '',
+          provider: $('gpEnrichProvider')?.value || 'gemini-api',
+          autoGenerate: false
+        });
+      });
+
       // Boot
       renderEndpointDropdown();
       loadCfg();
       syncEndpointModeUI();
       renderSetTabs();
       syncSetMetaInputs();
+      syncGkSelectionUI();
       refreshServerState();
+      if (window.LoksewaTabular && typeof window.LoksewaTabular.init === 'function') {
+        window.LoksewaTabular.init();
+      }
       if (typeof window.initKineticStudio === 'function') {
         window.initKineticStudio();
+      }
+      if (typeof window.initGorkhapatraManager === 'function') {
+        window.initGorkhapatraManager();
       }
     })();
   </script>

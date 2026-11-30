@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Video Studio · All-in-One Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c11;
+      --card: #15151d;
+      --card-2: #1e1e29;
+      --ink: #f4f3f8;
+      --mut: #a29fb2;
+      --coral: #ff5b57;
+      --magenta: #d91b88;
+      --gold: #ead7b7;
+      --ok: #5be097;
+      --blue: #7ab8ff;
+      --warn: #ffb84d;
+      --line: #2b2a37;
+      --font: "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 var(--font); }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: #0c0c11ee; backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
+    }
+    .head-row { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13.5px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--coral); }
+    .pill {
+      padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--card-2); color: var(--mut);
+    }
+    .pill.ok { border-color: #2f7d54; background: #133524; color: var(--ok); }
+    .pill.warn { border-color: #6e4e1c; background: #2c200d; color: var(--warn); }
+    .head-right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .panel-title { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+    .panel-sub { margin: 0; font-size: 12.5px; color: var(--mut); }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .between { justify-content: space-between; }
+
+    button, input, select, textarea {
+      background: #201f2b; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 8px; padding: 7px 11px; font: inherit;
+    }
+    button, select { cursor: pointer; transition: border-color .15s, background .15s, transform .08s; }
+    button:hover:not(:disabled) { border-color: #4f4c63; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button.primary { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; }
+    button.magenta { background: linear-gradient(135deg, #d91b88, #ff5b57); border-color: transparent; color: #fff; font-weight: 800; }
+    button.gold { background: var(--gold); border-color: var(--gold); color: #19120a; font-weight: 800; }
+    button.ok { background: #1e6b43; border-color: #2f9660; color: #eafff3; font-weight: 700; }
+    button.ghost { background: transparent; }
+    button.danger { background: #36171b; border-color: #6b262e; color: #ff9a9d; }
+    button.sm { padding: 4px 9px; font-size: 12px; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* 5-Mode Format Switcher */
+    .format-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 1020px) { .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .format-grid { grid-template-columns: 1fr; } }
+    .fmt-btn {
+      text-align: left; padding: 11px 12px; border-radius: 12px;
+      background: #111118; border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .fmt-btn strong { font-size: 13.5px; color: var(--ink); }
+    .fmt-btn small { font-size: 11.5px; color: var(--mut); line-height: 1.35; }
+    .fmt-btn.active {
+      border-color: var(--coral);
+      background: linear-gradient(145deg, #271521, #191724);
+      box-shadow: 0 0 0 1px #ff5b5744;
+    }
+    .fmt-btn.active strong { color: var(--gold); }
+
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 11px; align-items: end;
+    }
+
+    /* Live Karaoke Subtitle Stage */
+    .ext-sub-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .ext-sub-mode-group {
+      display: inline-flex; background: #101017; border: 1px solid var(--line);
+      border-radius: 8px; padding: 2px; gap: 2px;
+    }
+    .ext-sub-mode-btn {
+      border: none; background: transparent; color: var(--mut);
+      padding: 4px 10px; font-size: 12px; font-weight: 700; border-radius: 6px;
+    }
+    .ext-sub-mode-btn.active { background: #2b2940; color: #ffe033; }
+    .ext-sub-stage {
+      background: radial-gradient(circle at 50% 40%, #191926 0%, #09090e 100%);
+      border: 1px solid #2e2d40; border-radius: 12px;
+      padding: 24px 20px; margin-bottom: 10px; min-height: 104px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .ext-sub-line {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+      gap: 0.28em; font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      line-height: 1.28; letter-spacing: 0.01em; user-select: none;
+      text-shadow: 0 3px 14px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.95);
+    }
+    .ext-sub-word {
+      color: #ffffff; cursor: pointer; padding: 1px 4px; border-radius: 6px;
+      transition: color .07s ease, transform .08s ease, text-shadow .08s ease;
+    }
+    .ext-sub-word:hover { background: rgba(255,255,255,.08); }
+    .ext-sub-word.active {
+      color: #ffe033; transform: scale(1.08);
+      text-shadow: 0 0 18px rgba(255,224,51,.55), 0 3px 12px rgba(0,0,0,.95);
+    }
+    .ext-sub-empty { color: var(--mut); font-size: 13.5px; font-weight: 600; }
+    .ext-sub-meta { font-size: 11.5px; color: var(--mut); font-family: Consolas, monospace; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+    label.field input, label.field select, label.field textarea { width: 100%; }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); cursor: pointer; }
+    .check-inline input { width: auto; accent-color: var(--coral); }
+
+    .status-line { font-size: 13px; color: var(--gold); min-height: 20px; }
+
+    /* Scenes */
+    .scene-list { display: flex; flex-direction: column; gap: 11px; }
+    .scene-card {
+      background: #12121a; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 14px; align-items: start;
+    }
+    @media (max-width: 780px) { .scene-card { grid-template-columns: 1fr; } }
+    .scene-thumb {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; border: 1px dashed #3a384a;
+      background: #0b0b10; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-size: 12px; color: var(--mut); text-align: center;
+    }
+    .scene-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Asset Browser */
+    .asset-list {
+      max-height: 280px; overflow-y: auto; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;
+    }
+    .asset-item {
+      background: #111118; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
+    }
+    .asset-item.selected { border-color: var(--ok); background: #12261c; }
+    .asset-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Render stage */
+    .video-stage { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 820px) { .video-stage { grid-template-columns: 1fr; } }
+    .video-stage video { width: 100%; max-height: 520px; border-radius: 12px; background: #000; border: 1px solid var(--line); }
+    .vid-history { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .vid-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #121218; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 12.5px;
+    }
+    .vid-row.active { border-color: var(--gold); }
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="../../index.html">← Story Studio</a>
+      <h1>🎬 Video <span>Studio</span></h1>
+      <span id="encoderPill" class="pill">Detecting Hardware Encoder…</span>
+      <span id="assetPill" class="pill">0 renders</span>
+      <div class="head-right">
+        <a href="#audioSrtExtractor" class="pill ok" style="text-decoration:none;">🎧 Audio &amp; SRT Extractor</a>
+        <button id="btnSaveProj" class="gold sm" type="button">💾 Save Project</button>
+        <button id="btnNewProj" class="ghost sm" type="button">+ New</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0. VIDEO -> AUDIO & SRT EXTRACTOR -->
+    <section id="audioSrtExtractor" class="panel" style="border-color:#2f7d54aa;">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎧 Video → Audio &amp; SRT Extractor</h2>
+          <p class="panel-sub">Upload any video (MP4, MOV, MKV, WebM — up to 2 GB) to download its clean <strong>MP3 / WAV audio</strong>, <strong>SRT subtitles</strong>, and <strong>word-level timestamps JSON</strong> separately.</p>
+        </div>
+        <span id="extStatusPill" class="pill">Ready</span>
+      </div>
+
+      <div class="form-grid">
+        <label class="field" style="grid-column: span 2;">
+          Upload Video File
+          <input id="inpExtractVideo" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v">
+        </label>
+        <label class="field">
+          Spoken Language
+          <select id="selExtractLang">
+            <option value="en-US" selected>English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ne-NP">Nepali (नेपाली)</option>
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+          </select>
+        </label>
+        <label class="field">
+          Max Words per SRT Line
+          <select id="selExtractMaxWords">
+            <option value="4">4 words (fast Shorts/Reels)</option>
+            <option value="6" selected>6 words (balanced)</option>
+            <option value="8">8 words (documentary)</option>
+            <option value="10">10 words (long lines)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field" style="margin-top:10px;">
+        Optional Expected Script (leave blank for automatic speech-to-text, or paste script for exact spelling alignment)
+        <textarea id="inpExtractScript" rows="2" placeholder="Optional: paste the spoken script here if you already have it…"></textarea>
+      </label>
+
+      <div class="row between" style="margin-top:12px;">
+        <div class="row" style="gap:8px;">
+          <button id="btnRunExtract" class="ok" type="button">⚡ Extract Audio + SRT</button>
+          <button id="btnForceExtract" class="ghost sm hide" type="button" title="Re-upload and create a fresh extraction even though this file is already saved locally">↻ Force Re-upload</button>
+        </div>
+        <span id="extStatusLine" class="status-line"></span>
+      </div>
+
+      <div id="extResultBox" class="hide" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+        <div class="row between" style="margin-bottom:10px;">
+          <strong id="extResultTitle" style="color:var(--ok);"></strong>
+          <div class="row">
+            <a id="dlExtMp3" class="pill ok" style="text-decoration:none;" download>⬇ Audio (.mp3)</a>
+            <a id="dlExtWav" class="pill" style="text-decoration:none; color:var(--ink);" download>⬇ Audio (.wav)</a>
+            <a id="dlExtSrt" class="pill ok" style="text-decoration:none;" download>⬇ Subtitles (.srt)</a>
+            <a id="dlExtJson" class="pill" style="text-decoration:none; color:var(--gold);" download>⬇ Word Timestamps (.json)</a>
+            <button id="btnRebuildExtSrt" class="ghost sm" type="button" title="Instantly rebuild SRT with the selected Max Words per Line (no re-upload)">♻️ Rebuild SRT</button>
+            <button id="btnRetranscribeExt" class="ghost sm" type="button" title="Re-transcribe or align Expected Script using the locally saved WAV (no video re-upload)">🔄 Re-transcribe Saved Audio</button>
+            <button id="btnCopyExtSrt" class="ghost sm" type="button">📋 Copy SRT</button>
+          </div>
+        </div>
+        <div class="ext-sub-bar">
+          <div class="row" style="gap:8px;">
+            <span style="font-size:12px; color:var(--mut); font-weight:700;">Live Subtitle Preview</span>
+            <div class="ext-sub-mode-group" role="group" aria-label="Subtitle display mode">
+              <button id="btnExtModePhrase" class="ext-sub-mode-btn active" type="button">3–4 Words</button>
+              <button id="btnExtModeWord" class="ext-sub-mode-btn" type="button">1 Word</button>
+            </div>
+          </div>
+          <span id="extSubMeta" class="ext-sub-meta">00:00.0 · 0 words</span>
+        </div>
+        <div id="extSubStage" class="ext-sub-stage">
+          <div id="extSubLine" class="ext-sub-line"><span class="ext-sub-empty">Press Play to preview synced subtitles…</span></div>
+        </div>
+        <audio id="extAudioPreview" controls style="width:100%; height:36px; margin-bottom:10px;"></audio>
+        <textarea id="extSrtPreview" rows="7" readonly style="width:100%; font-family:Consolas,monospace; font-size:12.5px;"></textarea>
+      </div>
+
+      <div id="extHistoryWrap" class="hide" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+        <div id="extHistoryTitle" style="font-size:12px; color:var(--mut); margin-bottom:6px; font-weight:700;">💾 Saved Extractions — kept locally until deleted</div>
+        <div id="extHistoryList" style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;"></div>
+      </div>
+    </section>
+
+    <!-- 1. UNIVERSAL FORMAT SWITCHER -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎛️ Choose Any Video Format</h2>
+          <p class="panel-sub">One unified studio tuned for your Intel i3-4030U (hardware Quick Sync + low-CPU local &amp; cloud engines).</p>
+        </div>
+        <select id="savedProjSel" style="min-width:210px;">
+          <option value="">Load saved project…</option>
+        </select>
+      </div>
+      <div id="formatGrid" class="format-grid"></div>
+    </section>
+
+    <!-- 2. AI SCRIPT ARCHITECT & VOICE ENGINE -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🧠 AI Script &amp; Voice Architect</h2>
+          <p class="panel-sub">Generate scripts with Claude or Gemini, choose Single, 2-Speaker Conversation, or unlimited Edge-TTS neural voices.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field" style="grid-column: span 2;">
+          Topic / Video Idea
+          <input id="inpTopic" type="text" placeholder="e.g. Why The Moon Never Sleeps, Nepal Budget 2083, Amazing Coffee Facts">
+        </label>
+        <label class="field">
+          Video Title
+          <input id="inpTitle" type="text" value="My Story Studio Video">
+        </label>
+        <label class="field">
+          Aspect Ratio
+          <select id="selAspect">
+            <option value="9:16" selected>9:16 Vertical (Shorts / Reels / TikTok)</option>
+            <option value="16:9">16:9 Widescreen (YouTube)</option>
+          </select>
+        </label>
+        <label class="field">
+          Language
+          <select id="selLang">
+            <option value="en" selected>English</option>
+            <option value="ne">Nepali (नेपाली)</option>
+            <option value="bilingual">Bilingual (Nepali + English)</option>
+          </select>
+        </label>
+        <label class="field">
+          Scenes
+          <select id="selSceneCount">
+            <option value="4">4 scenes (~15s)</option>
+            <option value="6" selected>6 scenes (~25s)</option>
+            <option value="8">8 scenes (~35s)</option>
+            <option value="12">12 scenes (~50s)</option>
+          </select>
+        </label>
+        <label class="field" style="grid-column: span 2;">
+          Visual Art Style (No Stickmen by default!)
+          <input id="inpVisualStyle" type="text" value="Hand-painted storybook gouache and cinematic editorial illustration, rich depth, no stickmen, no text">
+        </label>
+      </div>
+
+      <div class="form-grid" style="margin-top:11px; padding-top:11px; border-top:1px solid var(--line);">
+        <label class="field">
+          Voice Engine
+          <select id="selVoiceEngine">
+            <option value="gemini_single">Gemini TTS · Single Narrator</option>
+            <option value="gemini_conversation">Gemini TTS · 2-Speaker Conversation</option>
+            <option value="edge_single">Edge-TTS Local Neural (Unlimited Free)</option>
+            <option value="edge_conversation">Edge-TTS Local 2-Speaker Conversation</option>
+          </select>
+        </label>
+        <label id="wrapGeminiVoice" class="field">
+          Gemini Voice
+          <select id="selGeminiVoice"></select>
+        </label>
+        <label id="wrapEdgeVoice" class="field hide">
+          Edge-TTS Voice
+          <select id="selEdgeVoice"></select>
+        </label>
+        <label id="wrapSpk1" class="field hide">
+          Speaker 1 (Name · Voice)
+          <div class="row" style="gap:6px;">
+            <input id="inpSpk1Name" type="text" value="Host" style="width:88px;">
+            <select id="selSpk1Voice" style="flex:1;"></select>
+          </div>
+        </label>
+        <label id="wrapSpk2" class="field hide">
+          Speaker 2 (Name · Voice)
+          <div class="row" style="gap:6px;">
+            <input id="inpSpk2Name" type="text" value="Guest" style="width:88px;">
+            <select id="selSpk2Voice" style="flex:1;"></select>
+          </div>
+        </label>
+      </div>
+
+      <div class="row between" style="margin-top:12px;">
+        <div class="row">
+          <button id="btnAiClaude" class="magenta" type="button">🤖 Script with Claude (Default)</button>
+          <button id="btnAiGeminiBrowser" class="gold" type="button">🌐 Script with Gemini Browser</button>
+          <button id="btnAiGeminiApi" class="ghost sm" type="button">⚡ Gemini API</button>
+        </div>
+        <button id="btnPreviewTts" class="ok sm" type="button">🎙 Preview Voiceover</button>
+      </div>
+      <div id="aiStatus" class="status-line" style="margin-top:8px;"></div>
+      <audio id="ttsPreviewPlayer" controls class="hide" style="width:100%; margin-top:8px;"></audio>
+    </section>
+
+    <!-- 3A. SCENES EDITOR (EXPLAINER / KINETIC) -->
+    <section id="panelScenes" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎞️ Scenes, Narration &amp; Visuals</h2>
+          <p class="panel-sub">Generate visuals in Google Flow, pick from existing workspace images, or upload your own. Leave image blank for sleek kinetic gradient cards.</p>
+        </div>
+        <div class="row">
+          <select id="selGeminiTemplate" title="Optional Gemini Pro Veo style template" style="font-size:12px;">
+            <option value="None">Template: None (Free Prompt)</option>
+          </select>
+          <button id="btnAddScene" class="ghost sm" type="button">+ Add Scene</button>
+          <button id="btnGenFlowImages" class="primary sm" type="button">🎨 Generate Images in Flow</button>
+          <button id="btnGenGeminiVideos" class="gold sm" type="button">🎥 Generate Video(s) in Gemini Pro</button>
+        </div>
+      </div>
+      <div id="sceneList" class="scene-list"></div>
+    </section>
+
+    <!-- 3B. MULTI-CLIP STITCHER / POLISH WORKSPACE ASSET PICKER -->
+    <section id="panelClips" class="panel hide">
+      <div class="panel-head">
+        <div>
+          <h2 id="clipsTitle" class="panel-title">🗂️ Workspace Video Picker (All 16 Story Studio Projects)</h2>
+          <p id="clipsSub" class="panel-sub">Select clips from any workspace to stitch together or polish/reframe.</p>
+        </div>
+        <div class="row">
+          <select id="assetProjFilter">
+            <option value="">All Projects</option>
+          </select>
+          <button id="btnClearClips" class="ghost sm" type="button">Clear Selection</button>
+        </div>
+      </div>
+      <div id="selectedClipBar" class="status-line" style="margin-bottom:8px;">No clips selected yet.</div>
+      <div id="workspaceVideoGrid" class="asset-list"></div>
+      <div id="reframeOptions" class="form-grid hide" style="margin-top:12px;">
+        <label class="field">
+          Reframe Strategy (9:16 ↔ 16:9)
+          <select id="selReframeMode">
+            <option value="blur_pad" selected>Smart Blurred Background Fill (No Cropping)</option>
+            <option value="crop">Center Fill Crop</option>
+          </select>
+        </label>
+        <label class="field" style="grid-column: span 2;">
+          Optional Expected Transcript (Improves Subtitle Accuracy)
+          <input id="inpExpectedTranscript" type="text" placeholder="Optional spoken words for tighter word-timestamp alignment">
+        </label>
+      </div>
+    </section>
+
+    <!-- 3C. REMOTE HF SPACE BRIDGE (KINETIC / MCQ QUIZ) -->
+    <section id="panelRemoteBridge" class="panel hide">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">☁️ Cloud Engine Bridge (<code>explanation-demo</code> HF Space)</h2>
+          <p class="panel-sub">Synced live from your server's <code>/client-manifest</code> so newly added endpoints appear automatically.</p>
+        </div>
+        <div class="row">
+          <a href="../loksewa-sheet/index.html" target="_blank"><button class="gold sm" type="button">📝 Open Full Loksewa Studio ↗</button></a>
+          <button id="btnSyncRemoteManifest" class="ghost sm" type="button">🔄 Sync Server Endpoints</button>
+          <button id="btnCloudKinetic" class="primary sm" type="button">☁️ Render Slides on HF Space</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label class="field" style="grid-column: span 2;">
+          HF Space URL
+          <input id="inpHfUrl" type="url" value="https://huggingface.co/spaces/mukeshpokharel/explanation-demo">
+        </label>
+        <label class="field">
+          HF Bearer Token (Optional)
+          <input id="inpHfToken" type="password" placeholder="hf_xxxxxxxxxxxx">
+        </label>
+        <label class="field">
+          Remote Endpoint
+          <select id="selRemoteEndpoint"></select>
+        </label>
+      </div>
+      <div id="remoteBridgeStatus" class="status-line" style="margin-top:8px;">Click Sync Server Endpoints to fetch the latest cloud endpoints, or open Full Loksewa Studio for question editing.</div>
+    </section>
+
+    <!-- 4. PRO AUDIO MASTERING, SUBTITLES & RENDER -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎚️ Audio Mastering, Captions &amp; Render</h2>
+          <p class="panel-sub">Auto-ducks background music under speech (<code>sidechaincompress</code>), normalizes to -14 LUFS, and burns synced word-pop captions.</p>
+        </div>
+        <button id="btnRenderVideo" class="magenta" type="button" style="padding:10px 22px; font-size:15px;">🚀 Render Final MP4</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          Background Music (Procedural)
+          <select id="selBgm"></select>
+        </label>
+        <label class="field">
+          BGM Level
+          <input id="inpBgmVol" type="number" min="0.03" max="0.45" step="0.02" value="0.16">
+        </label>
+        <label class="field">
+          Burned-In Subtitle Style
+          <select id="selSubStyle"></select>
+        </label>
+        <div class="row" style="gap:14px; padding-bottom:6px;">
+          <label class="check-inline"><input id="chkDuckBgm" type="checkbox" checked> Auto-Duck BGM</label>
+          <label class="check-inline"><input id="chkLoudnorm" type="checkbox" checked> -14 LUFS Master</label>
+          <label class="check-inline"><input id="chkSfx" type="checkbox" checked> Intro Whoosh SFX</label>
+        </div>
+      </div>
+      <div id="renderStatus" class="status-line" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 5. RENDER PREVIEW & MULTI-PLATFORM PUBLISH -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">📢 Rendered Preview &amp; Multi-Platform Publish</h2>
+          <p class="panel-sub">Videos are saved in <code>projects/video-studio/renders/</code> and ready for instant publishing.</p>
+        </div>
+        <div class="row">
+          <button id="btnPubYt" class="primary sm" type="button" disabled>▶ YouTube</button>
+          <button id="btnPubTt" class="gold sm" type="button" disabled>🎵 TikTok</button>
+          <button id="btnPubFb" class="ok sm" type="button" disabled>📘 Facebook</button>
+          <button id="btnPubTg" class="ghost sm" type="button" disabled>✈️ Telegram</button>
+        </div>
+      </div>
+
+      <div class="video-stage">
+        <div>
+          <video id="renderPlayer" controls playsinline></video>
+          <div id="renderMeta" class="panel-sub" style="margin-top:6px;">No render selected yet.</div>
+        </div>
+        <div>
+          <label class="field" style="margin-bottom:10px;">
+            Social Caption / Description
+            <textarea id="inpCaption" style="min-height:92px;" placeholder="Auto-filled from AI script or enter caption for YouTube/TikTok/Facebook/Telegram..."></textarea>
+          </label>
+          <div id="pubStatus" class="status-line" style="margin-bottom:8px;"></div>
+          <div id="renderHistory" class="vid-history"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <input id="hiddenImgInput" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+
+      let stateMeta = { encoder: {}, formats: [], subtitlePresets: [], bgmPresets: [], voices: { geminiSingle: [], edgeSingle: [] }, projects: [], renders: [], assets: { videos: [], images: [], audio: [] } };
+      let currentFormat = 'explainer_story';
+      let scenes = [
+        { index: 1, speaker: 'Host', narration: 'Wait—did you know moonlight is actually recycled sunshine?', visualPrompt: 'Storybook gouache illustration of a curious red fox with a lantern looking at a glowing crescent moon, warm lighting, no text', durationSec: 3.5, imagePath: '' },
+        { index: 2, speaker: 'Guest', narration: 'And its gravity pulls entire oceans across Earth twice every single day!', visualPrompt: 'Storybook gouache illustration of glowing moonbeams lifting sparkling turquoise ocean waves under twilight stars, no text', durationSec: 4.0, imagePath: '' }
+      ];
+      let selectedClipPaths = [];
+      let uploadTargetIdx = -1;
+      let activeRender = null;
+      let remoteManifest = null;
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function currentProjectId() {
+        return ($('inpTitle').value || 'story-video').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'story-video';
+      }
+
+      function renderFormats() {
+        const grid = $('formatGrid');
+        grid.innerHTML = '';
+        for (const f of stateMeta.formats) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `fmt-btn ${f.id === currentFormat ? 'active' : ''}`;
+          btn.innerHTML = `<strong>${esc(f.shortLabel || f.label)}</strong><small>${esc(f.description)}</small>`;
+          btn.addEventListener('click', () => {
+            currentFormat = f.id;
+            renderFormats();
+            syncFormatPanels();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function syncFormatPanels() {
+        const isClips = currentFormat === 'flow_cinema' || currentFormat === 'remix_polish';
+        const isQuiz = currentFormat === 'mcq_quiz';
+        $('panelScenes').classList.toggle('hide', isClips || isQuiz);
+        $('panelClips').classList.toggle('hide', !isClips);
+        $('panelRemoteBridge').classList.toggle('hide', !(isQuiz || currentFormat === 'kinetic_reel'));
+        $('reframeOptions').classList.toggle('hide', currentFormat !== 'remix_polish');
+        $('clipsTitle').textContent = currentFormat === 'remix_polish'
+          ? '🪄 Pick Any Video to Polish, Subtitle & Reframe'
+          : '🎞️ Pick Video Clips to Stitch (Cross-Project)';
+        renderWorkspaceVideos();
+      }
+
+      function populateVoiceSelects() {
+        const gVoices = stateMeta.voices?.geminiSingle || ['Kore', 'Puck', 'Charon', 'Fenrir', 'Aoede', 'Zephyr'];
+        const eVoices = stateMeta.voices?.edgeSingle || [];
+        $('selGeminiVoice').innerHTML = gVoices.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+        $('selEdgeVoice').innerHTML = eVoices.map(v => `<option value="${esc(v.id)}">${esc(v.label)}</option>`).join('');
+        syncVoiceEngineFields();
+      }
+
+      function syncVoiceEngineFields() {
+        const eng = $('selVoiceEngine').value;
+        const isEdge = eng.startsWith('edge_');
+        const isConv = eng.endsWith('_conversation');
+        $('wrapGeminiVoice').classList.toggle('hide', isConv || isEdge);
+        $('wrapEdgeVoice').classList.toggle('hide', isConv || !isEdge);
+        $('wrapSpk1').classList.toggle('hide', !isConv);
+        $('wrapSpk2').classList.toggle('hide', !isConv);
+        if (isConv) {
+          const optsHtml = isEdge
+            ? (stateMeta.voices?.edgeSingle || []).map(v => `<option value="${esc(v.id)}">${esc(v.label)}</option>`).join('')
+            : (stateMeta.voices?.geminiSingle || []).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+          const prev1 = $('selSpk1Voice').value;
+          const prev2 = $('selSpk2Voice').value;
+          $('selSpk1Voice').innerHTML = optsHtml;
+          $('selSpk2Voice').innerHTML = optsHtml;
+          if (prev1 && [...$('selSpk1Voice').options].some(o => o.value === prev1)) $('selSpk1Voice').value = prev1;
+          else $('selSpk1Voice').selectedIndex = isEdge ? 2 : 1;
+          if (prev2 && [...$('selSpk2Voice').options].some(o => o.value === prev2)) $('selSpk2Voice').value = prev2;
+          else $('selSpk2Voice').selectedIndex = isEdge ? 3 : 0;
+        }
+      }
+
+      function renderScenes() {
+        const list = $('sceneList');
+        list.innerHTML = '';
+        scenes.forEach((sc, idx) => {
+          const card = document.createElement('div');
+          card.className = 'scene-card';
+          const imgUrl = sc.imageUrl || (sc.imagePath ? `/${sc.imagePath.replace(/^\/+/, '')}` : '');
+          const vidUrl = sc.videoUrl || (sc.videoPath ? `/${sc.videoPath.replace(/^\/+/, '')}` : '');
+
+          const left = document.createElement('div');
+          left.innerHTML = `
+            <div class="row between" style="margin-bottom:6px;">
+              <div class="row" style="gap:6px;">
+                <span class="pill ok">Scene ${idx + 1}</span>
+                <input type="text" data-spk style="width:90px; padding:3px 7px; font-size:12px;" value="${esc(sc.speaker || 'Host')}" placeholder="Speaker">
+                <input type="number" data-dur step="0.5" min="1" max="15" style="width:68px; padding:3px 7px; font-size:12px;" value="${Number(sc.durationSec || 3.5)}" title="Fallback duration (s)">
+              </div>
+              <button type="button" class="danger sm" data-del ${scenes.length <= 1 ? 'disabled' : ''}>✕</button>
+            </div>
+            <label class="field" style="margin-bottom:6px;">
+              Spoken Narration
+              <textarea data-narr style="min-height:54px;">${esc(sc.narration)}</textarea>
+            </label>
+            <label class="field">
+              Visual Prompt (Google Flow)
+              <textarea data-vis style="min-height:46px; font-size:12px;">${esc(sc.visualPrompt)}</textarea>
+            </label>
+          `;
+          left.querySelector('[data-spk]').addEventListener('input', e => { sc.speaker = e.target.value; });
+          left.querySelector('[data-dur]').addEventListener('input', e => { sc.durationSec = Number(e.target.value) || 3.5; });
+          left.querySelector('[data-narr]').addEventListener('input', e => { sc.narration = e.target.value; });
+          left.querySelector('[data-vis]').addEventListener('input', e => { sc.visualPrompt = e.target.value; });
+          left.querySelector('[data-del]').addEventListener('click', () => {
+            if (scenes.length <= 1) return;
+            scenes.splice(idx, 1);
+            renderScenes();
+          });
+
+          const right = document.createElement('div');
+          right.innerHTML = `
+            <div class="scene-thumb">${vidUrl ? `<video src="${esc(vidUrl)}" controls muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>` : (imgUrl ? `<img src="${esc(imgUrl)}" alt="Scene ${idx + 1}">` : 'No visual yet<br>(uses gradient, Flow, or Gemini Video)')}</div>
+            <div class="row" style="margin-top:6px; gap:6px;">
+              <button type="button" class="gold sm" style="flex:1;" data-gemvid title="Generate Veo clip via Gemini Pro in debug Chrome">🎥 Veo</button>
+              <button type="button" class="ghost sm" style="flex:1;" data-up>📁 Img</button>
+              <button type="button" class="danger sm" data-clr ${(imgUrl || vidUrl) ? '' : 'disabled'}>🗑</button>
+            </div>
+          `;
+          right.querySelector('[data-gemvid]').addEventListener('click', () => generateGeminiVideos([idx]));
+          right.querySelector('[data-up]').addEventListener('click', () => {
+            uploadTargetIdx = idx;
+            $('hiddenImgInput').value = '';
+            $('hiddenImgInput').click();
+          });
+          right.querySelector('[data-clr]').addEventListener('click', () => {
+            sc.imagePath = '';
+            sc.imageUrl = '';
+            sc.videoPath = '';
+            sc.videoUrl = '';
+            renderScenes();
+          });
+
+          card.appendChild(left);
+          card.appendChild(right);
+          list.appendChild(card);
+        });
+      }
+
+      function renderWorkspaceVideos() {
+        const grid = $('workspaceVideoGrid');
+        const filterProj = $('assetProjFilter').value;
+        const vids = (stateMeta.assets?.videos || []).filter(v => !filterProj || v.project === filterProj);
+        grid.innerHTML = '';
+        if (!vids.length) {
+          grid.innerHTML = '<div class="panel-sub">No MP4/WebM files found for this filter.</div>';
+          return;
+        }
+        const isSingle = currentFormat === 'remix_polish';
+        for (const v of vids) {
+          const selIdx = selectedClipPaths.indexOf(v.relPath);
+          const item = document.createElement('div');
+          item.className = `asset-item ${selIdx >= 0 ? 'selected' : ''}`;
+          item.innerHTML = `
+            <div style="min-width:0; flex:1;">
+              <div class="asset-name" title="${esc(v.relPath)}"><b>${esc(v.name)}</b></div>
+              <div class="panel-sub">${esc(v.project)} · ${(v.size / (1024 * 1024)).toFixed(1)} MB</div>
+            </div>
+            <button type="button" class="sm ${selIdx >= 0 ? 'ok' : 'ghost'}">${selIdx >= 0 ? (isSingle ? 'Selected' : `#${selIdx + 1}`) : 'Pick'}</button>
+          `;
+          item.querySelector('button').addEventListener('click', () => {
+            if (isSingle) {
+              selectedClipPaths = [v.relPath];
+            } else if (selIdx >= 0) {
+              selectedClipPaths.splice(selIdx, 1);
+            } else {
+              selectedClipPaths.push(v.relPath);
+            }
+            $('selectedClipBar').textContent = selectedClipPaths.length
+              ? `Selected (${selectedClipPaths.length}): ${selectedClipPaths.map(p => p.split('/').pop()).join(' → ')}`
+              : 'No clips selected yet.';
+            renderWorkspaceVideos();
+          });
+          grid.appendChild(item);
+        }
+      }
+
+      function renderHistory() {
+        const list = $('renderHistory');
+        const renders = stateMeta.renders || [];
+        $('assetPill').textContent = `${renders.length} render(s)`;
+        list.innerHTML = '';
+        if (!renders.length) {
+          list.innerHTML = '<div class="panel-sub">No rendered videos yet.</div>';
+          return;
+        }
+        for (const r of renders) {
+          const row = document.createElement('div');
+          row.className = `vid-row ${activeRender?.name === r.name ? 'active' : ''}`;
+          row.innerHTML = `
+            <span class="asset-name" title="${esc(r.name)}">${esc(r.name)} (${(r.size / (1024 * 1024)).toFixed(2)} MB)</span>
+            <div class="row" style="gap:6px; flex-shrink:0;">
+              <button type="button" class="ghost sm" data-play>▶</button>
+              <a href="${r.url}" download="${esc(r.name)}"><button type="button" class="ghost sm">⬇</button></a>
+              <button type="button" class="danger sm" data-del>🗑</button>
+            </div>
+          `;
+          row.querySelector('[data-play]').addEventListener('click', () => loadRenderInPlayer(r));
+          row.querySelector('[data-del]').addEventListener('click', async () => {
+            if (!confirm(`Delete ${r.name}?`)) return;
+            await fetch('/api/video-studio/delete-render', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ filename: r.name })
+            });
+            await refreshState();
+          });
+          list.appendChild(row);
+        }
+      }
+
+      function loadRenderInPlayer(r) {
+        activeRender = r;
+        const player = $('renderPlayer');
+        player.src = `${r.url}?t=${Date.now()}`;
+        player.load();
+        if (r.caption) $('inpCaption').value = r.caption;
+        $('renderMeta').textContent = `Loaded: ${r.name} (${(r.size / (1024 * 1024)).toFixed(2)} MB)`;
+        ['btnPubYt', 'btnPubTt', 'btnPubFb', 'btnPubTg'].forEach(id => { $(id).disabled = false; });
+        renderHistory();
+      }
+
+      async function refreshState() {
+        const res = await fetch('/api/video-studio/state');
+        const data = await res.json();
+        if (!data.ok) return;
+        stateMeta = data;
+        $('encoderPill').textContent = `⚡ ${data.encoder?.label || 'FFmpeg Ready'}`;
+        $('encoderPill').className = `pill ${data.encoder?.qsvAvailable ? 'ok' : 'warn'}`;
+        $('selBgm').innerHTML = (data.bgmPresets || []).map(b => `<option value="${esc(b.id)}">${esc(b.label)}</option>`).join('');
+        $('selSubStyle').innerHTML = (data.subtitlePresets || []).map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+        if (Array.isArray(data.geminiVideoTemplates) && data.geminiVideoTemplates.length) {
+          const prevTpl = $('selGeminiTemplate').value;
+          $('selGeminiTemplate').innerHTML = data.geminiVideoTemplates.map(t => `<option value="${esc(t)}">${t === 'None' ? 'Gemini Template: None' : `Template: ${esc(t)}`}</option>`).join('');
+          if (prevTpl && data.geminiVideoTemplates.includes(prevTpl)) $('selGeminiTemplate').value = prevTpl;
+        }
+        const projSet = [...new Set((data.assets?.videos || []).map(v => v.project))].sort();
+        $('assetProjFilter').innerHTML = '<option value="">All Projects</option>' + projSet.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+        $('savedProjSel').innerHTML = '<option value="">Load saved project…</option>' + (data.projects || []).map(p => `<option value="${esc(p.id)}">${esc(p.title || p.id)}</option>`).join('');
+        populateVoiceSelects();
+        renderFormats();
+        syncFormatPanels();
+        renderScenes();
+        renderHistory();
+      }
+
+      async function generateAiScript(provider) {
+        const topic = $('inpTopic').value.trim();
+        if (!topic) { $('aiStatus').textContent = '⚠️ Enter a topic first.'; return; }
+        const eng = $('selVoiceEngine').value;
+        const speakerMode = eng.endsWith('_conversation') ? 'conversation' : 'single';
+        $('aiStatus').textContent = `✨ Asking ${provider} to write ${$('selSceneCount').value} scenes...`;
+        try {
+          const res = await fetch('/api/video-studio/ai-script', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              provider,
+              topic,
+              format: currentFormat,
+              language: $('selLang').value,
+              sceneCount: Number($('selSceneCount').value) || 6,
+              speakerMode,
+              speaker1: $('inpSpk1Name').value.trim() || 'Host',
+              speaker2: $('inpSpk2Name').value.trim() || 'Guest',
+              visualStyle: $('inpVisualStyle').value.trim()
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'AI script generation failed.');
+          $('inpTitle').value = data.title || topic;
+          $('inpCaption').value = data.caption || '';
+          scenes = (data.scenes || []).map(s => ({ ...s, imagePath: '' }));
+          renderScenes();
+          $('aiStatus').textContent = `✅ Generated "${data.title}" (${scenes.length} scenes)!`;
+        } catch (err) {
+          $('aiStatus').textContent = `❌ ${err.message}`;
+        }
+      }
+
+      async function previewTts() {
+        $('aiStatus').textContent = '🎙 Synthesizing voiceover + word timestamps...';
+        try {
+          const eng = $('selVoiceEngine').value;
+          const speakers = eng.endsWith('_conversation')
+            ? [
+              { speaker: $('inpSpk1Name').value.trim() || 'Host', voice: $('selSpk1Voice').value },
+              { speaker: $('inpSpk2Name').value.trim() || 'Guest', voice: $('selSpk2Voice').value }
+            ]
+            : null;
+          const res = await fetch('/api/video-studio/tts-preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              scenes,
+              voiceEngine: eng,
+              voice: $('selGeminiVoice').value,
+              edgeVoice: $('selEdgeVoice').value,
+              speakers,
+              language: $('selLang').value
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'TTS failed');
+          const p = $('ttsPreviewPlayer');
+          p.src = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
+          p.classList.remove('hide');
+          p.play().catch(() => {});
+          $('aiStatus').textContent = `✅ Audio ready (${data.duration.toFixed(1)}s · ${data.wordCount} word timestamps · ${data.voice}).`;
+        } catch (err) {
+          $('aiStatus').textContent = `❌ TTS error: ${err.message}`;
+        }
+      }
+
+      async function generateFlowImages() {
+        const items = scenes.map((s, idx) => ({ index: idx + 1, prompt: s.visualPrompt })).filter(it => it.prompt && it.prompt.length >= 10);
+        if (!items.length) { $('renderStatus').textContent = '⚠️ Add visual prompts to scenes first.'; return; }
+        $('renderStatus').textContent = '🎨 Queueing missing scene images in Google Flow...';
+        try {
+          const res = await fetch('/api/video-studio/generate-images', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              projectId: currentProjectId(),
+              aspect: $('selAspect').value,
+              items
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Could not queue Flow batch');
+          if (data.alreadyComplete) {
+            (data.images || []).forEach(im => {
+              if (scenes[im.day - 1]) {
+                scenes[im.day - 1].imagePath = im.relPath;
+                scenes[im.day - 1].imageUrl = im.url;
+              }
+            });
+            renderScenes();
+            $('renderStatus').textContent = '✅ All scene images are already generated!';
+            return;
+          }
+          const jobId = data.id;
+          const timer = setInterval(async () => {
+            const jr = await fetch(`/api/generation-jobs/${encodeURIComponent(jobId)}`);
+            const j = await jr.json();
+            const p = j.progress || {};
+            (p.savedItems || []).forEach(im => {
+              if (scenes[im.day - 1]) {
+                scenes[im.day - 1].imagePath = im.relPath;
+                scenes[im.day - 1].imageUrl = im.url;
+              }
+            });
+            if (p.savedItems?.length) renderScenes();
+            $('renderStatus').textContent = `🎨 Flow images: ${(p.skipped || 0) + (p.savedCount || 0)}/${p.total || items.length} ready...`;
+            if (j.status === 'completed' || j.status === 'done') {
+              clearInterval(timer);
+              $('renderStatus').textContent = '✅ All Flow images generated!';
+            } else if (j.status === 'failed' || j.status === 'error') {
+              clearInterval(timer);
+              $('renderStatus').textContent = `❌ Flow batch error: ${j.error}`;
+            }
+          }, 2000);
+        } catch (err) {
+          $('renderStatus').textContent = `❌ ${err.message}`;
+        }
+      }
+
+      async function generateGeminiVideos(onlyIndices = null) {
+        const targetIndices = Array.isArray(onlyIndices)
+          ? onlyIndices
+          : scenes.map((_, idx) => idx).filter(idx => !scenes[idx].videoPath);
+        const items = targetIndices
+          .map(idx => ({ index: idx + 1, prompt: (scenes[idx]?.visualPrompt || scenes[idx]?.narration || '').trim(), imagePath: scenes[idx]?.imagePath || '' }))
+          .filter(it => it.prompt.length >= 10);
+        if (!items.length) { $('renderStatus').textContent = '⚠️ Add visual prompts (or narration) to scenes first (or all scenes already have videos).'; return; }
+
+        $('renderStatus').textContent = `🎥 Opening Gemini Pro in debug Chrome for ${items.length} Veo video(s)...`;
+        try {
+          const res = await fetch('/api/video-studio/generate-gemini-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              projectId: currentProjectId(),
+              aspect: $('selAspect').value,
+              template: $('selGeminiTemplate').value,
+              items
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Could not queue Gemini Pro video generation');
+          const jobId = data.id;
+          const timer = setInterval(async () => {
+            const jr = await fetch(`/api/generation-jobs/${encodeURIComponent(jobId)}`);
+            const j = await jr.json();
+            const p = j.progress || {};
+            let updated = false;
+            (p.savedItems || []).forEach(v => {
+              if (scenes[v.day - 1] && scenes[v.day - 1].videoPath !== v.relPath) {
+                scenes[v.day - 1].videoPath = v.relPath;
+                scenes[v.day - 1].videoUrl = v.url;
+                updated = true;
+              }
+            });
+            if (updated) renderScenes();
+            $('renderStatus').textContent = `🎥 Gemini Pro generating Veo video: ${p.completedCount || 0}/${p.total || items.length} ready (scene ${p.currentScene || '-'})...`;
+            if (j.status === 'completed' || j.status === 'done') {
+              clearInterval(timer);
+              await refreshState();
+              $('renderStatus').textContent = `✅ Gemini Pro generated ${p.completedCount || items.length} video(s)! Ready to assemble or preview.`;
+            } else if (j.status === 'failed' || j.status === 'error') {
+              clearInterval(timer);
+              $('renderStatus').textContent = `❌ Gemini Pro video error: ${j.error}`;
+            }
+          }, 3000);
+        } catch (err) {
+          $('renderStatus').textContent = `❌ ${err.message}`;
+        }
+      }
+
+      async function renderFinalVideo() {
+        const btn = $('btnRenderVideo');
+        btn.disabled = true;
+        $('renderStatus').textContent = `⏳ Rendering (${currentFormat}) with ${stateMeta.encoder?.label || 'FFmpeg'}...`;
+        try {
+          const eng = $('selVoiceEngine').value;
+          const speakers = eng.endsWith('_conversation')
+            ? [
+              { speaker: $('inpSpk1Name').value.trim() || 'Host', voice: $('selSpk1Voice').value },
+              { speaker: $('inpSpk2Name').value.trim() || 'Guest', voice: $('selSpk2Voice').value }
+            ]
+            : null;
+
+          const res = await fetch('/api/video-studio/render', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: currentProjectId(),
+              title: $('inpTitle').value.trim() || 'Story Studio Video',
+              caption: $('inpCaption').value.trim(),
+              format: currentFormat,
+              aspect: $('selAspect').value,
+              language: $('selLang').value,
+              voiceEngine: eng,
+              voice: $('selGeminiVoice').value,
+              edgeVoice: $('selEdgeVoice').value,
+              speakers,
+              scenes,
+              clipPaths: selectedClipPaths,
+              sourceVideoPath: selectedClipPaths[0] || '',
+              reframeMode: $('selReframeMode').value,
+              expectedTranscript: $('inpExpectedTranscript').value.trim(),
+              bgm: $('selBgm').value,
+              bgmVolume: Number($('inpBgmVol').value) || 0.16,
+              duckBgm: $('chkDuckBgm').checked,
+              normalizeAudio: $('chkLoudnorm').checked,
+              subtitlePreset: $('selSubStyle').value,
+              transitionSfx: $('chkSfx').checked
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Render failed.');
+          $('renderStatus').textContent = `🎉 Rendered ${data.filename} (${(data.size / (1024 * 1024)).toFixed(2)} MB · ${data.encoder} · ${data.wordCount} captioned words)!`;
+          await refreshState();
+          loadRenderInPlayer(data);
+        } catch (err) {
+          $('renderStatus').textContent = `❌ Render error: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function syncRemoteManifest() {
+        $('remoteBridgeStatus').textContent = '🔄 Fetching /client-manifest from HF Space...';
+        try {
+          const res = await fetch('/api/loksewa/fetch-manifest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ spaceUrl: $('inpHfUrl').value.trim(), bearerToken: $('inpHfToken').value.trim() })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Manifest fetch failed');
+          remoteManifest = data.manifest;
+          $('selRemoteEndpoint').innerHTML = (remoteManifest.endpoints || []).map(ep => `<option value="${esc(ep.path)}">${esc(ep.label)} (${esc(ep.path)})</option>`).join('');
+          $('remoteBridgeStatus').textContent = `✅ Synced ${remoteManifest.endpoint_count} endpoints (${remoteManifest.manifest_version})!`;
+        } catch (err) {
+          $('remoteBridgeStatus').textContent = `❌ ${err.message}`;
+        }
+      }
+
+      async function renderCloudKinetic() {
+        const cleanSlides = scenes.filter(s => String(s.narration || '').trim()).map((s, idx) => ({
+          tag: String(idx + 1).padStart(2, '0'),
+          heading: s.highlightText || s.narration.split(/\s+/).slice(0, 4).join(' '),
+          narration: s.narration,
+          highlight: s.highlightText || ''
+        }));
+        if (!cleanSlides.length) { $('remoteBridgeStatus').textContent = '⚠️ Add narration to scenes first.'; return; }
+        $('remoteBridgeStatus').textContent = '☁️ Rendering slides on explanation-demo /texttovideo-kinetic...';
+        try {
+          const res = await fetch('/api/loksewa/send-kinetic', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              spaceUrl: $('inpHfUrl').value.trim(),
+              bearerToken: $('inpHfToken').value.trim(),
+              setId: currentProjectId(),
+              title: $('inpTitle').value.trim() || 'Viral Kinetic Reel',
+              voice: $('selGeminiVoice').value || 'Kore',
+              slides: cleanSlides
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Cloud kinetic render failed');
+          $('remoteBridgeStatus').innerHTML = `🎉 Cloud render saved: <a href="${esc(data.videoUrl)}" target="_blank" style="color:var(--ok)">${esc(data.filename)} ↗</a>`;
+        } catch (err) {
+          $('remoteBridgeStatus').textContent = `❌ Cloud render error: ${err.message}`;
+        }
+      }
+
+      async function publishActive(platform) {
+        if (!activeRender?.name) return;
+        $('pubStatus').textContent = `🚀 Sending ${activeRender.name} to ${platform}...`;
+        try {
+          const res = await fetch('/api/video-studio/publish', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              platform,
+              filename: activeRender.name,
+              title: $('inpTitle').value.trim(),
+              caption: $('inpCaption').value.trim()
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Publish failed');
+          $('pubStatus').textContent = data.id
+            ? `✅ Queued ${platform} upload job (${data.id}). Watch the browser window if interactive login/post is needed.`
+            : `✅ Published ${activeRender.name} to ${platform}!`;
+        } catch (err) {
+          $('pubStatus').textContent = `❌ ${platform} error: ${err.message}`;
+        }
+      }
+
+      $('selVoiceEngine').addEventListener('change', syncVoiceEngineFields);
+      $('assetProjFilter').addEventListener('change', renderWorkspaceVideos);
+      $('btnClearClips').addEventListener('click', () => {
+        selectedClipPaths = [];
+        $('selectedClipBar').textContent = 'No clips selected yet.';
+        renderWorkspaceVideos();
+      });
+      $('btnAddScene').addEventListener('click', () => {
+        scenes.push({ index: scenes.length + 1, speaker: scenes.length % 2 ? 'Guest' : 'Host', narration: '', visualPrompt: '', durationSec: 3.5, imagePath: '' });
+        renderScenes();
+      });
+      $('btnAiClaude').addEventListener('click', () => generateAiScript('claude'));
+      $('btnAiGeminiBrowser').addEventListener('click', () => generateAiScript('gemini-browser'));
+      $('btnAiGeminiApi').addEventListener('click', () => generateAiScript('gemini-api'));
+      $('btnPreviewTts').addEventListener('click', previewTts);
+      $('btnGenFlowImages').addEventListener('click', generateFlowImages);
+      $('btnGenGeminiVideos').addEventListener('click', () => generateGeminiVideos());
+      $('btnRenderVideo').addEventListener('click', renderFinalVideo);
+      $('btnSyncRemoteManifest').addEventListener('click', syncRemoteManifest);
+      $('btnCloudKinetic').addEventListener('click', renderCloudKinetic);
+      $('btnPubYt').addEventListener('click', () => publishActive('youtube'));
+      $('btnPubTt').addEventListener('click', () => publishActive('tiktok'));
+      $('btnPubFb').addEventListener('click', () => publishActive('facebook'));
+      $('btnPubTg').addEventListener('click', () => publishActive('telegram'));
+
+      $('hiddenImgInput').addEventListener('change', e => {
+        const f = e.target.files?.[0];
+        if (!f || uploadTargetIdx < 0) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          const fname = `scene-${String(uploadTargetIdx + 1).padStart(2, '0')}.png`;
+          const up = await fetch('/api/video-studio/upload-image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: currentProjectId(), filename: fname, dataUrl: r.result })
+          });
+          const res = await up.json();
+          if (res.ok && scenes[uploadTargetIdx]) {
+            scenes[uploadTargetIdx].imagePath = res.relPath;
+            scenes[uploadTargetIdx].imageUrl = res.url;
+            renderScenes();
+          }
+        };
+        r.readAsDataURL(f);
+      });
+
+      $('btnSaveProj').addEventListener('click', async () => {
+        const res = await fetch('/api/video-studio/save-project', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: currentProjectId(),
+            title: $('inpTitle').value.trim(),
+            format: currentFormat,
+            aspect: $('selAspect').value,
+            language: $('selLang').value,
+            voiceEngine: $('selVoiceEngine').value,
+            caption: $('inpCaption').value,
+            scenes
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          $('renderStatus').textContent = `💾 Saved project "${data.project.title}"`;
+          await refreshState();
+        }
+      });
+
+      $('savedProjSel').addEventListener('change', () => {
+        const id = $('savedProjSel').value;
+        const p = (stateMeta.projects || []).find(x => x.id === id);
+        if (!p) return;
+        $('inpTitle').value = p.title || '';
+        currentFormat = p.format || 'explainer_story';
+        if (p.aspect) $('selAspect').value = p.aspect;
+        if (p.language) $('selLang').value = p.language;
+        if (p.voiceEngine) $('selVoiceEngine').value = p.voiceEngine;
+        $('inpCaption').value = p.caption || '';
+        if (Array.isArray(p.scenes) && p.scenes.length) scenes = p.scenes;
+        renderFormats();
+        syncVoiceEngineFields();
+        syncFormatPanels();
+        renderScenes();
+      });
+
+      $('btnNewProj').addEventListener('click', () => {
+        $('inpTitle').value = 'New Video Project';
+        $('inpTopic').value = '';
+        $('inpCaption').value = '';
+        scenes = [{ index: 1, speaker: 'Host', narration: '', visualPrompt: '', durationSec: 3.5, imagePath: '' }];
+        renderScenes();
+      });
+
+      // --- VIDEO -> AUDIO & SRT EXTRACTOR ---
+      let extWords = [];
+      let extGroups = [];
+      let extSubMode = 'phrase'; // 'phrase' (3-4 words) | 'word' (1 word)
+      let extRafId = 0;
+      let lastExtRenderKey = '';
+
+      function buildWordGroups(words = [], maxPerGroup = 4) {
+        const groups = [];
+        let i = 0;
+        while (i < words.length) {
+          const g = [];
+          while (i < words.length && g.length < maxPerGroup) {
+            const w = { ...words[i], idx: i };
+            g.push(w);
+            i++;
+            if (/[.!?।]$/.test(w.word) && g.length >= 2) break;
+            if (i < words.length && (words[i].start - w.end) > 0.6 && g.length >= 2) break;
+          }
+          if (g.length) {
+            groups.push({
+              start: g[0].start,
+              end: g[g.length - 1].end,
+              words: g
+            });
+          }
+        }
+        return groups;
+      }
+
+      function fmtClock(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const m = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${rem}`;
+      }
+
+      function renderLiveSubtitle(force = false) {
+        const audio = $('extAudioPreview');
+        const lineEl = $('extSubLine');
+        const metaEl = $('extSubMeta');
+        const t = Number(audio.currentTime) || 0;
+
+        if (!extWords.length) {
+          if (force || lastExtRenderKey !== 'empty') {
+            lastExtRenderKey = 'empty';
+            lineEl.innerHTML = '<span class="ext-sub-empty">No word timestamps available for this audio.</span>';
+            metaEl.textContent = `${fmtClock(t)} · 0 words`;
+          }
+          return;
+        }
+
+        // Find actively spoken word (with tiny 40ms grace window so fast speech stays crisp)
+        let activeIdx = -1;
+        for (let i = 0; i < extWords.length; i++) {
+          const w = extWords[i];
+          if (t >= w.start - 0.03 && t <= w.end + 0.04) {
+            activeIdx = i;
+            break;
+          }
+        }
+
+        // If between words, pick the nearest relevant word/group so display never flickers
+        let displayGroup = null;
+        let displayWordIdx = activeIdx;
+        if (extSubMode === 'word') {
+          if (displayWordIdx === -1) {
+            // Find next upcoming word or last spoken word
+            const nextIdx = extWords.findIndex(w => w.start > t);
+            displayWordIdx = nextIdx === -1 ? extWords.length - 1 : nextIdx;
+          }
+          const w = extWords[displayWordIdx];
+          const isSpoken = activeIdx === displayWordIdx;
+          const key = `w:${displayWordIdx}:${isSpoken ? 1 : 0}`;
+          metaEl.textContent = `${fmtClock(t)} · word ${displayWordIdx + 1} / ${extWords.length}`;
+          if (!force && key === lastExtRenderKey) return;
+          lastExtRenderKey = key;
+          lineEl.innerHTML = `<span class="ext-sub-word${isSpoken ? ' active' : ''}" data-seek="${w.start}" title="${w.start.toFixed(2)}s – ${w.end.toFixed(2)}s">${esc(w.word)}</span>`;
+        } else {
+          if (activeIdx !== -1) {
+            displayGroup = extGroups.find(g => activeIdx >= g.words[0].idx && activeIdx <= g.words[g.words.length - 1].idx);
+          } else {
+            // Inside a group's time span, or upcoming group
+            displayGroup = extGroups.find(g => t >= g.start - 0.05 && t <= g.end + 0.35)
+              || extGroups.find(g => g.start > t)
+              || extGroups[extGroups.length - 1];
+          }
+          const gIdx = extGroups.indexOf(displayGroup);
+          const key = `p:${gIdx}:${activeIdx}`;
+          const shownIdx = activeIdx !== -1 ? activeIdx + 1 : (displayGroup?.words?.[0]?.idx ?? 0) + 1;
+          metaEl.textContent = `${fmtClock(t)} · word ${shownIdx} / ${extWords.length}`;
+          if (!force && key === lastExtRenderKey) return;
+          lastExtRenderKey = key;
+          lineEl.innerHTML = (displayGroup?.words || []).map(w => {
+            const cls = w.idx === activeIdx ? 'ext-sub-word active' : 'ext-sub-word';
+            return `<span class="${cls}" data-seek="${w.start}" title="${w.start.toFixed(2)}s – ${w.end.toFixed(2)}s">${esc(w.word)}</span>`;
+          }).join('');
+        }
+      }
+
+      function startExtSubLoop() {
+        if (extRafId) cancelAnimationFrame(extRafId);
+        const tick = () => {
+          renderLiveSubtitle(false);
+          const audio = $('extAudioPreview');
+          if (!audio.paused && !audio.ended) {
+            extRafId = requestAnimationFrame(tick);
+          } else {
+            extRafId = 0;
+          }
+        };
+        extRafId = requestAnimationFrame(tick);
+      }
+
+      $('extSubLine').addEventListener('click', e => {
+        const span = e.target.closest('[data-seek]');
+        if (!span) return;
+        const sec = Number(span.getAttribute('data-seek'));
+        if (!Number.isFinite(sec)) return;
+        const audio = $('extAudioPreview');
+        audio.currentTime = Math.max(0, sec);
+        if (audio.paused) audio.play().catch(() => {});
+        renderLiveSubtitle(true);
+      });
+
+      $('extAudioPreview').addEventListener('play', startExtSubLoop);
+      $('extAudioPreview').addEventListener('pause', () => {
+        if (extRafId) { cancelAnimationFrame(extRafId); extRafId = 0; }
+        renderLiveSubtitle(true);
+      });
+      $('extAudioPreview').addEventListener('ended', () => {
+        if (extRafId) { cancelAnimationFrame(extRafId); extRafId = 0; }
+        renderLiveSubtitle(true);
+      });
+      $('extAudioPreview').addEventListener('seeked', () => renderLiveSubtitle(true));
+      $('extAudioPreview').addEventListener('timeupdate', () => renderLiveSubtitle(false));
+
+      function setExtSubMode(mode) {
+        extSubMode = mode;
+        $('btnExtModePhrase').classList.toggle('active', mode === 'phrase');
+        $('btnExtModeWord').classList.toggle('active', mode === 'word');
+        renderLiveSubtitle(true);
+      }
+      $('btnExtModePhrase').addEventListener('click', () => setExtSubMode('phrase'));
+      $('btnExtModeWord').addEventListener('click', () => setExtSubMode('word'));
+
+      async function openExtractionPreview(item) {
+        if (!item) return;
+        $('extResultTitle').textContent = `${item.sourceFilename || item.slug} (${Number(item.duration || 0).toFixed(1)}s · ${item.wordCount || 0} words)`;
+        $('dlExtMp3').href = item.audioMp3Url;
+        $('dlExtWav').href = item.audioWavUrl;
+        $('dlExtSrt').href = item.srtUrl;
+        $('dlExtJson').href = item.jsonUrl;
+        $('extAudioPreview').src = item.audioMp3Url;
+        $('extResultBox').classList.remove('hide');
+
+        // Load SRT text if not already present
+        const bust = `?t=${Date.now()}`;
+        if (typeof item.srtText === 'string') {
+          $('extSrtPreview').value = item.srtText;
+        } else if (item.srtUrl) {
+          try {
+            const sr = await fetch(item.srtUrl + bust);
+            $('extSrtPreview').value = sr.ok ? await sr.text() : '';
+          } catch {
+            $('extSrtPreview').value = '';
+          }
+        }
+
+        // Load word-level timestamps JSON for live karaoke preview
+        let words = Array.isArray(item.words) ? item.words : null;
+        if (!words && item.jsonUrl) {
+          try {
+            const jr = await fetch(item.jsonUrl + bust);
+            const jd = jr.ok ? await jr.json() : null;
+            words = Array.isArray(jd?.words) ? jd.words : [];
+          } catch {
+            words = [];
+          }
+        }
+        currentExtractionId = item.id || '';
+        extWords = (words || []).filter(w => w && w.word && Number.isFinite(Number(w.start)) && Number.isFinite(Number(w.end)))
+          .map(w => ({ word: String(w.word), start: Number(w.start), end: Number(w.end) }));
+        extGroups = buildWordGroups(extWords, 4);
+        lastExtRenderKey = '';
+        renderLiveSubtitle(true);
+        if (recentExtractions.length) renderExtractionHistory(recentExtractions);
+      }
+
+      let recentExtractions = [];
+      let currentExtractionId = '';
+
+      function findSavedExtractionForFile(file) {
+        if (!file || !recentExtractions.length) return null;
+        const nameLower = String(file.name || '').trim().toLowerCase();
+        return recentExtractions.find(item => {
+          const sameName = String(item.sourceFilename || '').trim().toLowerCase() === nameLower;
+          if (!sameName) return false;
+          if (item.sourceFileSize && file.size) return Number(item.sourceFileSize) === Number(file.size);
+          return true;
+        }) || null;
+      }
+
+      function renderExtractionHistory(list = []) {
+        recentExtractions = Array.isArray(list) ? list : [];
+        const wrap = $('extHistoryWrap');
+        const box = $('extHistoryList');
+        const titleEl = $('extHistoryTitle');
+        if (!recentExtractions.length) {
+          wrap.classList.add('hide');
+          box.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hide');
+        if (titleEl) {
+          titleEl.textContent = `💾 Saved Extractions (${recentExtractions.length}) — kept locally until deleted`;
+        }
+        box.innerHTML = recentExtractions.map(item => {
+          const isCurrent = item.id && item.id === currentExtractionId;
+          const mb = item.mp3SizeBytes ? ` · ${(item.mp3SizeBytes / (1024 * 1024)).toFixed(1)} MB mp3` : '';
+          return `
+          <div class="row between" style="background:${isCurrent ? '#17231e' : '#111118'}; border:1px solid ${isCurrent ? '#2f7d54' : 'var(--line)'}; border-radius:8px; padding:7px 10px;">
+            <div style="font-size:12.5px;">
+              <strong>${esc(item.sourceFilename || item.slug)}</strong>
+              ${isCurrent ? '<span class="pill ok" style="font-size:10.5px; margin-left:6px; padding:1px 7px;">Loaded</span>' : ''}
+              <span style="color:var(--mut); margin-left:8px;">${Number(item.duration || 0).toFixed(1)}s · ${item.wordCount || 0} words · ${esc(item.language || '')}${mb}</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button class="gold sm" type="button" data-preview-ext="${esc(item.id)}">▶ Preview</button>
+              <a class="pill ok" style="text-decoration:none; font-size:11.5px;" href="${item.audioMp3Url}" download>⬇ MP3</a>
+              <a class="pill" style="text-decoration:none; font-size:11.5px; color:var(--ink);" href="${item.audioWavUrl}" download>⬇ WAV</a>
+              <a class="pill ok" style="text-decoration:none; font-size:11.5px;" href="${item.srtUrl}" download>⬇ SRT</a>
+              <a class="pill" style="text-decoration:none; font-size:11.5px; color:var(--gold);" href="${item.jsonUrl}" download>⬇ JSON</a>
+              <button class="danger sm" type="button" data-del-ext="${esc(item.id)}">✕</button>
+            </div>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-preview-ext]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-preview-ext');
+            const found = recentExtractions.find(x => x.id === id);
+            if (found) {
+              openExtractionPreview(found);
+              $('extStatusPill').textContent = 'Saved locally';
+              $('extStatusPill').className = 'pill ok';
+              $('extStatusLine').textContent = `💾 Loaded saved extraction "${found.sourceFilename || found.slug}" from local disk.`;
+              $('extResultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        });
+        box.querySelectorAll('[data-del-ext]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-ext');
+            const r = await fetch('/api/video-studio/delete-extraction', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id })
+            });
+            const d = await r.json();
+            if (d.ok) {
+              if (id === currentExtractionId) {
+                currentExtractionId = '';
+                if (d.extractions?.length) {
+                  openExtractionPreview(d.extractions[0]);
+                } else {
+                  $('extResultBox').classList.add('hide');
+                }
+              }
+              renderExtractionHistory(d.extractions || []);
+            }
+          });
+        });
+      }
+
+      async function loadExtractions() {
+        try {
+          const r = await fetch('/api/video-studio/extractions');
+          const d = await r.json();
+          if (d.ok) {
+            renderExtractionHistory(d.extractions || []);
+            if (d.extractions?.length && $('extResultBox').classList.contains('hide')) {
+              openExtractionPreview(d.extractions[0]);
+            }
+          }
+        } catch {}
+      }
+
+      async function runVideoExtraction({ forceUpload = false } = {}) {
+        const file = $('inpExtractVideo').files?.[0];
+        if (!file) {
+          $('extStatusLine').textContent = '⚠️ Please choose a video file first.';
+          return;
+        }
+        if (!forceUpload) {
+          const cached = findSavedExtractionForFile(file);
+          if (cached) {
+            await openExtractionPreview(cached);
+            $('extStatusPill').textContent = 'Saved locally';
+            $('extStatusPill').className = 'pill ok';
+            $('extStatusLine').textContent = `💾 "${file.name}" is already extracted & saved locally — loaded without re-uploading!`;
+            $('btnForceExtract').classList.remove('hide');
+            return;
+          }
+        }
+        const btn = $('btnRunExtract');
+        const forceBtn = $('btnForceExtract');
+        btn.disabled = true;
+        forceBtn.disabled = true;
+        $('extStatusPill').textContent = 'Processing…';
+        $('extStatusPill').className = 'pill warn';
+        $('extStatusLine').textContent = `Uploading "${file.name}" (${(file.size / (1024 * 1024)).toFixed(1)} MB) & extracting Audio + SRT…`;
+        try {
+          const qs = new URLSearchParams({
+            filename: file.name,
+            language: $('selExtractLang').value,
+            maxWords: $('selExtractMaxWords').value,
+            expectedText: $('inpExtractScript').value.trim()
+          });
+          const res = await fetch(`/api/video-studio/extract-audio-srt?${qs.toString()}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/octet-stream' },
+            body: file
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+          $('extStatusPill').textContent = 'Done';
+          $('extStatusPill').className = 'pill ok';
+          $('extStatusLine').textContent = `✅ Extracted ${Number(data.duration || 0).toFixed(1)}s audio + ${data.wordCount || 0} words! Saved locally.`;
+          $('btnForceExtract').classList.add('hide');
+          recentExtractions = data.extractions || recentExtractions;
+          await openExtractionPreview(data);
+        } catch (err) {
+          $('extStatusPill').textContent = 'Error';
+          $('extStatusPill').className = 'pill warn';
+          $('extStatusLine').textContent = `❌ ${err.message}`;
+        } finally {
+          btn.disabled = false;
+          forceBtn.disabled = false;
+        }
+      }
+
+      $('inpExtractVideo').addEventListener('change', async () => {
+        const file = $('inpExtractVideo').files?.[0];
+        if (!file) {
+          $('btnForceExtract').classList.add('hide');
+          return;
+        }
+        const cached = findSavedExtractionForFile(file);
+        if (cached) {
+          await openExtractionPreview(cached);
+          $('extStatusPill').textContent = 'Saved locally';
+          $('extStatusPill').className = 'pill ok';
+          $('extStatusLine').textContent = `💾 Already extracted & saved locally — no need to upload again! (Or click "↻ Force Re-upload".)`;
+          $('btnForceExtract').classList.remove('hide');
+        } else {
+          $('btnForceExtract').classList.add('hide');
+          $('extStatusLine').textContent = `Ready to extract "${file.name}" (${(file.size / (1024 * 1024)).toFixed(1)} MB).`;
+        }
+      });
+
+      $('btnRunExtract').addEventListener('click', () => runVideoExtraction({ forceUpload: false }));
+      $('btnForceExtract').addEventListener('click', () => runVideoExtraction({ forceUpload: true }));
+
+      async function reprocessCurrentExtraction({ reTranscribe = false } = {}) {
+        if (!currentExtractionId) {
+          $('extStatusLine').textContent = '⚠️ Load a saved extraction first.';
+          return;
+        }
+        const btnRebuild = $('btnRebuildExtSrt');
+        const btnRe = $('btnRetranscribeExt');
+        btnRebuild.disabled = true;
+        btnRe.disabled = true;
+        $('extStatusPill').textContent = reTranscribe ? 'Re-transcribing…' : 'Rebuilding SRT…';
+        $('extStatusPill').className = 'pill warn';
+        $('extStatusLine').textContent = reTranscribe
+          ? '🔄 Re-transcribing locally saved audio (no video re-upload)…'
+          : '♻️ Rebuilding SRT with selected Max Words per Line…';
+        try {
+          const res = await fetch('/api/video-studio/reprocess-extraction', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: currentExtractionId,
+              language: $('selExtractLang').value,
+              maxWords: Number($('selExtractMaxWords').value || 6),
+              expectedText: $('inpExtractScript').value.trim(),
+              reTranscribe
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          $('extStatusPill').textContent = 'Updated';
+          $('extStatusPill').className = 'pill ok';
+          $('extStatusLine').textContent = reTranscribe
+            ? `✅ Re-transcribed saved audio (${data.wordCount || 0} words) without re-uploading!`
+            : `✅ Rebuilt SRT (${Number($('selExtractMaxWords').value || 6)} max words/line) from saved timestamps!`;
+          recentExtractions = data.extractions || recentExtractions;
+          await openExtractionPreview(data);
+        } catch (err) {
+          $('extStatusPill').textContent = 'Error';
+          $('extStatusPill').className = 'pill warn';
+          $('extStatusLine').textContent = `❌ ${err.message}`;
+        } finally {
+          btnRebuild.disabled = false;
+          btnRe.disabled = false;
+        }
+      }
+
+      $('btnRebuildExtSrt').addEventListener('click', () => reprocessCurrentExtraction({ reTranscribe: false }));
+      $('btnRetranscribeExt').addEventListener('click', () => reprocessCurrentExtraction({ reTranscribe: true }));
+
+      $('btnCopyExtSrt').addEventListener('click', async () => {
+        const txt = $('extSrtPreview').value;
+        if (!txt) return;
+        await navigator.clipboard.writeText(txt);
+        $('extStatusLine').textContent = '📋 Copied SRT to clipboard!';
+      });
+
+      refreshState();
+      loadExtractions();
+    })();
+  </script>
+  <script src="../../platform/server-control.js"></script>
+</body>
+</html>

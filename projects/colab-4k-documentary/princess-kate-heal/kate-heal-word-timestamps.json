@@ -1,0 +1,4750 @@
+{
+  "episodeId": "princess-kate-heal",
+  "title": "Out of the Darkness: Inside Princess Kate's Emotional 'Heal' Documentary",
+  "voice": "Kore",
+  "totalDuration": 355.72,
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "1. Cold Open: Out of the Darkness",
+      "start": 0,
+      "end": 60.01,
+      "duration": 60.01
+    },
+    {
+      "chapter": 2,
+      "title": "2. The Hospital Room Nobody Saw",
+      "start": 60.56,
+      "end": 121.14,
+      "duration": 60.58
+    },
+    {
+      "chapter": 3,
+      "title": "3. The Silent Road Through Chemotherapy & Remission",
+      "start": 121.69,
+      "end": 181.82,
+      "duration": 60.13
+    },
+    {
+      "chapter": 4,
+      "title": "4. The Secret Challenge: Three Peaks in 24 Hours",
+      "start": 182.37,
+      "end": 244.24,
+      "duration": 61.87
+    },
+    {
+      "chapter": 5,
+      "title": "5. The Voice Messages That Broke Her Down",
+      "start": 244.79,
+      "end": 298.99,
+      "duration": 54.2
+    },
+    {
+      "chapter": 6,
+      "title": "6. Why 'Heal' Matters Far Beyond the Palace",
+      "start": 299.54,
+      "end": 355.72,
+      "duration": 56.18
+    }
+  ],
+  "words": [
+    {
+      "word": "The",
+      "start": 0.12,
+      "end": 0.22,
+      "chapter": 1
+    },
+    {
+      "word": "darkness",
+      "start": 0.22,
+      "end": 1.12,
+      "chapter": 1
+    },
+    {
+      "word": "was",
+      "start": 1.22,
+      "end": 1.62,
+      "chapter": 1
+    },
+    {
+      "word": "a",
+      "start": 1.62,
+      "end": 1.72,
+      "chapter": 1
+    },
+    {
+      "word": "really",
+      "start": 1.72,
+      "end": 2.02,
+      "chapter": 1
+    },
+    {
+      "word": "scary,",
+      "start": 2.02,
+      "end": 2.72,
+      "chapter": 1
+    },
+    {
+      "word": "disorientating",
+      "start": 3.02,
+      "end": 4.22,
+      "chapter": 1
+    },
+    {
+      "word": "experience.",
+      "start": 4.22,
+      "end": 5.12,
+      "chapter": 1
+    },
+    {
+      "word": "Those",
+      "start": 5.82,
+      "end": 6.02,
+      "chapter": 1
+    },
+    {
+      "word": "are",
+      "start": 6.02,
+      "end": 6.12,
+      "chapter": 1
+    },
+    {
+      "word": "not",
+      "start": 6.12,
+      "end": 6.62,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 6.62,
+      "end": 6.72,
+      "chapter": 1
+    },
+    {
+      "word": "polished",
+      "start": 6.72,
+      "end": 7.32,
+      "chapter": 1
+    },
+    {
+      "word": "words",
+      "start": 7.32,
+      "end": 7.72,
+      "chapter": 1
+    },
+    {
+      "word": "of",
+      "start": 7.72,
+      "end": 7.92,
+      "chapter": 1
+    },
+    {
+      "word": "a",
+      "start": 7.92,
+      "end": 8.02,
+      "chapter": 1
+    },
+    {
+      "word": "royal",
+      "start": 8.02,
+      "end": 8.42,
+      "chapter": 1
+    },
+    {
+      "word": "press",
+      "start": 8.42,
+      "end": 8.82,
+      "chapter": 1
+    },
+    {
+      "word": "release.",
+      "start": 8.82,
+      "end": 9.32,
+      "chapter": 1
+    },
+    {
+      "word": "They",
+      "start": 10.02,
+      "end": 10.22,
+      "chapter": 1
+    },
+    {
+      "word": "are",
+      "start": 10.22,
+      "end": 10.32,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 10.32,
+      "end": 10.52,
+      "chapter": 1
+    },
+    {
+      "word": "raw",
+      "start": 10.52,
+      "end": 11.02,
+      "chapter": 1
+    },
+    {
+      "word": "confession",
+      "start": 11.02,
+      "end": 11.82,
+      "chapter": 1
+    },
+    {
+      "word": "of",
+      "start": 11.82,
+      "end": 11.92,
+      "chapter": 1
+    },
+    {
+      "word": "Catherine,",
+      "start": 11.92,
+      "end": 12.62,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 12.92,
+      "end": 13.02,
+      "chapter": 1
+    },
+    {
+      "word": "Princess",
+      "start": 13.02,
+      "end": 13.62,
+      "chapter": 1
+    },
+    {
+      "word": "of",
+      "start": 13.62,
+      "end": 13.82,
+      "chapter": 1
+    },
+    {
+      "word": "Wales,",
+      "start": 13.82,
+      "end": 14.32,
+      "chapter": 1
+    },
+    {
+      "word": "speaking",
+      "start": 14.72,
+      "end": 15.22,
+      "chapter": 1
+    },
+    {
+      "word": "more",
+      "start": 15.22,
+      "end": 15.52,
+      "chapter": 1
+    },
+    {
+      "word": "candidly",
+      "start": 15.52,
+      "end": 16.12,
+      "chapter": 1
+    },
+    {
+      "word": "than",
+      "start": 16.12,
+      "end": 16.32,
+      "chapter": 1
+    },
+    {
+      "word": "ever",
+      "start": 16.32,
+      "end": 16.62,
+      "chapter": 1
+    },
+    {
+      "word": "before",
+      "start": 16.62,
+      "end": 17.12,
+      "chapter": 1
+    },
+    {
+      "word": "in",
+      "start": 17.12,
+      "end": 17.22,
+      "chapter": 1
+    },
+    {
+      "word": "her",
+      "start": 17.22,
+      "end": 17.42,
+      "chapter": 1
+    },
+    {
+      "word": "emotional",
+      "start": 17.42,
+      "end": 18.02,
+      "chapter": 1
+    },
+    {
+      "word": "new",
+      "start": 18.02,
+      "end": 18.22,
+      "chapter": 1
+    },
+    {
+      "word": "documentary,",
+      "start": 18.22,
+      "end": 19.02,
+      "chapter": 1
+    },
+    {
+      "word": "Heal,",
+      "start": 19.42,
+      "end": 19.92,
+      "chapter": 1
+    },
+    {
+      "word": "premiering",
+      "start": 20.42,
+      "end": 20.92,
+      "chapter": 1
+    },
+    {
+      "word": "across",
+      "start": 20.92,
+      "end": 21.22,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 21.22,
+      "end": 21.32,
+      "chapter": 1
+    },
+    {
+      "word": "United",
+      "start": 21.32,
+      "end": 21.82,
+      "chapter": 1
+    },
+    {
+      "word": "Kingdom",
+      "start": 21.82,
+      "end": 22.32,
+      "chapter": 1
+    },
+    {
+      "word": "on",
+      "start": 22.42,
+      "end": 22.52,
+      "chapter": 1
+    },
+    {
+      "word": "November",
+      "start": 22.52,
+      "end": 22.92,
+      "chapter": 1
+    },
+    {
+      "word": "twenty-ninth,",
+      "start": 22.92,
+      "end": 23.72,
+      "chapter": 1
+    },
+    {
+      "word": "twenty",
+      "start": 23.72,
+      "end": 24.68,
+      "chapter": 1
+    },
+    {
+      "word": "twenty-six.",
+      "start": 24.68,
+      "end": 26.12,
+      "chapter": 1
+    },
+    {
+      "word": "For",
+      "start": 26.12,
+      "end": 26.22,
+      "chapter": 1
+    },
+    {
+      "word": "nearly",
+      "start": 26.22,
+      "end": 26.52,
+      "chapter": 1
+    },
+    {
+      "word": "two",
+      "start": 26.52,
+      "end": 26.92,
+      "chapter": 1
+    },
+    {
+      "word": "years,",
+      "start": 26.92,
+      "end": 27.72,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 27.82,
+      "end": 27.92,
+      "chapter": 1
+    },
+    {
+      "word": "world",
+      "start": 27.92,
+      "end": 28.22,
+      "chapter": 1
+    },
+    {
+      "word": "watched",
+      "start": 28.22,
+      "end": 28.72,
+      "chapter": 1
+    },
+    {
+      "word": "from",
+      "start": 28.72,
+      "end": 28.92,
+      "chapter": 1
+    },
+    {
+      "word": "a",
+      "start": 28.92,
+      "end": 29.02,
+      "chapter": 1
+    },
+    {
+      "word": "distance",
+      "start": 29.02,
+      "end": 29.62,
+      "chapter": 1
+    },
+    {
+      "word": "as",
+      "start": 30.02,
+      "end": 30.22,
+      "chapter": 1
+    },
+    {
+      "word": "Princess",
+      "start": 30.22,
+      "end": 30.62,
+      "chapter": 1
+    },
+    {
+      "word": "Kate",
+      "start": 30.62,
+      "end": 31.22,
+      "chapter": 1
+    },
+    {
+      "word": "faced",
+      "start": 31.22,
+      "end": 31.62,
+      "chapter": 1
+    },
+    {
+      "word": "a",
+      "start": 31.62,
+      "end": 31.72,
+      "chapter": 1
+    },
+    {
+      "word": "life-altering",
+      "start": 31.72,
+      "end": 32.62,
+      "chapter": 1
+    },
+    {
+      "word": "cancer",
+      "start": 32.62,
+      "end": 33.02,
+      "chapter": 1
+    },
+    {
+      "word": "diagnosis,",
+      "start": 33.02,
+      "end": 33.92,
+      "chapter": 1
+    },
+    {
+      "word": "underwent",
+      "start": 34.32,
+      "end": 34.72,
+      "chapter": 1
+    },
+    {
+      "word": "chemotherapy,",
+      "start": 34.72,
+      "end": 35.72,
+      "chapter": 1
+    },
+    {
+      "word": "and",
+      "start": 36.12,
+      "end": 36.52,
+      "chapter": 1
+    },
+    {
+      "word": "stepped",
+      "start": 36.52,
+      "end": 36.82,
+      "chapter": 1
+    },
+    {
+      "word": "back",
+      "start": 36.82,
+      "end": 37.32,
+      "chapter": 1
+    },
+    {
+      "word": "into",
+      "start": 37.32,
+      "end": 37.52,
+      "chapter": 1
+    },
+    {
+      "word": "public",
+      "start": 37.52,
+      "end": 37.92,
+      "chapter": 1
+    },
+    {
+      "word": "life.",
+      "start": 37.92,
+      "end": 38.32,
+      "chapter": 1
+    },
+    {
+      "word": "Yet",
+      "start": 39.32,
+      "end": 39.72,
+      "chapter": 1
+    },
+    {
+      "word": "behind",
+      "start": 39.72,
+      "end": 40.22,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 40.22,
+      "end": 40.32,
+      "chapter": 1
+    },
+    {
+      "word": "palace",
+      "start": 40.32,
+      "end": 40.82,
+      "chapter": 1
+    },
+    {
+      "word": "gates,",
+      "start": 40.82,
+      "end": 41.32,
+      "chapter": 1
+    },
+    {
+      "word": "there",
+      "start": 41.72,
+      "end": 41.82,
+      "chapter": 1
+    },
+    {
+      "word": "was",
+      "start": 41.82,
+      "end": 42.02,
+      "chapter": 1
+    },
+    {
+      "word": "a",
+      "start": 42.02,
+      "end": 42.06,
+      "chapter": 1
+    },
+    {
+      "word": "story",
+      "start": 42.02,
+      "end": 42.52,
+      "chapter": 1
+    },
+    {
+      "word": "nobody",
+      "start": 42.52,
+      "end": 43.02,
+      "chapter": 1
+    },
+    {
+      "word": "knew.",
+      "start": 43.02,
+      "end": 43.42,
+      "chapter": 1
+    },
+    {
+      "word": "In",
+      "start": 44.12,
+      "end": 44.22,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 44.22,
+      "end": 44.32,
+      "chapter": 1
+    },
+    {
+      "word": "middle",
+      "start": 44.32,
+      "end": 44.62,
+      "chapter": 1
+    },
+    {
+      "word": "of",
+      "start": 44.62,
+      "end": 44.72,
+      "chapter": 1
+    },
+    {
+      "word": "her",
+      "start": 44.72,
+      "end": 44.82,
+      "chapter": 1
+    },
+    {
+      "word": "recovery,",
+      "start": 44.82,
+      "end": 45.52,
+      "chapter": 1
+    },
+    {
+      "word": "she",
+      "start": 45.92,
+      "end": 46.22,
+      "chapter": 1
+    },
+    {
+      "word": "secretly",
+      "start": 46.22,
+      "end": 46.92,
+      "chapter": 1
+    },
+    {
+      "word": "took",
+      "start": 47.02,
+      "end": 47.32,
+      "chapter": 1
+    },
+    {
+      "word": "on",
+      "start": 47.32,
+      "end": 47.62,
+      "chapter": 1
+    },
+    {
+      "word": "one",
+      "start": 47.62,
+      "end": 47.82,
+      "chapter": 1
+    },
+    {
+      "word": "of",
+      "start": 47.82,
+      "end": 47.92,
+      "chapter": 1
+    },
+    {
+      "word": "the",
+      "start": 47.92,
+      "end": 48.02,
+      "chapter": 1
+    },
+    {
+      "word": "most",
+      "start": 48.02,
+      "end": 48.32,
+      "chapter": 1
+    },
+    {
+      "word": "grueling",
+      "start": 48.32,
+      "end": 49.02,
+      "chapter": 1
+    },
+    {
+      "word": "physical",
+      "start": 49.02,
+      "end": 49.52,
+      "chapter": 1
+    },
+    {
+      "word": "endurance",
+      "start": 49.52,
+      "end": 50.02,
+      "chapter": 1
+    },
+    {
+      "word": "challenges",
+      "start": 50.02,
+      "end": 50.82,
+      "chapter": 1
+    },
+    {
+      "word": "in",
+      "start": 50.82,
+      "end": 50.92,
+      "chapter": 1
+    },
+    {
+      "word": "Britain,",
+      "start": 50.92,
+      "end": 51.32,
+      "chapter": 1
+    },
+    {
+      "word": "climbing",
+      "start": 52.02,
+      "end": 52.42,
+      "chapter": 1
+    },
+    {
+      "word": "three",
+      "start": 52.42,
+      "end": 52.72,
+      "chapter": 1
+    },
+    {
+      "word": "mountains",
+      "start": 52.72,
+      "end": 53.32,
+      "chapter": 1
+    },
+    {
+      "word": "in",
+      "start": 53.32,
+      "end": 53.42,
+      "chapter": 1
+    },
+    {
+      "word": "twenty-four",
+      "start": 53.42,
+      "end": 54.02,
+      "chapter": 1
+    },
+    {
+      "word": "hours,",
+      "start": 54.02,
+      "end": 54.42,
+      "chapter": 1
+    },
+    {
+      "word": "and",
+      "start": 54.82,
+      "end": 55.02,
+      "chapter": 1
+    },
+    {
+      "word": "broke",
+      "start": 55.02,
+      "end": 55.22,
+      "chapter": 1
+    },
+    {
+      "word": "down",
+      "start": 55.22,
+      "end": 55.52,
+      "chapter": 1
+    },
+    {
+      "word": "in",
+      "start": 55.52,
+      "end": 55.62,
+      "chapter": 1
+    },
+    {
+      "word": "tears",
+      "start": 55.62,
+      "end": 56.12,
+      "chapter": 1
+    },
+    {
+      "word": "when",
+      "start": 56.12,
+      "end": 56.52,
+      "chapter": 1
+    },
+    {
+      "word": "an",
+      "start": 56.52,
+      "end": 56.62,
+      "chapter": 1
+    },
+    {
+      "word": "unexpected",
+      "start": 56.62,
+      "end": 57.32,
+      "chapter": 1
+    },
+    {
+      "word": "voice",
+      "start": 57.32,
+      "end": 57.62,
+      "chapter": 1
+    },
+    {
+      "word": "message",
+      "start": 57.62,
+      "end": 58.12,
+      "chapter": 1
+    },
+    {
+      "word": "arrived",
+      "start": 58.12,
+      "end": 58.62,
+      "chapter": 1
+    },
+    {
+      "word": "from",
+      "start": 58.62,
+      "end": 58.82,
+      "chapter": 1
+    },
+    {
+      "word": "home.",
+      "start": 58.82,
+      "end": 59.12,
+      "chapter": 1
+    },
+    {
+      "word": "To",
+      "start": 60.634,
+      "end": 60.674,
+      "chapter": 2
+    },
+    {
+      "word": "understand",
+      "start": 60.637,
+      "end": 61.329,
+      "chapter": 2
+    },
+    {
+      "word": "why",
+      "start": 61.56,
+      "end": 61.76,
+      "chapter": 2
+    },
+    {
+      "word": "Heal",
+      "start": 61.76,
+      "end": 62.26,
+      "chapter": 2
+    },
+    {
+      "word": "is",
+      "start": 62.26,
+      "end": 62.46,
+      "chapter": 2
+    },
+    {
+      "word": "resonating",
+      "start": 62.46,
+      "end": 63.16,
+      "chapter": 2
+    },
+    {
+      "word": "with",
+      "start": 63.16,
+      "end": 63.26,
+      "chapter": 2
+    },
+    {
+      "word": "millions",
+      "start": 63.26,
+      "end": 63.96,
+      "chapter": 2
+    },
+    {
+      "word": "before",
+      "start": 63.96,
+      "end": 64.36,
+      "chapter": 2
+    },
+    {
+      "word": "it",
+      "start": 64.36,
+      "end": 64.46,
+      "chapter": 2
+    },
+    {
+      "word": "even",
+      "start": 64.46,
+      "end": 64.66,
+      "chapter": 2
+    },
+    {
+      "word": "airs,",
+      "start": 64.66,
+      "end": 65.06,
+      "chapter": 2
+    },
+    {
+      "word": "you",
+      "start": 65.76,
+      "end": 65.86,
+      "chapter": 2
+    },
+    {
+      "word": "have",
+      "start": 65.86,
+      "end": 65.96,
+      "chapter": 2
+    },
+    {
+      "word": "to",
+      "start": 65.96,
+      "end": 66.06,
+      "chapter": 2
+    },
+    {
+      "word": "go",
+      "start": 66.06,
+      "end": 66.16,
+      "chapter": 2
+    },
+    {
+      "word": "back",
+      "start": 66.16,
+      "end": 66.56,
+      "chapter": 2
+    },
+    {
+      "word": "to",
+      "start": 66.56,
+      "end": 66.66,
+      "chapter": 2
+    },
+    {
+      "word": "January",
+      "start": 66.66,
+      "end": 67.26,
+      "chapter": 2
+    },
+    {
+      "word": "sixteenth,",
+      "start": 67.26,
+      "end": 68.06,
+      "chapter": 2
+    },
+    {
+      "word": "twenty",
+      "start": 68.06,
+      "end": 68.735,
+      "chapter": 2
+    },
+    {
+      "word": "twenty-four.",
+      "start": 68.735,
+      "end": 69.86,
+      "chapter": 2
+    },
+    {
+      "word": "What",
+      "start": 69.86,
+      "end": 69.96,
+      "chapter": 2
+    },
+    {
+      "word": "began",
+      "start": 69.96,
+      "end": 70.46,
+      "chapter": 2
+    },
+    {
+      "word": "as",
+      "start": 70.46,
+      "end": 70.76,
+      "chapter": 2
+    },
+    {
+      "word": "planned",
+      "start": 70.76,
+      "end": 71.16,
+      "chapter": 2
+    },
+    {
+      "word": "abdominal",
+      "start": 71.16,
+      "end": 71.76,
+      "chapter": 2
+    },
+    {
+      "word": "surgery",
+      "start": 71.76,
+      "end": 72.26,
+      "chapter": 2
+    },
+    {
+      "word": "at",
+      "start": 72.26,
+      "end": 72.36,
+      "chapter": 2
+    },
+    {
+      "word": "The",
+      "start": 72.427,
+      "end": 72.56,
+      "chapter": 2
+    },
+    {
+      "word": "London",
+      "start": 72.56,
+      "end": 72.86,
+      "chapter": 2
+    },
+    {
+      "word": "Clinic",
+      "start": 72.86,
+      "end": 73.36,
+      "chapter": 2
+    },
+    {
+      "word": "turned",
+      "start": 73.86,
+      "end": 74.26,
+      "chapter": 2
+    },
+    {
+      "word": "into",
+      "start": 74.26,
+      "end": 74.66,
+      "chapter": 2
+    },
+    {
+      "word": "every",
+      "start": 74.66,
+      "end": 75.06,
+      "chapter": 2
+    },
+    {
+      "word": "family's",
+      "start": 75.06,
+      "end": 75.56,
+      "chapter": 2
+    },
+    {
+      "word": "worst",
+      "start": 75.56,
+      "end": 76.06,
+      "chapter": 2
+    },
+    {
+      "word": "fear",
+      "start": 76.06,
+      "end": 76.56,
+      "chapter": 2
+    },
+    {
+      "word": "when",
+      "start": 76.96,
+      "end": 77.06,
+      "chapter": 2
+    },
+    {
+      "word": "post-operative",
+      "start": 77.06,
+      "end": 77.76,
+      "chapter": 2
+    },
+    {
+      "word": "tests",
+      "start": 77.76,
+      "end": 78.26,
+      "chapter": 2
+    },
+    {
+      "word": "revealed",
+      "start": 78.26,
+      "end": 78.66,
+      "chapter": 2
+    },
+    {
+      "word": "cancer.",
+      "start": 78.66,
+      "end": 79.26,
+      "chapter": 2
+    },
+    {
+      "word": "Two",
+      "start": 80.06,
+      "end": 80.16,
+      "chapter": 2
+    },
+    {
+      "word": "months",
+      "start": 80.16,
+      "end": 80.36,
+      "chapter": 2
+    },
+    {
+      "word": "later,",
+      "start": 80.36,
+      "end": 80.76,
+      "chapter": 2
+    },
+    {
+      "word": "sitting",
+      "start": 81.26,
+      "end": 81.56,
+      "chapter": 2
+    },
+    {
+      "word": "alone",
+      "start": 81.56,
+      "end": 82.06,
+      "chapter": 2
+    },
+    {
+      "word": "on",
+      "start": 82.06,
+      "end": 82.16,
+      "chapter": 2
+    },
+    {
+      "word": "a",
+      "start": 82.16,
+      "end": 82.26,
+      "chapter": 2
+    },
+    {
+      "word": "wooden",
+      "start": 82.26,
+      "end": 82.56,
+      "chapter": 2
+    },
+    {
+      "word": "bench",
+      "start": 82.56,
+      "end": 83.06,
+      "chapter": 2
+    },
+    {
+      "word": "in",
+      "start": 83.06,
+      "end": 83.26,
+      "chapter": 2
+    },
+    {
+      "word": "Windsor",
+      "start": 83.26,
+      "end": 83.76,
+      "chapter": 2
+    },
+    {
+      "word": "on",
+      "start": 83.86,
+      "end": 84.06,
+      "chapter": 2
+    },
+    {
+      "word": "March",
+      "start": 84.06,
+      "end": 84.36,
+      "chapter": 2
+    },
+    {
+      "word": "twenty-second,",
+      "start": 84.36,
+      "end": 85.06,
+      "chapter": 2
+    },
+    {
+      "word": "Catherine",
+      "start": 85.66,
+      "end": 86.06,
+      "chapter": 2
+    },
+    {
+      "word": "told",
+      "start": 86.06,
+      "end": 86.36,
+      "chapter": 2
+    },
+    {
+      "word": "the",
+      "start": 86.36,
+      "end": 86.46,
+      "chapter": 2
+    },
+    {
+      "word": "world",
+      "start": 86.46,
+      "end": 86.86,
+      "chapter": 2
+    },
+    {
+      "word": "she",
+      "start": 86.86,
+      "end": 87.06,
+      "chapter": 2
+    },
+    {
+      "word": "was",
+      "start": 87.06,
+      "end": 87.16,
+      "chapter": 2
+    },
+    {
+      "word": "beginning",
+      "start": 87.16,
+      "end": 87.66,
+      "chapter": 2
+    },
+    {
+      "word": "preventative",
+      "start": 87.66,
+      "end": 88.76,
+      "chapter": 2
+    },
+    {
+      "word": "chemotherapy.",
+      "start": 88.76,
+      "end": 89.56,
+      "chapter": 2
+    },
+    {
+      "word": "In",
+      "start": 90.36,
+      "end": 90.46,
+      "chapter": 2
+    },
+    {
+      "word": "Heal,",
+      "start": 90.46,
+      "end": 90.96,
+      "chapter": 2
+    },
+    {
+      "word": "she",
+      "start": 91.26,
+      "end": 91.46,
+      "chapter": 2
+    },
+    {
+      "word": "pulls",
+      "start": 91.46,
+      "end": 91.76,
+      "chapter": 2
+    },
+    {
+      "word": "back",
+      "start": 91.76,
+      "end": 91.96,
+      "chapter": 2
+    },
+    {
+      "word": "the",
+      "start": 91.96,
+      "end": 92.06,
+      "chapter": 2
+    },
+    {
+      "word": "curtain",
+      "start": 92.06,
+      "end": 92.66,
+      "chapter": 2
+    },
+    {
+      "word": "on",
+      "start": 92.66,
+      "end": 92.96,
+      "chapter": 2
+    },
+    {
+      "word": "what",
+      "start": 92.96,
+      "end": 93.16,
+      "chapter": 2
+    },
+    {
+      "word": "those",
+      "start": 93.16,
+      "end": 93.46,
+      "chapter": 2
+    },
+    {
+      "word": "early",
+      "start": 93.46,
+      "end": 93.76,
+      "chapter": 2
+    },
+    {
+      "word": "hospital",
+      "start": 93.76,
+      "end": 94.36,
+      "chapter": 2
+    },
+    {
+      "word": "days",
+      "start": 94.36,
+      "end": 94.76,
+      "chapter": 2
+    },
+    {
+      "word": "actually",
+      "start": 94.76,
+      "end": 95.16,
+      "chapter": 2
+    },
+    {
+      "word": "felt",
+      "start": 95.16,
+      "end": 95.56,
+      "chapter": 2
+    },
+    {
+      "word": "like.",
+      "start": 95.56,
+      "end": 95.86,
+      "chapter": 2
+    },
+    {
+      "word": "She",
+      "start": 96.56,
+      "end": 96.66,
+      "chapter": 2
+    },
+    {
+      "word": "describes",
+      "start": 96.66,
+      "end": 97.26,
+      "chapter": 2
+    },
+    {
+      "word": "the",
+      "start": 97.26,
+      "end": 97.36,
+      "chapter": 2
+    },
+    {
+      "word": "hospital",
+      "start": 97.36,
+      "end": 97.86,
+      "chapter": 2
+    },
+    {
+      "word": "room",
+      "start": 97.86,
+      "end": 98.16,
+      "chapter": 2
+    },
+    {
+      "word": "as",
+      "start": 98.16,
+      "end": 98.36,
+      "chapter": 2
+    },
+    {
+      "word": "stark",
+      "start": 98.36,
+      "end": 99.06,
+      "chapter": 2
+    },
+    {
+      "word": "and",
+      "start": 99.36,
+      "end": 99.56,
+      "chapter": 2
+    },
+    {
+      "word": "alien,",
+      "start": 99.56,
+      "end": 100.16,
+      "chapter": 2
+    },
+    {
+      "word": "recalling",
+      "start": 100.76,
+      "end": 101.16,
+      "chapter": 2
+    },
+    {
+      "word": "how",
+      "start": 101.16,
+      "end": 101.36,
+      "chapter": 2
+    },
+    {
+      "word": "she",
+      "start": 101.36,
+      "end": 101.56,
+      "chapter": 2
+    },
+    {
+      "word": "drifted",
+      "start": 101.56,
+      "end": 102.16,
+      "chapter": 2
+    },
+    {
+      "word": "in",
+      "start": 102.16,
+      "end": 102.36,
+      "chapter": 2
+    },
+    {
+      "word": "and",
+      "start": 102.36,
+      "end": 102.46,
+      "chapter": 2
+    },
+    {
+      "word": "out",
+      "start": 102.46,
+      "end": 102.56,
+      "chapter": 2
+    },
+    {
+      "word": "of",
+      "start": 102.56,
+      "end": 102.76,
+      "chapter": 2
+    },
+    {
+      "word": "consciousness",
+      "start": 102.76,
+      "end": 103.56,
+      "chapter": 2
+    },
+    {
+      "word": "inside",
+      "start": 103.86,
+      "end": 104.26,
+      "chapter": 2
+    },
+    {
+      "word": "a",
+      "start": 104.26,
+      "end": 104.36,
+      "chapter": 2
+    },
+    {
+      "word": "frightening",
+      "start": 104.36,
+      "end": 104.86,
+      "chapter": 2
+    },
+    {
+      "word": "darkness.",
+      "start": 104.86,
+      "end": 105.56,
+      "chapter": 2
+    },
+    {
+      "word": "What",
+      "start": 106.36,
+      "end": 106.66,
+      "chapter": 2
+    },
+    {
+      "word": "anchored",
+      "start": 106.66,
+      "end": 107.06,
+      "chapter": 2
+    },
+    {
+      "word": "her",
+      "start": 107.06,
+      "end": 107.36,
+      "chapter": 2
+    },
+    {
+      "word": "was",
+      "start": 107.36,
+      "end": 107.66,
+      "chapter": 2
+    },
+    {
+      "word": "not",
+      "start": 107.66,
+      "end": 107.86,
+      "chapter": 2
+    },
+    {
+      "word": "a",
+      "start": 107.86,
+      "end": 107.96,
+      "chapter": 2
+    },
+    {
+      "word": "grand",
+      "start": 107.96,
+      "end": 108.46,
+      "chapter": 2
+    },
+    {
+      "word": "speech",
+      "start": 108.46,
+      "end": 109.06,
+      "chapter": 2
+    },
+    {
+      "word": "or",
+      "start": 109.06,
+      "end": 109.26,
+      "chapter": 2
+    },
+    {
+      "word": "a",
+      "start": 109.26,
+      "end": 109.3,
+      "chapter": 2
+    },
+    {
+      "word": "miracle",
+      "start": 109.26,
+      "end": 109.76,
+      "chapter": 2
+    },
+    {
+      "word": "cure.",
+      "start": 109.76,
+      "end": 110.16,
+      "chapter": 2
+    },
+    {
+      "word": "It",
+      "start": 110.96,
+      "end": 111.06,
+      "chapter": 2
+    },
+    {
+      "word": "was",
+      "start": 111.06,
+      "end": 111.26,
+      "chapter": 2
+    },
+    {
+      "word": "the",
+      "start": 111.26,
+      "end": 111.36,
+      "chapter": 2
+    },
+    {
+      "word": "quiet",
+      "start": 111.36,
+      "end": 112.06,
+      "chapter": 2
+    },
+    {
+      "word": "humanity",
+      "start": 112.06,
+      "end": 112.86,
+      "chapter": 2
+    },
+    {
+      "word": "of",
+      "start": 112.86,
+      "end": 113.06,
+      "chapter": 2
+    },
+    {
+      "word": "someone",
+      "start": 113.06,
+      "end": 113.66,
+      "chapter": 2
+    },
+    {
+      "word": "simply",
+      "start": 113.96,
+      "end": 114.56,
+      "chapter": 2
+    },
+    {
+      "word": "reaching",
+      "start": 114.56,
+      "end": 114.96,
+      "chapter": 2
+    },
+    {
+      "word": "out,",
+      "start": 114.96,
+      "end": 115.26,
+      "chapter": 2
+    },
+    {
+      "word": "holding",
+      "start": 115.76,
+      "end": 116.16,
+      "chapter": 2
+    },
+    {
+      "word": "her",
+      "start": 116.16,
+      "end": 116.26,
+      "chapter": 2
+    },
+    {
+      "word": "hand",
+      "start": 116.26,
+      "end": 116.56,
+      "chapter": 2
+    },
+    {
+      "word": "in",
+      "start": 116.56,
+      "end": 116.6,
+      "chapter": 2
+    },
+    {
+      "word": "the",
+      "start": 116.56,
+      "end": 116.66,
+      "chapter": 2
+    },
+    {
+      "word": "dark,",
+      "start": 116.66,
+      "end": 117.26,
+      "chapter": 2
+    },
+    {
+      "word": "without",
+      "start": 117.36,
+      "end": 117.76,
+      "chapter": 2
+    },
+    {
+      "word": "trying",
+      "start": 117.76,
+      "end": 118.16,
+      "chapter": 2
+    },
+    {
+      "word": "to",
+      "start": 118.16,
+      "end": 118.36,
+      "chapter": 2
+    },
+    {
+      "word": "fix",
+      "start": 118.66,
+      "end": 119.06,
+      "chapter": 2
+    },
+    {
+      "word": "what",
+      "start": 119.06,
+      "end": 119.26,
+      "chapter": 2
+    },
+    {
+      "word": "could",
+      "start": 119.26,
+      "end": 119.36,
+      "chapter": 2
+    },
+    {
+      "word": "not",
+      "start": 119.36,
+      "end": 119.66,
+      "chapter": 2
+    },
+    {
+      "word": "be",
+      "start": 119.66,
+      "end": 119.86,
+      "chapter": 2
+    },
+    {
+      "word": "instantly",
+      "start": 119.86,
+      "end": 120.36,
+      "chapter": 2
+    },
+    {
+      "word": "fixed.",
+      "start": 120.36,
+      "end": 120.86,
+      "chapter": 2
+    },
+    {
+      "word": "For",
+      "start": 121.79,
+      "end": 121.89,
+      "chapter": 3
+    },
+    {
+      "word": "months",
+      "start": 121.89,
+      "end": 122.69,
+      "chapter": 3
+    },
+    {
+      "word": "after",
+      "start": 122.69,
+      "end": 122.89,
+      "chapter": 3
+    },
+    {
+      "word": "that",
+      "start": 122.89,
+      "end": 123.09,
+      "chapter": 3
+    },
+    {
+      "word": "March",
+      "start": 123.09,
+      "end": 123.49,
+      "chapter": 3
+    },
+    {
+      "word": "video,",
+      "start": 123.49,
+      "end": 124.09,
+      "chapter": 3
+    },
+    {
+      "word": "speculation",
+      "start": 124.39,
+      "end": 125.39,
+      "chapter": 3
+    },
+    {
+      "word": "swirled",
+      "start": 125.39,
+      "end": 126.09,
+      "chapter": 3
+    },
+    {
+      "word": "around",
+      "start": 126.09,
+      "end": 126.49,
+      "chapter": 3
+    },
+    {
+      "word": "the",
+      "start": 126.49,
+      "end": 126.59,
+      "chapter": 3
+    },
+    {
+      "word": "globe.",
+      "start": 126.59,
+      "end": 127.09,
+      "chapter": 3
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 127.89,
+      "end": 128.59,
+      "chapter": 3
+    },
+    {
+      "word": "Catherine",
+      "start": 128.69,
+      "end": 129.09,
+      "chapter": 3
+    },
+    {
+      "word": "stepped",
+      "start": 129.09,
+      "end": 129.39,
+      "chapter": 3
+    },
+    {
+      "word": "away",
+      "start": 129.39,
+      "end": 129.79,
+      "chapter": 3
+    },
+    {
+      "word": "from",
+      "start": 129.79,
+      "end": 129.99,
+      "chapter": 3
+    },
+    {
+      "word": "royal",
+      "start": 129.99,
+      "end": 130.29,
+      "chapter": 3
+    },
+    {
+      "word": "duties",
+      "start": 130.29,
+      "end": 130.69,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 130.69,
+      "end": 130.89,
+      "chapter": 3
+    },
+    {
+      "word": "focus",
+      "start": 130.89,
+      "end": 131.29,
+      "chapter": 3
+    },
+    {
+      "word": "on",
+      "start": 131.29,
+      "end": 131.39,
+      "chapter": 3
+    },
+    {
+      "word": "her",
+      "start": 131.39,
+      "end": 131.49,
+      "chapter": 3
+    },
+    {
+      "word": "family",
+      "start": 131.49,
+      "end": 132.09,
+      "chapter": 3
+    },
+    {
+      "word": "and",
+      "start": 132.49,
+      "end": 132.69,
+      "chapter": 3
+    },
+    {
+      "word": "complete",
+      "start": 132.69,
+      "end": 133.09,
+      "chapter": 3
+    },
+    {
+      "word": "her",
+      "start": 133.09,
+      "end": 133.29,
+      "chapter": 3
+    },
+    {
+      "word": "treatment.",
+      "start": 133.29,
+      "end": 133.89,
+      "chapter": 3
+    },
+    {
+      "word": "In",
+      "start": 134.59,
+      "end": 134.69,
+      "chapter": 3
+    },
+    {
+      "word": "September",
+      "start": 134.69,
+      "end": 135.19,
+      "chapter": 3
+    },
+    {
+      "word": "twenty",
+      "start": 135.19,
+      "end": 135.565,
+      "chapter": 3
+    },
+    {
+      "word": "twenty-four,",
+      "start": 135.565,
+      "end": 136.19,
+      "chapter": 3
+    },
+    {
+      "word": "she",
+      "start": 136.19,
+      "end": 136.39,
+      "chapter": 3
+    },
+    {
+      "word": "announced",
+      "start": 136.39,
+      "end": 136.89,
+      "chapter": 3
+    },
+    {
+      "word": "that",
+      "start": 136.89,
+      "end": 137.09,
+      "chapter": 3
+    },
+    {
+      "word": "her",
+      "start": 137.09,
+      "end": 137.29,
+      "chapter": 3
+    },
+    {
+      "word": "chemotherapy",
+      "start": 137.29,
+      "end": 138.09,
+      "chapter": 3
+    },
+    {
+      "word": "had",
+      "start": 138.09,
+      "end": 138.29,
+      "chapter": 3
+    },
+    {
+      "word": "finally",
+      "start": 138.29,
+      "end": 139.09,
+      "chapter": 3
+    },
+    {
+      "word": "ended,",
+      "start": 139.09,
+      "end": 139.49,
+      "chapter": 3
+    },
+    {
+      "word": "warning",
+      "start": 139.99,
+      "end": 140.49,
+      "chapter": 3
+    },
+    {
+      "word": "that",
+      "start": 140.49,
+      "end": 140.69,
+      "chapter": 3
+    },
+    {
+      "word": "the",
+      "start": 140.69,
+      "end": 140.79,
+      "chapter": 3
+    },
+    {
+      "word": "path",
+      "start": 140.79,
+      "end": 141.19,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 141.19,
+      "end": 141.29,
+      "chapter": 3
+    },
+    {
+      "word": "full",
+      "start": 141.29,
+      "end": 141.59,
+      "chapter": 3
+    },
+    {
+      "word": "healing",
+      "start": 141.59,
+      "end": 142.19,
+      "chapter": 3
+    },
+    {
+      "word": "is",
+      "start": 142.19,
+      "end": 142.39,
+      "chapter": 3
+    },
+    {
+      "word": "long",
+      "start": 142.39,
+      "end": 143.09,
+      "chapter": 3
+    },
+    {
+      "word": "and",
+      "start": 143.19,
+      "end": 143.49,
+      "chapter": 3
+    },
+    {
+      "word": "never",
+      "start": 143.49,
+      "end": 143.79,
+      "chapter": 3
+    },
+    {
+      "word": "linear.",
+      "start": 143.79,
+      "end": 144.29,
+      "chapter": 3
+    },
+    {
+      "word": "Then",
+      "start": 145.49,
+      "end": 145.89,
+      "chapter": 3
+    },
+    {
+      "word": "came",
+      "start": 146.09,
+      "end": 146.39,
+      "chapter": 3
+    },
+    {
+      "word": "January",
+      "start": 146.39,
+      "end": 146.99,
+      "chapter": 3
+    },
+    {
+      "word": "fourteenth,",
+      "start": 146.99,
+      "end": 147.89,
+      "chapter": 3
+    },
+    {
+      "word": "twenty",
+      "start": 147.89,
+      "end": 148.603,
+      "chapter": 3
+    },
+    {
+      "word": "twenty-five.",
+      "start": 148.603,
+      "end": 149.79,
+      "chapter": 3
+    },
+    {
+      "word": "In",
+      "start": 149.79,
+      "end": 150.09,
+      "chapter": 3
+    },
+    {
+      "word": "a",
+      "start": 150.09,
+      "end": 150.19,
+      "chapter": 3
+    },
+    {
+      "word": "deeply",
+      "start": 150.19,
+      "end": 150.79,
+      "chapter": 3
+    },
+    {
+      "word": "moving,",
+      "start": 150.79,
+      "end": 151.49,
+      "chapter": 3
+    },
+    {
+      "word": "unannounced",
+      "start": 151.59,
+      "end": 152.29,
+      "chapter": 3
+    },
+    {
+      "word": "return",
+      "start": 152.29,
+      "end": 152.89,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 152.89,
+      "end": 152.99,
+      "chapter": 3
+    },
+    {
+      "word": "The",
+      "start": 153.023,
+      "end": 153.09,
+      "chapter": 3
+    },
+    {
+      "word": "Royal",
+      "start": 153.09,
+      "end": 153.39,
+      "chapter": 3
+    },
+    {
+      "word": "Marsden",
+      "start": 153.39,
+      "end": 153.89,
+      "chapter": 3
+    },
+    {
+      "word": "Hospital",
+      "start": 153.89,
+      "end": 154.39,
+      "chapter": 3
+    },
+    {
+      "word": "in",
+      "start": 154.39,
+      "end": 154.49,
+      "chapter": 3
+    },
+    {
+      "word": "Chelsea,",
+      "start": 154.49,
+      "end": 154.99,
+      "chapter": 3
+    },
+    {
+      "word": "London,",
+      "start": 154.99,
+      "end": 155.49,
+      "chapter": 3
+    },
+    {
+      "word": "she",
+      "start": 155.89,
+      "end": 156.09,
+      "chapter": 3
+    },
+    {
+      "word": "revealed",
+      "start": 156.09,
+      "end": 156.59,
+      "chapter": 3
+    },
+    {
+      "word": "for",
+      "start": 156.59,
+      "end": 156.69,
+      "chapter": 3
+    },
+    {
+      "word": "the",
+      "start": 156.69,
+      "end": 156.79,
+      "chapter": 3
+    },
+    {
+      "word": "very",
+      "start": 156.79,
+      "end": 157.09,
+      "chapter": 3
+    },
+    {
+      "word": "first",
+      "start": 157.09,
+      "end": 157.49,
+      "chapter": 3
+    },
+    {
+      "word": "time",
+      "start": 157.49,
+      "end": 157.89,
+      "chapter": 3
+    },
+    {
+      "word": "that",
+      "start": 158.19,
+      "end": 158.39,
+      "chapter": 3
+    },
+    {
+      "word": "this",
+      "start": 158.39,
+      "end": 158.69,
+      "chapter": 3
+    },
+    {
+      "word": "was",
+      "start": 158.69,
+      "end": 158.89,
+      "chapter": 3
+    },
+    {
+      "word": "where",
+      "start": 158.89,
+      "end": 159.09,
+      "chapter": 3
+    },
+    {
+      "word": "she",
+      "start": 159.09,
+      "end": 159.29,
+      "chapter": 3
+    },
+    {
+      "word": "had",
+      "start": 159.29,
+      "end": 159.49,
+      "chapter": 3
+    },
+    {
+      "word": "received",
+      "start": 159.49,
+      "end": 159.89,
+      "chapter": 3
+    },
+    {
+      "word": "her",
+      "start": 159.89,
+      "end": 160.09,
+      "chapter": 3
+    },
+    {
+      "word": "own",
+      "start": 160.09,
+      "end": 160.49,
+      "chapter": 3
+    },
+    {
+      "word": "treatment.",
+      "start": 160.49,
+      "end": 161.09,
+      "chapter": 3
+    },
+    {
+      "word": "Sitting",
+      "start": 161.69,
+      "end": 161.99,
+      "chapter": 3
+    },
+    {
+      "word": "beside",
+      "start": 161.99,
+      "end": 162.39,
+      "chapter": 3
+    },
+    {
+      "word": "patients",
+      "start": 162.39,
+      "end": 162.89,
+      "chapter": 3
+    },
+    {
+      "word": "hooked",
+      "start": 162.89,
+      "end": 163.09,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 163.09,
+      "end": 163.29,
+      "chapter": 3
+    },
+    {
+      "word": "IV",
+      "start": 163.29,
+      "end": 163.59,
+      "chapter": 3
+    },
+    {
+      "word": "drips,",
+      "start": 163.59,
+      "end": 164.09,
+      "chapter": 3
+    },
+    {
+      "word": "she",
+      "start": 164.49,
+      "end": 164.69,
+      "chapter": 3
+    },
+    {
+      "word": "shared",
+      "start": 164.69,
+      "end": 164.99,
+      "chapter": 3
+    },
+    {
+      "word": "the",
+      "start": 164.99,
+      "end": 165.19,
+      "chapter": 3
+    },
+    {
+      "word": "words",
+      "start": 165.19,
+      "end": 165.59,
+      "chapter": 3
+    },
+    {
+      "word": "millions",
+      "start": 165.59,
+      "end": 166.19,
+      "chapter": 3
+    },
+    {
+      "word": "had",
+      "start": 166.19,
+      "end": 166.29,
+      "chapter": 3
+    },
+    {
+      "word": "hoped",
+      "start": 166.29,
+      "end": 166.59,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 166.59,
+      "end": 166.69,
+      "chapter": 3
+    },
+    {
+      "word": "hear:",
+      "start": 166.69,
+      "end": 167.09,
+      "chapter": 3
+    },
+    {
+      "word": "her",
+      "start": 167.757,
+      "end": 167.89,
+      "chapter": 3
+    },
+    {
+      "word": "cancer",
+      "start": 167.89,
+      "end": 168.49,
+      "chapter": 3
+    },
+    {
+      "word": "was",
+      "start": 168.69,
+      "end": 168.99,
+      "chapter": 3
+    },
+    {
+      "word": "officially",
+      "start": 168.99,
+      "end": 169.69,
+      "chapter": 3
+    },
+    {
+      "word": "in",
+      "start": 169.69,
+      "end": 169.79,
+      "chapter": 3
+    },
+    {
+      "word": "remission.",
+      "start": 169.79,
+      "end": 170.39,
+      "chapter": 3
+    },
+    {
+      "word": "Yet",
+      "start": 171.09,
+      "end": 171.39,
+      "chapter": 3
+    },
+    {
+      "word": "as",
+      "start": 171.49,
+      "end": 171.79,
+      "chapter": 3
+    },
+    {
+      "word": "she",
+      "start": 171.79,
+      "end": 171.89,
+      "chapter": 3
+    },
+    {
+      "word": "wrote",
+      "start": 171.89,
+      "end": 172.19,
+      "chapter": 3
+    },
+    {
+      "word": "that",
+      "start": 172.19,
+      "end": 172.39,
+      "chapter": 3
+    },
+    {
+      "word": "day,",
+      "start": 172.39,
+      "end": 172.69,
+      "chapter": 3
+    },
+    {
+      "word": "it",
+      "start": 173.19,
+      "end": 173.29,
+      "chapter": 3
+    },
+    {
+      "word": "takes",
+      "start": 173.29,
+      "end": 173.49,
+      "chapter": 3
+    },
+    {
+      "word": "time",
+      "start": 173.49,
+      "end": 173.89,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 173.89,
+      "end": 174.09,
+      "chapter": 3
+    },
+    {
+      "word": "adjust",
+      "start": 174.09,
+      "end": 174.49,
+      "chapter": 3
+    },
+    {
+      "word": "to",
+      "start": 174.49,
+      "end": 174.69,
+      "chapter": 3
+    },
+    {
+      "word": "a",
+      "start": 174.69,
+      "end": 174.79,
+      "chapter": 3
+    },
+    {
+      "word": "new",
+      "start": 174.79,
+      "end": 175.09,
+      "chapter": 3
+    },
+    {
+      "word": "normal.",
+      "start": 175.09,
+      "end": 175.49,
+      "chapter": 3
+    },
+    {
+      "word": "Surviving",
+      "start": 176.09,
+      "end": 176.69,
+      "chapter": 3
+    },
+    {
+      "word": "treatment",
+      "start": 176.69,
+      "end": 177.19,
+      "chapter": 3
+    },
+    {
+      "word": "is",
+      "start": 177.19,
+      "end": 177.39,
+      "chapter": 3
+    },
+    {
+      "word": "one",
+      "start": 177.39,
+      "end": 177.59,
+      "chapter": 3
+    },
+    {
+      "word": "mountain.",
+      "start": 177.59,
+      "end": 178.09,
+      "chapter": 3
+    },
+    {
+      "word": "Reclaiming",
+      "start": 178.69,
+      "end": 179.29,
+      "chapter": 3
+    },
+    {
+      "word": "your",
+      "start": 179.29,
+      "end": 179.39,
+      "chapter": 3
+    },
+    {
+      "word": "life",
+      "start": 179.39,
+      "end": 179.69,
+      "chapter": 3
+    },
+    {
+      "word": "after",
+      "start": 179.69,
+      "end": 180.19,
+      "chapter": 3
+    },
+    {
+      "word": "it",
+      "start": 180.19,
+      "end": 180.39,
+      "chapter": 3
+    },
+    {
+      "word": "is",
+      "start": 180.59,
+      "end": 180.89,
+      "chapter": 3
+    },
+    {
+      "word": "another.",
+      "start": 180.89,
+      "end": 181.39,
+      "chapter": 3
+    },
+    {
+      "word": "Which",
+      "start": 182.49,
+      "end": 182.73,
+      "chapter": 4
+    },
+    {
+      "word": "brings",
+      "start": 182.73,
+      "end": 183.13,
+      "chapter": 4
+    },
+    {
+      "word": "us",
+      "start": 183.13,
+      "end": 183.33,
+      "chapter": 4
+    },
+    {
+      "word": "to",
+      "start": 183.33,
+      "end": 183.43,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 183.43,
+      "end": 183.73,
+      "chapter": 4
+    },
+    {
+      "word": "extraordinary",
+      "start": 183.73,
+      "end": 184.83,
+      "chapter": 4
+    },
+    {
+      "word": "secret",
+      "start": 184.83,
+      "end": 185.33,
+      "chapter": 4
+    },
+    {
+      "word": "at",
+      "start": 185.43,
+      "end": 185.53,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 185.53,
+      "end": 185.63,
+      "chapter": 4
+    },
+    {
+      "word": "heart",
+      "start": 185.63,
+      "end": 186.23,
+      "chapter": 4
+    },
+    {
+      "word": "of",
+      "start": 186.23,
+      "end": 186.43,
+      "chapter": 4
+    },
+    {
+      "word": "Heal.",
+      "start": 186.43,
+      "end": 187.63,
+      "chapter": 4
+    },
+    {
+      "word": "Determined",
+      "start": 187.63,
+      "end": 188.03,
+      "chapter": 4
+    },
+    {
+      "word": "to",
+      "start": 188.03,
+      "end": 188.13,
+      "chapter": 4
+    },
+    {
+      "word": "test",
+      "start": 188.13,
+      "end": 188.43,
+      "chapter": 4
+    },
+    {
+      "word": "her",
+      "start": 188.43,
+      "end": 188.53,
+      "chapter": 4
+    },
+    {
+      "word": "own",
+      "start": 188.53,
+      "end": 188.73,
+      "chapter": 4
+    },
+    {
+      "word": "strength",
+      "start": 188.73,
+      "end": 189.43,
+      "chapter": 4
+    },
+    {
+      "word": "and",
+      "start": 189.53,
+      "end": 189.83,
+      "chapter": 4
+    },
+    {
+      "word": "raise",
+      "start": 189.83,
+      "end": 190.13,
+      "chapter": 4
+    },
+    {
+      "word": "funds",
+      "start": 190.13,
+      "end": 190.53,
+      "chapter": 4
+    },
+    {
+      "word": "for",
+      "start": 190.53,
+      "end": 190.63,
+      "chapter": 4
+    },
+    {
+      "word": "The",
+      "start": 190.663,
+      "end": 190.73,
+      "chapter": 4
+    },
+    {
+      "word": "Royal",
+      "start": 190.73,
+      "end": 191.13,
+      "chapter": 4
+    },
+    {
+      "word": "Marsden",
+      "start": 191.13,
+      "end": 191.63,
+      "chapter": 4
+    },
+    {
+      "word": "Cancer",
+      "start": 191.63,
+      "end": 192.03,
+      "chapter": 4
+    },
+    {
+      "word": "Charity,",
+      "start": 192.03,
+      "end": 192.63,
+      "chapter": 4
+    },
+    {
+      "word": "of",
+      "start": 192.93,
+      "end": 193.03,
+      "chapter": 4
+    },
+    {
+      "word": "which",
+      "start": 193.03,
+      "end": 193.23,
+      "chapter": 4
+    },
+    {
+      "word": "she",
+      "start": 193.23,
+      "end": 193.43,
+      "chapter": 4
+    },
+    {
+      "word": "and",
+      "start": 193.43,
+      "end": 193.63,
+      "chapter": 4
+    },
+    {
+      "word": "Prince",
+      "start": 193.63,
+      "end": 193.83,
+      "chapter": 4
+    },
+    {
+      "word": "William",
+      "start": 193.83,
+      "end": 194.23,
+      "chapter": 4
+    },
+    {
+      "word": "became",
+      "start": 194.23,
+      "end": 194.53,
+      "chapter": 4
+    },
+    {
+      "word": "Joint",
+      "start": 194.61,
+      "end": 194.93,
+      "chapter": 4
+    },
+    {
+      "word": "Patrons,",
+      "start": 195.016,
+      "end": 195.53,
+      "chapter": 4
+    },
+    {
+      "word": "Catherine",
+      "start": 196.23,
+      "end": 196.73,
+      "chapter": 4
+    },
+    {
+      "word": "quietly",
+      "start": 196.83,
+      "end": 197.43,
+      "chapter": 4
+    },
+    {
+      "word": "attempted",
+      "start": 197.43,
+      "end": 198.13,
+      "chapter": 4
+    },
+    {
+      "word": "Britain's",
+      "start": 198.13,
+      "end": 198.73,
+      "chapter": 4
+    },
+    {
+      "word": "legendary",
+      "start": 198.83,
+      "end": 199.63,
+      "chapter": 4
+    },
+    {
+      "word": "National",
+      "start": 199.63,
+      "end": 200.03,
+      "chapter": 4
+    },
+    {
+      "word": "Three",
+      "start": 200.03,
+      "end": 200.33,
+      "chapter": 4
+    },
+    {
+      "word": "Peaks",
+      "start": 200.33,
+      "end": 200.53,
+      "chapter": 4
+    },
+    {
+      "word": "Challenge.",
+      "start": 200.53,
+      "end": 201.13,
+      "chapter": 4
+    },
+    {
+      "word": "The",
+      "start": 201.63,
+      "end": 201.73,
+      "chapter": 4
+    },
+    {
+      "word": "goal:",
+      "start": 201.73,
+      "end": 202.13,
+      "chapter": 4
+    },
+    {
+      "word": "climb",
+      "start": 202.41,
+      "end": 202.73,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 202.73,
+      "end": 202.93,
+      "chapter": 4
+    },
+    {
+      "word": "highest",
+      "start": 202.93,
+      "end": 203.33,
+      "chapter": 4
+    },
+    {
+      "word": "mountains",
+      "start": 203.33,
+      "end": 203.73,
+      "chapter": 4
+    },
+    {
+      "word": "in",
+      "start": 203.73,
+      "end": 203.83,
+      "chapter": 4
+    },
+    {
+      "word": "Scotland,",
+      "start": 203.83,
+      "end": 204.53,
+      "chapter": 4
+    },
+    {
+      "word": "England,",
+      "start": 204.73,
+      "end": 205.23,
+      "chapter": 4
+    },
+    {
+      "word": "and",
+      "start": 205.33,
+      "end": 205.53,
+      "chapter": 4
+    },
+    {
+      "word": "Wales",
+      "start": 205.53,
+      "end": 206.13,
+      "chapter": 4
+    },
+    {
+      "word": "inside",
+      "start": 206.43,
+      "end": 206.83,
+      "chapter": 4
+    },
+    {
+      "word": "a",
+      "start": 206.83,
+      "end": 207.03,
+      "chapter": 4
+    },
+    {
+      "word": "single",
+      "start": 207.03,
+      "end": 207.53,
+      "chapter": 4
+    },
+    {
+      "word": "twenty-four-hour",
+      "start": 207.53,
+      "end": 208.43,
+      "chapter": 4
+    },
+    {
+      "word": "window.",
+      "start": 208.43,
+      "end": 208.83,
+      "chapter": 4
+    },
+    {
+      "word": "First,",
+      "start": 209.53,
+      "end": 210.03,
+      "chapter": 4
+    },
+    {
+      "word": "Ben",
+      "start": 210.13,
+      "end": 210.33,
+      "chapter": 4
+    },
+    {
+      "word": "Nevis",
+      "start": 210.33,
+      "end": 210.73,
+      "chapter": 4
+    },
+    {
+      "word": "in",
+      "start": 210.73,
+      "end": 210.83,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 210.83,
+      "end": 210.93,
+      "chapter": 4
+    },
+    {
+      "word": "Scottish",
+      "start": 210.93,
+      "end": 211.43,
+      "chapter": 4
+    },
+    {
+      "word": "Highlands,",
+      "start": 211.43,
+      "end": 211.93,
+      "chapter": 4
+    },
+    {
+      "word": "towering",
+      "start": 212.13,
+      "end": 212.73,
+      "chapter": 4
+    },
+    {
+      "word": "four",
+      "start": 214.83,
+      "end": 215.03,
+      "chapter": 4
+    },
+    {
+      "word": "thousand",
+      "start": 215.03,
+      "end": 215.07,
+      "chapter": 4
+    },
+    {
+      "word": "four",
+      "start": 215.03,
+      "end": 215.07,
+      "chapter": 4
+    },
+    {
+      "word": "hundred",
+      "start": 215.03,
+      "end": 215.07,
+      "chapter": 4
+    },
+    {
+      "word": "thirteen",
+      "start": 215.03,
+      "end": 215.07,
+      "chapter": 4
+    },
+    {
+      "word": "feet",
+      "start": 215.03,
+      "end": 215.23,
+      "chapter": 4
+    },
+    {
+      "word": "into",
+      "start": 215.23,
+      "end": 215.43,
+      "chapter": 4
+    },
+    {
+      "word": "cold",
+      "start": 215.43,
+      "end": 215.93,
+      "chapter": 4
+    },
+    {
+      "word": "mist.",
+      "start": 215.93,
+      "end": 216.33,
+      "chapter": 4
+    },
+    {
+      "word": "Next,",
+      "start": 216.83,
+      "end": 217.33,
+      "chapter": 4
+    },
+    {
+      "word": "a",
+      "start": 217.43,
+      "end": 217.53,
+      "chapter": 4
+    },
+    {
+      "word": "breathless",
+      "start": 217.53,
+      "end": 218.23,
+      "chapter": 4
+    },
+    {
+      "word": "overnight",
+      "start": 218.23,
+      "end": 218.73,
+      "chapter": 4
+    },
+    {
+      "word": "drive",
+      "start": 218.73,
+      "end": 219.03,
+      "chapter": 4
+    },
+    {
+      "word": "south",
+      "start": 219.03,
+      "end": 219.63,
+      "chapter": 4
+    },
+    {
+      "word": "to",
+      "start": 219.73,
+      "end": 219.83,
+      "chapter": 4
+    },
+    {
+      "word": "England's",
+      "start": 219.83,
+      "end": 220.33,
+      "chapter": 4
+    },
+    {
+      "word": "rugged",
+      "start": 220.33,
+      "end": 220.93,
+      "chapter": 4
+    },
+    {
+      "word": "Scafell",
+      "start": 220.93,
+      "end": 221.43,
+      "chapter": 4
+    },
+    {
+      "word": "Pike.",
+      "start": 221.43,
+      "end": 221.93,
+      "chapter": 4
+    },
+    {
+      "word": "Finally,",
+      "start": 222.43,
+      "end": 222.93,
+      "chapter": 4
+    },
+    {
+      "word": "Wales's",
+      "start": 223.23,
+      "end": 223.93,
+      "chapter": 4
+    },
+    {
+      "word": "iconic",
+      "start": 223.93,
+      "end": 224.53,
+      "chapter": 4
+    },
+    {
+      "word": "Snowdon,",
+      "start": 224.53,
+      "end": 225.13,
+      "chapter": 4
+    },
+    {
+      "word": "Yr",
+      "start": 225.33,
+      "end": 225.53,
+      "chapter": 4
+    },
+    {
+      "word": "Wyddfa,",
+      "start": 225.53,
+      "end": 226.13,
+      "chapter": 4
+    },
+    {
+      "word": "climbing",
+      "start": 226.43,
+      "end": 226.83,
+      "chapter": 4
+    },
+    {
+      "word": "through",
+      "start": 226.83,
+      "end": 227.03,
+      "chapter": 4
+    },
+    {
+      "word": "exhaustion",
+      "start": 227.03,
+      "end": 228.03,
+      "chapter": 4
+    },
+    {
+      "word": "toward",
+      "start": 228.03,
+      "end": 228.43,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 228.43,
+      "end": 228.53,
+      "chapter": 4
+    },
+    {
+      "word": "clouds.",
+      "start": 228.53,
+      "end": 229.03,
+      "chapter": 4
+    },
+    {
+      "word": "Beside",
+      "start": 229.73,
+      "end": 230.03,
+      "chapter": 4
+    },
+    {
+      "word": "her",
+      "start": 230.03,
+      "end": 230.33,
+      "chapter": 4
+    },
+    {
+      "word": "every",
+      "start": 230.33,
+      "end": 230.63,
+      "chapter": 4
+    },
+    {
+      "word": "step",
+      "start": 230.63,
+      "end": 230.93,
+      "chapter": 4
+    },
+    {
+      "word": "of",
+      "start": 230.93,
+      "end": 231.03,
+      "chapter": 4
+    },
+    {
+      "word": "the",
+      "start": 231.03,
+      "end": 231.13,
+      "chapter": 4
+    },
+    {
+      "word": "way",
+      "start": 231.13,
+      "end": 231.43,
+      "chapter": 4
+    },
+    {
+      "word": "was",
+      "start": 231.63,
+      "end": 231.83,
+      "chapter": 4
+    },
+    {
+      "word": "her",
+      "start": 231.83,
+      "end": 231.93,
+      "chapter": 4
+    },
+    {
+      "word": "brother,",
+      "start": 231.93,
+      "end": 232.43,
+      "chapter": 4
+    },
+    {
+      "word": "James",
+      "start": 232.53,
+      "end": 232.83,
+      "chapter": 4
+    },
+    {
+      "word": "Middleton.",
+      "start": 232.83,
+      "end": 233.33,
+      "chapter": 4
+    },
+    {
+      "word": "No",
+      "start": 233.93,
+      "end": 234.13,
+      "chapter": 4
+    },
+    {
+      "word": "royal",
+      "start": 234.13,
+      "end": 234.43,
+      "chapter": 4
+    },
+    {
+      "word": "fanfare.",
+      "start": 234.43,
+      "end": 235.13,
+      "chapter": 4
+    },
+    {
+      "word": "No",
+      "start": 235.43,
+      "end": 235.53,
+      "chapter": 4
+    },
+    {
+      "word": "red",
+      "start": 235.53,
+      "end": 235.73,
+      "chapter": 4
+    },
+    {
+      "word": "carpet.",
+      "start": 235.73,
+      "end": 236.33,
+      "chapter": 4
+    },
+    {
+      "word": "Just",
+      "start": 236.73,
+      "end": 237.03,
+      "chapter": 4
+    },
+    {
+      "word": "boots",
+      "start": 237.03,
+      "end": 237.33,
+      "chapter": 4
+    },
+    {
+      "word": "on",
+      "start": 237.33,
+      "end": 237.53,
+      "chapter": 4
+    },
+    {
+      "word": "stone,",
+      "start": 237.53,
+      "end": 238.23,
+      "chapter": 4
+    },
+    {
+      "word": "thin",
+      "start": 238.43,
+      "end": 238.73,
+      "chapter": 4
+    },
+    {
+      "word": "air,",
+      "start": 238.73,
+      "end": 239.13,
+      "chapter": 4
+    },
+    {
+      "word": "and",
+      "start": 239.43,
+      "end": 239.63,
+      "chapter": 4
+    },
+    {
+      "word": "a",
+      "start": 239.63,
+      "end": 239.67,
+      "chapter": 4
+    },
+    {
+      "word": "woman",
+      "start": 239.63,
+      "end": 240.03,
+      "chapter": 4
+    },
+    {
+      "word": "proving",
+      "start": 240.03,
+      "end": 240.43,
+      "chapter": 4
+    },
+    {
+      "word": "to",
+      "start": 240.43,
+      "end": 240.53,
+      "chapter": 4
+    },
+    {
+      "word": "herself",
+      "start": 240.53,
+      "end": 241.23,
+      "chapter": 4
+    },
+    {
+      "word": "that",
+      "start": 241.33,
+      "end": 241.53,
+      "chapter": 4
+    },
+    {
+      "word": "cancer",
+      "start": 241.53,
+      "end": 242.13,
+      "chapter": 4
+    },
+    {
+      "word": "did",
+      "start": 242.33,
+      "end": 242.53,
+      "chapter": 4
+    },
+    {
+      "word": "not",
+      "start": 242.53,
+      "end": 242.93,
+      "chapter": 4
+    },
+    {
+      "word": "own",
+      "start": 242.93,
+      "end": 243.13,
+      "chapter": 4
+    },
+    {
+      "word": "her",
+      "start": 243.13,
+      "end": 243.33,
+      "chapter": 4
+    },
+    {
+      "word": "future.",
+      "start": 243.33,
+      "end": 243.83,
+      "chapter": 4
+    },
+    {
+      "word": "But",
+      "start": 244.857,
+      "end": 244.99,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 244.99,
+      "end": 245.09,
+      "chapter": 5
+    },
+    {
+      "word": "moment",
+      "start": 245.09,
+      "end": 245.79,
+      "chapter": 5
+    },
+    {
+      "word": "that",
+      "start": 245.79,
+      "end": 245.99,
+      "chapter": 5
+    },
+    {
+      "word": "has",
+      "start": 245.99,
+      "end": 246.59,
+      "chapter": 5
+    },
+    {
+      "word": "already",
+      "start": 246.59,
+      "end": 247.19,
+      "chapter": 5
+    },
+    {
+      "word": "brought",
+      "start": 247.19,
+      "end": 247.49,
+      "chapter": 5
+    },
+    {
+      "word": "viewers",
+      "start": 247.49,
+      "end": 247.89,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 247.89,
+      "end": 248.09,
+      "chapter": 5
+    },
+    {
+      "word": "tears",
+      "start": 248.09,
+      "end": 248.69,
+      "chapter": 5
+    },
+    {
+      "word": "happens",
+      "start": 249.39,
+      "end": 249.89,
+      "chapter": 5
+    },
+    {
+      "word": "high",
+      "start": 249.89,
+      "end": 250.29,
+      "chapter": 5
+    },
+    {
+      "word": "on",
+      "start": 250.29,
+      "end": 250.49,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 250.49,
+      "end": 250.59,
+      "chapter": 5
+    },
+    {
+      "word": "mountain,",
+      "start": 250.59,
+      "end": 251.19,
+      "chapter": 5
+    },
+    {
+      "word": "when",
+      "start": 251.79,
+      "end": 252.19,
+      "chapter": 5
+    },
+    {
+      "word": "physical",
+      "start": 252.19,
+      "end": 252.69,
+      "chapter": 5
+    },
+    {
+      "word": "exhaustion",
+      "start": 252.69,
+      "end": 253.49,
+      "chapter": 5
+    },
+    {
+      "word": "begins",
+      "start": 253.49,
+      "end": 253.99,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 253.99,
+      "end": 254.19,
+      "chapter": 5
+    },
+    {
+      "word": "set",
+      "start": 254.19,
+      "end": 254.39,
+      "chapter": 5
+    },
+    {
+      "word": "in.",
+      "start": 254.39,
+      "end": 254.69,
+      "chapter": 5
+    },
+    {
+      "word": "Unknown",
+      "start": 255.79,
+      "end": 256.19,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 256.19,
+      "end": 256.39,
+      "chapter": 5
+    },
+    {
+      "word": "Catherine,",
+      "start": 256.39,
+      "end": 256.99,
+      "chapter": 5
+    },
+    {
+      "word": "Prince",
+      "start": 257.49,
+      "end": 257.89,
+      "chapter": 5
+    },
+    {
+      "word": "William",
+      "start": 257.89,
+      "end": 258.29,
+      "chapter": 5
+    },
+    {
+      "word": "had",
+      "start": 258.29,
+      "end": 258.49,
+      "chapter": 5
+    },
+    {
+      "word": "quietly",
+      "start": 258.49,
+      "end": 259.19,
+      "chapter": 5
+    },
+    {
+      "word": "recorded",
+      "start": 259.19,
+      "end": 259.99,
+      "chapter": 5
+    },
+    {
+      "word": "surprise",
+      "start": 259.99,
+      "end": 260.79,
+      "chapter": 5
+    },
+    {
+      "word": "audio",
+      "start": 260.79,
+      "end": 261.19,
+      "chapter": 5
+    },
+    {
+      "word": "messages",
+      "start": 261.19,
+      "end": 261.89,
+      "chapter": 5
+    },
+    {
+      "word": "from",
+      "start": 261.89,
+      "end": 262.19,
+      "chapter": 5
+    },
+    {
+      "word": "their",
+      "start": 262.19,
+      "end": 262.39,
+      "chapter": 5
+    },
+    {
+      "word": "three",
+      "start": 262.39,
+      "end": 262.69,
+      "chapter": 5
+    },
+    {
+      "word": "children,",
+      "start": 262.69,
+      "end": 263.19,
+      "chapter": 5
+    },
+    {
+      "word": "Prince",
+      "start": 263.79,
+      "end": 264.09,
+      "chapter": 5
+    },
+    {
+      "word": "George,",
+      "start": 264.09,
+      "end": 264.79,
+      "chapter": 5
+    },
+    {
+      "word": "Princess",
+      "start": 264.89,
+      "end": 265.29,
+      "chapter": 5
+    },
+    {
+      "word": "Charlotte,",
+      "start": 265.29,
+      "end": 265.99,
+      "chapter": 5
+    },
+    {
+      "word": "and",
+      "start": 265.99,
+      "end": 266.19,
+      "chapter": 5
+    },
+    {
+      "word": "Prince",
+      "start": 266.19,
+      "end": 266.59,
+      "chapter": 5
+    },
+    {
+      "word": "Louis.",
+      "start": 266.59,
+      "end": 266.99,
+      "chapter": 5
+    },
+    {
+      "word": "Mid-climb,",
+      "start": 267.89,
+      "end": 268.69,
+      "chapter": 5
+    },
+    {
+      "word": "James",
+      "start": 269.09,
+      "end": 269.39,
+      "chapter": 5
+    },
+    {
+      "word": "Middleton",
+      "start": 269.39,
+      "end": 269.89,
+      "chapter": 5
+    },
+    {
+      "word": "handed",
+      "start": 269.89,
+      "end": 270.39,
+      "chapter": 5
+    },
+    {
+      "word": "her",
+      "start": 270.39,
+      "end": 270.59,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 270.59,
+      "end": 270.69,
+      "chapter": 5
+    },
+    {
+      "word": "recording.",
+      "start": 270.69,
+      "end": 271.39,
+      "chapter": 5
+    },
+    {
+      "word": "Listening",
+      "start": 272.19,
+      "end": 272.59,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 272.59,
+      "end": 272.79,
+      "chapter": 5
+    },
+    {
+      "word": "her",
+      "start": 272.79,
+      "end": 272.89,
+      "chapter": 5
+    },
+    {
+      "word": "children's",
+      "start": 272.89,
+      "end": 273.39,
+      "chapter": 5
+    },
+    {
+      "word": "voices",
+      "start": 273.39,
+      "end": 274.19,
+      "chapter": 5
+    },
+    {
+      "word": "echoing",
+      "start": 274.39,
+      "end": 275.09,
+      "chapter": 5
+    },
+    {
+      "word": "through",
+      "start": 275.09,
+      "end": 275.29,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 275.29,
+      "end": 275.39,
+      "chapter": 5
+    },
+    {
+      "word": "mountain",
+      "start": 275.39,
+      "end": 275.89,
+      "chapter": 5
+    },
+    {
+      "word": "wind,",
+      "start": 275.89,
+      "end": 276.29,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 276.89,
+      "end": 276.99,
+      "chapter": 5
+    },
+    {
+      "word": "Princess",
+      "start": 276.99,
+      "end": 277.49,
+      "chapter": 5
+    },
+    {
+      "word": "of",
+      "start": 277.49,
+      "end": 277.69,
+      "chapter": 5
+    },
+    {
+      "word": "Wales",
+      "start": 277.69,
+      "end": 278.19,
+      "chapter": 5
+    },
+    {
+      "word": "broke",
+      "start": 278.19,
+      "end": 278.59,
+      "chapter": 5
+    },
+    {
+      "word": "down",
+      "start": 278.59,
+      "end": 278.99,
+      "chapter": 5
+    },
+    {
+      "word": "in",
+      "start": 278.99,
+      "end": 279.19,
+      "chapter": 5
+    },
+    {
+      "word": "tears.",
+      "start": 279.19,
+      "end": 279.79,
+      "chapter": 5
+    },
+    {
+      "word": "In",
+      "start": 280.59,
+      "end": 280.79,
+      "chapter": 5
+    },
+    {
+      "word": "that",
+      "start": 280.79,
+      "end": 281.09,
+      "chapter": 5
+    },
+    {
+      "word": "unguarded",
+      "start": 281.19,
+      "end": 281.89,
+      "chapter": 5
+    },
+    {
+      "word": "moment,",
+      "start": 281.89,
+      "end": 282.39,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 282.99,
+      "end": 283.09,
+      "chapter": 5
+    },
+    {
+      "word": "title",
+      "start": 283.09,
+      "end": 283.69,
+      "chapter": 5
+    },
+    {
+      "word": "of",
+      "start": 283.69,
+      "end": 283.79,
+      "chapter": 5
+    },
+    {
+      "word": "Princess",
+      "start": 283.79,
+      "end": 284.59,
+      "chapter": 5
+    },
+    {
+      "word": "disappears",
+      "start": 284.99,
+      "end": 285.79,
+      "chapter": 5
+    },
+    {
+      "word": "completely.",
+      "start": 285.79,
+      "end": 286.49,
+      "chapter": 5
+    },
+    {
+      "word": "What",
+      "start": 287.39,
+      "end": 287.59,
+      "chapter": 5
+    },
+    {
+      "word": "remains",
+      "start": 287.59,
+      "end": 288.29,
+      "chapter": 5
+    },
+    {
+      "word": "is",
+      "start": 288.39,
+      "end": 288.49,
+      "chapter": 5
+    },
+    {
+      "word": "a",
+      "start": 288.49,
+      "end": 288.59,
+      "chapter": 5
+    },
+    {
+      "word": "mother",
+      "start": 288.59,
+      "end": 289.19,
+      "chapter": 5
+    },
+    {
+      "word": "realizing",
+      "start": 289.59,
+      "end": 290.29,
+      "chapter": 5
+    },
+    {
+      "word": "just",
+      "start": 290.29,
+      "end": 290.59,
+      "chapter": 5
+    },
+    {
+      "word": "how",
+      "start": 290.59,
+      "end": 290.79,
+      "chapter": 5
+    },
+    {
+      "word": "much",
+      "start": 290.79,
+      "end": 291.19,
+      "chapter": 5
+    },
+    {
+      "word": "love",
+      "start": 291.19,
+      "end": 291.59,
+      "chapter": 5
+    },
+    {
+      "word": "carried",
+      "start": 291.99,
+      "end": 292.39,
+      "chapter": 5
+    },
+    {
+      "word": "her",
+      "start": 292.39,
+      "end": 292.59,
+      "chapter": 5
+    },
+    {
+      "word": "through",
+      "start": 292.59,
+      "end": 292.89,
+      "chapter": 5
+    },
+    {
+      "word": "the",
+      "start": 292.89,
+      "end": 293.09,
+      "chapter": 5
+    },
+    {
+      "word": "darkest",
+      "start": 293.09,
+      "end": 293.69,
+      "chapter": 5
+    },
+    {
+      "word": "months",
+      "start": 293.69,
+      "end": 294.09,
+      "chapter": 5
+    },
+    {
+      "word": "of",
+      "start": 294.09,
+      "end": 294.29,
+      "chapter": 5
+    },
+    {
+      "word": "her",
+      "start": 294.29,
+      "end": 294.39,
+      "chapter": 5
+    },
+    {
+      "word": "life,",
+      "start": 294.39,
+      "end": 294.79,
+      "chapter": 5
+    },
+    {
+      "word": "and",
+      "start": 295.49,
+      "end": 295.59,
+      "chapter": 5
+    },
+    {
+      "word": "why",
+      "start": 295.59,
+      "end": 295.89,
+      "chapter": 5
+    },
+    {
+      "word": "she",
+      "start": 295.89,
+      "end": 296.19,
+      "chapter": 5
+    },
+    {
+      "word": "fought",
+      "start": 296.19,
+      "end": 296.59,
+      "chapter": 5
+    },
+    {
+      "word": "so",
+      "start": 296.59,
+      "end": 296.99,
+      "chapter": 5
+    },
+    {
+      "word": "hard",
+      "start": 296.99,
+      "end": 297.59,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 297.69,
+      "end": 297.79,
+      "chapter": 5
+    },
+    {
+      "word": "make",
+      "start": 297.79,
+      "end": 297.99,
+      "chapter": 5
+    },
+    {
+      "word": "it",
+      "start": 297.99,
+      "end": 298.09,
+      "chapter": 5
+    },
+    {
+      "word": "back",
+      "start": 298.09,
+      "end": 298.39,
+      "chapter": 5
+    },
+    {
+      "word": "to",
+      "start": 298.39,
+      "end": 298.49,
+      "chapter": 5
+    },
+    {
+      "word": "them.",
+      "start": 298.49,
+      "end": 298.69,
+      "chapter": 5
+    },
+    {
+      "word": "Premiering",
+      "start": 299.6,
+      "end": 300.14,
+      "chapter": 6
+    },
+    {
+      "word": "on",
+      "start": 300.14,
+      "end": 300.34,
+      "chapter": 6
+    },
+    {
+      "word": "BBC",
+      "start": 300.34,
+      "end": 300.94,
+      "chapter": 6
+    },
+    {
+      "word": "One",
+      "start": 300.94,
+      "end": 301.34,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 301.44,
+      "end": 301.64,
+      "chapter": 6
+    },
+    {
+      "word": "BBC",
+      "start": 301.64,
+      "end": 302.34,
+      "chapter": 6
+    },
+    {
+      "word": "iPlayer",
+      "start": 302.34,
+      "end": 302.94,
+      "chapter": 6
+    },
+    {
+      "word": "on",
+      "start": 302.94,
+      "end": 303.04,
+      "chapter": 6
+    },
+    {
+      "word": "November",
+      "start": 303.04,
+      "end": 303.54,
+      "chapter": 6
+    },
+    {
+      "word": "twenty-ninth,",
+      "start": 303.54,
+      "end": 304.24,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 304.44,
+      "end": 304.74,
+      "chapter": 6
+    },
+    {
+      "word": "on",
+      "start": 304.74,
+      "end": 304.94,
+      "chapter": 6
+    },
+    {
+      "word": "NBC",
+      "start": 304.94,
+      "end": 305.84,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 305.84,
+      "end": 306.04,
+      "chapter": 6
+    },
+    {
+      "word": "Peacock",
+      "start": 306.04,
+      "end": 306.64,
+      "chapter": 6
+    },
+    {
+      "word": "in",
+      "start": 306.64,
+      "end": 306.74,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 306.74,
+      "end": 306.84,
+      "chapter": 6
+    },
+    {
+      "word": "United",
+      "start": 306.84,
+      "end": 307.24,
+      "chapter": 6
+    },
+    {
+      "word": "States",
+      "start": 307.24,
+      "end": 307.74,
+      "chapter": 6
+    },
+    {
+      "word": "on",
+      "start": 307.74,
+      "end": 307.84,
+      "chapter": 6
+    },
+    {
+      "word": "November",
+      "start": 307.84,
+      "end": 308.34,
+      "chapter": 6
+    },
+    {
+      "word": "thirtieth,",
+      "start": 308.34,
+      "end": 308.94,
+      "chapter": 6
+    },
+    {
+      "word": "Heal",
+      "start": 309.54,
+      "end": 310.04,
+      "chapter": 6
+    },
+    {
+      "word": "is",
+      "start": 310.34,
+      "end": 310.54,
+      "chapter": 6
+    },
+    {
+      "word": "far",
+      "start": 310.54,
+      "end": 310.94,
+      "chapter": 6
+    },
+    {
+      "word": "more",
+      "start": 310.94,
+      "end": 311.34,
+      "chapter": 6
+    },
+    {
+      "word": "than",
+      "start": 311.34,
+      "end": 311.44,
+      "chapter": 6
+    },
+    {
+      "word": "a",
+      "start": 311.44,
+      "end": 311.54,
+      "chapter": 6
+    },
+    {
+      "word": "royal",
+      "start": 311.54,
+      "end": 311.94,
+      "chapter": 6
+    },
+    {
+      "word": "television",
+      "start": 311.94,
+      "end": 312.44,
+      "chapter": 6
+    },
+    {
+      "word": "event.",
+      "start": 312.44,
+      "end": 312.94,
+      "chapter": 6
+    },
+    {
+      "word": "Every",
+      "start": 313.24,
+      "end": 313.64,
+      "chapter": 6
+    },
+    {
+      "word": "penny",
+      "start": 313.64,
+      "end": 314.04,
+      "chapter": 6
+    },
+    {
+      "word": "of",
+      "start": 314.04,
+      "end": 314.14,
+      "chapter": 6
+    },
+    {
+      "word": "distribution",
+      "start": 314.14,
+      "end": 314.84,
+      "chapter": 6
+    },
+    {
+      "word": "proceeds",
+      "start": 314.84,
+      "end": 315.44,
+      "chapter": 6
+    },
+    {
+      "word": "goes",
+      "start": 315.44,
+      "end": 315.64,
+      "chapter": 6
+    },
+    {
+      "word": "directly",
+      "start": 315.64,
+      "end": 316.34,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 316.34,
+      "end": 316.54,
+      "chapter": 6
+    },
+    {
+      "word": "The",
+      "start": 316.573,
+      "end": 316.64,
+      "chapter": 6
+    },
+    {
+      "word": "Royal",
+      "start": 316.64,
+      "end": 317.04,
+      "chapter": 6
+    },
+    {
+      "word": "Marsden",
+      "start": 317.04,
+      "end": 317.54,
+      "chapter": 6
+    },
+    {
+      "word": "Cancer",
+      "start": 317.54,
+      "end": 317.94,
+      "chapter": 6
+    },
+    {
+      "word": "Charity",
+      "start": 317.94,
+      "end": 318.44,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 318.74,
+      "end": 318.84,
+      "chapter": 6
+    },
+    {
+      "word": "support",
+      "start": 318.84,
+      "end": 319.24,
+      "chapter": 6
+    },
+    {
+      "word": "holistic",
+      "start": 319.24,
+      "end": 319.84,
+      "chapter": 6
+    },
+    {
+      "word": "patient",
+      "start": 319.84,
+      "end": 320.24,
+      "chapter": 6
+    },
+    {
+      "word": "care.",
+      "start": 320.24,
+      "end": 320.54,
+      "chapter": 6
+    },
+    {
+      "word": "Throughout",
+      "start": 321.04,
+      "end": 321.44,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 321.44,
+      "end": 321.54,
+      "chapter": 6
+    },
+    {
+      "word": "thirty-minute",
+      "start": 321.54,
+      "end": 322.24,
+      "chapter": 6
+    },
+    {
+      "word": "film,",
+      "start": 322.24,
+      "end": 322.74,
+      "chapter": 6
+    },
+    {
+      "word": "Catherine",
+      "start": 322.84,
+      "end": 323.24,
+      "chapter": 6
+    },
+    {
+      "word": "sits",
+      "start": 323.24,
+      "end": 323.54,
+      "chapter": 6
+    },
+    {
+      "word": "with",
+      "start": 323.54,
+      "end": 323.74,
+      "chapter": 6
+    },
+    {
+      "word": "other",
+      "start": 323.74,
+      "end": 324.04,
+      "chapter": 6
+    },
+    {
+      "word": "cancer",
+      "start": 324.04,
+      "end": 324.34,
+      "chapter": 6
+    },
+    {
+      "word": "survivors,",
+      "start": 324.34,
+      "end": 325.14,
+      "chapter": 6
+    },
+    {
+      "word": "doctors,",
+      "start": 325.14,
+      "end": 325.84,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 325.84,
+      "end": 326.04,
+      "chapter": 6
+    },
+    {
+      "word": "nurses",
+      "start": 326.04,
+      "end": 326.64,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 327.14,
+      "end": 327.24,
+      "chapter": 6
+    },
+    {
+      "word": "ask",
+      "start": 327.24,
+      "end": 327.54,
+      "chapter": 6
+    },
+    {
+      "word": "a",
+      "start": 327.54,
+      "end": 327.64,
+      "chapter": 6
+    },
+    {
+      "word": "question",
+      "start": 327.64,
+      "end": 328.24,
+      "chapter": 6
+    },
+    {
+      "word": "medicine",
+      "start": 328.24,
+      "end": 328.74,
+      "chapter": 6
+    },
+    {
+      "word": "rarely",
+      "start": 328.74,
+      "end": 329.34,
+      "chapter": 6
+    },
+    {
+      "word": "has",
+      "start": 329.34,
+      "end": 329.54,
+      "chapter": 6
+    },
+    {
+      "word": "time",
+      "start": 329.54,
+      "end": 330.04,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 330.04,
+      "end": 330.24,
+      "chapter": 6
+    },
+    {
+      "word": "answer:",
+      "start": 330.24,
+      "end": 330.74,
+      "chapter": 6
+    },
+    {
+      "word": "how",
+      "start": 331.573,
+      "end": 331.64,
+      "chapter": 6
+    },
+    {
+      "word": "do",
+      "start": 331.64,
+      "end": 331.74,
+      "chapter": 6
+    },
+    {
+      "word": "you",
+      "start": 331.74,
+      "end": 331.94,
+      "chapter": 6
+    },
+    {
+      "word": "heal",
+      "start": 331.94,
+      "end": 332.24,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 332.24,
+      "end": 332.34,
+      "chapter": 6
+    },
+    {
+      "word": "mind",
+      "start": 332.34,
+      "end": 333.04,
+      "chapter": 6
+    },
+    {
+      "word": "after",
+      "start": 333.44,
+      "end": 333.64,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 333.64,
+      "end": 333.74,
+      "chapter": 6
+    },
+    {
+      "word": "body",
+      "start": 333.74,
+      "end": 334.34,
+      "chapter": 6
+    },
+    {
+      "word": "survives?",
+      "start": 334.44,
+      "end": 335.24,
+      "chapter": 6
+    },
+    {
+      "word": "By",
+      "start": 335.84,
+      "end": 335.94,
+      "chapter": 6
+    },
+    {
+      "word": "speaking",
+      "start": 335.94,
+      "end": 336.44,
+      "chapter": 6
+    },
+    {
+      "word": "openly",
+      "start": 336.44,
+      "end": 336.94,
+      "chapter": 6
+    },
+    {
+      "word": "about",
+      "start": 336.94,
+      "end": 337.14,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 337.14,
+      "end": 337.34,
+      "chapter": 6
+    },
+    {
+      "word": "darkness,",
+      "start": 337.34,
+      "end": 338.04,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 338.04,
+      "end": 338.24,
+      "chapter": 6
+    },
+    {
+      "word": "walking",
+      "start": 338.24,
+      "end": 338.74,
+      "chapter": 6
+    },
+    {
+      "word": "step",
+      "start": 338.74,
+      "end": 339.44,
+      "chapter": 6
+    },
+    {
+      "word": "by",
+      "start": 339.44,
+      "end": 339.64,
+      "chapter": 6
+    },
+    {
+      "word": "step",
+      "start": 339.64,
+      "end": 340.14,
+      "chapter": 6
+    },
+    {
+      "word": "back",
+      "start": 340.14,
+      "end": 340.44,
+      "chapter": 6
+    },
+    {
+      "word": "into",
+      "start": 340.44,
+      "end": 340.64,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 340.64,
+      "end": 340.74,
+      "chapter": 6
+    },
+    {
+      "word": "light,",
+      "start": 340.74,
+      "end": 341.14,
+      "chapter": 6
+    },
+    {
+      "word": "Princess",
+      "start": 341.54,
+      "end": 341.84,
+      "chapter": 6
+    },
+    {
+      "word": "Kate",
+      "start": 341.84,
+      "end": 342.14,
+      "chapter": 6
+    },
+    {
+      "word": "has",
+      "start": 342.14,
+      "end": 342.34,
+      "chapter": 6
+    },
+    {
+      "word": "given",
+      "start": 342.34,
+      "end": 342.64,
+      "chapter": 6
+    },
+    {
+      "word": "millions",
+      "start": 342.74,
+      "end": 343.34,
+      "chapter": 6
+    },
+    {
+      "word": "of",
+      "start": 343.34,
+      "end": 343.44,
+      "chapter": 6
+    },
+    {
+      "word": "families",
+      "start": 343.44,
+      "end": 343.94,
+      "chapter": 6
+    },
+    {
+      "word": "facing",
+      "start": 343.94,
+      "end": 344.24,
+      "chapter": 6
+    },
+    {
+      "word": "cancer",
+      "start": 344.24,
+      "end": 344.84,
+      "chapter": 6
+    },
+    {
+      "word": "something",
+      "start": 344.84,
+      "end": 345.34,
+      "chapter": 6
+    },
+    {
+      "word": "priceless:",
+      "start": 345.34,
+      "end": 346.04,
+      "chapter": 6
+    },
+    {
+      "word": "permission",
+      "start": 346.64,
+      "end": 347.14,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 347.14,
+      "end": 347.24,
+      "chapter": 6
+    },
+    {
+      "word": "be",
+      "start": 347.24,
+      "end": 347.34,
+      "chapter": 6
+    },
+    {
+      "word": "afraid,",
+      "start": 347.34,
+      "end": 347.94,
+      "chapter": 6
+    },
+    {
+      "word": "courage",
+      "start": 348.54,
+      "end": 349.04,
+      "chapter": 6
+    },
+    {
+      "word": "to",
+      "start": 349.04,
+      "end": 349.24,
+      "chapter": 6
+    },
+    {
+      "word": "keep",
+      "start": 349.24,
+      "end": 349.64,
+      "chapter": 6
+    },
+    {
+      "word": "climbing,",
+      "start": 349.64,
+      "end": 350.24,
+      "chapter": 6
+    },
+    {
+      "word": "and",
+      "start": 350.64,
+      "end": 350.84,
+      "chapter": 6
+    },
+    {
+      "word": "proof",
+      "start": 350.84,
+      "end": 351.44,
+      "chapter": 6
+    },
+    {
+      "word": "that",
+      "start": 351.94,
+      "end": 352.14,
+      "chapter": 6
+    },
+    {
+      "word": "life",
+      "start": 352.14,
+      "end": 352.54,
+      "chapter": 6
+    },
+    {
+      "word": "after",
+      "start": 352.54,
+      "end": 352.94,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 352.94,
+      "end": 353.04,
+      "chapter": 6
+    },
+    {
+      "word": "storm",
+      "start": 353.04,
+      "end": 353.54,
+      "chapter": 6
+    },
+    {
+      "word": "can",
+      "start": 353.94,
+      "end": 354.14,
+      "chapter": 6
+    },
+    {
+      "word": "still",
+      "start": 354.14,
+      "end": 354.64,
+      "chapter": 6
+    },
+    {
+      "word": "reach",
+      "start": 354.64,
+      "end": 354.94,
+      "chapter": 6
+    },
+    {
+      "word": "the",
+      "start": 354.94,
+      "end": 355.04,
+      "chapter": 6
+    },
+    {
+      "word": "summit.",
+      "start": 355.04,
+      "end": 355.54,
+      "chapter": 6
+    }
+  ]
+}

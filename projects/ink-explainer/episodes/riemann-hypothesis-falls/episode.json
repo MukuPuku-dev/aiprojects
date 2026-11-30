@@ -1,0 +1,3123 @@
+{
+  "id": "riemann-hypothesis-falls",
+  "title": "The Wall Falls",
+  "subtitle": "The Riemann Hypothesis, the Machine, and the Music of the Primes",
+  "hook": "A 167-year-old wall in mathematics just fell, and no human can read the proof.",
+  "niche": "Science / Mathematics Explainer",
+  "language": "en",
+  "characters": [
+    {
+      "code": "LEAD1",
+      "name": "Bernhard Riemann",
+      "role": "Shy 19th-century professor, the one who glimpsed the hidden pattern",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round head, thin black ink limbs, small round glasses, tiny dark coat and cravat, shy posture, hand-drawn ink outline style"
+    },
+    {
+      "code": "LEAD2",
+      "name": "Levent Alpöge",
+      "role": "Modern mathematician working beside the machine",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round head, thin black ink limbs, short messy hair, casual sweater, curious open posture, hand-drawn ink outline style"
+    },
+    {
+      "code": "AI1",
+      "name": "Claude",
+      "role": "The machine collaborator",
+      "refPrompt": "2D flat explainer character full-body on pure white background, floating rounded glowing orange-coral orb with two small dot eyes and thin ink-line arms, friendly, hand-drawn ink outline style"
+    },
+    {
+      "code": "NARR",
+      "name": "The Watcher",
+      "role": "Everyday viewer figure who wonders and reacts",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round head, thin black ink limbs, simple t-shirt, wide curious eyes, hand-drawn ink outline style"
+    }
+  ],
+  "blocks": [
+    {
+      "blockId": 1,
+      "title": "The Wall",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatically",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "For one hundred and sixty-seven years,",
+          "visual": "Tiny stickman stands before a colossal black brick wall stretching beyond frame, a giant glowing question mark carved into it, white background, ink style",
+          "dynamic": true,
+          "motionPrompt": "Camera pulls back fast to reveal the wall’s impossible height"
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatically",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "a single question stood in front of mathematics",
+          "visual": "Giant question mark towering over a tiny stickman mathematician with chalkboard behind him, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominously",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "like a wall.",
+          "visual": "Seamless wall of numbered bricks filling the frame, tiny stickman at the base looking up",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious",
+          "characters": [],
+          "narration": "It begins with the most stubborn objects",
+          "visual": "Stubborn cartoon numbers digging their heels in against a pulling rope, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious",
+          "characters": [],
+          "narration": "in arithmetic. The prime numbers.",
+          "visual": "Large bold word PRIME surrounded by a ring of glowing number tiles, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "steady",
+          "characters": [],
+          "narration": "Two. Three. Five.",
+          "visual": "Three bold tiles reading 2, 3, 5 popping onto a white canvas one by one",
+          "dynamic": true,
+          "motionPrompt": "Tiles pop in sequence with a quick bounce"
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "steady",
+          "characters": [],
+          "narration": "Seven. Eleven.",
+          "visual": "Two more tiles 7 and 11 joining the row, each glowing softly",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "Numbers that cannot be broken",
+          "visual": "Stickman hammer bouncing off an unbreakable solid block labeled 7, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 9,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "into smaller pieces.",
+          "visual": "Solid number block shown with a crossed-out crack, no smaller pieces inside",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 10,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "Every other number is built from them,",
+          "visual": "Composite number 30 assembled from tiles 2, 3 and 5 like building blocks",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 11,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "the way every substance is built from atoms.",
+          "visual": "Glowing atoms combining into a molecule, each atom labeled with a prime",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 2,
+      "title": "Chaos with a Shape",
+      "beats": [
+        {
+          "beat": 12,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "skeptically",
+          "characters": [],
+          "narration": "And yet the primes refuse to behave.",
+          "visual": "Prime number tiles scattering rudely in every direction, one sticking out its tongue",
+          "dynamic": true,
+          "motionPrompt": "Tiles scatter and bounce away from a stickman trying to line them up"
+        },
+        {
+          "beat": 13,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "puzzled",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Look at them one at a time,",
+          "visual": "Stickman squinting at a single prime tile through a magnifying glass",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 14,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "puzzled",
+          "characters": [],
+          "narration": "and they seem random.",
+          "visual": "Number line with prime marks placed at wildly uneven spots, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 15,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "A cluster here.",
+          "visual": "Number line zoom on a tight cluster of prime marks bunched together",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 16,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "A long, barren desert there.",
+          "visual": "Same number line crossing an empty desert with cactus and no prime marks",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 17,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "frustrated",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "No formula predicts the next one.",
+          "visual": "Stickman holding a blank formula page with a big question mark above the next prime slot",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 18,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "But zoom out,",
+          "visual": "Camera view of the number line pulling back to a vast horizon",
+          "dynamic": true,
+          "motionPrompt": "Slow zoom out as scattered dots merge into a smooth curve"
+        },
+        {
+          "beat": 19,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "and the chaos has a shape.",
+          "visual": "Scattered prime dots tracing a clean smooth rising curve",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 20,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondrous",
+          "characters": [],
+          "narration": "The primes thin out in a smooth, steady rhythm,",
+          "visual": "Prime density curve gently flattening to the right, rhythmic wave lines",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 21,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondrous",
+          "characters": [],
+          "narration": "as if an invisible hand were guiding them.",
+          "visual": "Faint translucent giant hand above the number line nudging dots into place",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 3,
+      "title": "The Shy Professor",
+      "beats": [
+        {
+          "beat": 22,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "In eighteen fifty-nine,",
+          "visual": "Old calendar page reading 1859 beside Riemann at a candlelit desk, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 23,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "a shy professor named Bernhard Riemann",
+          "visual": "Riemann peeking shyly from behind a stack of books in a university hall",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 24,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "glimpsed that hand.",
+          "visual": "Riemann looking up in awe at the faint invisible hand above the number line",
+          "dynamic": true,
+          "motionPrompt": "Slow push-in on Riemann’s wide eyes"
+        },
+        {
+          "beat": 25,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "He wrote down a guess about it.",
+          "visual": "Riemann scribbling a guess on a paper with a quill, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 26,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "confident",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "He called it very likely true.",
+          "visual": "Note paper with the words very likely true underlined once",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 27,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "sadly",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "He never proved it,",
+          "visual": "Riemann staring at an unfinished proof page with a blank gap",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 28,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "somber",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "and died seven years later,",
+          "visual": "Calendar flipping from 1859 to 1866, Riemann’s desk lamp dimming",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 29,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "somber",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "at thirty-nine.",
+          "visual": "Empty chair at the desk with a quill resting on the unfinished page and number 39 faint above",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 4,
+      "title": "Twelve Trillion Witnesses",
+      "beats": [
+        {
+          "beat": 30,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "Then the computers took up the search.",
+          "visual": "Row of cheerful stickman computers with screens switching on and beginning to work",
+          "dynamic": true,
+          "motionPrompt": "Computers light up in a ripple, numbers streaming across screens"
+        },
+        {
+          "beat": 31,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "They checked more than twelve trillion cases.",
+          "visual": "Endless server racks with a counter reading 12,000,000,000,000 spinning upward",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 32,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "impressed",
+          "characters": [],
+          "narration": "Not one broke the pattern.",
+          "visual": "Giant green checkmark stamped over a perfectly aligned column of dots",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 33,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "It felt like certainty.",
+          "visual": "Stickman relaxing confidently with arms crossed beside the green checkmark",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 34,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "But mathematics does not run on feeling.",
+          "visual": "Heart icon crossed out beside a stern logic gate symbol",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 35,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominous",
+          "characters": [],
+          "narration": "There are patterns that held",
+          "visual": "Long line of identical glowing dots marching right, perfect pattern",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 36,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominous",
+          "characters": [],
+          "narration": "for every number anyone could test,",
+          "visual": "Test meter reaching the end of a very long ruler, all dots perfect",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 37,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "shocking",
+          "characters": [],
+          "narration": "and then failed at a number",
+          "visual": "Pattern dot suddenly cracking and shattering far down the line",
+          "dynamic": true,
+          "motionPrompt": "Dots shatter like glass as the camera shakes"
+        },
+        {
+          "beat": 38,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "shocking",
+          "characters": [],
+          "narration": "larger than the count of atoms in the universe.",
+          "visual": "Galaxy-sized pile of atoms beside a monstrous number towering over it, tiny stickman for scale",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 5,
+      "title": "Evidence Is a Rumor",
+      "beats": [
+        {
+          "beat": 39,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "solemnly",
+          "characters": [],
+          "narration": "In mathematics, evidence is only a rumor.",
+          "visual": "Whispering stickman speech bubbles labeled evidence floating away like smoke",
+          "dynamic": true,
+          "motionPrompt": "Rumor bubbles drift up and pop one by one"
+        },
+        {
+          "beat": 40,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [],
+          "narration": "Only proof is truth.",
+          "visual": "Single golden stamp reading PROOF pressing down on a page, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 41,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "So what did Riemann actually see?",
+          "visual": "Stickman viewer pointing at a glowing question mark above Riemann’s sketch",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 6,
+      "title": "The Landscape",
+      "beats": [
+        {
+          "beat": 42,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "imaginative",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Imagine a vast landscape,",
+          "visual": "Stickman viewer standing at the edge of a vast hand-drawn terrain of ink hills",
+          "dynamic": true,
+          "motionPrompt": "Slow sweeping camera glides across the endless landscape"
+        },
+        {
+          "beat": 43,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "imaginative",
+          "characters": [],
+          "narration": "stretching in every direction.",
+          "visual": "Wide ink landscape stretching to every horizon with grid lines",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 44,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "This is the Riemann zeta function,",
+          "visual": "Glowing label Riemann zeta function above a rolling terrain mesh",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 45,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "a surface built from numbers",
+          "visual": "Terrain surface woven from tiny number tiles",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 46,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "with two dimensions instead of one.",
+          "visual": "Number line flipping into a flat two-dimensional plane with two axes",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 47,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm",
+          "characters": [],
+          "narration": "Across most of this landscape,",
+          "visual": "Wide view of the terrain with smooth hills and valleys",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 48,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calm",
+          "characters": [],
+          "narration": "the surface rises and falls in ordinary ways.",
+          "visual": "Stickman walking over gentle hills and dips along the surface",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 49,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "But in certain places,",
+          "visual": "Terrain with a few glowing marker dots flashing in the distance",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 50,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "it touches zero.",
+          "visual": "Terrain dipping to touch a flat zero-level line at a glowing point",
+          "dynamic": true,
+          "motionPrompt": "Surface dips down and touches the zero line with a pulse of light"
+        }
+      ]
+    },
+    {
+      "blockId": 7,
+      "title": "The Zeros Are the Secret",
+      "beats": [
+        {
+          "beat": 51,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "Mathematicians call these",
+          "visual": "Scholar stickmen pointing at glowing dots on the terrain",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 52,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "the nontrivial zeros.",
+          "visual": "Banner reading nontrivial zeros over a row of glowing dots",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 53,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intense",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "And Riemann realized they were not curiosities.",
+          "visual": "Riemann dismissing a shelf of curiosity jars, each labeled curiosity",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 54,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intense",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "They were the secret.",
+          "visual": "Riemann whispering with a finger over lips beside a glowing zero",
+          "dynamic": true,
+          "motionPrompt": "Glowing zero pulses as Riemann whispers"
+        },
+        {
+          "beat": 55,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondrous",
+          "characters": [],
+          "narration": "Think of each zero as a single note.",
+          "visual": "Glowing zero dot transforming into a floating musical note",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 56,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondrous",
+          "characters": [],
+          "narration": "A pure tone, with its own pitch.",
+          "visual": "Clean sine wave of one note with its own frequency label",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 57,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "building",
+          "characters": [],
+          "narration": "Layer enough of those notes together,",
+          "visual": "Many sine waves stacking in layers above each other",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 58,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "building",
+          "characters": [],
+          "narration": "and they form a chord.",
+          "visual": "Stacked waves merging into one rich chord glowing in the middle",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 59,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "And that chord is the sound of the primes.",
+          "visual": "Chord waveform tracing the prime dot pattern as it sings",
+          "dynamic": true,
+          "motionPrompt": "Chord waveform ripples and prime dots light up in sync"
+        },
+        {
+          "beat": 60,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "whispered",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Hear the notes, and you hear the primes.",
+          "visual": "Stickman with headphones, prime numbers floating out as music notes",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 8,
+      "title": "The Guess",
+      "beats": [
+        {
+          "beat": 61,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "Now the guess.",
+          "visual": "Riemann holding up a single glowing guess card, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 62,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "Riemann noticed that the first zeros",
+          "visual": "Riemann examining the first few zero dots with a magnifier",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 63,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "he could calculate all sat on one vertical line,",
+          "visual": "Zero dots lined up neatly along one tall vertical line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 64,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "precise",
+          "characters": [],
+          "narration": "where the real part of every number",
+          "visual": "Axis label Real part highlighted along the horizontal axis",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 65,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "precise",
+          "characters": [],
+          "narration": "is exactly one half.",
+          "visual": "Vertical line crossing the axis at 1/2, glowing gold",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 66,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "suspecting",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "He suspected that every nontrivial zero",
+          "visual": "Riemann squinting at an endless column of dots in the distance",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 67,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "suspecting",
+          "characters": [
+            "LEAD1"
+          ],
+          "narration": "lives on that line.",
+          "visual": "Tiny dots living in little houses along the golden line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 68,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "emphatic",
+          "characters": [],
+          "narration": "Not most. Not nearly all.",
+          "visual": "Two crossed-out phrases most and nearly all, with a stray dot sneaking off the line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 69,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "emphatic",
+          "characters": [],
+          "narration": "Every single one, forever.",
+          "visual": "Golden line stretching to infinity with infinite dots all locked on it",
+          "dynamic": true,
+          "motionPrompt": "Camera races along the golden line into infinity"
+        },
+        {
+          "beat": 70,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [],
+          "narration": "That is the Riemann Hypothesis.",
+          "visual": "Bold title card RIEMANN HYPOTHESIS beside the golden half line",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 9,
+      "title": "The Music and the Harmony",
+      "beats": [
+        {
+          "beat": 71,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "If it is true,",
+          "visual": "Glowing green TRUE sign above the golden line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 72,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "the music is as pure as it can possibly be,",
+          "visual": "Perfectly clean symmetrical waveform glowing gold",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 73,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "and the primes are as orderly",
+          "visual": "Prime dots neatly lined up like a tidy parade",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 74,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "as the universe allows.",
+          "visual": "Stars and galaxies arranged in calm harmony behind the tidy dots",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 75,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominous",
+          "characters": [],
+          "narration": "If it is false,",
+          "visual": "Red FALSE sign flickering above the line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 76,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominous",
+          "characters": [],
+          "narration": "somewhere in the infinite dark,",
+          "visual": "Vast black void with far-off faint dots in a line",
+          "dynamic": true,
+          "motionPrompt": "Slow dolly into the dark void toward one faint dot"
+        },
+        {
+          "beat": 77,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hushed",
+          "characters": [],
+          "narration": "one note has strayed,",
+          "visual": "One single glowing dot drifting off the golden line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 78,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hushed",
+          "characters": [],
+          "narration": "and the harmony is quietly broken.",
+          "visual": "Chord waveform with one jagged crooked wave breaking the harmony",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 10,
+      "title": "November Twentieth",
+      "beats": [
+        {
+          "beat": 79,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "newsy",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "On the twentieth of November, twenty twenty-six,",
+          "visual": "Calendar page reading November 20, 2026 with a circled date",
+          "dynamic": true,
+          "motionPrompt": "Calendar page flips to the 20th and zooms into the date"
+        },
+        {
+          "beat": 80,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "newsy",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "a mathematician named Levent Alpöge",
+          "visual": "Alpöge stickman at a laptop in a quiet office, ink style",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 81,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "newsy",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "posted a short note on his website.",
+          "visual": "Laptop screen showing a simple personal website with a short note being posted",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 82,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "He was a research scientist at Anthropic,",
+          "visual": "Alpöge standing by a door labeled Research with a lab badge",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 83,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "and a junior fellow at Harvard.",
+          "visual": "Alpöge with a scholar cap near a classical brick college building",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 84,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "humble",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "The note was four pages long,",
+          "visual": "Four stacked paper pages with the number 4 over them",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 85,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "humble",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "and its first line was careful,",
+          "visual": "First line of a page highlighted with a careful soft glow",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 86,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "humble",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "almost humble.",
+          "visual": "Alpöge with a small bow beside the note",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 87,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "He wrote that he believed he had,",
+          "visual": "Alpöge tentatively holding the note with wide hopeful eyes",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 88,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "working with Claude, discovered a proof",
+          "visual": "Alpöge and the glowing orb Claude together at one desk handing over a proof scroll",
+          "dynamic": true,
+          "motionPrompt": "Scroll unrolls between human and orb with a soft glow"
+        },
+        {
+          "beat": 89,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "of the Riemann Hypothesis.",
+          "visual": "Scroll reading RH with golden half line shining over the pair",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 11,
+      "title": "Human and Machine",
+      "beats": [
+        {
+          "beat": 90,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "For roughly six weeks,",
+          "visual": "Wall calendar with six weeks crossed off one by one",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 91,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "human and machine worked side by side.",
+          "visual": "Alpöge and the orb sitting side by side at a shared whiteboard",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 92,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "Alpöge supplied the plan,",
+          "visual": "Alpöge sketching a big roadmap on a whiteboard",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 93,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "and the old analogies",
+          "visual": "Old dusty analogy books with arrows connecting two ideas",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 94,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "from distant corners of mathematics.",
+          "visual": "Map of far-flung corners of math connected by thin ink lines",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 95,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intense",
+          "characters": [
+            "AI1",
+            "LEAD2"
+          ],
+          "narration": "And near the end, he said,",
+          "visual": "Calendar page near the end with the orb working quickly",
+          "dynamic": true,
+          "motionPrompt": "Orb accelerates, whiteboard scribbles blur as Alpöge watches"
+        },
+        {
+          "beat": 96,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intense",
+          "characters": [
+            "AI1",
+            "LEAD2"
+          ],
+          "narration": "the machine moved faster than he could follow.",
+          "visual": "Orb racing ahead along a path while Alpöge runs behind, out of breath",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 12,
+      "title": "Seventeen Million Lines",
+      "beats": [
+        {
+          "beat": 97,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "mysterious",
+          "characters": [],
+          "narration": "But the note was only a doorway.",
+          "visual": "Small simple doorway in a white wall with a faint glow behind it",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 98,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "mysterious",
+          "characters": [],
+          "narration": "The real proof was a library of code,",
+          "visual": "Enormous library hall with code glowing on endless shelves",
+          "dynamic": true,
+          "motionPrompt": "Camera glides through the doorway into the vast code library"
+        },
+        {
+          "beat": 99,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "written in a language called Lean.",
+          "visual": "Banner reading Lean above rows of glowing code lines",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 100,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "In Lean, you do not describe an argument.",
+          "visual": "Crossed-out speech bubble labeled description beside a code window",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 101,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "You build it, one logical step at a time,",
+          "visual": "Stickman stacking logical step bricks one by one into a tower",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 102,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "and a small, ruthless program called the kernel",
+          "visual": "Tiny stern robot judge labeled kernel with a stamp",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 103,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "checks every step.",
+          "visual": "Kernel robot inspecting each brick with a magnifying glass",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 104,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "No hand waving.",
+          "visual": "Waving hand crossed out with a red cross",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 105,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "No it is obvious that.",
+          "visual": "Speech bubble reading it is obvious that crossed out and shredded",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 106,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "Either every step follows,",
+          "visual": "Tower of bricks with green check on each step",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 107,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "or the machine refuses to proceed.",
+          "visual": "Kernel robot slamming a red STOP sign in front of a missing brick",
+          "dynamic": true,
+          "motionPrompt": "Red stop sign slams down with a small shake"
+        }
+      ]
+    },
+    {
+      "blockId": 13,
+      "title": "A Proof No One Can Read",
+      "beats": [
+        {
+          "beat": 108,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "The library ran to roughly seventeen million lines.",
+          "visual": "Counter reading 17,000,000 lines beside an endless scroll of code",
+          "dynamic": true,
+          "motionPrompt": "Scroll of code unrolls endlessly downward"
+        },
+        {
+          "beat": 109,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Printed on paper,",
+          "visual": "Giant printer spitting out sheets of code",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 110,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "it would fill more than two hundred",
+          "visual": "Paper stack growing past the clouds",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 111,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "and fifty thousand pages.",
+          "visual": "Mountain of paper labeled 250,000 pages with a tiny stickman at its base",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 112,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "More than any person could read in a lifetime.",
+          "visual": "Old stickman with a long white beard asleep atop an unread page pile",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 113,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "puzzled",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "So how do you check a proof",
+          "visual": "Stickman scratching head before the paper mountain",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 114,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "puzzled",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "that no one can read?",
+          "visual": "Big question mark over a locked book labeled unreadable",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 14,
+      "title": "Rebuilding the Proof",
+      "beats": [
+        {
+          "beat": 115,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "You rebuild it.",
+          "visual": "Stickman rebuilding a block tower from scratch beside a finished one",
+          "dynamic": true,
+          "motionPrompt": "Bricks fly together rebuilding the tower in fast-forward"
+        },
+        {
+          "beat": 116,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "Across the world, mathematicians downloaded the files,",
+          "visual": "World map with small stickmen at laptops, download arrows flowing in",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 117,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "compiled them on separate machines,",
+          "visual": "Several separate computers each running the same compiling bar",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 118,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "energetic",
+          "characters": [],
+          "narration": "and compared the results.",
+          "visual": "Results printouts from different machines laid side by side, all identical",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 119,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "confident",
+          "characters": [],
+          "narration": "They confirmed that the theorem inside",
+          "visual": "Magnifying glass over the final theorem line inside a giant code file",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 120,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "confident",
+          "characters": [],
+          "narration": "was exactly the statement of the Riemann Hypothesis,",
+          "visual": "Theorem text matching the golden half line, double checkmark",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 121,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "confident",
+          "characters": [],
+          "narration": "as written in the library mathematicians use everywhere.",
+          "visual": "Large shared library shelf labeled Mathlib with scholars browsing",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 15,
+      "title": "The Wall Falls",
+      "beats": [
+        {
+          "beat": 122,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "triumphant",
+          "characters": [],
+          "narration": "And on the twenty-first of November,",
+          "visual": "Calendar page November 21 with a bright circle",
+          "dynamic": true,
+          "motionPrompt": "Calendar page flips to the 21st with a confetti burst"
+        },
+        {
+          "beat": 123,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "triumphant",
+          "characters": [],
+          "narration": "the Lean Focused Research Organization",
+          "visual": "Banner reading Lean FRO over a team of stickmen",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 124,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "triumphant",
+          "characters": [],
+          "narration": "and the Mathlib Initiative announced",
+          "visual": "Banner reading Mathlib Initiative beside a megaphone",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 125,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "triumphant",
+          "characters": [],
+          "narration": "full confidence that the proof was correct.",
+          "visual": "Big green stamp CORRECT on the library of code",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 126,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "By the twenty-sixth, shorter versions had appeared,",
+          "visual": "Calendar page November 26 with smaller code stacks appearing",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 127,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "one of three hundred thousand lines,",
+          "visual": "Medium code stack labeled 300,000",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 128,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "another of seventy-six thousand.",
+          "visual": "Smaller code stack labeled 76,000 next to the big stack",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 129,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "matter-of-fact",
+          "characters": [],
+          "narration": "Both confirmed.",
+          "visual": "Two green checkmarks beside each shortened stack",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 130,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "The wall had fallen.",
+          "visual": "The huge black wall crumbling into bricks as the stickman watches",
+          "dynamic": true,
+          "motionPrompt": "Wall collapses in slow motion with dust and falling bricks"
+        }
+      ]
+    },
+    {
+      "blockId": 16,
+      "title": "Why It Matters",
+      "beats": [
+        {
+          "beat": 131,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curious",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Why does this matter so much?",
+          "visual": "Stickman holding a giant question mark over the fallen wall",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 132,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "Not because of the million dollars.",
+          "visual": "Money bag with a million dollar sign being waved aside",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 133,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "That is almost beside the point.",
+          "visual": "Money bag shrinking small at the corner of the frame",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 134,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "It matters because of everything",
+          "visual": "Fallen wall with dazzling light spilling from the gap",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 135,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "intriguing",
+          "characters": [],
+          "narration": "that was waiting behind the wall.",
+          "visual": "Silhouettes of unknown shapes waiting behind where the wall once stood",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 136,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "For decades, mathematicians have written papers",
+          "visual": "Mathematician stickmen writing papers at long desks",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 137,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "quietly",
+          "characters": [],
+          "narration": "that begin with a quiet confession.",
+          "visual": "Paper top line with a whispered phrase and a small asterisk",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 138,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "quietly",
+          "characters": [],
+          "narration": "Assuming the Riemann Hypothesis is true,",
+          "visual": "Paper heading Assuming RH is true with the golden line sketched above",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 139,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "quietly",
+          "characters": [],
+          "narration": "the following holds.",
+          "visual": "Theorem box followed by a tiny asterisk",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 140,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "Hundreds of results about primes,",
+          "visual": "Hundreds of paper icons floating above prime number tiles",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 141,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "about number theory,",
+          "visual": "Shelf labeled number theory filled with books",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 142,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "about the deep structure of arithmetic,",
+          "visual": "Cross section of a deep structure of arithmetic like layered rock",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 143,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "have been built on that assumption.",
+          "visual": "Towers of theorem papers all resting on a single shaky stone",
+          "dynamic": true,
+          "motionPrompt": "Camera tilts up the shaky tower, which sways slightly"
+        },
+        {
+          "beat": 144,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "solemn",
+          "characters": [],
+          "narration": "A great city, raised on a foundation",
+          "visual": "Ink skyline of a great city above a cloudy foundation",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 145,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "solemn",
+          "characters": [],
+          "narration": "no one had inspected.",
+          "visual": "Foundation labeled uninspected with an unopened inspection clipboard",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 146,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "relieved",
+          "characters": [],
+          "narration": "Now the foundation is solid.",
+          "visual": "Foundation turning solid gold with a green checkmark",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 147,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "relieved",
+          "characters": [],
+          "narration": "Those theorems no longer carry an asterisk.",
+          "visual": "Tiny asterisk beside theorem box being erased away",
+          "dynamic": true,
+          "motionPrompt": "Asterisk erased in a quick wipe as theorem glows"
+        }
+      ]
+    },
+    {
+      "blockId": 17,
+      "title": "What About Our Passwords?",
+      "beats": [
+        {
+          "beat": 148,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "worried",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "What about the codes",
+          "visual": "Stickman holding a laptop with a padlock icon, looking worried",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 149,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "worried",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "that protect the internet?",
+          "visual": "Globe wrapped with a glowing padlock web",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 150,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "Here, honesty matters.",
+          "visual": "Honest stickman with a hand on his heart under a bright lamp",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 151,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "Modern encryption rests on the difficulty",
+          "visual": "Padlock resting on a heavy stack of number blocks",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 152,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "of factoring enormous numbers into primes.",
+          "visual": "Enormous number block being broken into two big prime blocks with great effort",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 153,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "The Riemann Hypothesis describes how primes are distributed.",
+          "visual": "Prime dots spread along a number line with a gentle rhythm",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 154,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "It does not hand anyone a method for factoring.",
+          "visual": "Empty hand held out with no key or tool in it",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 155,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reassuring",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Your passwords did not break",
+          "visual": "Padlock intact and glowing green beside a calendar",
+          "dynamic": true,
+          "motionPrompt": "Padlock gives a small relieved click"
+        },
+        {
+          "beat": 156,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reassuring",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "on the twentieth of November.",
+          "visual": "Calendar page November 20 with a safe padlock on it",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 18,
+      "title": "The Door and the House",
+      "beats": [
+        {
+          "beat": 157,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "insightful",
+          "characters": [],
+          "narration": "But the deeper prize is not the statement.",
+          "visual": "Plain bright statement banner pushed to the side",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 158,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "insightful",
+          "characters": [],
+          "narration": "It is the method.",
+          "visual": "Toolbox glowing with strange new tools, labeled method",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 159,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "To prove something this hard,",
+          "visual": "Stickman wrestling a giant locked puzzle box",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 160,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "you need new tools.",
+          "visual": "Brand-new shiny tools hanging on a workshop wall",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 161,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "explanatory",
+          "characters": [],
+          "narration": "New ways of seeing.",
+          "visual": "New glasses with spirals in the lenses over a landscape",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 162,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "Techniques that may unlock other problems",
+          "visual": "Ring of keys fitting several locked boxes",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 163,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "that have waited just as long.",
+          "visual": "Rows of dusty unsolved problem scrolls with cobwebs",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 164,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "The answer is a door.",
+          "visual": "Single glowing door with the answer written on it",
+          "dynamic": true,
+          "motionPrompt": "Door swings open slowly into golden light"
+        },
+        {
+          "beat": 165,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "The techniques inside are the house.",
+          "visual": "Beyond the open door a huge house with many rooms filled with tools",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 19,
+      "title": "Certainty Without Understanding",
+      "beats": [
+        {
+          "beat": 166,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "dramatic",
+          "characters": [],
+          "narration": "And here is where the story turns strange.",
+          "visual": "Winding road suddenly bending into a strange swirl, ink style",
+          "dynamic": true,
+          "motionPrompt": "Road twists into a spiral as the camera tilts"
+        },
+        {
+          "beat": 167,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "For the first time, we have a machine-verified proof",
+          "visual": "Machine with a green verified badge presenting a huge scroll",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 168,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [],
+          "narration": "of mathematics’ most famous problem",
+          "visual": "Famous crown labeled Riemann Hypothesis on a pedestal",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 169,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "that no human being can yet",
+          "visual": "Stickmen crowd stepping back from an overwhelming scroll",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 170,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "fully read or comprehend.",
+          "visual": "Stickman holding an upside-down page with spirals over his head",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 171,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "firmly",
+          "characters": [],
+          "narration": "We know it is true.",
+          "visual": "Giant green checkmark over the scroll",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 172,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hushed",
+          "characters": [],
+          "narration": "We do not yet know why.",
+          "visual": "Big question mark hovering over the same scroll, shadows creeping in",
+          "dynamic": true,
+          "motionPrompt": "Green check fades as a question mark rises in its place"
+        }
+      ]
+    },
+    {
+      "blockId": 20,
+      "title": "Mining the Proof",
+      "beats": [
+        {
+          "beat": 173,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "Mathematicians now face a task",
+          "visual": "Team of mathematicians with hard hats staring at a mountain",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 174,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "unlike any in their history.",
+          "visual": "History timeline with a brand new unfamiliar type of milestone",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 175,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "Not to find a proof, but to mine one.",
+          "visual": "Pickaxe striking a mountain of code instead of a lamp",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 176,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "To dig through seventeen million lines",
+          "visual": "Miners tunneling through layers of glowing code strata",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 177,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [],
+          "narration": "for the ideas buried inside,",
+          "visual": "Miner discovering a glowing idea gem in a tunnel wall",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 178,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "the way archaeologists reconstruct a city",
+          "visual": "Archaeologists brushing at ruins of an ancient city",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 179,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "from a map that appeared overnight.",
+          "visual": "Mysterious glowing map unrolled on a desk under moonlight",
+          "dynamic": true,
+          "motionPrompt": "Map unrolls by itself as the moon rises"
+        }
+      ]
+    },
+    {
+      "blockId": 21,
+      "title": "The Mathocalypse",
+      "beats": [
+        {
+          "beat": 180,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "uneasy",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "Some feel dread.",
+          "visual": "Stickman mathematician with trembling hands near a dark cloud",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 181,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "uneasy",
+          "characters": [],
+          "narration": "There is a word that has begun to circulate in the field,",
+          "visual": "Whispered word bubble passing between scholars in a hallway",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 182,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "uneasy",
+          "characters": [],
+          "narration": "half joke, half warning.",
+          "visual": "Speech bubble half smiling half frowning face",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 183,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "ominous",
+          "characters": [],
+          "narration": "The mathocalypse.",
+          "visual": "Blackboard on fire in a stormy sky with the word MATHOCALYPSE",
+          "dynamic": true,
+          "motionPrompt": "Lightning flashes behind the blazing blackboard"
+        },
+        {
+          "beat": 184,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "uneasy",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "The fear that if machines can prove",
+          "visual": "Machine stamping proofs on conveyor belt quickly",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 185,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "uneasy",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "what humans cannot,",
+          "visual": "Stickman mathematician stuck at a half-finished proof on the wall",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 186,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "somber",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "the human mathematician becomes obsolete.",
+          "visual": "Empty chalkboard and a dusty empty chair with a cobweb",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 187,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [],
+          "narration": "But look closer,",
+          "visual": "Magnifying glass sliding over the dark scene",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 188,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [],
+          "narration": "and another realization emerges.",
+          "visual": "Dawn light emerging through the clouds above the chalkboard",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 22,
+      "title": "The Click",
+      "beats": [
+        {
+          "beat": 189,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "For twenty-five centuries,",
+          "visual": "Long timeline stretching back to ancient Greek columns",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 190,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "a proof was a conversation between minds.",
+          "visual": "Two stickmen at a table with speech bubbles of linked ideas",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 191,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "One person builds an argument.",
+          "visual": "Stickman stacking a tower of logic steps",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 192,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "Another follows it, step by step,",
+          "visual": "Second stickman climbing the same tower step by step",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 193,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "joyful",
+          "characters": [],
+          "narration": "and feels the click of understanding.",
+          "visual": "Lightbulb clicking on above the climber’s head with a spark",
+          "dynamic": true,
+          "motionPrompt": "Lightbulb snaps on with a bright flash"
+        },
+        {
+          "beat": 194,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [],
+          "narration": "A proof was never only about truth.",
+          "visual": "Single truth stamp fading beside a larger glowing heart",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 195,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [],
+          "narration": "It was about insight.",
+          "visual": "Eye with a glowing spark in its center",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 196,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [],
+          "narration": "About seeing why the world is the way it is.",
+          "visual": "Stickman gazing at a glowing world with its inner gears visible",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 197,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [],
+          "narration": "That click is what mathematicians live for.",
+          "visual": "Mathematician stickman beaming with a lightbulb halo",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 198,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "somber",
+          "characters": [],
+          "narration": "And a verified proof without understanding",
+          "visual": "Green verified scroll resting on a table inside a closed room",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 199,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "somber",
+          "characters": [],
+          "narration": "is a locked room with the answer written inside.",
+          "visual": "Locked door with the answer glowing on the wall inside through a keyhole",
+          "dynamic": true,
+          "motionPrompt": "Camera pushes toward the keyhole where the answer glows"
+        }
+      ]
+    },
+    {
+      "blockId": 23,
+      "title": "The New Work",
+      "beats": [
+        {
+          "beat": 200,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reflective",
+          "characters": [],
+          "narration": "So the question changes.",
+          "visual": "Question mark morphing into a different question mark shape",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 201,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reflective",
+          "characters": [],
+          "narration": "Proving something is no longer",
+          "visual": "Stamp labeled proving fading",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 202,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reflective",
+          "characters": [],
+          "narration": "the same as understanding it.",
+          "visual": "Scale with proving and understanding on separate sides, not equal",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 203,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reflective",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "The machine can hand us certainty.",
+          "visual": "Orb handing a glowing certainty stamp to a human hand",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 204,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "Only a mind can turn certainty into meaning.",
+          "visual": "Stickman mind turning a stamped certainty into a glowing heart of meaning",
+          "dynamic": true,
+          "motionPrompt": "Certainty stamp morphs into a glowing heart"
+        },
+        {
+          "beat": 205,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "Perhaps that is the new work of mathematics.",
+          "visual": "New workbench sign reading new work with fresh tools",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 206,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "Not only to prove, but to comprehend.",
+          "visual": "Proof stamp with a brain beside it",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 207,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [],
+          "narration": "Not only to know, but to see.",
+          "visual": "Eye opening wide beside a knowledge book",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 24,
+      "title": "A Frontier, Not a Benchmark",
+      "beats": [
+        {
+          "beat": 208,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "Until now, artificial intelligence in mathematics",
+          "visual": "Orb in a neat classroom with a chalkboard",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 209,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "was measured on tests.",
+          "visual": "Orb taking an exam paper with a score at the top",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 210,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "Problems with known answers.",
+          "visual": "Exam sheet with answer key printed beside each problem",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 211,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "narrative",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "Benchmarks that humans had already solved.",
+          "visual": "Stack of benchmark trophies with human footprints beside them",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 212,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [],
+          "narration": "The Riemann Hypothesis is not a benchmark.",
+          "visual": "Neat exam page torn up beside a golden half line",
+          "dynamic": true,
+          "motionPrompt": "Exam page tears apart revealing the vast landscape behind"
+        },
+        {
+          "beat": 213,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [],
+          "narration": "It is a frontier.",
+          "visual": "Edge of a map with blank unexplored territory and a flag",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 214,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "And frontiers do not end.",
+          "visual": "Horizon line receding forever as the flag moves forward",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 25,
+      "title": "Beyond the Wall",
+      "beats": [
+        {
+          "beat": 215,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "imaginative",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "If a machine can walk with a human",
+          "visual": "Orb and stickman walking side by side across a vast ink landscape",
+          "dynamic": true,
+          "motionPrompt": "Slow tracking shot following the pair as the horizon opens"
+        },
+        {
+          "beat": 216,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "imaginative",
+          "characters": [
+            "LEAD2",
+            "AI1"
+          ],
+          "narration": "into territory this vast,",
+          "visual": "Enormous mountains and valleys stretching far beyond the pair",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 217,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "then somewhere beyond it lie landscapes",
+          "visual": "Distant unseen landscapes glowing faintly beyond a ridge",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 218,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "no person has ever seen.",
+          "visual": "Untouched snowy valley with no footprints",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 219,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "Structures no one has imagined.",
+          "visual": "Strange glowing geometric structures floating in the sky",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 220,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wondering",
+          "characters": [],
+          "narration": "Questions no one has yet thought to ask.",
+          "visual": "Faint unwritten question marks drifting like clouds",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 221,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "steady",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "The machines will carry arguments",
+          "visual": "Orb carrying a heavy glowing scroll on its back",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 222,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "steady",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "through terrain too enormous",
+          "visual": "Orb crossing a gigantic canyon",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 223,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "steady",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "for any single mind.",
+          "visual": "Tiny stickman looking up at the orb across the canyon",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 26,
+      "title": "What the Human Did",
+      "beats": [
+        {
+          "beat": 224,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gently",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "But look at what the human did in this story.",
+          "visual": "Spotlight on Alpöge as the orb steps to the side",
+          "dynamic": true,
+          "motionPrompt": "Spotlight sweeps to Alpöge with a soft glow"
+        },
+        {
+          "beat": 225,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "Alpöge chose the question.",
+          "visual": "Alpöge picking a glowing question card from a deck",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 226,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "He recognized the old analogies.",
+          "visual": "Alpöge connecting two old book spines with a thread",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 227,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warm",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "He knew which direction was worth walking.",
+          "visual": "Alpöge pointing down one path at a forked road",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 228,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "anticipating",
+          "characters": [
+            "AI1",
+            "LEAD2"
+          ],
+          "narration": "And when the machine returned",
+          "visual": "Orb floating back across the terrain at dusk",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 229,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "anticipating",
+          "characters": [
+            "AI1",
+            "LEAD2"
+          ],
+          "narration": "with seventeen million lines of certainty,",
+          "visual": "Orb carrying a mountain of glowing code scrolls",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 230,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "it will be a human being who reads them,",
+          "visual": "Stickman opening a single scroll with a lamp",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 231,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "and finds the idea,",
+          "visual": "Stickman spotting a glowing idea gem in the pages",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 232,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "joyful",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "and says, now I see.",
+          "visual": "Stickman with a lightbulb flash and a smile, speech bubble now I see",
+          "dynamic": true,
+          "motionPrompt": "Bright flash of understanding washes across the frame"
+        }
+      ]
+    },
+    {
+      "blockId": 27,
+      "title": "Meaning Is Made",
+      "beats": [
+        {
+          "beat": 233,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "reflective",
+          "characters": [
+            "AI1"
+          ],
+          "narration": "Machines may extend the reach of mathematics.",
+          "visual": "Orb stretching a long bridge across a wide canyon",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 234,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "But meaning is not found.",
+          "visual": "Treasure map with an X crossed out",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 235,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "powerfully",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "It is made.",
+          "visual": "Stickman hands shaping a glowing heart from clay",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 236,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "tender",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "It lives in the moment a mind understands",
+          "visual": "Stickman mind with a warm glow at the instant of understanding",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 237,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "tender",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "why something must be true.",
+          "visual": "Lightbulb lighting up a tidy chain of reasoning ending in TRUE",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 28,
+      "title": "The Music, Heard at Last",
+      "beats": [
+        {
+          "beat": 238,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "The zeros have not moved.",
+          "visual": "Glowing zero dots perfectly still along the golden line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 239,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "The primes have not changed.",
+          "visual": "Prime tiles sitting calmly in their places",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 240,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "Riemann’s line, one half,",
+          "visual": "Golden vertical line labeled 1/2 shining in the dark",
+          "dynamic": true,
+          "motionPrompt": "Slow push-in on the golden line as it glows brighter"
+        },
+        {
+          "beat": 241,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "has stood in the abstract dark",
+          "visual": "Golden line standing alone in a deep starry void",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 242,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "poetic",
+          "characters": [],
+          "narration": "since before there were minds to wonder about it.",
+          "visual": "Empty universe with early stars and no creatures",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 243,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "gentle",
+          "characters": [],
+          "narration": "What changed is who can reach it.",
+          "visual": "Tiny stickman and orb arriving together at the golden line",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 244,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "And somewhere in those seventeen million lines",
+          "visual": "Endless code scroll with a single faint glow far down",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 245,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "hopeful",
+          "characters": [
+            "LEAD2"
+          ],
+          "narration": "is an idea, still waiting.",
+          "visual": "Idea gem pulsing quietly inside the code mountain",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 246,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "tender",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "One day, a human being will find it.",
+          "visual": "Stickman holding the glowing idea gem in both hands",
+          "dynamic": true,
+          "motionPrompt": "Gem lifts into the air as light spreads outward"
+        },
+        {
+          "beat": 247,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "And the music of the primes will be heard,",
+          "visual": "Golden chord waves rising from the prime dots into the sky",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 248,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "awed",
+          "characters": [
+            "NARR"
+          ],
+          "narration": "at last, by someone who understands.",
+          "visual": "Stickman listening with closed eyes as notes swirl around him, golden half line behind",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-26T09:08:02.464Z"
+}

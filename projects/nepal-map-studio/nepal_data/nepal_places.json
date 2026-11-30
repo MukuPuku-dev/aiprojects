@@ -1,0 +1,160 @@
+{
+  "cities_and_landmarks": [
+    {
+      "key": "kathmandu",
+      "ne": "काठमाडौँ",
+      "en": "Kathmandu",
+      "lon": 85.324,
+      "lat": 27.7172,
+      "district": "kathmandu"
+    },
+    {
+      "key": "pokhara",
+      "ne": "पोखरा",
+      "en": "Pokhara",
+      "lon": 83.9856,
+      "lat": 28.2096,
+      "district": "kaski"
+    },
+    {
+      "key": "jiri",
+      "ne": "जिरी",
+      "en": "Jiri",
+      "lon": 86.2305,
+      "lat": 27.6305,
+      "district": "dolakha"
+    },
+    {
+      "key": "birgunj",
+      "ne": "वीरगञ्ज",
+      "en": "Birgunj",
+      "lon": 84.8808,
+      "lat": 27.0104,
+      "district": "parsa"
+    },
+    {
+      "key": "dharan",
+      "ne": "धरान",
+      "en": "Dharan",
+      "lon": 87.2846,
+      "lat": 26.8126,
+      "district": "sunsari"
+    },
+    {
+      "key": "ridi",
+      "ne": "रिडी",
+      "en": "Ridi (Ruru Kshetra)",
+      "lon": 83.4439,
+      "lat": 27.9436,
+      "district": "gulmi"
+    },
+    {
+      "key": "koshi_tappu",
+      "ne": "कोशी टप्पु",
+      "en": "Koshi Tappu",
+      "lon": 87.0014,
+      "lat": 26.6478,
+      "district": "sunsari"
+    },
+    {
+      "key": "namche",
+      "ne": "नाम्चे बजार",
+      "en": "Namche Bazaar",
+      "lon": 86.714,
+      "lat": 27.8069,
+      "district": "solukhumbu"
+    },
+    {
+      "key": "lumbini",
+      "ne": "लुम्बिनी",
+      "en": "Lumbini",
+      "lon": 83.2757,
+      "lat": 27.4698,
+      "district": "rupandehi"
+    },
+    {
+      "key": "janakpur",
+      "ne": "जनकपुर",
+      "en": "Janakpur",
+      "lon": 85.9263,
+      "lat": 26.7288,
+      "district": "dhanusha"
+    },
+    {
+      "key": "biratnagar",
+      "ne": "विराटनगर",
+      "en": "Biratnagar",
+      "lon": 87.2718,
+      "lat": 26.4525,
+      "district": "morang"
+    },
+    {
+      "key": "bharatpur",
+      "ne": "भरतपुर",
+      "en": "Bharatpur",
+      "lon": 84.4297,
+      "lat": 27.6833,
+      "district": "chitwan"
+    },
+    {
+      "key": "nepalgunj",
+      "ne": "नेपालगञ्ज",
+      "en": "Nepalgunj",
+      "lon": 81.6167,
+      "lat": 28.05,
+      "district": "banke"
+    },
+    {
+      "key": "dhangadhi",
+      "ne": "धनगढी",
+      "en": "Dhangadhi",
+      "lon": 80.5898,
+      "lat": 28.6852,
+      "district": "kailali"
+    }
+  ],
+  "rivers": {
+    "koshi": {
+      "ne": "कोशी नदी",
+      "en": "Saptakoshi River",
+      "coordinates": [
+        [
+          87.152,
+          26.912
+        ],
+        [
+          87.155,
+          26.865
+        ],
+        [
+          87.14,
+          26.815
+        ],
+        [
+          87.105,
+          26.76
+        ],
+        [
+          87.055,
+          26.705
+        ],
+        [
+          87.005,
+          26.645
+        ],
+        [
+          86.955,
+          26.585
+        ],
+        [
+          86.925,
+          26.525
+        ],
+        [
+          86.91,
+          26.46
+        ]
+      ]
+    }
+  }
+}

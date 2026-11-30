@@ -420,6 +420,13 @@
         </div>
 
         <div class="quality-row" role="radiogroup" aria-label="Video quality">
+          <label class="q-pill" id="pill-360p">
+            <input type="radio" name="quality" value="360p">
+            <span>
+              <strong>360p — Compact / Fast</strong>
+              <small>Smallest file size · 1-step MP4 with audio</small>
+            </span>
+          </label>
           <label class="q-pill active" id="pill-720p">
             <input type="radio" name="quality" value="720p" checked>
             <span>
@@ -495,6 +502,7 @@
     const pasteBtn = document.getElementById('paste-btn');
     const downloadBtn = document.getElementById('download-btn');
     const downloadForm = document.getElementById('download-form');
+    const pill360 = document.getElementById('pill-360p');
     const pill720 = document.getElementById('pill-720p');
     const pill1080 = document.getElementById('pill-1080p');
     const progressBox = document.getElementById('progress-box');
@@ -549,6 +557,7 @@
 
     function syncQualityPills() {
       const val = document.querySelector('input[name="quality"]:checked')?.value || '720p';
+      pill360.classList.toggle('active', val === '360p');
       pill720.classList.toggle('active', val === '720p');
       pill1080.classList.toggle('active', val === '1080p');
     }

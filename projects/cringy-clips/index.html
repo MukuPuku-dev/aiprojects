@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cringy Clips – 9:16 Fashion Lookbook Flow Studio</title>
+<style>
+:root{
+  --bg:#110d12;--panel:#19131b;--card:#211924;--ink:#faf4f8;--mut:#b8a5b5;
+  --acc:#f43f5e;--acc2:#fb7185;--gold:#f59e0b;--ok:#34d399;--line:#362839;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;background:#110d12f2;backdrop-filter:blur(10px);padding:12px 18px;border-bottom:1px solid var(--line);z-index:10}
+h1{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1 .pill-brand{background:linear-gradient(135deg,#e11d48,#fb7185);color:#fff;font-weight:900;padding:2px 10px;border-radius:8px;letter-spacing:-.01em}
+h2{margin:0 0 8px;font-size:18px;color:#fff}
+h3{margin:14px 0 6px;font-size:14.5px;color:#fda4af}
+.sub{color:var(--mut);font-size:12.5px}
+.bar{height:5px;background:var(--line);border-radius:9px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold),var(--ok));width:0;transition:width .3s}
+nav,.row,.btns,.filters,.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin-top:6px}
+button,select,input[type="text"],input[type="number"],textarea{
+  background:#281e2c;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font:inherit
+}
+button,select{cursor:pointer}
+button.p{background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;border-color:#f43f5e;font-weight:700}
+button.p:hover{filter:brightness(1.08)}
+button.on{border-color:var(--acc2);color:#ffe4e6;background:#351c29}
+button.ghost{background:transparent;border-color:var(--line);color:var(--mut)}
+button.ghost:hover{color:var(--ink);border-color:var(--acc2)}
+button.danger{background:#2d141a;border-color:#7f1d1d;color:#fca5a5}
+button.btn-gem-b{background:#172e4d;border-color:#3b82f6;color:#dbeafe;font-weight:700}
+button.btn-claude{background:#472210;border-color:#f97316;color:#ffedd5;font-weight:700}
+button[data-act="tiktok"]{background:#182120;color:#9df2d2;border-color:#2b5446;font-weight:700}
+button[data-act="facebook"]{background:#1877f2;color:#fff;border-color:#1877f2;font-weight:700;display:inline-flex;align-items:center}
+button[data-act="telegram"]{background:#229ED9;color:#fff;border-color:#229ED9;font-weight:700;display:inline-flex;align-items:center}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+nav a{color:#fda4af;padding:6px 4px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+main{max-width:1100px;margin:0 auto;padding:16px}
+.hide{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;scroll-margin-top:150px}
+.card.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 8px 24px #e11d4822}
+.card.done{border-color:#2a5c4a}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.badge{background:var(--acc);color:#fff;font-weight:800;border-radius:7px;padding:2px 9px;font-size:12.5px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:#f5d0dc;background:#291d2d}
+.chip.country{border-color:#f43f5e66;background:#3a1928;color:#fecdd3;font-weight:600}
+.chip.preset-btn{cursor:pointer;transition:border-color .15s,background .15s}
+.chip.preset-btn:hover{border-color:var(--acc2);background:#3a2030}
+.top label.done-lbl{margin-left:auto;font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
+.card-title{font-size:18px;font-weight:800;color:#fff;margin:2px 0 8px}
+
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0 12px}
+.spec-item{background:#17111a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.spec-item b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#fda4af;margin-bottom:2px}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mut)}
+.field.full{grid-column:1 / -1}
+.field input,.field select,.field textarea{width:100%}
+.field textarea{resize:vertical;min-height:66px;line-height:1.45}
+
+.gen{font-size:13px;min-height:1em;margin-top:8px;color:#fcd34d}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0c090e;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;color:#f5e6ef}
+.note{border-left:3px solid var(--acc);padding:9px 13px;background:#1c131d;border-radius:0 8px 8px 0;margin:10px 0;font-size:13.5px}
+.video-wrap{margin-top:12px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.take-card{background:#140e16;border:1px solid var(--line);border-radius:12px;padding:10px;width:210px;display:flex;flex-direction:column;gap:8px}
+.take-card.active-take{border-color:var(--ok);box-shadow:0 0 0 1px #34d39955}
+.take-card video{width:100%;max-height:310px;border-radius:8px;background:#000;display:block}
+.take-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700}
+.take-badge-best{background:#065f46;color:#a7f3d0;padding:2px 8px;border-radius:99px;font-size:11px}
+.take-badge-alt{background:#2d2033;color:#d8b4fe;padding:2px 8px;border-radius:99px;font-size:11px}
+.take-btns{display:flex;gap:6px;flex-wrap:wrap}
+.take-btns button{padding:5px 8px;font-size:12px;flex:1}
+.dropzone{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:#161019;cursor:pointer;transition:border-color .2s,background .2s}
+.dropzone.over,.dropzone:hover{border-color:var(--acc2);background:#221524}
+.batch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#1a121d;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.char-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.char-card img{width:100%;height:240px;object-fit:cover;background:#0c090e;display:block}
+.char-card .char-body{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.char-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #f43f5e66;background:#3a1928;border-radius:99px;padding:2px 9px 2px 3px;font-size:12px;color:#ffe4e6}
+.char-badge img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ok);color:#052e16;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>💃 <span class="pill-brand">Cringy Clips</span> Studio Fashion Lookbook <span class="sub" id="st"></span></h1>
+  <div class="sub">Vertical 9:16 studio fashion lookbook clips · Multi-country models · Swap dress, hair, shoes, jewellery &amp; set · Storyboard first, then generate in Google Flow</div>
+  <div class="bar"><i id="pb"></i></div>
+  <nav>
+    <button class="p" id="nx">Copy NEXT prompt</button>
+    <button data-t="board" class="on">Storyboard (<span id="count-badge">0</span>)</button>
+    <button data-t="builder">+ Lookbook Builder</button>
+    <button data-t="models">👤 Models / Photos (<span id="char-count-badge">0</span>)</button>
+    <button data-t="ai">✦ AI Storyboard</button>
+    <button data-t="import">↑ Paste / Upload</button>
+    <button id="dl-json">Export JSON</button>
+    <button id="dl-txt">Export .txt</button>
+    <a href="../../index.html">← All projects</a>
+    <label class="sub">Shape <select id="ar"><option value="9:16">9:16 vertical</option><option value="16:9">16:9 wide</option></select></label>
+    <label class="sub">Model <select id="model">
+      <option>Omni 1.1 Flash</option>
+      <option>Omni 1.2 Flash</option>
+      <option>Veo 3.1 - Lite</option>
+      <option>Veo 3.1 - Fast</option>
+      <option>Veo 3.1 - Quality</option>
+      <option>Gemini Pro (Browser Veo)</option>
+    </select></label>
+    <label class="sub">Length <select id="dur"><option>4s</option><option>6s</option><option>8s</option><option>10s</option></select></label>
+    <label class="sub" style="display:inline-flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="autoPostToggle"> Auto-post TikTok</label>
+    <label class="sub" style="display:inline-flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="autoPostFacebookToggle"> Auto-post Facebook</label>
+    <label class="sub" style="display:inline-flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="autoPostTelegramToggle"> Auto-send Telegram</label>
+    <span class="sub" id="api"></span>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: STORYBOARD & GENERATION QUEUE -->
+  <section id="board">
+    <div class="batch-bar">
+      <div class="row">
+        <button class="p" id="btn-gen-selected">▶ Generate selected in Flow (<span id="sel-count">0</span>)</button>
+        <button id="btn-send-tg" class="tg" style="background:#229ED9;color:#fff;border-color:#229ED9;font-weight:700">✈ Send selected Telegram</button>
+        <button id="btn-send-tt" style="background:#182120;color:#9df2d2;border-color:#2b5446;font-weight:700">♪ Post selected TikTok</button>
+        <button id="btn-send-fb" style="background:#1877f2;color:#fff;border-color:#1877f2;font-weight:700">f Post selected Facebook</button>
+        <button id="btn-sel-pending">Select unmade</button>
+        <button id="btn-sel-made">Select made</button>
+        <button id="btn-sel-none" class="ghost">Clear</button>
+        <button id="btn-stop-batch" class="danger hide">■ Stop batch</button>
+      </div>
+      <div class="sub" id="batch-status">Tip: Select any clips or any specific take below to send to Telegram, TikTok, or Facebook.</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- TAB 2: INTERACTIVE FASHION LOOKBOOK BUILDER -->
+  <section id="builder" class="hide">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div>
+          <h2 id="builder-heading">Create a Fashion Lookbook Clip</h2>
+          <div class="sub">Customize country, outfit, hairstyle, shoes, jewellery, studio wall &amp; pose — or click any preset chip below to swap fast.</div>
+        </div>
+        <div class="row">
+          <button id="b-load-ref" class="ghost">Load Reference Look</button>
+          <button id="b-clear-jewel" class="ghost">Remove Jewellery</button>
+          <button id="b-cancel-edit" class="ghost hide">Cancel Edit</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Clip Title</span>
+          <input type="text" id="f-title" placeholder="e.g. Emerald Satin Off-Shoulder Look">
+        </label>
+        <label class="field">
+          <span>Country / Region</span>
+          <input type="text" id="f-country" list="country-list" placeholder="e.g. North Indian, Nepali, Korean, Brazilian">
+          <datalist id="country-list"></datalist>
+        </label>
+        <label class="field">
+          <span>Character Photo (Flow Ingredient)</span>
+          <select id="f-char">
+            <option value="">None (text prompt only)</option>
+          </select>
+        </label>
+        <label class="field full">
+          <span>Model Look &amp; Complexion</span>
+          <input type="text" id="f-look" placeholder="A young North Indian woman with a fair luminous complexion">
+        </label>
+        <label class="field full">
+          <span>Dress / Outfit (swap freely)</span>
+          <input type="text" id="f-dress" placeholder="a floral pink top, embroidered grey leggings">
+        </label>
+        <label class="field">
+          <span>Hairstyle</span>
+          <input type="text" id="f-hair" placeholder="white jasmine flowers in a low bun">
+        </label>
+        <label class="field">
+          <span>Shoes / Footwear</span>
+          <input type="text" id="f-shoes" placeholder="white sneakers">
+        </label>
+        <label class="field full">
+          <span>Jewellery / Accessories (leave empty or type "none" to remove)</span>
+          <input type="text" id="f-jewellery" placeholder="red bangles">
+        </label>
+        <label class="field full">
+          <span>Studio Lighting &amp; Backdrop</span>
+          <input type="text" id="f-set" placeholder="bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor">
+        </label>
+        <label class="field full">
+          <span>Walk, Pose &amp; Turn Choreography</span>
+          <textarea id="f-pose" rows="2"></textarea>
+        </label>
+        <label class="field full">
+          <span>Audio Lock</span>
+          <input type="text" id="f-audio" placeholder="Complete silence. No music, no speech, no footsteps, no ambient audio.">
+        </label>
+      </div>
+
+      <h3>Quick-Swap Preset Chips (click to fill)</h3>
+      <div class="sub" style="margin-bottom:6px">Outfits:</div>
+      <div class="chips" id="chips-outfits" style="margin-bottom:8px"></div>
+      <div class="sub" style="margin-bottom:6px">Hairstyles:</div>
+      <div class="chips" id="chips-hair" style="margin-bottom:8px"></div>
+      <div class="sub" style="margin-bottom:6px">Shoes:</div>
+      <div class="chips" id="chips-shoes" style="margin-bottom:8px"></div>
+      <div class="sub" style="margin-bottom:6px">Jewellery:</div>
+      <div class="chips" id="chips-jewellery" style="margin-bottom:8px"></div>
+      <div class="sub" style="margin-bottom:6px">Studio Backdrops:</div>
+      <div class="chips" id="chips-sets" style="margin-bottom:12px"></div>
+
+      <h3>Live Google Flow Prompt Preview</h3>
+      <pre id="b-preview"></pre>
+
+      <div class="btns" style="margin-top:12px">
+        <button class="p" id="b-save">+ Add to Storyboard</button>
+        <button id="b-copy">Copy Prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2.5: UPLOADED CHARACTER / MODEL PHOTOS -->
+  <section id="models" class="hide">
+    <div class="panel">
+      <h2>👤 Uploaded Character / Model Photos (Google Flow Ingredients)</h2>
+      <div class="sub" style="margin-bottom:12px">Upload any character photo you already downloaded or generated elsewhere (PNG, JPG, or WebP). Once uploaded, select that model on any storyboard clip — Google Flow will automatically attach her photo as an Ingredient so her face &amp; identity stay consistent while you change dresses, hairstyles, shoes, and jewellery!</div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Model Name / Label</span>
+          <input type="text" id="c-name" placeholder="e.g. Priya, Sora, Sofia, Maya">
+        </label>
+        <label class="field">
+          <span>Short Appearance Note (optional)</span>
+          <input type="text" id="c-note" placeholder="e.g. Young North Indian woman, fair luminous skin">
+        </label>
+      </div>
+
+      <div class="dropzone" id="char-dropzone">
+        <strong>Drop a character photo here (PNG / JPG / WebP)</strong>
+        <div class="sub" style="margin-top:4px">or click to choose a photo you already downloaded or built elsewhere</div>
+        <input type="file" id="char-file-input" accept="image/png,image/jpeg,image/webp" class="hide">
+      </div>
+      <div class="gen" id="char-upload-status"></div>
+
+      <h3 style="margin-top:16px">Your Saved Model Photos</h3>
+      <div id="char-grid" class="char-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: AI STORYBOARD GENERATOR -->
+  <section id="ai" class="hide">
+    <div class="panel">
+      <h2>✦ Generate Fashion Storyboard with AI</h2>
+      <div class="sub" style="margin-bottom:12px">Generate a fresh batch of studio lookbook clips (strictly platform-safe, stylish, bold fashion-channel outfits, static tripod 9:16, complete silence). Review &amp; tweak them in the Storyboard before sending to Google Flow.</div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Country / Models</span>
+          <select id="ai-country">
+            <option value="Mix of countries (North Indian, Nepali, Korean, Brazilian, Italian, French, Thai, Turkish)">Mix of countries (Global)</option>
+            <option value="North Indian">North Indian</option>
+            <option value="South Indian">South Indian</option>
+            <option value="Nepali">Nepali</option>
+            <option value="Korean">Korean</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Brazilian">Brazilian</option>
+            <option value="Italian">Italian</option>
+            <option value="French">French</option>
+            <option value="Thai">Thai</option>
+            <option value="Turkish">Turkish</option>
+            <option value="Moroccan">Moroccan</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Number of Clips</span>
+          <input type="number" id="ai-count" min="1" max="12" value="5">
+        </label>
+        <label class="field full">
+          <span>Fashion Theme / Wardrobe Direction</span>
+          <input type="text" id="ai-theme" value="Glamorous bold figure-flattering fashion lookbook (crop tops, off-shoulder bodycon, slit dresses, Indo-Western co-ords, resort & partywear — stylish and platform-safe)" placeholder="e.g. Summer mini dresses & heels, Indo-Western fusion sarees, gym/athleisure sets...">
+        </label>
+        <label class="field full">
+          <span>Studio Backdrop &amp; Audio Rule</span>
+          <input type="text" id="ai-backdrop" value="bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor. Complete silence. No music, no speech, no footsteps, no ambient audio.">
+        </label>
+      </div>
+
+      <div class="btns">
+        <button class="p" data-ai-prov="gemini-api">✦ Generate via Gemini API</button>
+        <button class="btn-gem-b" data-ai-prov="gemini-browser">🌐 Generate via Gemini Browser</button>
+        <button class="btn-claude" data-ai-prov="claude">🟠 Generate via Claude Browser</button>
+      </div>
+      <div class="gen" id="ai-status"></div>
+      <div id="ai-preview" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PASTE OR UPLOAD STORYBOARD -->
+  <section id="import" class="hide">
+    <div class="panel">
+      <h2>↑ Paste or Upload Storyboard</h2>
+      <div class="sub" style="margin-bottom:12px">Paste prompts or structured storyboard data, or upload a <code>.json</code>, <code>.csv</code>, or <code>.txt</code> file. Supports:
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><b>Plain text prompts</b> (separate clips with a blank line, or number them <code>1. ...</code>, <code>2. ...</code>)</li>
+          <li><b>JSON array</b> of clip objects (<code>title, country, look, dress, hair, shoes, jewellery, set, pose, audio</code> or <code>prompt</code>)</li>
+          <li><b>CSV</b> with header columns (<code>title,country,look,dress,hair,shoes,jewellery,set,pose,prompt</code>)</li>
+        </ul>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <strong>Drop a .json, .csv, or .txt storyboard file here</strong>
+        <div class="sub" style="margin-top:4px">or click to browse from your computer</div>
+        <input type="file" id="file-input" accept=".json,.csv,.txt,.md" class="hide">
+      </div>
+
+      <label class="field full" style="margin-top:12px">
+        <span>Or paste your storyboard / prompts directly here:</span>
+        <textarea id="paste-box" rows="9" placeholder="Paste one or more lookbook prompts (blank line between clips), OR JSON array, OR CSV...&#10;&#10;Example:&#10;Static tripod shot, vertical 9:16 fashion lookbook video, bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor. A young North Indian woman..."></textarea>
+      </label>
+
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <div class="btns">
+          <button class="p" id="btn-import-append">+ Add to Storyboard</button>
+          <button id="btn-import-replace">Replace Entire Storyboard</button>
+        </div>
+        <button id="btn-reset-defaults" class="danger">Reset to 12 Starter Looks</button>
+      </div>
+      <div class="gen" id="import-status"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../platform/project-storage.js"></script>
+<script src="../../platform/workspace-social.js"></script>
+<script src="flow-data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const PROJECT_ID = "cringy-clips";
+const KEY = "cringy-clips-v1";
+const GEN_API = "http://127.0.0.1:8787";
+const isFile = location.protocol === "file:";
+
+let S = {
+  clips: CRINGY_CLIPS.map(c => ({ ...c })),
+  done: {},
+  ar: "9:16",
+  model: "Omni 1.1 Flash",
+  dur: "10s",
+  filter: "all",
+  cur: 0,
+  tab: "board"
+};
+const GEN = {};
+const SELECTED = new Set();
+let CHARACTERS = [];
+let VIDEOS_BY_DAY = {};
+let editingIndex = -1;
+let batchRunning = false;
+let batchStopRequested = false;
+
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    S = Object.assign(S, parsed);
+    if (!Array.isArray(S.clips) || S.clips.length === 0) {
+      S.clips = CRINGY_CLIPS.map(c => ({ ...c }));
+    }
+  }
+} catch (e) {}
+
+function pushCloud() {
+  const checked = { ...(S.done || {}) };
+  const completedCount = S.clips.filter((_, i) => checked[i + 1]).length;
+  window.StoryStudioStorage?.saveProjectProgress?.(PROJECT_ID, {
+    totalClips: S.clips.length,
+    completedCount,
+    checked,
+    state: S
+  });
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  pushCloud();
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const a = document.createElement("textarea");
+    a.value = text; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    a.remove();
+  }
+  toast(msg || "Copied ✓");
+}
+
+function promptFor(i) {
+  return buildCringyClipPrompt(S.clips[i], S.ar);
+}
+function captionFor(i) {
+  return cringyClipCaptionFor(S.clips[i], i);
+}
+function setGen(i, msg) {
+  GEN[i] = msg;
+  const el = $("#g" + i);
+  if (el) el.textContent = msg;
+}
+
+/* ---------- Progress & Filters ---------- */
+function progress() {
+  const total = S.clips.length || 1;
+  const doneCount = S.clips.filter((_, i) => S.done[i + 1]).length;
+  $("#pb").style.width = (doneCount / total * 100) + "%";
+  $("#st").textContent = `${doneCount}/${S.clips.length} made`;
+  $("#count-badge").textContent = S.clips.length;
+  $("#sel-count").textContent = SELECTED.size;
+}
+
+function renderFilters() {
+  const countries = [...new Set(S.clips.map(c => (c.country || "Custom").trim()).filter(Boolean))];
+  const pills = [{ k: "all", label: `All (${S.clips.length})` }, ...countries.map(c => ({
+    k: c,
+    label: `${c} (${S.clips.filter(x => (x.country || "Custom").trim() === c).length})`
+  }))];
+  $("#filters").innerHTML = pills.map(p =>
+    `<button data-f="${esc(p.k)}" class="${S.filter === p.k ? "on" : ""}">${esc(p.label)}</button>`
+  ).join("");
+}
+
+function renderList() {
+  const items = S.clips.map((c, i) => ({ c, i }))
+    .filter(({ c }) => S.filter === "all" || (c.country || "Custom").trim() === S.filter);
+
+  if (!items.length) {
+    $("#list").innerHTML = `<div class="panel"><p class="sub">No clips in this filter. Switch to <b>+ Lookbook Builder</b>, <b>✦ AI Storyboard</b>, or <b>↑ Paste / Upload</b> to add clips.</p></div>`;
+    progress();
+    return;
+  }
+
+  $("#list").innerHTML = items.map(({ c, i }) => {
+    const num = i + 1;
+    const done = !!S.done[num];
+    const sel = SELECTED.has(i);
+    const fullPrompt = promptFor(i);
+    const dayMedia = VIDEOS_BY_DAY[num] || { active: null, takes: [] };
+    const hasActive = Boolean(dayMedia.active);
+    const hasTakes = dayMedia.takes && dayMedia.takes.length > 0;
+    const jewText = c.jewellery && c.jewellery.trim() ? c.jewellery : "None";
+    const linkedChar = CHARACTERS.find(ch => ch.code === c.charCode);
+    const charOpts = `<option value="">No photo (text only)</option>` + CHARACTERS.map(ch =>
+      `<option value="${esc(ch.code)}" ${c.charCode === ch.code ? "selected" : ""}>👤 ${esc(ch.name)}</option>`
+    ).join("");
+    return `<article class="card ${done ? "done" : ""} ${S.cur === i ? "cur" : ""}" id="v${i}" data-i="${i}">
+      <div class="top">
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer" title="Select for batch Flow generation">
+          <input type="checkbox" data-sel="${i}" ${sel ? "checked" : ""}>
+          <span class="badge">Clip #${num}</span>
+        </label>
+        <span class="chip country">🌍 ${esc(c.country || "Global")}</span>
+        ${linkedChar ? `<span class="char-badge">${linkedChar.url ? `<img src="${esc(linkedChar.url)}" alt="">` : ""}Photo: ${esc(linkedChar.name)}</span>` : ""}
+        ${(c.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}
+        <label class="done-lbl"><input type="checkbox" data-done="${i}" ${done ? "checked" : ""}> Made in Flow</label>
+      </div>
+      <div class="card-title">${esc(c.title || `Lookbook Clip #${num}`)}</div>
+      <div class="row" style="margin-bottom:8px">
+        <label class="sub" style="display:inline-flex;align-items:center;gap:6px">
+          <span>Model Photo (Flow Ingredient):</span>
+          <select data-char-pick="${i}" style="padding:4px 8px;font-size:12.5px">${charOpts}</select>
+        </label>
+      </div>
+      ${c.customPrompt ? `<div class="note"><b>Custom imported prompt</b> (click Edit to tweak fields or raw prompt)</div>` : `
+      <div class="spec-grid">
+        <div class="spec-item"><b>Model &amp; Look</b>${esc(c.look || "—")}</div>
+        <div class="spec-item"><b>Dress / Outfit</b>${esc(c.dress || "—")}</div>
+        <div class="spec-item"><b>Hairstyle</b>${esc(c.hair || "—")}</div>
+        <div class="spec-item"><b>Shoes</b>${esc(c.shoes || "—")}</div>
+        <div class="spec-item"><b>Jewellery</b>${esc(jewText)}</div>
+        <div class="spec-item"><b>Pose &amp; Turn</b>${esc(c.pose || CRINGY_DEFAULTS.choreography)}</div>
+      </div>`}
+      <div class="btns">
+        <button class="p" data-act="gen" data-i="${i}">${hasActive ? "↻ Regenerate New Take" : "▶ Generate in Flow"}</button>
+        ${hasActive ? `<button class="danger" data-act="del-vid" data-i="${i}" title="Delete active video so you can regenerate fresh">🗑 Delete Video</button>` : ""}
+        <button data-act="edit" data-i="${i}">✎ Edit</button>
+        <button data-act="dup" data-i="${i}">⧉ Duplicate</button>
+        <button data-act="prompt" data-i="${i}">Copy prompt</button>
+        <button data-act="cap" data-i="${i}">Copy caption</button>
+        <button data-act="tiktok" data-i="${i}">♪ TikTok</button>
+        <button data-act="facebook" data-i="${i}">f Facebook</button>
+        <button data-act="telegram" data-i="${i}">✈ Telegram</button>
+        <button class="danger" data-act="del" data-i="${i}" title="Remove clip from storyboard">✕</button>
+      </div>
+      <div class="gen" id="g${i}">${esc(GEN[i] || "")}</div>
+      ${(!isFile && (hasActive || hasTakes)) ? `<div class="video-wrap">
+        ${hasActive ? `<div class="take-card active-take">
+          <div class="take-head">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="radio" name="best-take-${num}" checked readonly>
+              <span class="take-badge-best">★ Selected</span>
+            </label>
+            <span class="sub">${(dayMedia.active.size / 1048576).toFixed(1)} MB</span>
+          </div>
+          <video controls playsinline preload="metadata" src="${esc(dayMedia.active.url)}"></video>
+          <div class="take-btns">
+            <button data-act="send-take" data-plat="telegram" data-i="${i}" data-take="" style="background:#229ED9;color:#fff;border-color:#229ED9;font-weight:700" title="Send this video to Telegram">✈</button>
+            <button data-act="send-take" data-plat="tiktok" data-i="${i}" data-take="" style="background:#182120;color:#9df2d2;border-color:#2b5446;font-weight:700" title="Post this video to TikTok">♪</button>
+            <button data-act="send-take" data-plat="facebook" data-i="${i}" data-take="" style="background:#1877f2;color:#fff;border-color:#1877f2;font-weight:700" title="Post this video to Facebook">f</button>
+            <button class="danger" data-act="del-vid" data-i="${i}" title="Delete this video">🗑</button>
+          </div>
+        </div>` : ""}
+        ${(dayMedia.takes || []).map(tk => `<div class="take-card">
+          <div class="take-head">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer" title="Select this take as active">
+              <input type="radio" name="best-take-${num}" data-pick-take="${esc(tk.name)}" data-i="${i}">
+              <span class="take-badge-alt">Take #${tk.takeNum}</span>
+            </label>
+            <span class="sub">${(tk.size / 1048576).toFixed(1)} MB</span>
+          </div>
+          <video controls playsinline preload="metadata" src="${esc(tk.url)}"></video>
+          <div class="take-btns">
+            <button data-act="send-take" data-plat="telegram" data-i="${i}" data-take="${esc(tk.name)}" style="background:#229ED9;color:#fff;border-color:#229ED9;font-weight:700" title="Select &amp; send Take #${tk.takeNum} to Telegram">✈</button>
+            <button data-act="send-take" data-plat="tiktok" data-i="${i}" data-take="${esc(tk.name)}" style="background:#182120;color:#9df2d2;border-color:#2b5446;font-weight:700" title="Select &amp; post Take #${tk.takeNum} to TikTok">♪</button>
+            <button data-act="send-take" data-plat="facebook" data-i="${i}" data-take="${esc(tk.name)}" style="background:#1877f2;color:#fff;border-color:#1877f2;font-weight:700" title="Select &amp; post Take #${tk.takeNum} to Facebook">f</button>
+            <button class="danger" data-act="del-take" data-i="${i}" data-take="${esc(tk.name)}" title="Delete Take #${tk.takeNum}">🗑</button>
+          </div>
+        </div>`).join("")}
+      </div>` : ""}
+      <details><summary>Show complete Google Flow prompt</summary><pre>${esc(fullPrompt)}</pre></details>
+    </article>`;
+  }).join("");
+  progress();
+}
+
+/* ---------- Card Actions ---------- */
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const i = +b.dataset.i;
+  const act = b.dataset.act;
+  S.cur = i;
+  save();
+  if (act === "gen") { genVideo(i); return; }
+  if (act === "del-vid") { deleteClipVideo(i, ""); return; }
+  if (act === "del-take") { deleteClipVideo(i, b.dataset.take || ""); return; }
+  if (act === "use-take") { selectBestTake(i, b.dataset.take || ""); return; }
+  if (act === "send-take") { sendSpecificTake(b.dataset.plat, i, b.dataset.take || ""); return; }
+  if (act === "tiktok" || act === "facebook" || act === "telegram") { postSocial(act, i); return; }
+  if (act === "prompt") { copyText(promptFor(i), `Clip #${i + 1} prompt copied ✓`); return; }
+  if (act === "cap") { copyText(captionFor(i), `Clip #${i + 1} caption copied ✓`); return; }
+  if (act === "edit") { openEditorFor(i); return; }
+  if (act === "dup") {
+    const copy = { ...S.clips[i], id: "cc-" + Date.now(), title: (S.clips[i].title || "Look") + " (Copy)" };
+    S.clips.splice(i + 1, 0, copy);
+    save(); renderFilters(); renderList();
+    toast("Clip duplicated ✓");
+    return;
+  }
+  if (act === "del") {
+    if (!confirm(`Delete Clip #${i + 1} ("${S.clips[i].title || ""}") from storyboard?`)) return;
+    S.clips.splice(i, 1);
+    SELECTED.delete(i);
+    save(); renderFilters(); renderList();
+    toast("Clip removed");
+    return;
+  }
+});
+
+$("#list").addEventListener("change", e => {
+  const doneCb = e.target.closest("input[data-done]");
+  if (doneCb) {
+    const i = +doneCb.dataset.done;
+    if (doneCb.checked) S.done[i + 1] = true; else delete S.done[i + 1];
+    save(); progress();
+    doneCb.closest(".card").classList.toggle("done", doneCb.checked);
+    return;
+  }
+  const selCb = e.target.closest("input[data-sel]");
+  if (selCb) {
+    const i = +selCb.dataset.sel;
+    if (selCb.checked) SELECTED.add(i); else SELECTED.delete(i);
+    progress();
+    return;
+  }
+  const charPick = e.target.closest("select[data-char-pick]");
+  if (charPick) {
+    const i = +charPick.dataset.charPick;
+    S.clips[i].charCode = charPick.value || "";
+    save(); renderList();
+    toast(charPick.value ? `Attached photo "${charPick.value}" to Clip #${i + 1} ✓` : `Removed photo from Clip #${i + 1}`);
+    return;
+  }
+  const takeRadio = e.target.closest("input[data-pick-take]");
+  if (takeRadio) {
+    const i = +takeRadio.dataset.i;
+    selectBestTake(i, takeRadio.dataset.pickTake);
+  }
+});
+
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]");
+  if (!b) return;
+  S.filter = b.dataset.f;
+  save(); renderFilters(); renderList();
+});
+
+/* ---------- Batch Selection & Generation ---------- */
+$("#btn-sel-pending").onclick = () => {
+  SELECTED.clear();
+  S.clips.forEach((_, i) => { if (!S.done[i + 1]) SELECTED.add(i); });
+  renderList();
+};
+$("#btn-sel-made").onclick = () => {
+  SELECTED.clear();
+  S.clips.forEach((_, i) => { if (VIDEOS_BY_DAY[i + 1]?.active || S.done[i + 1]) SELECTED.add(i); });
+  renderList();
+};
+$("#btn-sel-none").onclick = () => { SELECTED.clear(); renderList(); };
+
+async function batchSendSelected(platform) {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to send`); return; }
+  const indices = [...SELECTED].filter(i => i >= 0 && i < S.clips.length).sort((a, b) => a - b);
+  if (!indices.length) { toast("Select at least one clip first"); return; }
+  if (batchRunning) return;
+  const label = platform === "facebook" ? "Facebook" : platform === "telegram" ? "Telegram" : "TikTok";
+  batchRunning = true;
+  batchStopRequested = false;
+  $("#btn-stop-batch").classList.remove("hide");
+  let okCount = 0;
+  for (let k = 0; k < indices.length; k++) {
+    if (batchStopRequested) break;
+    const idx = indices[k];
+    $("#batch-status").textContent = `Sending ${k + 1}/${indices.length} to ${label}: Clip #${idx + 1}…`;
+    const ok = await postSocial(platform, idx, true);
+    if (ok) { okCount++; SELECTED.delete(idx); }
+  }
+  batchRunning = false;
+  $("#btn-stop-batch").classList.add("hide");
+  $("#batch-status").textContent = batchStopRequested
+    ? `Stopped (${okCount}/${indices.length} sent to ${label}).`
+    : `Sent ${okCount}/${indices.length} selected clip(s) to ${label} ✓`;
+  renderList();
+}
+$("#btn-send-tg").onclick = () => batchSendSelected("telegram");
+$("#btn-send-tt").onclick = () => batchSendSelected("tiktok");
+$("#btn-send-fb").onclick = () => batchSendSelected("facebook");
+$("#btn-stop-batch").onclick = () => {
+  batchStopRequested = true;
+  $("#batch-status").textContent = "Stopping after current clip finishes…";
+};
+
+$("#btn-gen-selected").onclick = async () => {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to generate`); return; }
+  const indices = [...SELECTED].filter(i => i >= 0 && i < S.clips.length).sort((a, b) => a - b);
+  if (!indices.length) { toast("Select at least one clip first"); return; }
+  if (batchRunning) return;
+  batchRunning = true;
+  batchStopRequested = false;
+  $("#btn-gen-selected").disabled = true;
+  $("#btn-stop-batch").classList.remove("hide");
+  let okCount = 0;
+  for (let k = 0; k < indices.length; k++) {
+    if (batchStopRequested) break;
+    const idx = indices[k];
+    $("#batch-status").textContent = `Batch ${k + 1}/${indices.length}: generating Clip #${idx + 1} in Google Flow…`;
+    const ok = await genVideo(idx);
+    if (ok) { okCount++; SELECTED.delete(idx); }
+  }
+  batchRunning = false;
+  $("#btn-gen-selected").disabled = false;
+  $("#btn-stop-batch").classList.add("hide");
+  $("#batch-status").textContent = batchStopRequested
+    ? `Batch stopped (${okCount}/${indices.length} generated).`
+    : `Batch complete: ${okCount}/${indices.length} clips saved ✓`;
+  renderList();
+};
+
+/* ---------- Google Flow Generation & Social Posting ---------- */
+function socialContextFor(i) {
+  const c = S.clips[i] || {};
+  return `9:16 Studio Fashion Lookbook Clip #${i + 1}: "${c.title || "Look"}" (${c.country || "Global"}).\nOutfit: ${c.dress || ""}\nHair: ${c.hair || ""}\nShoes: ${c.shoes || ""}\nPreset caption:\n${captionFor(i)}`;
+}
+
+async function postSocial(platform, i, force = false) {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to post`); return false; }
+  const btn = document.querySelector(`button[data-act="${platform}"][data-i="${i}"]`);
+  if (btn) btn.disabled = true;
+  const label = platform === "facebook" ? "Facebook" : platform === "telegram" ? "Telegram" : "TikTok";
+  try {
+    await window.StoryStudioSocial.postMedia({
+      platform, projectId: PROJECT_ID, day: i + 1,
+      context: socialContextFor(i), label: `Clip #${i + 1}`,
+      force,
+      onStatus: m => setGen(i, m)
+    });
+    setGen(i, `Posted to ${label} ✓`);
+    toast(`Clip #${i + 1} posted to ${label} ✓`);
+    return true;
+  } catch (err) {
+    setGen(i, `${label} failed: ${err.message}`);
+    toast(`${label} upload failed.`);
+    return false;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function sendSpecificTake(platform, i, take) {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to send`); return; }
+  if (take) {
+    const switched = await selectBestTake(i, take);
+    if (!switched) return;
+  }
+  await postSocial(platform, i, true);
+}
+
+async function genVideo(i) {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to generate`); return false; }
+  const btn = document.querySelector(`button[data-act="gen"][data-i="${i}"]`);
+  if (btn) btn.disabled = true;
+  setGen(i, "Generating in Google Flow… keep the Flow Chrome window open.");
+  try {
+    const clip = S.clips[i] || {};
+    const linkedChar = clip.charCode ? CHARACTERS.find(ch => ch.code === clip.charCode) : null;
+    const payload = {
+      project: PROJECT_ID,
+      day: i + 1,
+      prompt: promptFor(i),
+      model: S.model,
+      aspect: S.ar,
+      duration: S.dur
+    };
+    if (linkedChar) {
+      payload.characters = [{ code: linkedChar.code, name: linkedChar.name, refPrompt: linkedChar.refPrompt || "" }];
+    }
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Generation failed");
+    S.done[i + 1] = true;
+    save();
+    await loadVideos();
+    setGen(i, `Saved to ${j.file} ✓`);
+    toast(`Clip #${i + 1} saved ✓`);
+    await window.StoryStudioSocial?.autoPostAfterFlow?.({
+      projectId: PROJECT_ID, day: i + 1, context: socialContextFor(i),
+      tiktokEnabled: Boolean($("#autoPostToggle")?.checked),
+      facebookEnabled: Boolean($("#autoPostFacebookToggle")?.checked),
+      telegramEnabled: Boolean($("#autoPostTelegramToggle")?.checked),
+      label: `Clip #${i + 1}`, onStatus: m => setGen(i, m), onToast: toast
+    });
+    return true;
+  } catch (err) {
+    setGen(i, "Failed: " + err.message);
+    toast("Generation failed — see status line.");
+    return false;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* ---------- Lookbook Builder ---------- */
+function readBuilderClip() {
+  return {
+    id: editingIndex >= 0 ? S.clips[editingIndex].id : "cc-" + Date.now(),
+    title: $("#f-title").value.trim() || `${$("#f-country").value.trim() || "Studio"} Look #${S.clips.length + 1}`,
+    country: $("#f-country").value.trim() || "North Indian",
+    look: $("#f-look").value.trim(),
+    dress: $("#f-dress").value.trim(),
+    hair: $("#f-hair").value.trim(),
+    shoes: $("#f-shoes").value.trim(),
+    jewellery: $("#f-jewellery").value.trim(),
+    set: $("#f-set").value.trim() || CRINGY_DEFAULTS.lightingAndSet,
+    pose: $("#f-pose").value.trim() || CRINGY_DEFAULTS.choreography,
+    audio: $("#f-audio").value.trim() || CRINGY_DEFAULTS.audio,
+    charCode: $("#f-char").value || "",
+    tags: ["Custom Look"]
+  };
+}
+
+function updateBuilderPreview() {
+  $("#b-preview").textContent = buildCringyClipPrompt(readBuilderClip(), S.ar);
+}
+
+function fillBuilder(c) {
+  $("#f-title").value = c.title || "";
+  $("#f-country").value = c.country || "North Indian";
+  $("#f-char").value = c.charCode || "";
+  $("#f-look").value = c.look || `A young ${c.country || "North Indian"} woman with a fair luminous complexion`;
+  $("#f-dress").value = c.dress || "";
+  $("#f-hair").value = c.hair || "";
+  $("#f-shoes").value = c.shoes || "";
+  $("#f-jewellery").value = c.jewellery || "";
+  $("#f-set").value = c.set || CRINGY_DEFAULTS.lightingAndSet;
+  $("#f-pose").value = c.pose || CRINGY_DEFAULTS.choreography;
+  $("#f-audio").value = c.audio || CRINGY_DEFAULTS.audio;
+  updateBuilderPreview();
+}
+
+function openEditorFor(i) {
+  editingIndex = i;
+  const c = S.clips[i];
+  fillBuilder(c);
+  $("#builder-heading").textContent = `Edit Clip #${i + 1}: ${c.title || "Look"}`;
+  $("#b-save").textContent = "Save Changes";
+  $("#b-cancel-edit").classList.remove("hide");
+  show("builder");
+}
+
+function resetBuilderMode() {
+  editingIndex = -1;
+  $("#builder-heading").textContent = "Create a Fashion Lookbook Clip";
+  $("#b-save").textContent = "+ Add to Storyboard";
+  $("#b-cancel-edit").classList.add("hide");
+}
+
+function initBuilderPresets() {
+  $("#country-list").innerHTML = CRINGY_COUNTRIES.map(c => `<option value="${esc(c)}">`).join("");
+  const mountChips = (elSel, list, targetInput) => {
+    $(elSel).innerHTML = list.map((item, idx) =>
+      `<button type="button" class="chip preset-btn" data-val="${esc(item)}">${esc(item.length > 52 ? item.slice(0, 50) + "…" : item)}</button>`
+    ).join("");
+    $(elSel).addEventListener("click", e => {
+      const b = e.target.closest("button[data-val]");
+      if (!b) return;
+      $(targetInput).value = b.dataset.val;
+      updateBuilderPreview();
+    });
+  };
+  mountChips("#chips-outfits", CRINGY_STYLE_PRESETS.outfits, "#f-dress");
+  mountChips("#chips-hair", CRINGY_STYLE_PRESETS.hairstyles, "#f-hair");
+  mountChips("#chips-shoes", CRINGY_STYLE_PRESETS.shoes, "#f-shoes");
+  mountChips("#chips-jewellery", CRINGY_STYLE_PRESETS.jewellery, "#f-jewellery");
+  mountChips("#chips-sets", CRINGY_STYLE_PRESETS.sets, "#f-set");
+
+  ["#f-title","#f-country","#f-look","#f-dress","#f-hair","#f-shoes","#f-jewellery","#f-set","#f-pose","#f-audio"].forEach(sel => {
+    $(sel).addEventListener("input", updateBuilderPreview);
+  });
+
+  $("#b-load-ref").onclick = () => { fillBuilder(CRINGY_CLIPS[0]); toast("Reference look loaded"); };
+  $("#b-clear-jewel").onclick = () => { $("#f-jewellery").value = ""; updateBuilderPreview(); toast("Jewellery removed"); };
+  $("#b-cancel-edit").onclick = () => { resetBuilderMode(); show("board"); };
+  $("#b-copy").onclick = () => copyText($("#b-preview").textContent, "Prompt copied ✓");
+  $("#b-save").onclick = () => {
+    const clip = readBuilderClip();
+    if (editingIndex >= 0) {
+      S.clips[editingIndex] = clip;
+      toast(`Clip #${editingIndex + 1} updated ✓`);
+      resetBuilderMode();
+    } else {
+      S.clips.push(clip);
+      S.cur = S.clips.length - 1;
+      toast(`Added Clip #${S.clips.length} to Storyboard ✓`);
+    }
+    save(); renderFilters(); renderList(); show("board");
+  };
+
+  fillBuilder(CRINGY_CLIPS[0]);
+}
+
+/* ---------- AI Storyboard Generator ---------- */
+document.querySelectorAll("button[data-ai-prov]").forEach(btn => {
+  btn.onclick = async () => {
+    if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to run AI Storyboard`); return; }
+    const provider = btn.dataset.aiProv;
+    const country = $("#ai-country").value;
+    const count = Math.max(1, Math.min(12, parseInt($("#ai-count").value, 10) || 5));
+    const theme = $("#ai-theme").value.trim();
+    const backdrop = $("#ai-backdrop").value.trim();
+    $("#ai-status").textContent = `Generating ${count} fashion lookbook clips via ${provider}…`;
+    btn.disabled = true;
+    try {
+      const r = await fetch("/api/cringy-clips/generate-storyboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider, country, count, theme, backdrop })
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || "AI generation failed");
+      const clips = Array.isArray(j.clips) ? j.clips : [];
+      if (!clips.length) throw new Error("No clips were returned. Try again.");
+      clips.forEach(c => S.clips.push({ ...c, id: "cc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6) }));
+      save(); renderFilters(); renderList();
+      $("#ai-status").textContent = `Added ${clips.length} new clips to your Storyboard ✓`;
+      toast(`Added ${clips.length} AI clips ✓`);
+      show("board");
+    } catch (err) {
+      $("#ai-status").textContent = "Error: " + err.message;
+      toast("AI Storyboard failed");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+});
+
+/* ---------- Paste / Upload Importer ---------- */
+function parseCSVLine(line) {
+  const out = []; let cur = "", inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === ',' && !inQ) {
+      out.push(cur.trim()); cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseStoryboardText(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return [];
+
+  // 1. Try JSON
+  if (text.startsWith("[") || text.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.clips) ? parsed.clips : [parsed]);
+      return arr.filter(x => x && typeof x === "object").map((c, idx) => ({
+        id: "cc-imp-" + Date.now() + "-" + idx,
+        title: c.title || `Imported Look #${idx + 1}`,
+        country: c.country || "Global",
+        look: c.look || "",
+        dress: c.dress || c.outfit || "",
+        hair: c.hair || c.hairstyle || "",
+        shoes: c.shoes || c.footwear || "",
+        jewellery: c.jewellery ?? c.jewelry ?? "",
+        set: c.set || c.backdrop || CRINGY_DEFAULTS.lightingAndSet,
+        pose: c.pose || c.choreography || CRINGY_DEFAULTS.choreography,
+        audio: c.audio || CRINGY_DEFAULTS.audio,
+        customPrompt: c.customPrompt || (!c.dress && c.prompt ? c.prompt : ""),
+        tags: Array.isArray(c.tags) ? c.tags : ["Imported"]
+      }));
+    } catch (_) {}
+  }
+
+  // 2. Try CSV (header row with commas)
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (lines.length >= 2 && lines[0].includes(",")) {
+    const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    if (headers.some(h => ["dress","outfit","prompt","title","country","look"].includes(h))) {
+      return lines.slice(1).map((line, idx) => {
+        const cols = parseCSVLine(line);
+        const obj = {};
+        headers.forEach((h, k) => { obj[h] = cols[k] || ""; });
+        return {
+          id: "cc-csv-" + Date.now() + "-" + idx,
+          title: obj.title || `Imported Look #${idx + 1}`,
+          country: obj.country || "Global",
+          look: obj.look || "",
+          dress: obj.dress || obj.outfit || "",
+          hair: obj.hair || obj.hairstyle || "",
+          shoes: obj.shoes || obj.footwear || "",
+          jewellery: obj.jewellery || obj.jewelry || "",
+          set: obj.set || obj.backdrop || CRINGY_DEFAULTS.lightingAndSet,
+          pose: obj.pose || CRINGY_DEFAULTS.choreography,
+          audio: obj.audio || CRINGY_DEFAULTS.audio,
+          customPrompt: !obj.dress && !obj.outfit && obj.prompt ? obj.prompt : "",
+          tags: ["CSV Import"]
+        };
+      }).filter(c => c.dress || c.customPrompt || c.look);
+    }
+  }
+
+  // 3. Plain text blocks separated by blank lines or numbered prompts
+  const blocks = text.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+  return blocks.map((b, idx) => {
+    const cleaned = b.replace(/^\d+[\).\s-]+/, "").trim();
+    const firstLine = cleaned.split("\n")[0];
+    const countryMatch = CRINGY_COUNTRIES.find(c => cleaned.toLowerCase().includes(c.toLowerCase()));
+    return {
+      id: "cc-txt-" + Date.now() + "-" + idx,
+      title: `Pasted Look #${idx + 1}`,
+      country: countryMatch || "Global",
+      customPrompt: cleaned,
+      dress: firstLine.slice(0, 90),
+      tags: ["Pasted"]
+    };
+  });
+}
+
+function handleImport(replace) {
+  const raw = $("#paste-box").value;
+  const clips = parseStoryboardText(raw);
+  if (!clips.length) {
+    $("#import-status").textContent = "Could not find any clips to import. Paste text, JSON, or CSV first.";
+    return;
+  }
+  if (replace) {
+    S.clips = clips;
+    S.done = {};
+    SELECTED.clear();
+  } else {
+    S.clips.push(...clips);
+  }
+  save(); renderFilters(); renderList();
+  $("#import-status").textContent = `${replace ? "Replaced storyboard with" : "Added"} ${clips.length} clips ✓`;
+  toast(`Imported ${clips.length} clips ✓`);
+  show("board");
+}
+
+$("#btn-import-append").onclick = () => handleImport(false);
+$("#btn-import-replace").onclick = () => {
+  if (confirm("Replace your entire storyboard with the pasted/uploaded clips?")) handleImport(true);
+};
+$("#btn-reset-defaults").onclick = () => {
+  if (!confirm("Reset storyboard back to the 12 starter lookbook clips?")) return;
+  S.clips = CRINGY_CLIPS.map(c => ({ ...c }));
+  S.done = {};
+  SELECTED.clear();
+  save(); renderFilters(); renderList();
+  toast("Reset to 12 starter looks ✓");
+  show("board");
+};
+
+const dz = $("#dropzone");
+const fi = $("#file-input");
+dz.onclick = () => fi.click();
+dz.ondragover = e => { e.preventDefault(); dz.classList.add("over"); };
+dz.ondragleave = () => dz.classList.remove("over");
+dz.ondrop = e => {
+  e.preventDefault(); dz.classList.remove("over");
+  const file = e.dataTransfer.files[0];
+  if (file) readUploadedFile(file);
+};
+fi.onchange = e => { if (e.target.files[0]) readUploadedFile(e.target.files[0]); };
+
+function readUploadedFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("#paste-box").value = String(reader.result || "");
+    const count = parseStoryboardText($("#paste-box").value).length;
+    $("#import-status").textContent = `Loaded "${file.name}" — detected ${count} clip(s). Click "+ Add to Storyboard" or "Replace Entire Storyboard".`;
+    toast(`Loaded ${file.name} (${count} clips)`);
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Header Controls & Exports ---------- */
+$("#nx").onclick = () => {
+  const idx = S.clips.findIndex((_, i) => !S.done[i + 1]);
+  if (idx < 0) { toast("All clips are marked made 🎉"); return; }
+  S.cur = idx; S.filter = "all"; save();
+  show("board"); renderFilters(); renderList();
+  copyText(promptFor(idx), `Clip #${idx + 1} prompt copied ✓`);
+  const el = $("#v" + idx);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+$("#dl-json").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S.clips, null, 2)], { type: "application/json" }));
+  a.download = "cringy-clips-storyboard.json";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+$("#dl-txt").onclick = () => {
+  const txt = S.clips.map((c, i) => `=== CLIP #${i + 1}: ${c.title || "Look"} (${c.country || "Global"}) ===\n${promptFor(i)}\n\nCAPTION:\n${captionFor(i)}`).join("\n\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+  a.download = "cringy-clips-prompts.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+$("#ar").value = S.ar; $("#model").value = S.model; $("#dur").value = S.dur;
+$("#ar").onchange = e => { S.ar = e.target.value; S.picked = true; save(); renderList(); updateBuilderPreview(); };
+$("#model").onchange = e => { S.model = e.target.value; S.picked = true; save(); };
+$("#dur").onchange = e => { S.dur = e.target.value; S.picked = true; save(); };
+
+function show(t) {
+  S.tab = t;
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hide", s.id !== t));
+  document.querySelectorAll("nav button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+}
+document.querySelectorAll("nav button[data-t]").forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.t === "builder" && editingIndex < 0) resetBuilderMode();
+    show(b.dataset.t);
+  };
+});
+
+async function checkApi() {
+  const el = $("#api");
+  if (isFile) { el.textContent = "Generator: open via " + GEN_API + "/projects/cringy-clips/"; return; }
+  try { const r = await fetch("/api/health"); if (!r.ok) throw new Error(); el.textContent = "Generator: online"; }
+  catch (e) { el.textContent = "Generator: offline (double-click Start Story Studio.vbs)"; }
+}
+
+async function applyFlowDefaults() {
+  if (isFile) return;
+  try {
+    const r = await fetch("/api/flow-settings?project=cringy-clips");
+    const j = await r.json();
+    if (!r.ok || !j.ok || S.picked) return;
+    S.model = j.effective.video.model;
+    S.ar = j.effective.video.aspect;
+    S.dur = j.effective.video.duration;
+    save();
+    $("#model").value = S.model; $("#dur").value = S.dur; $("#ar").value = S.ar;
+    renderList(); updateBuilderPreview();
+  } catch (e) {}
+}
+
+/* ---------- Uploaded Character / Model Photos ---------- */
+function renderCharOptions() {
+  const sel = $("#f-char");
+  if (sel) {
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">None (text prompt only)</option>` + CHARACTERS.map(ch =>
+      `<option value="${esc(ch.code)}">👤 ${esc(ch.name)} (${esc(ch.code)})</option>`
+    ).join("");
+    sel.value = prev;
+  }
+  const badge = $("#char-count-badge");
+  if (badge) badge.textContent = CHARACTERS.length;
+}
+
+function renderCharGrid() {
+  renderCharOptions();
+  const grid = $("#char-grid");
+  if (!grid) return;
+  if (!CHARACTERS.length) {
+    grid.innerHTML = `<div class="sub">No character photos uploaded yet. Drop or select a photo above to add one!</div>`;
+    return;
+  }
+  grid.innerHTML = CHARACTERS.map(ch => `
+    <div class="char-card">
+      ${ch.url ? `<img src="${esc(ch.url)}" alt="${esc(ch.name)}">` : `<div style="height:240px;display:flex;align-items:center;justify-content:center;color:var(--mut)">No preview</div>`}
+      <div class="char-body">
+        <strong>${esc(ch.name)}</strong>
+        <div class="sub">Code: <code>${esc(ch.code)}</code></div>
+        ${ch.refPrompt ? `<div class="sub">${esc(ch.refPrompt)}</div>` : ""}
+        <div class="btns" style="margin-top:auto;padding-top:6px">
+          <button data-char-act="apply-all" data-code="${esc(ch.code)}" title="Attach this photo to all clips in storyboard">Apply to All</button>
+          <button class="danger" data-char-act="delete" data-code="${esc(ch.code)}">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function loadCharacters() {
+  if (isFile) return;
+  try {
+    const r = await fetch("/api/cringy-clips/characters");
+    const j = await r.json();
+    if (r.ok && j.ok) {
+      CHARACTERS = Array.isArray(j.characters) ? j.characters : [];
+      renderCharGrid();
+      renderList();
+    }
+  } catch (e) {}
+}
+
+async function uploadCharacterPhoto(file) {
+  if (isFile) { toast(`Open ${GEN_API}/projects/cringy-clips/ to upload photos`); return; }
+  const defaultName = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Model";
+  const name = $("#c-name").value.trim() || defaultName;
+  const refPrompt = $("#c-note").value.trim();
+  const code = name.toUpperCase().replace(/[^A-Z0-9_-]+/g, "_");
+  $("#char-upload-status").textContent = `Uploading "${name}"…`;
+  try {
+    const qs = new URLSearchParams({ name, code, refPrompt }).toString();
+    const r = await fetch(`/api/cringy-clips/upload-character?${qs}`, {
+      method: "POST",
+      headers: { "Content-Type": file.type || "image/png" },
+      body: file
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Upload failed");
+    $("#c-name").value = "";
+    $("#c-note").value = "";
+    $("#char-upload-status").textContent = `Saved "${j.character.name}" ✓ — you can now pick her on any storyboard clip!`;
+    toast(`Model "${j.character.name}" uploaded ✓`);
+    await loadCharacters();
+  } catch (err) {
+    $("#char-upload-status").textContent = "Upload failed: " + err.message;
+    toast("Upload failed");
+  }
+}
+
+const cdz = $("#char-dropzone");
+const cfi = $("#char-file-input");
+cdz.onclick = () => cfi.click();
+cdz.ondragover = e => { e.preventDefault(); cdz.classList.add("over"); };
+cdz.ondragleave = () => cdz.classList.remove("over");
+cdz.ondrop = e => {
+  e.preventDefault(); cdz.classList.remove("over");
+  if (e.dataTransfer.files[0]) uploadCharacterPhoto(e.dataTransfer.files[0]);
+};
+cfi.onchange = e => { if (e.target.files[0]) uploadCharacterPhoto(e.target.files[0]); e.target.value = ""; };
+
+$("#char-grid").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-char-act]");
+  if (!b) return;
+  const code = b.dataset.code;
+  if (b.dataset.charAct === "apply-all") {
+    S.clips.forEach(c => { c.charCode = code; });
+    save(); renderList();
+    toast(`Attached "${code}" to all ${S.clips.length} clips ✓`);
+    show("board");
+    return;
+  }
+  if (b.dataset.charAct === "delete") {
+    if (!confirm(`Delete character photo "${code}"?`)) return;
+    try {
+      const r = await fetch("/api/cringy-clips/delete-character", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code })
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || "Delete failed");
+      S.clips.forEach(c => { if (c.charCode === code) c.charCode = ""; });
+      save();
+      toast(`Deleted "${code}"`);
+      await loadCharacters();
+    } catch (err) { toast("Delete failed: " + err.message); }
+  }
+});
+
+async function loadVideos() {
+  if (isFile) return;
+  try {
+    const r = await fetch("/api/cringy-clips/videos");
+    const j = await r.json();
+    if (r.ok && j.ok) {
+      VIDEOS_BY_DAY = j.videos || {};
+      renderList();
+    }
+  } catch (e) {}
+}
+
+async function deleteClipVideo(i, take) {
+  if (isFile) return;
+  const day = i + 1;
+  const msg = take ? `Delete archived ${take}?` : `Delete active video for Clip #${day} so you can regenerate fresh?`;
+  if (!confirm(msg)) return;
+  try {
+    const r = await fetch("/api/cringy-clips/delete-video", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, take: take || undefined })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Delete failed");
+    VIDEOS_BY_DAY = j.videos || {};
+    if (!take) {
+      delete S.done[day];
+      save();
+      setGen(i, "Active video deleted — ready to regenerate in Flow.");
+    }
+    renderList();
+    toast(take ? `Deleted ${take}` : `Clip #${day} video deleted ✓`);
+  } catch (err) {
+    toast("Delete failed: " + err.message);
+  }
+}
+
+async function selectBestTake(i, take) {
+  if (isFile || !take) return false;
+  const day = i + 1;
+  try {
+    const r = await fetch("/api/cringy-clips/select-take", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, take })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Switch failed");
+    VIDEOS_BY_DAY = j.videos || {};
+    S.done[day] = true;
+    save();
+    renderList();
+    setGen(i, `Selected ${take} as active video ✓`);
+    toast(`Clip #${day}: ${take} selected ✓`);
+    return true;
+  } catch (err) {
+    toast("Could not select take: " + err.message);
+    return false;
+  }
+}
+
+initBuilderPresets();
+renderFilters();
+renderList();
+show("board");
+checkApi();
+applyFlowDefaults();
+loadCharacters();
+loadVideos();
+window.StoryStudioSocial?.initAutoPostToggles?.({
+  projectId: PROJECT_ID,
+  tiktokSelector: "#autoPostToggle",
+  facebookSelector: "#autoPostFacebookToggle",
+  telegramSelector: "#autoPostTelegramToggle",
+  onToast: toast
+});
+window.StoryStudioStorage?.syncWorkspaceProgress?.({
+  projectId: PROJECT_ID,
+  totalClips: S.clips.length,
+  readLocal: () => ({
+    checked: { ...(S.done || {}) },
+    state: S,
+    hasLocal: Object.keys(S.done || {}).length > 0,
+    completedCount: S.clips.filter((_, i) => S.done[i + 1]).length
+  }),
+  applyMerged: (checked, mergedState) => {
+    S = Object.assign(S, mergedState || {}, { done: checked || {} });
+    if (!Array.isArray(S.clips) || !S.clips.length) S.clips = CRINGY_CLIPS.map(c => ({ ...c }));
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {}
+    renderFilters(); renderList(); progress();
+  }
+});
+</script>
+</body>
+</html>

@@ -354,7 +354,7 @@ function parseGeminiQuestionsJson(rawText) {
   return { bannerTitle, list: recovered };
 }
 
-export function buildLoksewaGeneratePrompt({ topic, language = 'nepali', count = 4, difficulty = 'medium' }) {
+export function buildLoksewaGeneratePrompt({ topic, language = 'nepali', count = 4, difficulty = 'medium', includeRelated = false }) {
   const cleanTopic = String(topic || '').trim();
   if (cleanTopic.length < 2) {
     throw new Error('Please enter a topic to generate questions.');
@@ -367,7 +367,7 @@ export function buildLoksewaGeneratePrompt({ topic, language = 'nepali', count =
         ? 'Mixed Nepali (Devanagari) and English'
         : 'Nepali (Devanagari script)');
 
-  return [
+  const lines = [
     `You are an expert Loksewa (Nepal Public Service Commission) & General Knowledge quiz author.`,
     `Generate exactly ${n} accurate, engaging, verified multiple-choice questions on the topic: "${cleanTopic}".`,
     `Language: ${langLabel}. Difficulty: ${difficulty}.`,
@@ -376,11 +376,21 @@ export function buildLoksewaGeneratePrompt({ topic, language = 'nepali', count =
     `- Provide exactly 4 concise options in "options" (no "A)" or "1." prefixes).`,
     `- "answer" MUST exactly match one of the 4 strings in "options".`,
     `- "imagePrompt" MUST be a short English visual scene description (8-16 words only, NO boilerplate) for a realistic photograph representing the question topic without revealing text.`,
-    `- Provide a short "bannerTitle" in ${langLabel} (max 38 characters).`,
+    `- Provide a short "bannerTitle" in ${langLabel} (max 38 characters).`
+  ];
+  if (includeRelated) {
+    lines.push(
+      `- For each question, also include "related_title" (short heading in ${langLabel}, 3-6 words) and "related_info": an array of 3-4 concise exam-relevant bonus facts about the answer, each as {"title":"2-4 words","detail":"short 4-9 word fact"} in ${langLabel}.`
+    );
+  }
+  lines.push(
     `- Do NOT put double quotes inside values; use single quotes if needed.`,
     `Return ONLY compact valid JSON using plain ASCII double quotes (no markdown fences, no extra text):`,
-    `{"bannerTitle":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":"...","imagePrompt":"..."}]}`
-  ].join('\n');
+    includeRelated
+      ? `{"bannerTitle":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":"...","imagePrompt":"...","related_title":"...","related_info":[{"title":"...","detail":"..."}]}]}`
+      : `{"bannerTitle":"...","questions":[{"question":"...","options":["...","...","...","..."],"answer":"...","imagePrompt":"..."}]}`
+  );
+  return lines.join('\n');
 }
 
 export function normalizeGeneratedLoksewaQuestions(rawText, { topic, language = 'nepali', count = 4 }) {
@@ -409,12 +419,38 @@ export function normalizeGeneratedLoksewaQuestions(rawText, { topic, language = 
         ? rawVisual
         : `Ultra-realistic DSLR editorial photograph of ${rawVisual.replace(/\.$/, '')}, natural lighting, crisp sharp focus, shallow depth of field, centered subject, no text, no letters, no numbers, no watermark`)
       : `Ultra-realistic DSLR editorial photograph representing ${cleanTopic} quiz item ${idx + 1}, natural lighting, crisp sharp focus, shallow depth of field, centered subject, no text, no letters, no numbers, no watermark`;
-    return {
+    const outItem = {
       question: qText,
       options: opts.slice(0, 4),
       answer: ans || opts[0],
       imagePrompt
     };
+    if (typeof item?.related_title === 'string' && item.related_title.trim()) {
+      outItem.related_title = item.related_title.trim();
+    }
+    if (typeof item?.hub_label === 'string' && item.hub_label.trim()) {
+      outItem.hub_label = item.hub_label.trim();
+    }
+    if (Array.isArray(item?.related_info) && item.related_info.length) {
+      const cleanedInfo = item.related_info
+        .map(f => {
+          if (typeof f === 'string') {
+            const s = f.trim();
+            return s ? { title: s, detail: '' } : null;
+          }
+          if (f && typeof f === 'object') {
+            const title = String(f.title || f.label || f.heading || '').trim();
+            const detail = String(f.detail || f.text || f.value || '').trim();
+            if (!title && !detail) return null;
+            return { title: title || detail, detail: title ? detail : '' };
+          }
+          return null;
+        })
+        .filter(Boolean)
+        .slice(0, 6);
+      if (cleanedInfo.length) outItem.related_info = cleanedInfo;
+    }
+    return outItem;
   }).filter(q => q.question && q.answer);
 
   if (!normalized.length) {
@@ -430,8 +466,8 @@ export function normalizeGeneratedLoksewaQuestions(rawText, { topic, language = 
 /**
  * Generates structured Loksewa / GK MCQs with tailored Google Flow image prompts using Gemini API.
  */
-export async function generateLoksewaQuestionsWithGemini({ topic, language = 'nepali', count = 4, difficulty = 'medium' }) {
-  const prompt = buildLoksewaGeneratePrompt({ topic, language, count, difficulty });
+export async function generateLoksewaQuestionsWithGemini({ topic, language = 'nepali', count = 4, difficulty = 'medium', includeRelated = false }) {
+  const prompt = buildLoksewaGeneratePrompt({ topic, language, count, difficulty, includeRelated });
   const rawText = await callGeminiText(prompt);
   return normalizeGeneratedLoksewaQuestions(rawText, { topic, language, count });
 }
@@ -468,7 +504,11 @@ export async function sendLoksewaToServer(root, payload) {
       answer: String(q.answer || '').trim(),
       options: Array.isArray(q.options) ? q.options.map(o => String(o || '').trim()).filter(Boolean) : undefined,
       ...(imageBase64 ? { image_base64: imageBase64 } : {}),
-      ...(q.image_url ? { image_url: String(q.image_url).trim() } : {})
+      ...(q.image_url ? { image_url: String(q.image_url).trim() } : {}),
+      ...(Array.isArray(q.related_info) && q.related_info.length ? { related_info: q.related_info } : {}),
+      ...(q.hub_label ? { hub_label: String(q.hub_label).trim() } : {}),
+      ...(q.related_title ? { related_title: String(q.related_title).trim() } : {}),
+      ...(q.style ? { style: String(q.style).trim() } : {})
     };
   });
 
@@ -481,6 +521,7 @@ export async function sendLoksewaToServer(root, payload) {
   const extraParams = (payload.extraParams && typeof payload.extraParams === 'object' && !Array.isArray(payload.extraParams))
     ? payload.extraParams
     : {};
+  const isGkKnowledge = endpointPath === '/texttovideo-gk-knowledge' || String(payload.endpointMode || '').trim().toLowerCase() === 'gk_knowledge';
 
   const reqBody = {
     questions: serverQuestions,
@@ -496,6 +537,7 @@ export async function sendLoksewaToServer(root, payload) {
         show_hand_images: payload.show_hand_images !== false,
         use_cloudflare_images: payload.use_cloudflare_images !== false
       }),
+    ...(isGkKnowledge ? { allow_fewer: true } : {}),
     ...extraParams,
     uploadToFacebook: Boolean(payload.uploadToFacebook),
     uploadToYoutube: Boolean(payload.uploadToYoutube),
@@ -837,4 +879,203 @@ export function parseClaudeVerifyResponse(rawText, questions = []) {
   } catch {
     return { parsed: false, results: [], rawText: text };
   }
+}
+
+/**
+ * Builds an AI prompt to transform a list of Loksewa/GK Q&A items into a clean,
+ * easy-to-memorize tabular study sheet (e.g. Prizes, Dates/Days, Indexes/Rankings).
+ */
+export function buildTabularizePrompt({ items = [], title = '', focusHint = '', userDemand = '' } = {}) {
+  const cleanItems = (Array.isArray(items) ? items : [])
+    .map((it, idx) => ({
+      index: idx + 1,
+      question: String(it?.question || '').trim(),
+      answer: String(it?.answer || '').trim(),
+      ...(String(it?.detail || '').trim() ? { detail: String(it.detail).trim() } : {}),
+      ...(String(it?.source_date || '').trim() ? { source_date: String(it.source_date).trim() } : {})
+    }))
+    .filter(it => it.question || it.answer);
+
+  if (!cleanItems.length) {
+    throw new Error('At least one question/answer item is required to build a table.');
+  }
+
+  const hintLine = String(focusHint || '').trim()
+    ? `User's preferred table focus / columns hint: "${String(focusHint).trim()}". Follow this structure closely.`
+    : `Automatically detect the best tabular schema for this collection (for example: Prizes -> ["पुरस्कार / सम्मान", "विजेता / प्राप्तकर्ता", "क्षेत्र / विवरण"]; Days/Dates -> ["दिवस", "मिति", "नारा / मुख्य तथ्य"]; Indexes -> ["सूचकाङ्क (वर्ष सहित)", "नेपालको स्थान", "स्कोर / शीर्ष देश"]; Appointments -> ["पद / निकाय", "व्यक्ति", "मिति / विवरण"]; or other natural 2–5 column study schema).`;
+
+  const demandText = String(userDemand || '').trim();
+  const demandBlock = demandText
+    ? `\nUSER'S CUSTOM DEMANDS (HIGH PRIORITY — FOLLOW STRICTLY):\n${demandText}\n`
+    : '';
+
+  return [
+    `You are an expert Loksewa (Nepal Public Service Commission) study-notes and tabular cheat-sheet editor.`,
+    `Transform the following ${cleanItems.length} Q&A item(s) into a clean, crisp, easy-to-memorize study table.`,
+    title ? `Collection title hint: "${String(title).trim()}".` : '',
+    hintLine,
+    `Rules:`,
+    `- Keep the SAME language as the input Q&As (usually Nepali Devanagari; use English if the input is English).`,
+    `- Choose 2 to 5 short, crystal-clear column headers.`,
+    `- Whenever a year or date is available and relevant to an index, award, or event, attach the year/date directly onto the item name in the first column so it is effortless to read and memorize (e.g. "विश्व खुसी सूचकाङ्क 2026" or "मदन पुरस्कार २०८२").`,
+    `- Include EVERY factual point from the input items as concise table row(s). If a single Q&A contains multiple sub-items (e.g. multiple winners or multiple ranks), you may expand them into separate clean rows so it is easier to memorize.`,
+    `- Do NOT invent or fabricate facts that are not in the input. Use "—" if a column value is not stated for a row.`,
+    `- Keep cell text short and scannable (no long paragraphs).`,
+    `- Do NOT use double quotes inside cell values; use single quotes if needed.`,
+    demandBlock,
+    `Return ONLY compact valid JSON (no markdown fences, no extra prose):`,
+    `{"title":"Short table title","subtitle":"Optional 1-line summary","headers":["Col 1","Col 2","Col 3"],"rows":[["val1","val2","val3"]],"notes":"Optional short memory tip or empty string"}`,
+    ``,
+    `Input Q&A items:`,
+    JSON.stringify(cleanItems)
+  ].filter(Boolean).join('\n');
+}
+
+export function normalizeTabularizeResponse(rawText, fallbackItems = [], fallbackTitle = '') {
+  const cleaned = String(rawText || '')
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .trim();
+
+  let parsed = null;
+  const objMatch = cleaned.match(/\{[\s\S]*\}/);
+  for (const cand of [objMatch ? objMatch[0] : cleaned, cleaned]) {
+    try {
+      const p = JSON.parse(cand.replace(/,\s*([}\]])/g, '$1'));
+      if (p && typeof p === 'object') {
+        parsed = p;
+        break;
+      }
+    } catch { /* try next */ }
+  }
+
+  let headers = Array.isArray(parsed?.headers)
+    ? parsed.headers.map(h => String(h ?? '').trim()).filter(Boolean)
+    : [];
+  let rows = Array.isArray(parsed?.rows)
+    ? parsed.rows
+      .filter(r => Array.isArray(r))
+      .map(r => r.map(c => String(c ?? '').trim()))
+      .filter(r => r.some(Boolean))
+    : [];
+
+  let fallbackUsed = false;
+  if (!headers.length || !rows.length) {
+    fallbackUsed = true;
+    headers = ['क्र.सं.', 'प्रश्न', 'उत्तर'];
+    rows = (Array.isArray(fallbackItems) ? fallbackItems : []).map((it, i) => [
+      String(i + 1),
+      String(it?.question || '').trim() || '—',
+      String(it?.answer || '').trim() || '—'
+    ]);
+  } else {
+    const colCount = headers.length;
+    rows = rows.map(r => {
+      const normalized = r.slice(0, colCount);
+      while (normalized.length < colCount) normalized.push('—');
+      return normalized.map(c => c || '—');
+    });
+  }
+
+  return {
+    title: String(parsed?.title || '').trim() || String(fallbackTitle || '').trim() || 'लोकसेवा तालिका (Study Table)',
+    subtitle: String(parsed?.subtitle || '').trim(),
+    headers,
+    rows,
+    notes: String(parsed?.notes || '').trim(),
+    fallbackUsed
+  };
+}
+
+export async function tabularizeQuestionsWithGemini({ items = [], title = '', focusHint = '', userDemand = '' } = {}) {
+  const prompt = buildTabularizePrompt({ items, title, focusHint, userDemand });
+  const rawText = await callGeminiText(prompt);
+  return normalizeTabularizeResponse(rawText, items, title);
+}
+
+// ---- Persistent Saved Study Tables (projects/loksewa-sheet/tables.json) ----
+
+function loksewaTablesPath(root) {
+  return path.join(loksewaRoot(root), 'tables.json');
+}
+
+export function listSavedLoksewaTables(root) {
+  const file = loksewaTablesPath(root);
+  if (!fs.existsSync(file)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.tables) ? parsed.tables : []);
+    return arr
+      .filter(t => t && typeof t === 'object' && Array.isArray(t.headers) && t.headers.length > 0)
+      .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+  } catch {
+    return [];
+  }
+}
+
+function writeSavedLoksewaTables(root, tables) {
+  const file = loksewaTablesPath(root);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify({ tables }, null, 2), 'utf8');
+  fs.renameSync(tmp, file);
+}
+
+export function saveLoksewaTable(root, input = {}) {
+  const headers = Array.isArray(input.headers)
+    ? input.headers.map(h => String(h ?? '').trim()).filter(Boolean)
+    : [];
+  if (!headers.length) {
+    throw new Error('Table must have at least one column header.');
+  }
+  const colCount = headers.length;
+  const rows = (Array.isArray(input.rows) ? input.rows : [])
+    .filter(r => Array.isArray(r))
+    .map(r => {
+      const cells = r.slice(0, colCount).map(c => String(c ?? '').trim());
+      while (cells.length < colCount) cells.push('—');
+      return cells;
+    });
+
+  const existing = listSavedLoksewaTables(root);
+  const now = Date.now();
+  const id = String(input.id || '').trim() || `tbl_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  const prev = existing.find(t => t.id === id);
+
+  const record = {
+    id,
+    title: String(input.title || '').trim() || 'लोकसेवा तालिका',
+    subtitle: String(input.subtitle || '').trim(),
+    headers,
+    rows,
+    notes: String(input.notes || '').trim(),
+    focusHint: String(input.focusHint || '').trim(),
+    userDemand: String(input.userDemand || '').trim(),
+    sourceItems: Array.isArray(input.sourceItems)
+      ? input.sourceItems.slice(0, 200).map(it => ({
+        question: String(it?.question || '').trim(),
+        answer: String(it?.answer || '').trim(),
+        detail: String(it?.detail || '').trim(),
+        source_date: String(it?.source_date || '').trim()
+      }))
+      : (prev?.sourceItems || []),
+    createdAt: prev?.createdAt || now,
+    updatedAt: now
+  };
+
+  const next = [record, ...existing.filter(t => t.id !== id)];
+  writeSavedLoksewaTables(root, next);
+  return { table: record, tables: next };
+}
+
+export function deleteLoksewaTable(root, id) {
+  const targetId = String(id || '').trim();
+  if (!targetId) throw new Error('Table id is required.');
+  const existing = listSavedLoksewaTables(root);
+  const next = existing.filter(t => t.id !== targetId);
+  const deleted = next.length !== existing.length;
+  writeSavedLoksewaTables(root, next);
+  return { deleted, id: targetId, tables: next };
 }

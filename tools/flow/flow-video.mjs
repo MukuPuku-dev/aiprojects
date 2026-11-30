@@ -572,22 +572,36 @@ async function runGeneration({ checkCredits, preferredAccount = '', minCredits, 
 }
 
 /**
- * Generates one video in Flow and saves it to outFile.
- * Throws with a diagnostic log path on failure. Does not resubmit on its own.
+ * Generates one video in Flow (or directly via Gemini Pro Veo in debug Chrome when selected
+ * or when all Google Flow accounts are out of daily credits) and saves it to outFile.
  */
-export function generateVideo({ prompt, outFile, model, aspect, duration, resolution = '360p', upscale = 'auto', flowProject, project = '', characterConsistency = false, requiredCharacters = [], log = console.log }) {
-  return runGeneration({
-    checkCredits: true,
-    configurePage: page => configure(page, { model, aspect, duration, resolution }, log),
-    thumbnailSelector: S.videoThumbnail,
-    waitOpen: (page, before) => openNewVideo(page, before, prompt),
-    saveOpened: (page, activeAccount) => {
-      const wantUpscale = shouldUpscaleForAccount(upscale, activeAccount?.email || '');
-      return saveOpenedVideo(page, outFile, aspect, log, { wantUpscale, resolution });
-    },
-    summary: `${model}, ${aspect}, ${duration}, ${resolution}${upscale !== 'off' ? ` (upscale:${upscale})` : ''}`,
-    prompt, flowProject, project, characterConsistency, requiredCharacters, log
-  });
+export async function generateVideo({ prompt, outFile, model, aspect, duration, resolution = '360p', upscale = 'auto', flowProject, project = '', characterConsistency = false, requiredCharacters = [], preferredAccount = '', log = console.log }) {
+  if (model === 'Gemini Pro (Browser Veo)') {
+    const { generateVideoInGeminiBrowser } = await import('./gemini-browser.mjs');
+    return generateVideoInGeminiBrowser({ prompt, outFile, aspect, preferredAccount, log });
+  }
+  try {
+    return await runGeneration({
+      checkCredits: true,
+      preferredAccount,
+      configurePage: page => configure(page, { model, aspect, duration, resolution }, log),
+      thumbnailSelector: S.videoThumbnail,
+      waitOpen: (page, before) => openNewVideo(page, before, prompt),
+      saveOpened: (page, activeAccount) => {
+        const wantUpscale = shouldUpscaleForAccount(upscale, activeAccount?.email || '');
+        return saveOpenedVideo(page, outFile, aspect, log, { wantUpscale, resolution });
+      },
+      summary: `${model}, ${aspect}, ${duration}, ${resolution}${upscale !== 'off' ? ` (upscale:${upscale})` : ''}`,
+      prompt, flowProject, project, characterConsistency, requiredCharacters, log
+    });
+  } catch (err) {
+    if (/No Flow account has at least \d+ credits/i.test(err.message)) {
+      log('Flow daily credits exhausted — automatically falling back to Gemini Pro (Browser Veo)...');
+      const { generateVideoInGeminiBrowser } = await import('./gemini-browser.mjs');
+      return generateVideoInGeminiBrowser({ prompt, outFile, aspect, preferredAccount, log });
+    }
+    throw err;
+  }
 }
 
 /**

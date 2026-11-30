@@ -1,0 +1,1158 @@
+{
+  "duration": 75.45,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "[warm,",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "clear,",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "deeply",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "resonant",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "documentary",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "narrator",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "at",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "a",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "steady",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "reflective",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "pace,",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "full",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "voice]",
+      "start": 0,
+      "end": 0,
+      "status": "estimated"
+    },
+    {
+      "word": "History",
+      "start": 0,
+      "end": 0.7,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 0.7,
+      "end": 1,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 1,
+      "end": 1.3,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.3,
+      "end": 1.4,
+      "status": "exact"
+    },
+    {
+      "word": "curse,",
+      "start": 1.4,
+      "end": 2,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.6,
+      "end": 2.8,
+      "status": "exact"
+    },
+    {
+      "word": "it",
+      "start": 2.8,
+      "end": 2.8,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 2.8,
+      "end": 3,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 3,
+      "end": 3.3,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 3.3,
+      "end": 3.4,
+      "status": "exact"
+    },
+    {
+      "word": "script",
+      "start": 3.4,
+      "end": 3.8,
+      "status": "exact"
+    },
+    {
+      "word": "we",
+      "start": 3.8,
+      "end": 4,
+      "status": "exact"
+    },
+    {
+      "word": "are",
+      "start": 4,
+      "end": 4.1,
+      "status": "exact"
+    },
+    {
+      "word": "forced",
+      "start": 4.1,
+      "end": 4.5,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 4.5,
+      "end": 4.6,
+      "status": "exact"
+    },
+    {
+      "word": "repeat.",
+      "start": 4.6,
+      "end": 5.1,
+      "status": "exact"
+    },
+    {
+      "word": "Look",
+      "start": 6.1,
+      "end": 6.3,
+      "status": "exact"
+    },
+    {
+      "word": "back",
+      "start": 6.3,
+      "end": 6.6,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 6.6,
+      "end": 6.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.7,
+      "end": 6.8,
+      "status": "exact"
+    },
+    {
+      "word": "darkest",
+      "start": 6.8,
+      "end": 7.4,
+      "status": "exact"
+    },
+    {
+      "word": "moments",
+      "start": 7.4,
+      "end": 7.9,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 7.9,
+      "end": 8,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8,
+      "end": 8.1,
+      "status": "exact"
+    },
+    {
+      "word": "last",
+      "start": 8.1,
+      "end": 8.6,
+      "status": "exact"
+    },
+    {
+      "word": "century",
+      "start": 8.6,
+      "end": 9.2,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.5,
+      "end": 9.6,
+      "status": "exact"
+    },
+    {
+      "word": "you",
+      "start": 9.6,
+      "end": 9.7,
+      "status": "exact"
+    },
+    {
+      "word": "will",
+      "start": 9.7,
+      "end": 9.8,
+      "status": "exact"
+    },
+    {
+      "word": "notice",
+      "start": 9.8,
+      "end": 10.2,
+      "status": "exact"
+    },
+    {
+      "word": "something",
+      "start": 10.2,
+      "end": 10.7,
+      "status": "exact"
+    },
+    {
+      "word": "remarkable.",
+      "start": 10.7,
+      "end": 11.3,
+      "status": "exact"
+    },
+    {
+      "word": "World",
+      "start": 12.3,
+      "end": 12.6,
+      "status": "exact"
+    },
+    {
+      "word": "War",
+      "start": 12.6,
+      "end": 12.8,
+      "status": "exact"
+    },
+    {
+      "word": "One",
+      "start": 12.8,
+      "end": 13.3,
+      "status": "estimated"
+    },
+    {
+      "word": "and",
+      "start": 13.3,
+      "end": 13.5,
+      "status": "exact"
+    },
+    {
+      "word": "World",
+      "start": 13.5,
+      "end": 13.8,
+      "status": "exact"
+    },
+    {
+      "word": "War",
+      "start": 13.8,
+      "end": 14,
+      "status": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 14,
+      "end": 14.7,
+      "status": "estimated"
+    },
+    {
+      "word": "proved",
+      "start": 14.7,
+      "end": 15.1,
+      "status": "exact"
+    },
+    {
+      "word": "how",
+      "start": 15.1,
+      "end": 15.4,
+      "status": "exact"
+    },
+    {
+      "word": "easily",
+      "start": 15.4,
+      "end": 15.9,
+      "status": "exact"
+    },
+    {
+      "word": "humanity",
+      "start": 15.9,
+      "end": 16.5,
+      "status": "exact"
+    },
+    {
+      "word": "can",
+      "start": 16.5,
+      "end": 16.7,
+      "status": "exact"
+    },
+    {
+      "word": "sleepwalk",
+      "start": 16.7,
+      "end": 17.3,
+      "status": "exact"
+    },
+    {
+      "word": "across",
+      "start": 17.3,
+      "end": 17.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.7,
+      "end": 17.9,
+      "status": "exact"
+    },
+    {
+      "word": "edge.",
+      "start": 17.9,
+      "end": 18.2,
+      "status": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 18.8,
+      "end": 19,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19,
+      "end": 19.2,
+      "status": "exact"
+    },
+    {
+      "word": "eighty",
+      "start": 19.2,
+      "end": 19.6,
+      "status": "estimated"
+    },
+    {
+      "word": "years",
+      "start": 19.6,
+      "end": 19.9,
+      "status": "exact"
+    },
+    {
+      "word": "since",
+      "start": 19.9,
+      "end": 20.2,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 20.2,
+      "end": 20.906,
+      "status": "estimated"
+    },
+    {
+      "word": "forty-five",
+      "start": 20.906,
+      "end": 21.7,
+      "status": "estimated"
+    },
+    {
+      "word": "also",
+      "start": 21.7,
+      "end": 22,
+      "status": "exact"
+    },
+    {
+      "word": "proved",
+      "start": 22,
+      "end": 22.3,
+      "status": "exact"
+    },
+    {
+      "word": "something",
+      "start": 22.3,
+      "end": 22.7,
+      "status": "exact"
+    },
+    {
+      "word": "extraordinary:",
+      "start": 22.7,
+      "end": 23.5,
+      "status": "exact"
+    },
+    {
+      "word": "we",
+      "start": 24.15,
+      "end": 24.2,
+      "status": "partial"
+    },
+    {
+      "word": "have",
+      "start": 24.2,
+      "end": 24.4,
+      "status": "exact"
+    },
+    {
+      "word": "gone",
+      "start": 24.4,
+      "end": 24.7,
+      "status": "exact"
+    },
+    {
+      "word": "more",
+      "start": 24.7,
+      "end": 24.8,
+      "status": "exact"
+    },
+    {
+      "word": "than",
+      "start": 24.8,
+      "end": 25.1,
+      "status": "exact"
+    },
+    {
+      "word": "eight",
+      "start": 25.1,
+      "end": 25.4,
+      "status": "exact"
+    },
+    {
+      "word": "decades",
+      "start": 25.4,
+      "end": 26.1,
+      "status": "exact"
+    },
+    {
+      "word": "without",
+      "start": 26.1,
+      "end": 26.4,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 26.4,
+      "end": 26.5,
+      "status": "exact"
+    },
+    {
+      "word": "single",
+      "start": 26.5,
+      "end": 27,
+      "status": "exact"
+    },
+    {
+      "word": "nuclear",
+      "start": 27,
+      "end": 27.5,
+      "status": "exact"
+    },
+    {
+      "word": "weapon",
+      "start": 27.5,
+      "end": 27.8,
+      "status": "exact"
+    },
+    {
+      "word": "used",
+      "start": 27.8,
+      "end": 28.2,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 28.2,
+      "end": 28.4,
+      "status": "exact"
+    },
+    {
+      "word": "war.",
+      "start": 28.4,
+      "end": 28.7,
+      "status": "exact"
+    },
+    {
+      "word": "That",
+      "start": 29.4,
+      "end": 29.6,
+      "status": "exact"
+    },
+    {
+      "word": "survival",
+      "start": 29.6,
+      "end": 30.3,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 30.3,
+      "end": 30.5,
+      "status": "exact"
+    },
+    {
+      "word": "never",
+      "start": 30.5,
+      "end": 30.8,
+      "status": "exact"
+    },
+    {
+      "word": "guaranteed.",
+      "start": 30.8,
+      "end": 31.5,
+      "status": "exact"
+    },
+    {
+      "word": "It",
+      "start": 32.1,
+      "end": 32.2,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 32.2,
+      "end": 32.4,
+      "status": "exact"
+    },
+    {
+      "word": "earned",
+      "start": 32.4,
+      "end": 32.7,
+      "status": "exact"
+    },
+    {
+      "word": "through",
+      "start": 32.7,
+      "end": 33,
+      "status": "exact"
+    },
+    {
+      "word": "hotlines,",
+      "start": 33,
+      "end": 33.9,
+      "status": "exact"
+    },
+    {
+      "word": "verification",
+      "start": 34,
+      "end": 34.8,
+      "status": "exact"
+    },
+    {
+      "word": "treaties,",
+      "start": 34.8,
+      "end": 35.3,
+      "status": "exact"
+    },
+    {
+      "word": "agonizing",
+      "start": 35.6,
+      "end": 36.3,
+      "status": "exact"
+    },
+    {
+      "word": "diplomacy,",
+      "start": 36.3,
+      "end": 37,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 37.5,
+      "end": 37.6,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 37.6,
+      "end": 37.7,
+      "status": "exact"
+    },
+    {
+      "word": "quiet",
+      "start": 37.7,
+      "end": 38.1,
+      "status": "exact"
+    },
+    {
+      "word": "courage",
+      "start": 38.1,
+      "end": 38.6,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 38.6,
+      "end": 38.8,
+      "status": "exact"
+    },
+    {
+      "word": "people",
+      "start": 38.8,
+      "end": 39.2,
+      "status": "exact"
+    },
+    {
+      "word": "who",
+      "start": 39.2,
+      "end": 39.3,
+      "status": "exact"
+    },
+    {
+      "word": "refused",
+      "start": 39.3,
+      "end": 39.9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 39.9,
+      "end": 40,
+      "status": "exact"
+    },
+    {
+      "word": "let",
+      "start": 40,
+      "end": 40.2,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 40.2,
+      "end": 40.3,
+      "status": "exact"
+    },
+    {
+      "word": "faulty",
+      "start": 40.3,
+      "end": 40.7,
+      "status": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 40.7,
+      "end": 41.2,
+      "status": "exact"
+    },
+    {
+      "word": "dictate",
+      "start": 41.4,
+      "end": 41.8,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 41.8,
+      "end": 42,
+      "status": "exact"
+    },
+    {
+      "word": "fate",
+      "start": 42,
+      "end": 42.4,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 42.4,
+      "end": 42.6,
+      "status": "exact"
+    },
+    {
+      "word": "billions.",
+      "start": 42.6,
+      "end": 43.2,
+      "status": "exact"
+    },
+    {
+      "word": "Eighty-five",
+      "start": 43.2,
+      "end": 44.5,
+      "status": "estimated"
+    },
+    {
+      "word": "seconds",
+      "start": 44.5,
+      "end": 44.9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 44.9,
+      "end": 45.1,
+      "status": "exact"
+    },
+    {
+      "word": "midnight",
+      "start": 45.1,
+      "end": 45.7,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 45.7,
+      "end": 45.8,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 45.8,
+      "end": 46,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 46,
+      "end": 46,
+      "status": "exact"
+    },
+    {
+      "word": "countdown",
+      "start": 46,
+      "end": 46.7,
+      "status": "exact"
+    },
+    {
+      "word": "clock.",
+      "start": 46.7,
+      "end": 47.2,
+      "status": "exact"
+    },
+    {
+      "word": "It",
+      "start": 47.8,
+      "end": 47.9,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 47.9,
+      "end": 48.2,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 48.2,
+      "end": 48.3,
+      "status": "exact"
+    },
+    {
+      "word": "warning",
+      "start": 48.3,
+      "end": 48.8,
+      "status": "exact"
+    },
+    {
+      "word": "gauge.",
+      "start": 48.8,
+      "end": 49.2,
+      "status": "exact"
+    },
+    {
+      "word": "The",
+      "start": 49.9,
+      "end": 50,
+      "status": "exact"
+    },
+    {
+      "word": "past",
+      "start": 50,
+      "end": 50.5,
+      "status": "exact"
+    },
+    {
+      "word": "tells",
+      "start": 50.5,
+      "end": 50.8,
+      "status": "exact"
+    },
+    {
+      "word": "us",
+      "start": 50.8,
+      "end": 51,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 51,
+      "end": 51.3,
+      "status": "exact"
+    },
+    {
+      "word": "alliances",
+      "start": 51.3,
+      "end": 52,
+      "status": "exact"
+    },
+    {
+      "word": "can",
+      "start": 52,
+      "end": 52.3,
+      "status": "exact"
+    },
+    {
+      "word": "bind",
+      "start": 52.3,
+      "end": 52.6,
+      "status": "exact"
+    },
+    {
+      "word": "us,",
+      "start": 52.6,
+      "end": 52.9,
+      "status": "exact"
+    },
+    {
+      "word": "complacency",
+      "start": 53.4,
+      "end": 54.2,
+      "status": "exact"
+    },
+    {
+      "word": "can",
+      "start": 54.2,
+      "end": 54.5,
+      "status": "exact"
+    },
+    {
+      "word": "blind",
+      "start": 54.5,
+      "end": 54.9,
+      "status": "exact"
+    },
+    {
+      "word": "us,",
+      "start": 54.9,
+      "end": 55.1,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 55.7,
+      "end": 55.8,
+      "status": "exact"
+    },
+    {
+      "word": "speed",
+      "start": 55.8,
+      "end": 56.5,
+      "status": "exact"
+    },
+    {
+      "word": "can",
+      "start": 56.7,
+      "end": 56.8,
+      "status": "exact"
+    },
+    {
+      "word": "betray",
+      "start": 56.8,
+      "end": 57.3,
+      "status": "exact"
+    },
+    {
+      "word": "us.",
+      "start": 57.3,
+      "end": 57.5,
+      "status": "exact"
+    },
+    {
+      "word": "Whether",
+      "start": 58.2,
+      "end": 58.4,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 58.4,
+      "end": 58.5,
+      "status": "exact"
+    },
+    {
+      "word": "twenty-first",
+      "start": 58.5,
+      "end": 59.1,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "century",
+      "start": 59.1,
+      "end": 59.5,
+      "status": "exact"
+    },
+    {
+      "word": "breaks",
+      "start": 59.5,
+      "end": 59.9,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 59.9,
+      "end": 60.2,
+      "status": "exact"
+    },
+    {
+      "word": "cycle",
+      "start": 60.2,
+      "end": 60.6,
+      "status": "exact"
+    },
+    {
+      "word": "depends",
+      "start": 60.6,
+      "end": 61,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 61,
+      "end": 61.2,
+      "status": "exact"
+    },
+    {
+      "word": "one",
+      "start": 61.2,
+      "end": 61.7,
+      "status": "exact"
+    },
+    {
+      "word": "non-negotiable",
+      "start": 61.8,
+      "end": 62.6,
+      "status": "exact"
+    },
+    {
+      "word": "rule:",
+      "start": 62.6,
+      "end": 63,
+      "status": "exact"
+    },
+    {
+      "word": "new",
+      "start": 63.5,
+      "end": 63.7,
+      "status": "exact"
+    },
+    {
+      "word": "treaties",
+      "start": 63.7,
+      "end": 64.3,
+      "status": "exact"
+    },
+    {
+      "word": "for",
+      "start": 64.3,
+      "end": 64.5,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 64.5,
+      "end": 64.6,
+      "status": "exact"
+    },
+    {
+      "word": "multipolar",
+      "start": 64.6,
+      "end": 65.3,
+      "status": "exact"
+    },
+    {
+      "word": "world,",
+      "start": 65.3,
+      "end": 65.7,
+      "status": "exact"
+    },
+    {
+      "word": "ironclad",
+      "start": 66.2,
+      "end": 66.9,
+      "status": "exact"
+    },
+    {
+      "word": "human",
+      "start": 66.9,
+      "end": 67.2,
+      "status": "exact"
+    },
+    {
+      "word": "control",
+      "start": 67.2,
+      "end": 67.8,
+      "status": "exact"
+    },
+    {
+      "word": "over",
+      "start": 67.8,
+      "end": 68.2,
+      "status": "exact"
+    },
+    {
+      "word": "every",
+      "start": 68.2,
+      "end": 68.7,
+      "status": "exact"
+    },
+    {
+      "word": "nuclear",
+      "start": 68.7,
+      "end": 69.1,
+      "status": "exact"
+    },
+    {
+      "word": "decision,",
+      "start": 69.1,
+      "end": 69.6,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 70.2,
+      "end": 70.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 70.3,
+      "end": 70.4,
+      "status": "exact"
+    },
+    {
+      "word": "wisdom",
+      "start": 70.4,
+      "end": 70.9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 71,
+      "end": 71.1,
+      "status": "exact"
+    },
+    {
+      "word": "never",
+      "start": 71.1,
+      "end": 71.4,
+      "status": "exact"
+    },
+    {
+      "word": "outsource",
+      "start": 71.4,
+      "end": 71.9,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 71.9,
+      "end": 72,
+      "status": "exact"
+    },
+    {
+      "word": "pause",
+      "start": 72,
+      "end": 72.4,
+      "status": "exact"
+    },
+    {
+      "word": "button",
+      "start": 72.4,
+      "end": 72.8,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 73,
+      "end": 73.1,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 73.1,
+      "end": 73.2,
+      "status": "exact"
+    },
+    {
+      "word": "machine.",
+      "start": 73.2,
+      "end": 73.6,
+      "status": "exact"
+    },
+    {
+      "word": "Thank",
+      "start": 74.5,
+      "end": 74.7,
+      "status": "exact"
+    },
+    {
+      "word": "you",
+      "start": 74.7,
+      "end": 74.8,
+      "status": "exact"
+    },
+    {
+      "word": "for",
+      "start": 74.8,
+      "end": 74.9,
+      "status": "exact"
+    },
+    {
+      "word": "watching.",
+      "start": 74.9,
+      "end": 75.3,
+      "status": "exact"
+    }
+  ]
+}

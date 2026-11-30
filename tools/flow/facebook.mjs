@@ -51,7 +51,7 @@ export async function confirmFacebookPost(page, caption = '', timeout = 60000) {
 }
 
 async function ensureFacebookComposer(page) {
-  const dialog = page.locator('div[role="dialog"] [contenteditable="true"][role="textbox"], div[aria-label="Create post"]').first();
+  const dialog = page.locator('div[role="dialog"] [contenteditable="true"][role="textbox"], div[aria-label="Create post"], [contenteditable="true"][role="textbox"]').first();
   if (await dialog.isVisible().catch(() => false)) return;
 
   const openTrigger = page.locator([
@@ -67,66 +67,152 @@ async function ensureFacebookComposer(page) {
   }
 }
 
-async function attachMediaToFacebook(page, file) {
+const ATTACHED_MEDIA_SELECTOR = [
+  '[aria-label="Remove video"]',
+  '[aria-label="Edit video"]',
+  '[aria-label="Remove attachment"]',
+  'img[alt*="Video thumbnail" i]',
+  'text="Uploaded media"',
+  '[aria-placeholder*="Describe your reel" i]',
+  'textarea[placeholder*="Describe your reel" i]'
+].join(', ');
+
+async function isMediaAttached(page) {
+  return page.locator(ATTACHED_MEDIA_SELECTOR).first().isVisible().catch(() => false);
+}
+
+export async function attachMediaToFacebook(page, file) {
   await ensureFacebookComposer(page);
+  if (await isMediaAttached(page)) return;
+
   const fileSelector = '[role="dialog"] input[type="file"], div[aria-label="Create post"] input[type="file"], [role="main"] input[type="file"], input[type="file"][accept*="image"], input[type="file"][accept*="video"], input[type="file"]';
   const input = page.locator(fileSelector).first();
-  try {
-    await input.waitFor({ state: 'attached', timeout: 5000 });
-    await input.setInputFiles(file);
-    return;
-  } catch {
-    // Some Facebook accounts only mount the media <input type="file"> after clicking "Photo/video".
-  }
+  await input.waitFor({ state: 'attached', timeout: 10000 }).catch(() => {});
 
-  const trigger = page.locator([
-    '[role="dialog"] [aria-label*="Photo/video" i]',
-    '[role="dialog"] [aria-label*="Photo" i]',
-    '[role="dialog"] [aria-label*="Add Photos/Videos" i]',
-    '[aria-label*="Photo/video" i]',
-    '[aria-label*="Add photo" i]',
-    '[aria-label*="Add video" i]',
-    '[role="button"]:has-text("Photo/video")',
-    '[role="button"]:has-text("Add photos/videos")'
-  ].join(', ')).first();
-  if (await trigger.isVisible().catch(() => false)) {
-    const chooserPromise = page.waitForEvent('filechooser', { timeout: 4000 }).catch(() => null);
-    await trigger.click().catch(() => {});
-    const chooser = await chooserPromise;
-    if (chooser) {
-      await chooser.setFiles(file);
-      return;
+  if (await input.count().catch(() => 0) > 0) {
+    try {
+      await input.setInputFiles(file, { timeout: 120000 });
+    } catch (err) {
+      if (!(await isMediaAttached(page))) {
+        throw new Error(`Could not attach media at ${FACEBOOK_CREATE_URL}: ${err.message}`);
+      }
+    }
+  } else {
+    // Only open the Photo/video trigger when no file <input> is present yet, avoiding duplicate uploads.
+    const trigger = page.locator([
+      '[role="dialog"] [aria-label*="Photo/video" i]',
+      '[role="dialog"] [aria-label*="Photo" i]',
+      '[role="dialog"] [aria-label*="Add Photos/Videos" i]',
+      '[aria-label*="Photo/video" i]',
+      '[aria-label*="Add photo" i]',
+      '[aria-label*="Add video" i]',
+      '[role="button"]:has-text("Photo/video")',
+      '[role="button"]:has-text("Add photos/videos")'
+    ].join(', ')).first();
+    let attachedViaChooser = false;
+    if (await trigger.isVisible().catch(() => false)) {
+      const chooserPromise = page.waitForEvent('filechooser', { timeout: 6000 }).catch(() => null);
+      await trigger.click().catch(() => {});
+      const chooser = await chooserPromise;
+      if (chooser) {
+        try {
+          await chooser.setFiles(file, { timeout: 120000 });
+        } catch (err) {
+          if (!(await isMediaAttached(page))) {
+            throw new Error(`Could not attach media via chooser at ${FACEBOOK_CREATE_URL}: ${err.message}`);
+          }
+        }
+        attachedViaChooser = true;
+      }
+    }
+    if (!attachedViaChooser) {
+      try {
+        await input.waitFor({ state: 'attached', timeout: 15000 });
+        await input.setInputFiles(file, { timeout: 120000 });
+      } catch {
+        if (!(await isMediaAttached(page))) {
+          throw new Error('Facebook post composer did not appear at https://www.facebook.com/post/create. Sign in to Facebook in the Flow Chrome window and retry.');
+        }
+      }
     }
   }
 
-  try {
-    await input.waitFor({ state: 'attached', timeout: 15000 });
-    await input.setInputFiles(file);
-  } catch {
-    throw new Error('Facebook post composer did not appear at https://www.facebook.com/post/create. Sign in to Facebook in the Flow Chrome window and retry.');
+  await page.locator(`${ATTACHED_MEDIA_SELECTOR}, [contenteditable="true"][aria-label*="Describe your reel" i], [contenteditable="true"][aria-placeholder*="Describe your reel" i], textarea[placeholder*="Describe your reel" i]`)
+    .first()
+    .waitFor({ state: 'visible', timeout: 90000 })
+    .catch(() => {});
+  // Let Facebook finish swapping from Feed ("What's on your mind...") to Reel ("Describe your reel...") mode.
+  await page.waitForTimeout(2000);
+
+  if (await page.locator('[aria-label="Remove video"]').count().catch(() => 0) > 1) {
+    await page.locator('[aria-label="Remove video"]').last().click().catch(() => {});
+    await page.waitForTimeout(500);
   }
 }
 
-async function enterFacebookCaption(page, caption) {
-  const editor = page.locator([
+function locateCaptionEditor(page) {
+  const reelEditor = page.locator([
+    'textarea[placeholder*="Describe your reel" i]',
+    'textarea[aria-label*="Describe your reel" i]',
+    '[contenteditable="true"][aria-placeholder*="Describe your reel" i]',
+    '[contenteditable="true"][aria-label*="Describe your reel" i]',
+    '[contenteditable="true"][role="textbox"][aria-label*="Describe your reel" i]',
+    '[contenteditable="true"][role="textbox"][aria-placeholder*="Describe your reel" i]'
+  ].join(', ')).filter({ visible: true }).first();
+  const fallbackEditor = page.locator([
     '[role="dialog"] [contenteditable="true"][role="textbox"]',
     '[role="dialog"] [contenteditable="true"]',
     'div[contenteditable="true"][data-lexical-editor="true"]',
     '[role="main"] [contenteditable="true"][role="textbox"]',
     '[contenteditable="true"][role="textbox"]',
+    '[contenteditable="true"][aria-placeholder]',
     '[aria-placeholder*="mind" i]',
-    '[aria-label*="Write something" i]'
-  ].join(', ')).first();
-  await editor.waitFor({ state: 'visible', timeout: 30000 });
+    '[aria-label*="Write something" i]',
+    'textarea'
+  ].join(', ')).filter({ visible: true }).first();
+  return { reelEditor, fallbackEditor };
+}
+
+async function resolveVisibleCaptionEditor(page) {
+  const { reelEditor, fallbackEditor } = locateCaptionEditor(page);
+  if (await reelEditor.isVisible().catch(() => false)) return reelEditor;
+  await fallbackEditor.waitFor({ state: 'visible', timeout: 30000 });
+  if (await reelEditor.isVisible().catch(() => false)) return reelEditor;
+  return fallbackEditor;
+}
+
+async function readEditorText(editor) {
+  return editor.evaluate(el => {
+    const raw = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') ? (el.value || '') : (el.innerText || '');
+    return raw.replace(/\s+/g, ' ').trim();
+  }).catch(() => '');
+}
+
+async function writeEditorText(page, editor, caption) {
+  const isTextarea = await editor.evaluate(el => el.tagName === 'TEXTAREA' || el.tagName === 'INPUT').catch(() => false);
+  await editor.scrollIntoViewIfNeeded().catch(() => {});
   await editor.click();
-  await page.keyboard.press('Control+A');
-  await page.keyboard.insertText(caption);
-  const entered = (await editor.innerText()).replace(/\s+/g, ' ').trim();
+  if (isTextarea) {
+    await editor.fill(caption);
+  } else {
+    await page.keyboard.press('Control+A');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.insertText(caption);
+  }
+}
+
+export async function enterFacebookCaption(page, caption) {
+  if (!caption || !caption.trim()) return;
+  let editor = await resolveVisibleCaptionEditor(page);
+  await writeEditorText(page, editor, caption);
+  await page.waitForTimeout(600);
+
+  editor = await resolveVisibleCaptionEditor(page);
+  const entered = await readEditorText(editor);
   const expectedPrefix = caption.replace(/\s+/g, ' ').trim().slice(0, 30);
   if (expectedPrefix && !entered.includes(expectedPrefix)) {
-    await editor.click();
-    await page.keyboard.press('Control+A');
-    await page.keyboard.insertText(caption);
+    await writeEditorText(page, editor, caption);
+    await page.waitForTimeout(400);
   }
   // Dismiss hashtag/mention autocomplete popups (e.g. #FirstLove dropdown) that can cover the Post button.
   await page.keyboard.press('Escape').catch(() => {});
@@ -176,10 +262,10 @@ export async function enableFacebookAiLabel(page) {
   }
 }
 
-async function submitFacebookPost(page, beforePost) {
+async function submitFacebookPost(page, beforePost, caption = '') {
   const isButtonEnabled = locator => locator.evaluate(el => {
     const disabledAttr = el.getAttribute('aria-disabled');
-    return !el.disabled && disabledAttr !== 'true';
+    return !el.disabled && disabledAttr !== 'true' && !el.closest('[aria-disabled="true"]');
   }).catch(() => false);
 
   const postSelector = [
@@ -192,6 +278,9 @@ async function submitFacebookPost(page, beforePost) {
     '[role="dialog"] button:text-is("Publish")',
     '[role="main"] [role="button"]:text-is("Post")',
     '[role="main"] [role="button"]:text-is("Publish")',
+    '[role="button"]:text-is("Post")',
+    '[role="button"]:text-is("Publish")',
+    '[role="button"]:text-is("Share now")',
     'button:text-is("Post")',
     'button:text-is("Publish")'
   ].join(', ');
@@ -199,16 +288,25 @@ async function submitFacebookPost(page, beforePost) {
     '[aria-label="Next"]',
     '[role="dialog"] [role="button"]:text-is("Next")',
     '[role="main"] [role="button"]:text-is("Next")',
+    '[role="button"]:text-is("Next")',
     'button:text-is("Next")'
   ].join(', ');
 
-  const deadline = Date.now() + 180000;
+  const deadline = Date.now() + 300000;
   let clickedNext = 0;
 
   while (Date.now() < deadline) {
-    const postBtn = page.locator(postSelector).first();
+    const postBtn = page.locator(postSelector).filter({ visible: true }).first();
 
     if (await postBtn.isVisible().catch(() => false) && await isButtonEnabled(postBtn)) {
+      const expectedPrefix = caption.replace(/\s+/g, ' ').trim().slice(0, 30);
+      if (expectedPrefix) {
+        const visibleEditor = await resolveVisibleCaptionEditor(page).catch(() => null);
+        const curText = visibleEditor ? await readEditorText(visibleEditor) : '';
+        if (!curText.includes(expectedPrefix)) {
+          await enterFacebookCaption(page, caption);
+        }
+      }
       if (await page.locator('[role="listbox"]').first().isVisible().catch(() => false)) {
         await page.keyboard.press('Escape').catch(() => {});
         await page.waitForTimeout(200);
@@ -221,7 +319,7 @@ async function submitFacebookPost(page, beforePost) {
     }
 
     if (clickedNext < 3) {
-      const nextBtn = page.locator(nextSelector).first();
+      const nextBtn = page.locator(nextSelector).filter({ visible: true }).first();
       if (await nextBtn.isVisible().catch(() => false) && await isButtonEnabled(nextBtn)) {
         await nextBtn.click();
         clickedNext++;
@@ -251,7 +349,7 @@ export async function uploadToFacebook({ file, caption, beforePost }) {
 
     await attachMediaToFacebook(page, file);
     await enterFacebookCaption(page, caption);
-    await submitFacebookPost(page, beforePost);
+    await submitFacebookPost(page, beforePost, caption);
     await confirmFacebookPost(page, caption);
   } catch (error) {
     throw new Error(`Facebook browser: ${error.message}`);

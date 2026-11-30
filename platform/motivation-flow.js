@@ -514,4 +514,29 @@
       }
     });
   }
+
+  if (typeof CRINGY_CLIPS !== "undefined") {
+    attachRunner({
+      project: "cringy-clips",
+      label: "Cringy Clips",
+      href: "projects/cringy-clips/index.html",
+      kind: "clip",
+      mode: "video",
+      jobKey: "cringy_clips_flow_job",
+      progressKey: "cringy-clips-v1",
+      items: CRINGY_CLIPS,
+      doneKey: day => day,
+      buildPayload: (index, state, effective) => {
+        const video = state.picked
+          ? { model: state.model || effective.video.model, aspect: state.ar || "9:16", duration: state.dur || effective.video.duration }
+          : { ...effective.video, aspect: ["9:16", "16:9"].includes(state.ar) ? state.ar : "9:16" };
+        const clip = (Array.isArray(state.clips) && state.clips[index]) || CRINGY_CLIPS[index];
+        return {
+          mode: "video",
+          prompt: buildCringyClipPrompt(clip, video.aspect),
+          ...video
+        };
+      }
+    });
+  }
 })();

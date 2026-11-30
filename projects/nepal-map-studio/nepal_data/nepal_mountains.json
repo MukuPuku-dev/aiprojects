@@ -1,0 +1,128 @@
+[
+  {
+    "key": "everest",
+    "ne": "सगरमाथा",
+    "en": "Mount Everest",
+    "elev_m": 8848.86,
+    "lon": 86.925,
+    "lat": 27.9881,
+    "district": "solukhumbu"
+  },
+  {
+    "key": "kanchenjunga",
+    "ne": "कञ्चनजङ्घा",
+    "en": "Kanchenjunga",
+    "elev_m": 8586,
+    "lon": 88.1475,
+    "lat": 27.7025,
+    "district": "taplejung"
+  },
+  {
+    "key": "lhotse",
+    "ne": "ल्होत्से",
+    "en": "Lhotse",
+    "elev_m": 8516,
+    "lon": 86.9336,
+    "lat": 27.9617,
+    "district": "solukhumbu"
+  },
+  {
+    "key": "makalu",
+    "ne": "मकालु",
+    "en": "Makalu",
+    "elev_m": 8485,
+    "lon": 87.0889,
+    "lat": 27.8897,
+    "district": "sankhuwasabha"
+  },
+  {
+    "key": "cho_oyu",
+    "ne": "चो ओयु",
+    "en": "Cho Oyu",
+    "elev_m": 8188,
+    "lon": 86.6608,
+    "lat": 28.0942,
+    "district": "solukhumbu"
+  },
+  {
+    "key": "dhaulagiri",
+    "ne": "धौलागिरि",
+    "en": "Dhaulagiri I",
+    "elev_m": 8167,
+    "lon": 83.4931,
+    "lat": 28.6967,
+    "district": "myagdi"
+  },
+  {
+    "key": "manaslu",
+    "ne": "मनास्लु",
+    "en": "Manaslu",
+    "elev_m": 8163,
+    "lon": 84.5597,
+    "lat": 28.5497,
+    "district": "gorkha"
+  },
+  {
+    "key": "annapurna",
+    "ne": "अन्नपूर्ण",
+    "en": "Annapurna I",
+    "elev_m": 8091,
+    "lon": 83.8203,
+    "lat": 28.5961,
+    "district": "kaski"
+  },
+  {
+    "key": "machhapuchhre",
+    "ne": "माछापुच्छ्रे",
+    "en": "Machhapuchhre",
+    "elev_m": 6993,
+    "lon": 83.9492,
+    "lat": 28.495,
+    "district": "kaski"
+  },
+  {
+    "key": "ama_dablam",
+    "ne": "आमा दब्लम",
+    "en": "Ama Dablam",
+    "elev_m": 6812,
+    "lon": 86.8611,
+    "lat": 27.8611,
+    "district": "solukhumbu"
+  },
+  {
+    "key": "langtang_lirung",
+    "ne": "लाङटाङ लिरुङ",
+    "en": "Langtang Lirung",
+    "elev_m": 7227,
+    "lon": 85.5158,
+    "lat": 28.2572,
+    "district": "rasuwa"
+  },
+  {
+    "key": "api",
+    "ne": "अपी हिमाल",
+    "en": "Api Himal",
+    "elev_m": 7132,
+    "lon": 80.9292,
+    "lat": 30.0042,
+    "district": "darchula"
+  },
+  {
+    "key": "saipal",
+    "ne": "सैपाल हिमाल",
+    "en": "Saipal",
+    "elev_m": 7031,
+    "lon": 81.495,
+    "lat": 29.8908,
+    "district": "bajhang"
+  },
+  {
+    "key": "gaurishankar",
+    "ne": "गौरीशङ्कर",
+    "en": "Gaurishankar",
+    "elev_m": 7134,
+    "lon": 86.3358,
+    "lat": 27.9533,
+    "district": "dolakha"
+  }
+]

@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  buildAutoMergeFormatSelector,
+  normalizeQualityMode,
   resolveVideoFile,
   sanitizeVideoBaseName,
   uniqueFilePath
@@ -60,4 +62,20 @@ test('uniqueFilePath deduplicates sanitized names inside a directory', () => {
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('normalizeQualityMode and buildAutoMergeFormatSelector support 360p, 720p, and 1080p', () => {
+  assert.equal(normalizeQualityMode('360p'), '360p');
+  assert.equal(normalizeQualityMode('360P'), '360p');
+  assert.equal(normalizeQualityMode('720p'), '720p');
+  assert.equal(normalizeQualityMode('1080p'), '1080p');
+  assert.equal(normalizeQualityMode('unknown'), '720p');
+  assert.equal(
+    buildAutoMergeFormatSelector('360p'),
+    'bv*[height<=360]+ba/bv*[width<=360]+ba/b[height<=360]/b[width<=360]/bv*+ba/b'
+  );
+  assert.equal(
+    buildAutoMergeFormatSelector('720p'),
+    'bv*[height<=720]+ba/bv*[width<=720]+ba/b[height<=720]/b[width<=720]/bv*+ba/b'
+  );
 });

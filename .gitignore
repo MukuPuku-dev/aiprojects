@@ -38,3 +38,6 @@
 /tools/flow/telegram-posts.json
 /tools/flow/telegram-posts.json.tmp
 /tools/flow/flow-accounts.json
+/tools/flow/notebook-videos-vault.json
+/tools/flow/notebook-videos-vault.json.tmp
+/projects/notebook-videos/episodes/

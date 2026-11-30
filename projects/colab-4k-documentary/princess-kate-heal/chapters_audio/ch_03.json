@@ -1,0 +1,828 @@
+{
+  "duration": 60.13,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "For",
+      "start": 0.1,
+      "end": 0.2,
+      "status": "exact"
+    },
+    {
+      "word": "months",
+      "start": 0.2,
+      "end": 1,
+      "status": "exact"
+    },
+    {
+      "word": "after",
+      "start": 1,
+      "end": 1.2,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 1.2,
+      "end": 1.4,
+      "status": "exact"
+    },
+    {
+      "word": "March",
+      "start": 1.4,
+      "end": 1.8,
+      "status": "exact"
+    },
+    {
+      "word": "video,",
+      "start": 1.8,
+      "end": 2.4,
+      "status": "exact"
+    },
+    {
+      "word": "speculation",
+      "start": 2.7,
+      "end": 3.7,
+      "status": "exact"
+    },
+    {
+      "word": "swirled",
+      "start": 3.7,
+      "end": 4.4,
+      "status": "exact"
+    },
+    {
+      "word": "around",
+      "start": 4.4,
+      "end": 4.8,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.8,
+      "end": 4.9,
+      "status": "exact"
+    },
+    {
+      "word": "globe.",
+      "start": 4.9,
+      "end": 5.4,
+      "status": "exact"
+    },
+    {
+      "word": "Meanwhile,",
+      "start": 6.2,
+      "end": 6.9,
+      "status": "exact"
+    },
+    {
+      "word": "Catherine",
+      "start": 7,
+      "end": 7.4,
+      "status": "exact"
+    },
+    {
+      "word": "stepped",
+      "start": 7.4,
+      "end": 7.7,
+      "status": "exact"
+    },
+    {
+      "word": "away",
+      "start": 7.7,
+      "end": 8.1,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 8.1,
+      "end": 8.3,
+      "status": "exact"
+    },
+    {
+      "word": "royal",
+      "start": 8.3,
+      "end": 8.6,
+      "status": "exact"
+    },
+    {
+      "word": "duties",
+      "start": 8.6,
+      "end": 9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9,
+      "end": 9.2,
+      "status": "exact"
+    },
+    {
+      "word": "focus",
+      "start": 9.2,
+      "end": 9.6,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 9.6,
+      "end": 9.7,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 9.7,
+      "end": 9.8,
+      "status": "exact"
+    },
+    {
+      "word": "family",
+      "start": 9.8,
+      "end": 10.4,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.8,
+      "end": 11,
+      "status": "exact"
+    },
+    {
+      "word": "complete",
+      "start": 11,
+      "end": 11.4,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 11.4,
+      "end": 11.6,
+      "status": "exact"
+    },
+    {
+      "word": "treatment.",
+      "start": 11.6,
+      "end": 12.2,
+      "status": "exact"
+    },
+    {
+      "word": "In",
+      "start": 12.9,
+      "end": 13,
+      "status": "exact"
+    },
+    {
+      "word": "September",
+      "start": 13,
+      "end": 13.5,
+      "status": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 13.5,
+      "end": 13.875,
+      "status": "estimated"
+    },
+    {
+      "word": "twenty-four,",
+      "start": 13.875,
+      "end": 14.5,
+      "status": "estimated"
+    },
+    {
+      "word": "she",
+      "start": 14.5,
+      "end": 14.7,
+      "status": "exact"
+    },
+    {
+      "word": "announced",
+      "start": 14.7,
+      "end": 15.2,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 15.2,
+      "end": 15.4,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 15.4,
+      "end": 15.6,
+      "status": "exact"
+    },
+    {
+      "word": "chemotherapy",
+      "start": 15.6,
+      "end": 16.4,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 16.4,
+      "end": 16.6,
+      "status": "exact"
+    },
+    {
+      "word": "finally",
+      "start": 16.6,
+      "end": 17.4,
+      "status": "exact"
+    },
+    {
+      "word": "ended,",
+      "start": 17.4,
+      "end": 17.8,
+      "status": "exact"
+    },
+    {
+      "word": "warning",
+      "start": 18.3,
+      "end": 18.8,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 18.8,
+      "end": 19,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19,
+      "end": 19.1,
+      "status": "exact"
+    },
+    {
+      "word": "path",
+      "start": 19.1,
+      "end": 19.5,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 19.5,
+      "end": 19.6,
+      "status": "exact"
+    },
+    {
+      "word": "full",
+      "start": 19.6,
+      "end": 19.9,
+      "status": "exact"
+    },
+    {
+      "word": "healing",
+      "start": 19.9,
+      "end": 20.5,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 20.5,
+      "end": 20.7,
+      "status": "exact"
+    },
+    {
+      "word": "long",
+      "start": 20.7,
+      "end": 21.4,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.5,
+      "end": 21.8,
+      "status": "exact"
+    },
+    {
+      "word": "never",
+      "start": 21.8,
+      "end": 22.1,
+      "status": "exact"
+    },
+    {
+      "word": "linear.",
+      "start": 22.1,
+      "end": 22.6,
+      "status": "exact"
+    },
+    {
+      "word": "Then",
+      "start": 23.8,
+      "end": 24.2,
+      "status": "exact"
+    },
+    {
+      "word": "came",
+      "start": 24.4,
+      "end": 24.7,
+      "status": "exact"
+    },
+    {
+      "word": "January",
+      "start": 24.7,
+      "end": 25.3,
+      "status": "exact"
+    },
+    {
+      "word": "fourteenth,",
+      "start": 25.3,
+      "end": 26.2,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "twenty",
+      "start": 26.2,
+      "end": 26.913,
+      "status": "estimated"
+    },
+    {
+      "word": "twenty-five.",
+      "start": 26.913,
+      "end": 28.1,
+      "status": "estimated"
+    },
+    {
+      "word": "In",
+      "start": 28.1,
+      "end": 28.4,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 28.4,
+      "end": 28.5,
+      "status": "exact"
+    },
+    {
+      "word": "deeply",
+      "start": 28.5,
+      "end": 29.1,
+      "status": "exact"
+    },
+    {
+      "word": "moving,",
+      "start": 29.1,
+      "end": 29.8,
+      "status": "exact"
+    },
+    {
+      "word": "unannounced",
+      "start": 29.9,
+      "end": 30.6,
+      "status": "exact"
+    },
+    {
+      "word": "return",
+      "start": 30.6,
+      "end": 31.2,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 31.2,
+      "end": 31.3,
+      "status": "exact"
+    },
+    {
+      "word": "The",
+      "start": 31.333,
+      "end": 31.4,
+      "status": "partial"
+    },
+    {
+      "word": "Royal",
+      "start": 31.4,
+      "end": 31.7,
+      "status": "exact"
+    },
+    {
+      "word": "Marsden",
+      "start": 31.7,
+      "end": 32.2,
+      "status": "exact"
+    },
+    {
+      "word": "Hospital",
+      "start": 32.2,
+      "end": 32.7,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 32.7,
+      "end": 32.8,
+      "status": "exact"
+    },
+    {
+      "word": "Chelsea,",
+      "start": 32.8,
+      "end": 33.3,
+      "status": "exact"
+    },
+    {
+      "word": "London,",
+      "start": 33.3,
+      "end": 33.8,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 34.2,
+      "end": 34.4,
+      "status": "exact"
+    },
+    {
+      "word": "revealed",
+      "start": 34.4,
+      "end": 34.9,
+      "status": "exact"
+    },
+    {
+      "word": "for",
+      "start": 34.9,
+      "end": 35,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 35,
+      "end": 35.1,
+      "status": "exact"
+    },
+    {
+      "word": "very",
+      "start": 35.1,
+      "end": 35.4,
+      "status": "exact"
+    },
+    {
+      "word": "first",
+      "start": 35.4,
+      "end": 35.8,
+      "status": "exact"
+    },
+    {
+      "word": "time",
+      "start": 35.8,
+      "end": 36.2,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 36.5,
+      "end": 36.7,
+      "status": "exact"
+    },
+    {
+      "word": "this",
+      "start": 36.7,
+      "end": 37,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 37,
+      "end": 37.2,
+      "status": "exact"
+    },
+    {
+      "word": "where",
+      "start": 37.2,
+      "end": 37.4,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 37.4,
+      "end": 37.6,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 37.6,
+      "end": 37.8,
+      "status": "exact"
+    },
+    {
+      "word": "received",
+      "start": 37.8,
+      "end": 38.2,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 38.2,
+      "end": 38.4,
+      "status": "exact"
+    },
+    {
+      "word": "own",
+      "start": 38.4,
+      "end": 38.8,
+      "status": "exact"
+    },
+    {
+      "word": "treatment.",
+      "start": 38.8,
+      "end": 39.4,
+      "status": "exact"
+    },
+    {
+      "word": "Sitting",
+      "start": 40,
+      "end": 40.3,
+      "status": "exact"
+    },
+    {
+      "word": "beside",
+      "start": 40.3,
+      "end": 40.7,
+      "status": "exact"
+    },
+    {
+      "word": "patients",
+      "start": 40.7,
+      "end": 41.2,
+      "status": "exact"
+    },
+    {
+      "word": "hooked",
+      "start": 41.2,
+      "end": 41.4,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 41.4,
+      "end": 41.6,
+      "status": "exact"
+    },
+    {
+      "word": "IV",
+      "start": 41.6,
+      "end": 41.9,
+      "status": "exact"
+    },
+    {
+      "word": "drips,",
+      "start": 41.9,
+      "end": 42.4,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 42.8,
+      "end": 43,
+      "status": "exact"
+    },
+    {
+      "word": "shared",
+      "start": 43,
+      "end": 43.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 43.3,
+      "end": 43.5,
+      "status": "exact"
+    },
+    {
+      "word": "words",
+      "start": 43.5,
+      "end": 43.9,
+      "status": "exact"
+    },
+    {
+      "word": "millions",
+      "start": 43.9,
+      "end": 44.5,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 44.5,
+      "end": 44.6,
+      "status": "exact"
+    },
+    {
+      "word": "hoped",
+      "start": 44.6,
+      "end": 44.9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 44.9,
+      "end": 45,
+      "status": "exact"
+    },
+    {
+      "word": "hear:",
+      "start": 45,
+      "end": 45.4,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 46.067,
+      "end": 46.2,
+      "status": "partial"
+    },
+    {
+      "word": "cancer",
+      "start": 46.2,
+      "end": 46.8,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 47,
+      "end": 47.3,
+      "status": "exact"
+    },
+    {
+      "word": "officially",
+      "start": 47.3,
+      "end": 48,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 48,
+      "end": 48.1,
+      "status": "exact"
+    },
+    {
+      "word": "remission.",
+      "start": 48.1,
+      "end": 48.7,
+      "status": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 49.4,
+      "end": 49.7,
+      "status": "exact"
+    },
+    {
+      "word": "as",
+      "start": 49.8,
+      "end": 50.1,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 50.1,
+      "end": 50.2,
+      "status": "exact"
+    },
+    {
+      "word": "wrote",
+      "start": 50.2,
+      "end": 50.5,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 50.5,
+      "end": 50.7,
+      "status": "exact"
+    },
+    {
+      "word": "day,",
+      "start": 50.7,
+      "end": 51,
+      "status": "exact"
+    },
+    {
+      "word": "it",
+      "start": 51.5,
+      "end": 51.6,
+      "status": "exact"
+    },
+    {
+      "word": "takes",
+      "start": 51.6,
+      "end": 51.8,
+      "status": "exact"
+    },
+    {
+      "word": "time",
+      "start": 51.8,
+      "end": 52.2,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 52.2,
+      "end": 52.4,
+      "status": "exact"
+    },
+    {
+      "word": "adjust",
+      "start": 52.4,
+      "end": 52.8,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 52.8,
+      "end": 53,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 53,
+      "end": 53.1,
+      "status": "exact"
+    },
+    {
+      "word": "new",
+      "start": 53.1,
+      "end": 53.4,
+      "status": "exact"
+    },
+    {
+      "word": "normal.",
+      "start": 53.4,
+      "end": 53.8,
+      "status": "exact"
+    },
+    {
+      "word": "Surviving",
+      "start": 54.4,
+      "end": 55,
+      "status": "exact"
+    },
+    {
+      "word": "treatment",
+      "start": 55,
+      "end": 55.5,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 55.5,
+      "end": 55.7,
+      "status": "exact"
+    },
+    {
+      "word": "one",
+      "start": 55.7,
+      "end": 55.9,
+      "status": "exact"
+    },
+    {
+      "word": "mountain.",
+      "start": 55.9,
+      "end": 56.4,
+      "status": "exact"
+    },
+    {
+      "word": "Reclaiming",
+      "start": 57,
+      "end": 57.6,
+      "status": "exact"
+    },
+    {
+      "word": "your",
+      "start": 57.6,
+      "end": 57.7,
+      "status": "exact"
+    },
+    {
+      "word": "life",
+      "start": 57.7,
+      "end": 58,
+      "status": "exact"
+    },
+    {
+      "word": "after",
+      "start": 58,
+      "end": 58.5,
+      "status": "exact"
+    },
+    {
+      "word": "it",
+      "start": 58.5,
+      "end": 58.7,
+      "status": "exact"
+    },
+    {
+      "word": "is",
+      "start": 58.9,
+      "end": 59.2,
+      "status": "exact"
+    },
+    {
+      "word": "another.",
+      "start": 59.2,
+      "end": 59.7,
+      "status": "exact"
+    }
+  ]
+}

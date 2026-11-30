@@ -1,5 +1,5 @@
 (() => {
-  const projects = ["gk-questions", "daily-motivations", "teenage-love-vibes", "maya-photos", "jindagi-kitaab", "kam-nalagne", "sadhu-rani", "tarkari-katha", "stickman-lantern", "purplestick"];
+  const projects = ["gk-questions", "daily-motivations", "teenage-love-vibes", "maya-photos", "jindagi-kitaab", "kam-nalagne", "sadhu-rani", "tarkari-katha", "stickman-lantern", "purplestick", "cringy-clips"];
   const PROJECT_LABELS = {
     "gk-questions": "GK Questions",
     "daily-motivations": "Daily Motivations",
@@ -11,7 +11,8 @@
     "tarkari-katha": "तरकारीको कथा",
     "stickman-lantern": "The Last Lantern",
     "ink-explainer": "Ink Explainer",
-    "purplestick": "PurpleStick"
+    "purplestick": "PurpleStick",
+    "cringy-clips": "Cringy Clips"
   };
 
   const PLATFORMS = {
@@ -225,6 +226,10 @@
     if (project === "purplestick") {
       const item = PURPLESTICK_CLIPS[day - 1];
       return `PurpleStick viral 9:16 2D stickman comedy reel #${day}: "${item.title}"\nHook: ${item.hook}\nDialogue:\n${item.dialogueLines}\nPreset viral caption:\n${item.cap}`.slice(0, 4800);
+    }
+    if (project === "cringy-clips") {
+      const item = CRINGY_CLIPS[day - 1] || CRINGY_CLIPS[0];
+      return `Cringy Clips 9:16 Studio Fashion Lookbook #${day}: "${item.title}" (${item.country}).\nOutfit: ${item.dress}\nHair: ${item.hair}\nShoes: ${item.shoes}\nPreset caption:\n${cringyClipCaptionFor(item, day - 1)}`.slice(0, 4800);
     }
     const item = VIDEOS[day - 1];
     return `Nepali motivational video, day ${day}. Spoken line: ${item.q}\nMeaning: ${item.en}\nScene: ${item.scene}`;

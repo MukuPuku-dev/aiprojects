@@ -1,0 +1,774 @@
+{
+  "duration": 68.49,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "The",
+      "start": 8.6,
+      "end": 8.7,
+      "status": "exact"
+    },
+    {
+      "word": "darkness",
+      "start": 8.7,
+      "end": 9.6,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 9.7,
+      "end": 10.1,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 10.1,
+      "end": 10.2,
+      "status": "exact"
+    },
+    {
+      "word": "really",
+      "start": 10.2,
+      "end": 10.5,
+      "status": "exact"
+    },
+    {
+      "word": "scary,",
+      "start": 10.5,
+      "end": 11.2,
+      "status": "exact"
+    },
+    {
+      "word": "disorientating",
+      "start": 11.5,
+      "end": 12.7,
+      "status": "partial"
+    },
+    {
+      "word": "experience.",
+      "start": 12.7,
+      "end": 13.6,
+      "status": "exact"
+    },
+    {
+      "word": "Those",
+      "start": 14.3,
+      "end": 14.5,
+      "status": "exact"
+    },
+    {
+      "word": "are",
+      "start": 14.5,
+      "end": 14.6,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 14.6,
+      "end": 15.1,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.1,
+      "end": 15.2,
+      "status": "exact"
+    },
+    {
+      "word": "polished",
+      "start": 15.2,
+      "end": 15.8,
+      "status": "exact"
+    },
+    {
+      "word": "words",
+      "start": 15.8,
+      "end": 16.2,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 16.2,
+      "end": 16.4,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.4,
+      "end": 16.5,
+      "status": "exact"
+    },
+    {
+      "word": "royal",
+      "start": 16.5,
+      "end": 16.9,
+      "status": "exact"
+    },
+    {
+      "word": "press",
+      "start": 16.9,
+      "end": 17.3,
+      "status": "exact"
+    },
+    {
+      "word": "release.",
+      "start": 17.3,
+      "end": 17.8,
+      "status": "exact"
+    },
+    {
+      "word": "They",
+      "start": 18.5,
+      "end": 18.7,
+      "status": "exact"
+    },
+    {
+      "word": "are",
+      "start": 18.7,
+      "end": 18.8,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.8,
+      "end": 19,
+      "status": "exact"
+    },
+    {
+      "word": "raw",
+      "start": 19,
+      "end": 19.5,
+      "status": "exact"
+    },
+    {
+      "word": "confession",
+      "start": 19.5,
+      "end": 20.3,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 20.3,
+      "end": 20.4,
+      "status": "exact"
+    },
+    {
+      "word": "Catherine,",
+      "start": 20.4,
+      "end": 21.1,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 21.4,
+      "end": 21.5,
+      "status": "exact"
+    },
+    {
+      "word": "Princess",
+      "start": 21.5,
+      "end": 22.1,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 22.1,
+      "end": 22.3,
+      "status": "exact"
+    },
+    {
+      "word": "Wales,",
+      "start": 22.3,
+      "end": 22.8,
+      "status": "exact"
+    },
+    {
+      "word": "speaking",
+      "start": 23.2,
+      "end": 23.7,
+      "status": "exact"
+    },
+    {
+      "word": "more",
+      "start": 23.7,
+      "end": 24,
+      "status": "exact"
+    },
+    {
+      "word": "candidly",
+      "start": 24,
+      "end": 24.6,
+      "status": "exact"
+    },
+    {
+      "word": "than",
+      "start": 24.6,
+      "end": 24.8,
+      "status": "exact"
+    },
+    {
+      "word": "ever",
+      "start": 24.8,
+      "end": 25.1,
+      "status": "exact"
+    },
+    {
+      "word": "before",
+      "start": 25.1,
+      "end": 25.6,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 25.6,
+      "end": 25.7,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 25.7,
+      "end": 25.9,
+      "status": "exact"
+    },
+    {
+      "word": "emotional",
+      "start": 25.9,
+      "end": 26.5,
+      "status": "exact"
+    },
+    {
+      "word": "new",
+      "start": 26.5,
+      "end": 26.7,
+      "status": "exact"
+    },
+    {
+      "word": "documentary,",
+      "start": 26.7,
+      "end": 27.5,
+      "status": "exact"
+    },
+    {
+      "word": "Heal,",
+      "start": 27.9,
+      "end": 28.4,
+      "status": "exact"
+    },
+    {
+      "word": "premiering",
+      "start": 28.9,
+      "end": 29.4,
+      "status": "exact"
+    },
+    {
+      "word": "across",
+      "start": 29.4,
+      "end": 29.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 29.7,
+      "end": 29.8,
+      "status": "exact"
+    },
+    {
+      "word": "United",
+      "start": 29.8,
+      "end": 30.3,
+      "status": "exact"
+    },
+    {
+      "word": "Kingdom",
+      "start": 30.3,
+      "end": 30.8,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 30.9,
+      "end": 31,
+      "status": "exact"
+    },
+    {
+      "word": "November",
+      "start": 31,
+      "end": 31.4,
+      "status": "exact"
+    },
+    {
+      "word": "twenty-ninth,",
+      "start": 31.4,
+      "end": 32.2,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "twenty",
+      "start": 32.2,
+      "end": 33.16,
+      "status": "estimated"
+    },
+    {
+      "word": "twenty-six.",
+      "start": 33.16,
+      "end": 34.6,
+      "status": "estimated"
+    },
+    {
+      "word": "For",
+      "start": 34.6,
+      "end": 34.7,
+      "status": "exact"
+    },
+    {
+      "word": "nearly",
+      "start": 34.7,
+      "end": 35,
+      "status": "exact"
+    },
+    {
+      "word": "two",
+      "start": 35,
+      "end": 35.4,
+      "status": "exact"
+    },
+    {
+      "word": "years,",
+      "start": 35.4,
+      "end": 36.2,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 36.3,
+      "end": 36.4,
+      "status": "exact"
+    },
+    {
+      "word": "world",
+      "start": 36.4,
+      "end": 36.7,
+      "status": "exact"
+    },
+    {
+      "word": "watched",
+      "start": 36.7,
+      "end": 37.2,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 37.2,
+      "end": 37.4,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 37.4,
+      "end": 37.5,
+      "status": "exact"
+    },
+    {
+      "word": "distance",
+      "start": 37.5,
+      "end": 38.1,
+      "status": "exact"
+    },
+    {
+      "word": "as",
+      "start": 38.5,
+      "end": 38.7,
+      "status": "exact"
+    },
+    {
+      "word": "Princess",
+      "start": 38.7,
+      "end": 39.1,
+      "status": "exact"
+    },
+    {
+      "word": "Kate",
+      "start": 39.1,
+      "end": 39.7,
+      "status": "exact"
+    },
+    {
+      "word": "faced",
+      "start": 39.7,
+      "end": 40.1,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 40.1,
+      "end": 40.2,
+      "status": "exact"
+    },
+    {
+      "word": "life-altering",
+      "start": 40.2,
+      "end": 41.1,
+      "status": "exact"
+    },
+    {
+      "word": "cancer",
+      "start": 41.1,
+      "end": 41.5,
+      "status": "exact"
+    },
+    {
+      "word": "diagnosis,",
+      "start": 41.5,
+      "end": 42.4,
+      "status": "exact"
+    },
+    {
+      "word": "underwent",
+      "start": 42.8,
+      "end": 43.2,
+      "status": "exact"
+    },
+    {
+      "word": "chemotherapy,",
+      "start": 43.2,
+      "end": 44.2,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 44.6,
+      "end": 45,
+      "status": "exact"
+    },
+    {
+      "word": "stepped",
+      "start": 45,
+      "end": 45.3,
+      "status": "exact"
+    },
+    {
+      "word": "back",
+      "start": 45.3,
+      "end": 45.8,
+      "status": "exact"
+    },
+    {
+      "word": "into",
+      "start": 45.8,
+      "end": 46,
+      "status": "exact"
+    },
+    {
+      "word": "public",
+      "start": 46,
+      "end": 46.4,
+      "status": "exact"
+    },
+    {
+      "word": "life.",
+      "start": 46.4,
+      "end": 46.8,
+      "status": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 47.8,
+      "end": 48.2,
+      "status": "exact"
+    },
+    {
+      "word": "behind",
+      "start": 48.2,
+      "end": 48.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 48.7,
+      "end": 48.8,
+      "status": "exact"
+    },
+    {
+      "word": "palace",
+      "start": 48.8,
+      "end": 49.3,
+      "status": "exact"
+    },
+    {
+      "word": "gates,",
+      "start": 49.3,
+      "end": 49.8,
+      "status": "exact"
+    },
+    {
+      "word": "there",
+      "start": 50.2,
+      "end": 50.3,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 50.3,
+      "end": 50.5,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 50.5,
+      "end": 50.5,
+      "status": "exact"
+    },
+    {
+      "word": "story",
+      "start": 50.5,
+      "end": 51,
+      "status": "exact"
+    },
+    {
+      "word": "nobody",
+      "start": 51,
+      "end": 51.5,
+      "status": "exact"
+    },
+    {
+      "word": "knew.",
+      "start": 51.5,
+      "end": 51.9,
+      "status": "exact"
+    },
+    {
+      "word": "In",
+      "start": 52.6,
+      "end": 52.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 52.7,
+      "end": 52.8,
+      "status": "exact"
+    },
+    {
+      "word": "middle",
+      "start": 52.8,
+      "end": 53.1,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 53.1,
+      "end": 53.2,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 53.2,
+      "end": 53.3,
+      "status": "exact"
+    },
+    {
+      "word": "recovery,",
+      "start": 53.3,
+      "end": 54,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 54.4,
+      "end": 54.7,
+      "status": "exact"
+    },
+    {
+      "word": "secretly",
+      "start": 54.7,
+      "end": 55.4,
+      "status": "exact"
+    },
+    {
+      "word": "took",
+      "start": 55.5,
+      "end": 55.8,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 55.8,
+      "end": 56.1,
+      "status": "exact"
+    },
+    {
+      "word": "one",
+      "start": 56.1,
+      "end": 56.3,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 56.3,
+      "end": 56.4,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 56.4,
+      "end": 56.5,
+      "status": "exact"
+    },
+    {
+      "word": "most",
+      "start": 56.5,
+      "end": 56.8,
+      "status": "exact"
+    },
+    {
+      "word": "grueling",
+      "start": 56.8,
+      "end": 57.5,
+      "status": "exact"
+    },
+    {
+      "word": "physical",
+      "start": 57.5,
+      "end": 58,
+      "status": "exact"
+    },
+    {
+      "word": "endurance",
+      "start": 58,
+      "end": 58.5,
+      "status": "exact"
+    },
+    {
+      "word": "challenges",
+      "start": 58.5,
+      "end": 59.3,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 59.3,
+      "end": 59.4,
+      "status": "exact"
+    },
+    {
+      "word": "Britain,",
+      "start": 59.4,
+      "end": 59.8,
+      "status": "exact"
+    },
+    {
+      "word": "climbing",
+      "start": 60.5,
+      "end": 60.9,
+      "status": "exact"
+    },
+    {
+      "word": "three",
+      "start": 60.9,
+      "end": 61.2,
+      "status": "exact"
+    },
+    {
+      "word": "mountains",
+      "start": 61.2,
+      "end": 61.8,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 61.8,
+      "end": 61.9,
+      "status": "exact"
+    },
+    {
+      "word": "twenty-four",
+      "start": 61.9,
+      "end": 62.5,
+      "status": "estimated"
+    },
+    {
+      "word": "hours,",
+      "start": 62.5,
+      "end": 62.9,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 63.3,
+      "end": 63.5,
+      "status": "exact"
+    },
+    {
+      "word": "broke",
+      "start": 63.5,
+      "end": 63.7,
+      "status": "exact"
+    },
+    {
+      "word": "down",
+      "start": 63.7,
+      "end": 64,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 64,
+      "end": 64.1,
+      "status": "exact"
+    },
+    {
+      "word": "tears",
+      "start": 64.1,
+      "end": 64.6,
+      "status": "exact"
+    },
+    {
+      "word": "when",
+      "start": 64.6,
+      "end": 65,
+      "status": "exact"
+    },
+    {
+      "word": "an",
+      "start": 65,
+      "end": 65.1,
+      "status": "exact"
+    },
+    {
+      "word": "unexpected",
+      "start": 65.1,
+      "end": 65.8,
+      "status": "exact"
+    },
+    {
+      "word": "voice",
+      "start": 65.8,
+      "end": 66.1,
+      "status": "exact"
+    },
+    {
+      "word": "message",
+      "start": 66.1,
+      "end": 66.6,
+      "status": "exact"
+    },
+    {
+      "word": "arrived",
+      "start": 66.6,
+      "end": 67.1,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 67.1,
+      "end": 67.3,
+      "status": "exact"
+    },
+    {
+      "word": "home.",
+      "start": 67.3,
+      "end": 67.6,
+      "status": "exact"
+    }
+  ]
+}

@@ -14,6 +14,7 @@
   let pasteTargetIdx = null;
   let activeJobId = null;
   let pollTimer = null;
+  const archiveStateByIdx = new Map(); // idx -> { open, loading, query, fallbackQuery, results, error }
 
   function loadScripts() {
     const defaults = clone(window.KINETIC_SAMPLE_SCRIPTS || []);
@@ -284,10 +285,25 @@
 
       const acts = document.createElement('div');
       acts.className = 'img-actions';
+      const archBtn = document.createElement('button');
+      archBtn.type = 'button';
+      archBtn.className = 'gold sm';
+      archBtn.textContent = '🏛 Archive';
+      archBtn.title = 'Search real public-archive photos (Wikimedia Commons, Wikipedia, Openverse)';
+      archBtn.addEventListener('click', () => openArchiveSearchForSlide(idx));
+
+      const gImgBtn = document.createElement('button');
+      gImgBtn.type = 'button';
+      gImgBtn.className = 'ok sm';
+      gImgBtn.textContent = '🌐 Google';
+      gImgBtn.title = 'Auto-fetch a real photo from Google Images (debug Chrome)';
+      gImgBtn.addEventListener('click', () => googleSearchSingleSlide(idx));
+
       const genBtn = document.createElement('button');
       genBtn.type = 'button';
       genBtn.className = saved ? 'ghost sm' : 'primary sm';
-      genBtn.textContent = saved ? '🔄 Regen' : '🎨 Flow';
+      genBtn.textContent = saved ? '🔄 Flow' : '🎨 Flow';
+      genBtn.title = 'Generate an AI photo in Google Flow';
       genBtn.addEventListener('click', () => generateSingleSlideImage(idx));
 
       const pasteBtn = document.createElement('button');
@@ -306,6 +322,8 @@
         $('kinFileInput').value = '';
         $('kinFileInput').click();
       });
+      acts.appendChild(archBtn);
+      acts.appendChild(gImgBtn);
       acts.appendChild(genBtn);
       acts.appendChild(pasteBtn);
       acts.appendChild(upBtn);
@@ -326,8 +344,118 @@
       }
 
       right.appendChild(acts);
-      card.appendChild(left);
-      card.appendChild(right);
+
+      const archState = archiveStateByIdx.get(idx);
+      if (archState && archState.open) {
+        const drawer = document.createElement('div');
+        drawer.className = 'archive-drawer';
+        drawer.style.gridColumn = '1 / -1';
+
+        const bar = document.createElement('div');
+        bar.className = 'row';
+        bar.style.gap = '6px';
+
+        const qInp = document.createElement('input');
+        qInp.type = 'text';
+        qInp.value = archState.query || '';
+        qInp.placeholder = 'Public archive search query (e.g. Sankhadhar Sakhwa statue Kathmandu)...';
+        qInp.style.flex = '1';
+        qInp.style.fontSize = '12.5px';
+        qInp.addEventListener('input', () => {
+          archState.query = qInp.value;
+          sl.searchQuery = qInp.value;
+          persistScripts();
+        });
+        qInp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runArchiveSearchForSlide(idx, qInp.value, archState.fallbackQuery || '');
+          }
+        });
+
+        const searchBtn = document.createElement('button');
+        searchBtn.type = 'button';
+        searchBtn.className = 'gold sm';
+        searchBtn.textContent = '🔍 Search';
+        searchBtn.addEventListener('click', () => runArchiveSearchForSlide(idx, qInp.value, archState.fallbackQuery || ''));
+
+        const gFetchBtn = document.createElement('button');
+        gFetchBtn.type = 'button';
+        gFetchBtn.className = 'ok sm';
+        gFetchBtn.textContent = '🌐 Auto Google';
+        gFetchBtn.title = 'Download top Google Image for this query via debug Chrome';
+        gFetchBtn.addEventListener('click', () => googleSearchSingleSlide(idx, qInp.value));
+
+        const gOpenBtn = document.createElement('button');
+        gOpenBtn.type = 'button';
+        gOpenBtn.className = 'ghost sm';
+        gOpenBtn.textContent = '↗ Google Tab';
+        gOpenBtn.title = 'Open Google Images in a new tab so you can copy & Ctrl+V paste';
+        gOpenBtn.addEventListener('click', () => {
+          const q = (qInp.value || sl.heading || s.title || '').trim();
+          if (q) window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'ghost sm';
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', () => {
+          archState.open = false;
+          renderSlides();
+        });
+
+        bar.appendChild(qInp);
+        bar.appendChild(searchBtn);
+        bar.appendChild(gFetchBtn);
+        bar.appendChild(gOpenBtn);
+        bar.appendChild(closeBtn);
+        drawer.appendChild(bar);
+
+        if (archState.loading) {
+          const msg = document.createElement('div');
+          msg.className = 'panel-sub';
+          msg.textContent = '⏳ Searching Wikimedia Commons, Wikipedia & Openverse...';
+          drawer.appendChild(msg);
+        } else if (archState.error) {
+          const msg = document.createElement('div');
+          msg.className = 'panel-sub';
+          msg.style.color = '#ff9a9d';
+          msg.textContent = `❌ ${archState.error}`;
+          drawer.appendChild(msg);
+        } else if (!archState.results || !archState.results.length) {
+          const msg = document.createElement('div');
+          msg.className = 'panel-sub';
+          msg.textContent = 'No public archive photos found for this query. Try simpler English keywords, click "🌐 Auto Google", or use "🎨 Flow".';
+          drawer.appendChild(msg);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'archive-grid';
+          for (const item of archState.results) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'archive-thumb';
+            btn.title = `${item.title}\nSource: ${item.source} (${item.license || 'CC'})\nClick to save to Slide ${idx + 1}`;
+            btn.innerHTML = `
+              <img src="${esc(item.thumbUrl)}" alt="${esc(item.title)}" loading="lazy" referrerpolicy="no-referrer">
+              <div class="archive-thumb-meta">
+                <span class="archive-src">${esc(item.source)}</span>
+                <span>${item.width && item.height ? `${item.width}×${item.height}` : ''}</span>
+              </div>
+            `;
+            btn.addEventListener('click', () => pickArchiveImageForSlide(idx, item));
+            grid.appendChild(btn);
+          }
+          drawer.appendChild(grid);
+        }
+
+        card.appendChild(left);
+        card.appendChild(right);
+        card.appendChild(drawer);
+      } else {
+        card.appendChild(left);
+        card.appendChild(right);
+      }
       list.appendChild(card);
     });
   }
@@ -347,9 +475,205 @@
   async function selectScript(id) {
     activeId = id;
     pasteTargetIdx = null;
+    archiveStateByIdx.clear();
     renderTabs();
     syncMeta();
     await refreshImages();
+  }
+
+  async function ensureSearchQueriesForSlides(indices = null) {
+    const s = getActive();
+    if (!s || !s.slides.length) return [];
+    const targetIndices = Array.isArray(indices) ? indices : s.slides.map((_, i) => i);
+    const missing = targetIndices.filter(i => !(s.slides[i]?.searchQuery || '').trim());
+    if (missing.length) {
+      $('kinStatus').textContent = `✨ Asking Gemini API for real-world archive search terms (${missing.length} slide(s))...`;
+      try {
+        const r = await fetch('/api/loksewa/archive-suggest-queries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: s.title || s.name || '',
+            slides: missing.map(i => s.slides[i])
+          })
+        });
+        const d = await r.json();
+        if (d.ok && Array.isArray(d.queries)) {
+          missing.forEach((slideIdx, pos) => {
+            const q = d.queries[pos];
+            if (q?.query) s.slides[slideIdx].searchQuery = q.query;
+            if (q?.fallbackQuery) s.slides[slideIdx].fallbackQuery = q.fallbackQuery;
+          });
+          persistScripts();
+        }
+      } catch { /* fall back to slide heading */ }
+    }
+    return targetIndices.map(i => ({
+      idx: i,
+      query: (s.slides[i]?.searchQuery || s.slides[i]?.heading || s.title || '').trim(),
+      fallbackQuery: (s.slides[i]?.fallbackQuery || s.title || '').trim()
+    }));
+  }
+
+  async function runArchiveSearchForSlide(idx, query, fallbackQuery = '') {
+    const q = String(query || '').trim();
+    archiveStateByIdx.set(idx, {
+      open: true,
+      loading: true,
+      query: q,
+      fallbackQuery,
+      results: [],
+      error: ''
+    });
+    renderSlides();
+    try {
+      const r = await fetch('/api/loksewa/archive-search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: q, fallbackQuery, limit: 12 })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Archive search failed.');
+      archiveStateByIdx.set(idx, {
+        open: true,
+        loading: false,
+        query: d.query || q,
+        fallbackQuery: d.fallbackQuery || fallbackQuery,
+        results: d.results || [],
+        error: ''
+      });
+      $('kinStatus').textContent = `🏛 Found ${(d.results || []).length} real archive photo(s) for Slide ${idx + 1} ("${d.query || q}"). Click any thumbnail to save.`;
+    } catch (err) {
+      archiveStateByIdx.set(idx, {
+        open: true,
+        loading: false,
+        query: q,
+        fallbackQuery,
+        results: [],
+        error: err.message
+      });
+    }
+    renderSlides();
+  }
+
+  async function openArchiveSearchForSlide(idx) {
+    const [info] = await ensureSearchQueriesForSlides([idx]);
+    if (!info) return;
+    await runArchiveSearchForSlide(idx, info.query, info.fallbackQuery);
+  }
+
+  async function findRealArchivesForAllSlides() {
+    const s = getActive();
+    if (!s || !s.slides.length) return;
+    const btn = $('btnKinFindArchives');
+    if (btn) btn.disabled = true;
+    try {
+      const list = await ensureSearchQueriesForSlides();
+      $('kinStatus').textContent = `🏛 Searching Wikimedia Commons, Wikipedia & Openverse for all ${list.length} slide(s)...`;
+      await Promise.all(list.map(it => runArchiveSearchForSlide(it.idx, it.query, it.fallbackQuery)));
+      $('kinStatus').textContent = `✅ Real archive photo pickers loaded for all ${list.length} slide(s)! Click any photo to use it, or click 🎨 Flow for custom visuals.`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function pickArchiveImageForSlide(idx, item) {
+    const s = getActive();
+    if (!s || !item) return;
+    const fname = slideFile(idx);
+    $('kinStatus').textContent = `⬇️ Downloading real ${item.source} photo for Slide ${idx + 1}...`;
+    try {
+      const r = await fetch('/api/loksewa/save-image-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          setId: s.id,
+          filename: fname,
+          imageUrl: item.fullUrl || item.thumbUrl
+        })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Could not save archive image.');
+      $('kinStatus').textContent = `✅ Saved real ${item.source} photo for Slide ${idx + 1} (${fname})!`;
+      await refreshImages();
+    } catch (err) {
+      // Retry with thumbUrl if fullUrl failed
+      if (item.thumbUrl && item.thumbUrl !== item.fullUrl) {
+        try {
+          const r2 = await fetch('/api/loksewa/save-image-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ setId: s.id, filename: fname, imageUrl: item.thumbUrl })
+          });
+          const d2 = await r2.json();
+          if (d2.ok) {
+            $('kinStatus').textContent = `✅ Saved real ${item.source} photo for Slide ${idx + 1} (${fname})!`;
+            await refreshImages();
+            return;
+          }
+        } catch {}
+      }
+      $('kinStatus').textContent = `❌ Could not download photo: ${err.message}`;
+    }
+  }
+
+  async function googleSearchSingleSlide(idx, customQuery = '') {
+    const s = getActive();
+    if (!s) return;
+    let query = String(customQuery || '').trim();
+    if (!query) {
+      const [info] = await ensureSearchQueriesForSlides([idx]);
+      query = info?.query || s.slides[idx]?.heading || s.title || '';
+    }
+    if (!query) {
+      $('kinStatus').textContent = '⚠️ Enter a slide heading or search query first.';
+      return;
+    }
+    const fname = slideFile(idx);
+    $('kinStatus').textContent = `🌐 Searching Google Images in debug Chrome for Slide ${idx + 1}: "${query}"...`;
+    try {
+      const r = await fetch('/api/loksewa/google-search-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ setId: s.id, filename: fname, query, day: idx + 1 })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Google Images search failed.');
+      pollJob(d.id, 1);
+    } catch (err) {
+      $('kinStatus').textContent = `❌ Google Images error: ${err.message}`;
+    }
+  }
+
+  async function googleSearchBatchMissing() {
+    const s = getActive();
+    if (!s || !s.slides.length) return;
+    const btn = $('btnKinGoogleBatch');
+    if (btn) btn.disabled = true;
+    try {
+      const queries = await ensureSearchQueriesForSlides();
+      const items = queries.map(q => ({
+        filename: slideFile(q.idx),
+        query: q.query
+      }));
+      $('kinStatus').textContent = `🌐 Auto-fetching real Google Images in debug Chrome for missing slides...`;
+      const r = await fetch('/api/loksewa/google-search-batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ setId: s.id, overwrite: false, items })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Google Images batch failed.');
+      if (d.alreadyComplete) {
+        $('kinStatus').textContent = '✅ All slides already have photos!';
+        return;
+      }
+      pollJob(d.id, d.total || items.length);
+    } catch (err) {
+      $('kinStatus').textContent = `❌ Google Images batch error: ${err.message}`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function pollJob(jobId, total) {
@@ -519,6 +843,8 @@
       });
       persistScripts(); renderTabs(); renderSlides();
     });
+    $('btnKinFindArchives')?.addEventListener('click', findRealArchivesForAllSlides);
+    $('btnKinGoogleBatch')?.addEventListener('click', googleSearchBatchMissing);
     $('btnKinGenAllPhotos').addEventListener('click', generateAllSlideImages);
     $('btnSendKinetic').addEventListener('click', renderKineticVideo);
     $('kinFbPage').addEventListener('change', () => {

@@ -5,17 +5,70 @@ import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generateCharactersInFlow, generateFrameVideo, generateImage, generateImageBatch, generateVideo } from './flow-video.mjs';
-import { resolveRequiredCharacters, saveWorkspaceCharacter } from './flow-characters.mjs';
+import { loadWorkspaceCharacters, resolveRequiredCharacters, saveWorkspaceCharacter } from './flow-characters.mjs';
 import { createGenerationQueue } from './generation-queue.mjs';
-import { createTikTokService } from './tiktok.mjs';
+import { createTikTokService, uploadToTikTok } from './tiktok.mjs';
 import { createFacebookService, uploadToFacebook } from './facebook.mjs';
 import { createTelegramService, uploadToTelegram } from './telegram.mjs';
 import { ASPECTS, DURATIONS, FLOW_OPTIONS, PROJECT_ID, RESOLUTIONS, UPSCALE_MODES, VIDEO_MODELS, effectiveSettings, listProjects, readSettings, saveSettings, studioProjectName } from './flow-settings.mjs';
-import { callGeminiText, deleteBeatImage, deleteBeatTransition, episodeFlowProjectName, generateAndSaveBlockTts, generateAndSaveMultiBlockTts, generateAndSaveTts, listExplainerAssets, saveBeatImage, saveCustomStory, saveEpisode, shiftEpisodeBeatAssets } from './explainer-service.mjs';
+import { callGeminiText, deleteBeatImage, deleteBeatTransition, episodeFlowProjectName, generateAndSaveBlockTts, generateAndSaveMultiBlockTts, generateAndSaveTts, listExplainerAssets, loadEpisode, saveBeatImage, saveCustomBlockAudio, saveCustomStory, saveEpisode, shiftEpisodeBeatAssets } from './explainer-service.mjs';
+import { deleteVideoExtraction, extractAudioAndSrtFromVideo, extractionsRootDir, listVideoExtractions, reprocessSavedExtraction } from './audio-srt-extractor.mjs';
 import { compressImageToJpeg, csvImagesDir, deleteCsvImage, listCsvImages, mapAspectToFlow, sanitizeFileName, sanitizeFolderName } from './csv-images-service.mjs';
 import { searchAndSaveImageBatchInBrowser, searchAndSaveImageInBrowser } from './csv-web-search.mjs';
 import { callClaudeInBrowser } from './claude-browser.mjs';
-import { callGeminiInBrowser } from './gemini-browser.mjs';
+import { GEMINI_VIDEO_TEMPLATES, callGeminiInBrowser, generateVideoInGeminiBrowser } from './gemini-browser.mjs';
+import { callChatGptInBrowser, openAiTabsInDebugChrome } from './chatgpt-browser.mjs';
+import { buildNepalMapStoryPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
+import {
+  FORMAT_PRESETS as TP_FORMAT_PRESETS,
+  STATUSES as TP_STATUSES,
+  buildCritiqueTopicPrompt,
+  buildExpandTopicPrompt,
+  buildGenerateTopicsPrompt,
+  bulkAddTopics,
+  deleteChannel as deletePlannerChannel,
+  deleteTopic as deletePlannerTopic,
+  duplicateTopicToChannel,
+  exportTopicsToCsv,
+  exportTopicsToMarkdown,
+  importChannelsFromNotebookVault,
+  parseCritiqueResponse,
+  parseExpandedBriefResponse,
+  parseGeneratedTopicsResponse,
+  readPlannerData,
+  savePlannerData,
+  upsertChannel as upsertPlannerChannel,
+  upsertTopic as upsertPlannerTopic
+} from './topic-planner-service.mjs';
+import {
+  VIDEO_TEMPLATES as NV_TEMPLATES,
+  VOICE_OPTIONS as NV_VOICES,
+  assembleProjectNotebooks,
+  buildClaudeAdvicePrompt,
+  buildGeminiPlanPrompt,
+  buildGeminiVisualCodePrompt,
+  deleteFacebookPage,
+  deleteNotebookProject,
+  deleteYouTubeChannel,
+  extractJsonFromText,
+  generateProjectNarration,
+  getNotebookJob,
+  getPublicVault,
+  listNotebookProjects,
+  loadNotebookProject,
+  projectDir as nvProjectDir,
+  saveNotebookProject,
+  saveVaultSettings,
+  startNotebookJob,
+  upsertFacebookPage,
+  upsertYouTubeChannel,
+} from './notebook-videos-service.mjs';
+import {
+  controlColabInDebugBrowser,
+  getColabStatusInDebugBrowser,
+  openAndRunColabInDebugBrowser,
+  syncProjectToDrive,
+} from './colab-browser-driver.mjs';
 import { uploadToYouTube } from './youtube.mjs';
 import { appendPurpleStickOutro } from './purplestick-outro.mjs';
 import { buildPurpleStickConceptPrompt, parsePurpleStickConcepts } from './purplestick-concepts.mjs';
@@ -33,26 +86,52 @@ import {
   buildClaudeVerifyPrompt,
   buildKineticScriptPrompt,
   buildLoksewaGeneratePrompt,
+  buildTabularizePrompt,
   deleteAllLoksewaVideos,
   deleteLoksewaImage,
+  deleteLoksewaTable,
   deleteLoksewaVideo,
   fetchLoksewaManifest,
   generateKineticScriptWithGemini,
   generateLoksewaQuestionsWithGemini,
   listLoksewaImages,
   listLoksewaVideos,
+  listSavedLoksewaTables,
   loksewaImagesDir,
   loksewaVideosDir,
   normalizeGeneratedKineticScript,
   normalizeGeneratedLoksewaQuestions,
+  normalizeTabularizeResponse,
   parseClaudeVerifyResponse,
   resolveLoksewaEndpoint,
   sanitizeImageFile,
   sanitizeSetId,
+  saveLoksewaTable,
   saveUploadedLoksewaImage,
   sendKineticToServer,
-  sendLoksewaToServer
+  sendLoksewaToServer,
+  tabularizeQuestionsWithGemini
 } from './loksewa-service.mjs';
+import {
+  DEFAULT_GORKHAPATRA_BASE_URL,
+  buildGorkhapatraEnrichPrompt,
+  deleteSavedGorkhapatraDate,
+  downloadGorkhapatraDates,
+  enrichGorkhapatraQuestionsWithGemini,
+  fetchOnlineGorkhapatraIndex,
+  listSavedGorkhapatraDates,
+  markGorkhapatraUsed,
+  normalizeEnrichedGorkhapatraQuestions,
+  readSavedGorkhapatraDate,
+  readUsedMap,
+  searchSavedGorkhapatraQuestions,
+  syncGorkhapatraQuestionPool
+} from './gorkhapatra-service.mjs';
+import {
+  downloadAndSaveLoksewaImageUrl,
+  searchPublicArchiveImages,
+  suggestRealImageQueries
+} from './real-images-service.mjs';
 import {
   HOST_GRID_SPECS,
   HOST_VIDEO_SPECS,
@@ -85,11 +164,33 @@ import {
   buildLive4VerifyPrompt,
   parseLive4VerifyResponse
 } from './live4-questions-service.mjs';
+import {
+  BGM_PRESETS,
+  SUBTITLE_PRESETS,
+  VIDEO_FORMATS,
+  VOICE_CATALOG,
+  deleteStudioProject,
+  deleteStudioRender,
+  detectHardwareEncoder,
+  discoverWorkspaceAssets,
+  ensureProceduralAudioAssets,
+  generateStudioVoiceover,
+  generateUniversalScriptPrompt,
+  listStudioProjects,
+  listStudioRenders,
+  parseUniversalScriptJson,
+  renderStudioProjectMp4,
+  sanitizeId as sanitizeStudioId,
+  saveStudioProject,
+  saveStudioSceneImage,
+  studioImagesDir,
+  studioRendersDir
+} from './video-studio-service.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const PORT = Number(process.env.AIPROJECTS_PORT || 8787);
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.webm': 'video/webm' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.webm': 'video/webm' };
 
 function findFfmpegBinary() {
   if (process.env.FFMPEG_PATH && fs.existsSync(process.env.FFMPEG_PATH)) return process.env.FFMPEG_PATH;
@@ -127,8 +228,9 @@ async function finalizeMp4WithFfmpeg(inputPath, outputMp4Path) {
 const queue = createGenerationQueue(async job => {
   if (job.mode === 'youtube') return uploadToYouTube(job);
   if (job.mode === 'facebook-direct') return uploadToFacebook({ file: job.filePath, caption: job.caption || '', beforePost: () => {} });
+  if (job.mode === 'tiktok-direct') return uploadToTikTok({ file: job.filePath, caption: job.caption || '', beforePost: () => {} });
   if (job.mode === 'characters') return generateCharactersInFlow(job);
-  if (job.mode === 'image-batch') return generateImageBatch(job);
+  if (job.mode === 'image-batch' || job.mode === 'video-studio-image-batch') return generateImageBatch(job);
   if (job.mode === 'frames') return generateFrameVideo(job);
   if (job.mode === 'frames-batch') return job.run();
   if (job.mode === 'csv-image-batch') return job.run();
@@ -136,7 +238,14 @@ const queue = createGenerationQueue(async job => {
   if (job.mode === 'live-host-batch') return job.run();
   if (job.mode === 'claude') return callClaudeInBrowser(job);
   if (job.mode === 'gemini-browser') return callGeminiInBrowser(job);
+  if (job.mode === 'chatgpt-browser') return callChatGptInBrowser(job);
+  if (job.mode === 'open-ai-tabs') return openAiTabsInDebugChrome(job);
+  if (job.mode === 'gemini-video') return generateVideoInGeminiBrowser(job);
+  if (job.mode === 'gemini-video-batch') return job.run();
   if (job.mode === 'image') return generateImage(job);
+  if (job.project === 'cringy-clips' && job.outFile && fs.existsSync(job.outFile)) {
+    archiveCringyClipTake(job.day);
+  }
   const result = await generateVideo(job);
   if (job.project === 'purplestick' && job.outFile && fs.existsSync(job.outFile)) {
     await appendPurpleStickOutro(job.outFile, {
@@ -176,7 +285,8 @@ function validate(body) {
   const flowProject = studioProjectName(project);
   if (!flowProject) throw new Error(`No studio card name found for project ${project}.`);
   const effective = effectiveSettings(readSettings(), project);
-  const characterConsistency = Boolean(effective.characters?.consistency);
+  const useCringyChars = project === 'cringy-clips' && Array.isArray(body.characters) && body.characters.length > 0;
+  const characterConsistency = useCringyChars || Boolean(effective.characters?.consistency);
   const requiredCharacters = characterConsistency
     ? resolveRequiredCharacters(ROOT, project, body.characters)
     : [];
@@ -364,7 +474,196 @@ async function handleExplainerRoute(req, res, url) {
       ));
     } catch (err) { return send(res, 400, { ok: false, error: err.message }); }
   }
+  if (url.pathname === '/api/explainer/music') {
+    if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+    try {
+      const project = url.searchParams.get('project') || 'ink-explainer';
+      if (!PROJECT_ID.test(project)) throw new Error('Invalid project.');
+      const musicDir = path.join(ROOT, 'projects', project, 'music');
+      fs.mkdirSync(musicDir, { recursive: true });
+      const tracks = fs.readdirSync(musicDir)
+        .filter(f => /\.(mp3|wav|ogg|m4a)$/i.test(f))
+        .sort((a, b) => a.localeCompare(b))
+        .map(f => {
+          const stat = fs.statSync(path.join(musicDir, f));
+          return {
+            file: f,
+            label: f.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(),
+            size: stat.size,
+            url: `/projects/${project}/music/${encodeURIComponent(f)}?t=${Math.floor(stat.mtimeMs)}`
+          };
+        });
+      return send(res, 200, { ok: true, tracks });
+    } catch (err) { return send(res, 400, { ok: false, error: err.message }); }
+  }
   if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+  if (url.pathname === '/api/explainer/upload-music') {
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
+      return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
+    }
+    try {
+      const project = url.searchParams.get('project') || 'ink-explainer';
+      if (!PROJECT_ID.test(project)) throw new Error('Invalid project.');
+      const rawName = path.basename(String(url.searchParams.get('file') || 'track.mp3'));
+      const extMatch = rawName.match(/\.(mp3|wav|ogg|m4a)$/i);
+      const ext = extMatch ? extMatch[0].toLowerCase() : '.mp3';
+      const stem = rawName.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'track';
+      const safeName = `${stem}${ext}`;
+      const musicDir = path.join(ROOT, 'projects', project, 'music');
+      fs.mkdirSync(musicDir, { recursive: true });
+      const outPath = path.join(musicDir, safeName);
+      const tmpPath = `${outPath}.${process.pid}.${Date.now()}.tmp`;
+      const ws = fs.createWriteStream(tmpPath);
+      await new Promise((resolve, reject) => {
+        req.pipe(ws);
+        ws.on('finish', resolve);
+        ws.on('error', reject);
+        req.on('error', reject);
+      });
+      fs.renameSync(tmpPath, outPath);
+      const stat = fs.statSync(outPath);
+      return send(res, 200, {
+        ok: true,
+        track: {
+          file: safeName,
+          label: safeName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(),
+          size: stat.size,
+          url: `/projects/${project}/music/${encodeURIComponent(safeName)}?t=${Math.floor(stat.mtimeMs)}`
+        }
+      });
+    } catch (err) {
+      return send(res, 400, { ok: false, error: err.message });
+    }
+  }
+  if (url.pathname === '/api/explainer/apply-bgm-file') {
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
+      return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
+    }
+    let inTmp = '';
+    let outTmp = '';
+    try {
+      const project = url.searchParams.get('project') || 'ink-explainer';
+      if (!PROJECT_ID.test(project)) throw new Error('Invalid project.');
+      const bgmFile = path.basename(String(url.searchParams.get('bgmTrack') || '').trim());
+      if (!bgmFile || !/\.(mp3|wav|ogg|m4a)$/i.test(bgmFile)) throw new Error('Select a background music track first.');
+      const musicDir = path.join(ROOT, 'projects', project, 'music');
+      const bgmPath = path.join(musicDir, bgmFile);
+      if (!fs.existsSync(bgmPath)) throw new Error(`Music track not found: ${bgmFile}`);
+
+      const rawName = path.basename(String(url.searchParams.get('file') || 'video.mp4'));
+      const inExtMatch = rawName.match(/\.(mp4|webm|mov|mkv)$/i);
+      const inExt = inExtMatch ? inExtMatch[0].toLowerCase() : '.mp4';
+      const outExt = inExt === '.webm' ? '.webm' : '.mp4';
+      const stem = rawName.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'video';
+      const outName = `${stem}-bgm${outExt}`;
+
+      const volPct = Math.max(0, Math.min(100, Number(url.searchParams.get('bgmVolume') ?? 16)));
+      const vol = (Number.isFinite(volPct) ? volPct : 16) / 100;
+
+      const stamp = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      inTmp = path.join(musicDir, `.tmp-in-${stamp}${inExt}`);
+      outTmp = path.join(musicDir, `.tmp-out-${stamp}${outExt}`);
+
+      const ws = fs.createWriteStream(inTmp);
+      await new Promise((resolve, reject) => {
+        req.pipe(ws);
+        ws.on('finish', resolve);
+        ws.on('error', reject);
+        req.on('error', reject);
+      });
+
+      const bin = findFfmpegBinary();
+      const audioArgs = outExt === '.webm'
+        ? ['-c:a', 'libopus', '-b:a', '160k']
+        : ['-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'];
+
+      try {
+        await runFfmpegArgs(bin, [
+          '-y',
+          '-i', inTmp,
+          '-stream_loop', '-1', '-i', bgmPath,
+          '-filter_complex', `[1:a]volume=${vol.toFixed(3)}[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]`,
+          '-map', '0:v:0',
+          '-map', '[aout]',
+          '-c:v', 'copy',
+          ...audioArgs,
+          '-shortest',
+          outTmp
+        ]);
+      } catch {
+        // Fallback if input video has no audio stream or codec needs H.264 re-encode for mp4 container
+        await runFfmpegArgs(bin, [
+          '-y',
+          '-i', inTmp,
+          '-stream_loop', '-1', '-i', bgmPath,
+          '-filter_complex', `[1:a]volume=${vol.toFixed(3)}[bgm]`,
+          '-map', '0:v:0',
+          '-map', '[bgm]',
+          '-c:v', 'copy',
+          ...audioArgs,
+          '-shortest',
+          outTmp
+        ]);
+      }
+
+      const stat = fs.statSync(outTmp);
+      res.writeHead(200, {
+        'Content-Type': outExt === '.webm' ? 'video/webm' : 'video/mp4',
+        'Content-Length': stat.size,
+        'Content-Disposition': `attachment; filename="${outName}"`,
+        'X-Output-Filename': outName
+      });
+      await new Promise((resolve, reject) => {
+        const rs = fs.createReadStream(outTmp);
+        rs.pipe(res);
+        rs.on('end', resolve);
+        rs.on('error', reject);
+        res.on('error', reject);
+      });
+      return;
+    } catch (err) {
+      if (!res.headersSent) return send(res, 400, { ok: false, error: err.message });
+    } finally {
+      try { if (inTmp && fs.existsSync(inTmp)) fs.unlinkSync(inTmp); } catch {}
+      try { if (outTmp && fs.existsSync(outTmp)) fs.unlinkSync(outTmp); } catch {}
+    }
+  }
+  if (url.pathname === '/api/explainer/compare-upload') {
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
+      return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
+    }
+    try {
+      const project = url.searchParams.get('project') || 'ink-explainer';
+      const session = String(url.searchParams.get('session') || '').trim();
+      const slot = String(url.searchParams.get('slot') || '').trim();
+      if (!PROJECT_ID.test(project)) throw new Error('Invalid project.');
+      if (!/^[a-z0-9_-]{6,64}$/i.test(session)) throw new Error('Invalid comparison session ID.');
+      if (!['v1', 'v2', 'v3', 'audio'].includes(slot)) throw new Error('Invalid comparison slot.');
+      const rawName = path.basename(String(url.searchParams.get('file') || (slot === 'audio' ? 'audio.mp3' : 'video.mp4')));
+      const extMatch = rawName.match(/\.(mp4|webm|mov|mkv|mp3|wav|ogg|m4a)$/i);
+      const ext = extMatch ? extMatch[0].toLowerCase() : (slot === 'audio' ? '.mp3' : '.mp4');
+      const sessDir = path.join(ROOT, 'projects', project, '.compare-tmp', session);
+      fs.mkdirSync(sessDir, { recursive: true });
+      // Remove any previous upload for this slot
+      for (const existing of fs.readdirSync(sessDir)) {
+        if (existing.startsWith(`${slot}.`)) {
+          try { fs.unlinkSync(path.join(sessDir, existing)); } catch {}
+        }
+      }
+      const outPath = path.join(sessDir, `${slot}${ext}`);
+      const ws = fs.createWriteStream(outPath);
+      await new Promise((resolve, reject) => {
+        req.pipe(ws);
+        ws.on('finish', resolve);
+        ws.on('error', reject);
+        req.on('error', reject);
+      });
+      const stat = fs.statSync(outPath);
+      return send(res, 200, { ok: true, slot, size: stat.size });
+    } catch (err) {
+      return send(res, 400, { ok: false, error: err.message });
+    }
+  }
   if (url.pathname === '/api/explainer/save-export') {
     if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
       return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
@@ -404,6 +703,8 @@ async function handleExplainerRoute(req, res, url) {
         fs.renameSync(tmpPath, outPath);
       }
       const stat = fs.statSync(outPath);
+      const staleBackup = outPath.replace(/\.(mp4|webm)$/i, '.nobgm.$1');
+      try { if (fs.existsSync(staleBackup)) fs.unlinkSync(staleBackup); } catch {}
       return send(res, 200, { ok: true, fileName: rawFile, size: stat.size, url: `/projects/${project}/episodes/${episode}/${rawFile}?t=${Math.floor(stat.mtimeMs)}` });
     } catch (err) {
       return send(res, 400, { ok: false, error: err.message });
@@ -475,11 +776,442 @@ async function handleExplainerRoute(req, res, url) {
       return send(res, 400, { ok: false, error: err.message });
     }
   }
+  if (url.pathname === '/api/explainer/wav-to-mp3') {
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
+      return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
+    }
+    try {
+      const chunks = [];
+      let total = 0;
+      await new Promise((resolve, reject) => {
+        req.on('data', c => {
+          total += c.length;
+          if (total > 150 * 1024 * 1024) { reject(new Error('Audio file too large (max 150MB).')); return; }
+          chunks.push(c);
+        });
+        req.on('end', resolve);
+        req.on('error', reject);
+      });
+      const wavBuf = Buffer.concat(chunks);
+      if (wavBuf.length < 44) throw new Error('Empty WAV payload.');
+      const mp3Buf = await new Promise((resolve, reject) => {
+        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', '192k', '-f', 'mp3', 'pipe:1'], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const out = [];
+        let errTxt = '';
+        ff.stdout.on('data', d => out.push(d));
+        ff.stderr.on('data', d => { errTxt += d.toString(); });
+        ff.on('error', reject);
+        ff.on('close', code => code === 0 ? resolve(Buffer.concat(out)) : reject(new Error(errTxt || `ffmpeg exited ${code}`)));
+        ff.stdin.end(wavBuf);
+      });
+      res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Content-Length': String(mp3Buf.length), 'Cache-Control': 'no-store' });
+      res.end(mp3Buf);
+      return;
+    } catch (err) {
+      return send(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (url.pathname === '/api/explainer/upload-block-audio') {
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) {
+      return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
+    }
+    try {
+      const project = url.searchParams.get('project') || 'ink-explainer';
+      const episode = url.searchParams.get('episode') || 'ancient-humans-day';
+      const blockId = Number(url.searchParams.get('block'));
+      const sourceFileName = String(url.searchParams.get('filename') || 'custom-audio.wav').trim();
+      const language = String(url.searchParams.get('language') || 'en').trim();
+      if (!PROJECT_ID.test(project) || !PROJECT_ID.test(episode)) throw new Error('Invalid project or episode.');
+      if (!Number.isInteger(blockId) || blockId < 1 || blockId > 100) throw new Error('Invalid block number.');
+
+      const chunks = [];
+      let total = 0;
+      await new Promise((resolve, reject) => {
+        req.on('data', c => {
+          total += c.length;
+          if (total > 100 * 1024 * 1024) { reject(new Error('Audio file too large (max 100MB).')); return; }
+          chunks.push(c);
+        });
+        req.on('end', resolve);
+        req.on('error', reject);
+      });
+      const rawBuf = Buffer.concat(chunks);
+      if (!rawBuf.length) throw new Error('Uploaded audio file is empty.');
+
+      const isPcm16Wav = (b) => {
+        if (b.length < 44) return false;
+        if (b.subarray(0, 4).toString('ascii') !== 'RIFF' || b.subarray(8, 12).toString('ascii') !== 'WAVE') return false;
+        let off = 12;
+        while (off + 8 <= b.length) {
+          const id = b.subarray(off, off + 4).toString('ascii');
+          const sz = b.readUInt32LE(off + 4);
+          if (id === 'fmt ' && off + 24 <= b.length) {
+            return b.readUInt16LE(off + 8) === 1 && b.readUInt16LE(off + 22) === 16;
+          }
+          off += 8 + sz + (sz & 1);
+        }
+        return false;
+      };
+
+      let wavBytes = rawBuf;
+      if (!isPcm16Wav(rawBuf)) {
+        const audioDir = path.join(ROOT, 'projects', project, 'episodes', episode, 'audio');
+        fs.mkdirSync(audioDir, { recursive: true });
+        const ext = path.extname(sourceFileName).replace(/[^a-z0-9.]/gi, '').slice(0, 8) || '.bin';
+        const tmpIn = path.join(audioDir, `.upload-${process.pid}-${Date.now()}${ext}`);
+        const tmpOut = path.join(audioDir, `.upload-${process.pid}-${Date.now()}.wav`);
+        try {
+          fs.writeFileSync(tmpIn, rawBuf);
+          const bin = findFfmpegBinary();
+          await runFfmpegArgs(bin, ['-y', '-i', tmpIn, '-ac', '1', '-ar', '24000', '-c:a', 'pcm_s16le', tmpOut]);
+          wavBytes = fs.readFileSync(tmpOut);
+        } catch (ffErr) {
+          throw new Error(`Could not convert audio to WAV via ffmpeg (upload a 16-bit WAV or install ffmpeg): ${ffErr.message}`);
+        } finally {
+          try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
+          try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
+        }
+      }
+
+      const ep = loadEpisode(ROOT, project, episode);
+      const blk = Array.isArray(ep?.blocks) ? ep.blocks.find(b => Number(b.blockId) === blockId) : null;
+      const expectedText = req.headers['x-expected-text']
+        ? decodeURIComponent(String(req.headers['x-expected-text']))
+        : '';
+      const result = await saveCustomBlockAudio({
+        root: ROOT,
+        project,
+        episodeId: episode,
+        blockId,
+        wavBytes,
+        beats: blk?.beats || [],
+        expectedText,
+        sourceFileName,
+        language,
+        transcribe: url.searchParams.get('transcribe') !== '0'
+      });
+      return send(res, 200, result);
+    } catch (err) {
+      return send(res, 400, { ok: false, error: err.message });
+    }
+  }
   if (req.headers.origin !== `http://127.0.0.1:${PORT}` || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
   }
   try {
     const body = await readBody(req);
+    if (url.pathname === '/api/explainer/compare-render') {
+      const project = body.project || 'ink-explainer';
+      const session = String(body.session || '').trim();
+      if (!PROJECT_ID.test(project)) throw new Error('Invalid project.');
+      if (!/^[a-z0-9_-]{6,64}$/i.test(session)) throw new Error('Invalid comparison session ID.');
+      const sessDir = path.join(ROOT, 'projects', project, '.compare-tmp', session);
+      if (!fs.existsSync(sessDir)) throw new Error('Comparison upload session not found. Please re-select your videos.');
+
+      const findSlot = slot => {
+        const match = fs.readdirSync(sessDir).find(f => f.startsWith(`${slot}.`));
+        return match ? path.join(sessDir, match) : null;
+      };
+      const v1 = findSlot('v1');
+      const v2 = findSlot('v2');
+      const v3 = findSlot('v3');
+      const customAudio = findSlot('audio');
+      const videos = [
+        { slot: 'v1', path: v1, label: String(body.labels?.[0] || 'Blender + FFmpeg').trim() },
+        { slot: 'v2', path: v2, label: String(body.labels?.[1] || 'Three.js Browser').trim() },
+        ...(v3 ? [{ slot: 'v3', path: v3, label: String(body.labels?.[2] || 'Google Flow').trim() }] : [])
+      ];
+      if (!v1 || !v2) throw new Error('Upload at least Video 1 and Video 2 to compare.');
+
+      const bgmFile = path.basename(String(body.bgmTrack || '').trim());
+      const bgmPath = bgmFile && /\.(mp3|wav|ogg|m4a)$/i.test(bgmFile)
+        ? path.join(ROOT, 'projects', project, 'music', bgmFile)
+        : null;
+      if (bgmPath && !fs.existsSync(bgmPath)) throw new Error(`Music track not found: ${bgmFile}`);
+
+      const count = videos.length;
+      let layout = String(body.layout || 'auto');
+      if (layout === 'auto') layout = count === 3 ? 'grid-16x9' : 'side-by-side';
+      const audioMode = String(body.audioMode || 'v1');
+      const volPct = Math.max(0, Math.min(100, Number(body.bgmVolume ?? 16)));
+      const bgmVol = (Number.isFinite(volPct) ? volPct : 16) / 100;
+
+      const fontPath = path.join(ROOT, 'Poppins-Bold.ttf');
+      const fontOpt = fs.existsSync(fontPath)
+        ? `fontfile='${fontPath.replace(/\\/g, '/').replace(/:/g, '\\:')}':`
+        : '';
+      const escDrawText = s => String(s || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/:/g, '\\:')
+        .replace(/'/g, "\\'")
+        .replace(/%/g, '\\%');
+
+      const panelSpec = (idx, pw, ph, label) => {
+        const fontSize = Math.max(24, Math.min(40, Math.round(ph * 0.045)));
+        const draw = label
+          ? `,drawtext=${fontOpt}text='${escDrawText(label)}':fontcolor=white:fontsize=${fontSize}:x=(w-text_w)/2:y=20:box=1:boxcolor=black@0.68:boxborderw=12`
+          : '';
+        return `[${idx}:v]fps=30,scale=${pw}:${ph}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${pw}:${ph}:(ow-iw)/2:(oh-ih)/2:color=#0b0d13,setsar=1${draw}[p${idx}]`;
+      };
+
+      const filterParts = [];
+      if (count === 2) {
+        if (layout === 'stacked-9x16') {
+          filterParts.push(panelSpec(0, 1080, 960, videos[0].label));
+          filterParts.push(panelSpec(1, 1080, 960, videos[1].label));
+          filterParts.push(`[p0][p1]vstack=inputs=2:shortest=1[vout]`);
+        } else if (layout === 'stacked-16x9') {
+          filterParts.push(panelSpec(0, 1920, 540, videos[0].label));
+          filterParts.push(panelSpec(1, 1920, 540, videos[1].label));
+          filterParts.push(`[p0][p1]vstack=inputs=2:shortest=1[vout]`);
+        } else {
+          // side-by-side 1920x1080
+          filterParts.push(panelSpec(0, 960, 1080, videos[0].label));
+          filterParts.push(panelSpec(1, 960, 1080, videos[1].label));
+          filterParts.push(`[p0][p1]hstack=inputs=2:shortest=1[vout]`);
+        }
+      } else {
+        if (layout === 'stacked-9x16') {
+          filterParts.push(panelSpec(0, 1080, 640, videos[0].label));
+          filterParts.push(panelSpec(1, 1080, 640, videos[1].label));
+          filterParts.push(panelSpec(2, 1080, 640, videos[2].label));
+          filterParts.push(`[p0][p1][p2]vstack=inputs=3:shortest=1[vout]`);
+        } else if (layout === 'side-by-side') {
+          filterParts.push(panelSpec(0, 640, 1080, videos[0].label));
+          filterParts.push(panelSpec(1, 640, 1080, videos[1].label));
+          filterParts.push(panelSpec(2, 640, 1080, videos[2].label));
+          filterParts.push(`[p0][p1][p2]hstack=inputs=3:shortest=1[vout]`);
+        } else {
+          // grid-16x9 (2 on top 960x540, 1 centered on bottom 960x540 -> crisp 1920x1080 with exact 16:9 panels!)
+          filterParts.push(panelSpec(0, 960, 540, videos[0].label));
+          filterParts.push(panelSpec(1, 960, 540, videos[1].label));
+          filterParts.push(panelSpec(2, 960, 540, videos[2].label));
+          filterParts.push(`[p0][p1]hstack=inputs=2:shortest=1[toprow]`);
+          filterParts.push(`[p2]pad=1920:540:480:0:color=#0b0d13[botrow]`);
+          filterParts.push(`[toprow][botrow]vstack=inputs=2:shortest=1[vout]`);
+        }
+      }
+
+      const inputs = [];
+      for (const v of videos) inputs.push('-i', v.path);
+      let customAudioIdx = -1;
+      if (customAudio) {
+        customAudioIdx = videos.length;
+        inputs.push('-i', customAudio);
+      }
+      let bgmIdx = -1;
+      if (bgmPath) {
+        bgmIdx = videos.length + (customAudio ? 1 : 0);
+        inputs.push('-stream_loop', '-1', '-i', bgmPath);
+      }
+
+      // Decide primary audio source: customAudio overrides video audio; otherwise audioMode selects v1/v2/v3 or none
+      let primaryAudioIdx = -1;
+      if (customAudioIdx >= 0) {
+        primaryAudioIdx = customAudioIdx;
+      } else if (audioMode === 'v1') {
+        primaryAudioIdx = 0;
+      } else if (audioMode === 'v2') {
+        primaryAudioIdx = 1;
+      } else if (audioMode === 'v3' && count === 3) {
+        primaryAudioIdx = 2;
+      }
+
+      const buildAudioFilter = usePrimary => {
+        const parts = [...filterParts];
+        let mapArgs = [];
+        if (usePrimary && primaryAudioIdx >= 0 && bgmIdx >= 0) {
+          parts.push(`[${bgmIdx}:a]volume=${bgmVol.toFixed(3)}[bgm]`);
+          parts.push(`[${primaryAudioIdx}:a][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]`);
+          mapArgs = ['-map', '[vout]', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k'];
+        } else if (usePrimary && primaryAudioIdx >= 0) {
+          mapArgs = ['-map', '[vout]', '-map', `${primaryAudioIdx}:a`, '-c:a', 'aac', '-b:a', '192k'];
+        } else if (bgmIdx >= 0) {
+          parts.push(`[${bgmIdx}:a]volume=${bgmVol.toFixed(3)}[bgm]`);
+          mapArgs = ['-map', '[vout]', '-map', '[bgm]', '-c:a', 'aac', '-b:a', '192k'];
+        } else {
+          mapArgs = ['-map', '[vout]', '-an'];
+        }
+        return { filter: parts.join(';'), mapArgs };
+      };
+
+      const outPath = path.join(sessDir, 'comparison-1080p.mp4');
+      const bin = findFfmpegBinary();
+      const runCompare = async usePrimary => {
+        const { filter, mapArgs } = buildAudioFilter(usePrimary);
+        await runFfmpegArgs(bin, [
+          '-y',
+          ...inputs,
+          '-filter_complex', filter,
+          ...mapArgs,
+          '-c:v', 'libx264',
+          '-preset', 'veryfast',
+          '-crf', '20',
+          '-pix_fmt', 'yuv420p',
+          '-movflags', '+faststart',
+          '-shortest',
+          outPath
+        ]);
+      };
+
+      try {
+        try {
+          await runCompare(true);
+        } catch (err) {
+          // If the selected video had no audio stream, retry gracefully without it (keeping BGM if selected)
+          if (primaryAudioIdx >= 0 && customAudioIdx < 0) {
+            await runCompare(false);
+          } else {
+            throw err;
+          }
+        }
+        const stat = fs.statSync(outPath);
+        const outName = `comparison-${count}way-${layout}.mp4`;
+        res.writeHead(200, {
+          'Content-Type': 'video/mp4',
+          'Content-Length': stat.size,
+          'Content-Disposition': `attachment; filename="${outName}"`,
+          'X-Output-Filename': outName
+        });
+        await new Promise((resolve, reject) => {
+          const rs = fs.createReadStream(outPath);
+          rs.pipe(res);
+          rs.on('end', resolve);
+          rs.on('error', reject);
+          res.on('error', reject);
+        });
+        return;
+      } finally {
+        try { fs.rmSync(sessDir, { recursive: true, force: true }); } catch {}
+      }
+    }
+    if (url.pathname === '/api/explainer/apply-bgm') {
+      const project = body.project || 'ink-explainer';
+      const episode = typeof body.episode === 'string' && body.episode.trim() ? body.episode.trim() : 'ancient-humans-day';
+      if (!PROJECT_ID.test(project) || !PROJECT_ID.test(episode)) throw new Error('Invalid project or episode.');
+      const bgmFile = path.basename(String(body.bgmTrack || '').trim());
+      if (!bgmFile || !/\.(mp3|wav|ogg|m4a)$/i.test(bgmFile)) throw new Error('Select a background music track first.');
+      const bgmPath = path.join(ROOT, 'projects', project, 'music', bgmFile);
+      if (!fs.existsSync(bgmPath)) throw new Error(`Music track not found: ${bgmFile}`);
+
+      const epDir = path.join(ROOT, 'projects', project, 'episodes', episode);
+      let fileName = typeof body.fileName === 'string' && /^[a-z0-9._-]+\.(webm|mp4)$/i.test(body.fileName.trim())
+        ? body.fileName.trim()
+        : 'episode.mp4';
+      let targetPath = path.join(epDir, fileName);
+      if (!fs.existsSync(targetPath)) {
+        const candidates = [fileName.replace(/\.webm$/i, '.mp4'), 'episode.mp4', 'episode.webm'];
+        if (fs.existsSync(epDir)) {
+          const allVids = fs.readdirSync(epDir)
+            .filter(f => /\.(mp4|webm)$/i.test(f) && !/\.nobgm\./i.test(f))
+            .sort((a, b) => fs.statSync(path.join(epDir, b)).mtimeMs - fs.statSync(path.join(epDir, a)).mtimeMs);
+          candidates.push(...allVids);
+        }
+        const found = candidates.find(f => fs.existsSync(path.join(epDir, f)));
+        if (found) {
+          fileName = found;
+          targetPath = path.join(epDir, found);
+        }
+      }
+      if (!fs.existsSync(targetPath)) {
+        throw new Error(`Exported video (${fileName}) not found. Export the video first.`);
+      }
+
+      // Preserve a clean narration-only backup so re-applying BGM (new track or volume) never double-mixes music.
+      const baseStem = fileName.replace(/\.(mp4|webm)$/i, '').replace(/-bgm(?:-\d+)?$/i, '');
+      const ext = path.extname(fileName).toLowerCase();
+      const backupPath = path.join(epDir, `${baseStem}.nobgm${ext}`);
+      if (!fs.existsSync(backupPath)) {
+        fs.copyFileSync(targetPath, backupPath);
+      }
+      const sourcePath = backupPath;
+      const volPct = Math.max(0, Math.min(100, Number(body.bgmVolume ?? 16)));
+      const vol = (Number.isFinite(volPct) ? volPct : 16) / 100;
+      const outTmp = `${targetPath}.${process.pid}.${Date.now()}.bgm${ext}`;
+      const bin = findFfmpegBinary();
+      const audioArgs = ext === '.webm'
+        ? ['-c:a', 'libopus', '-b:a', '160k']
+        : ['-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'];
+
+      let finalFileName = fileName;
+      let finalPath = targetPath;
+      try {
+        try {
+          await runFfmpegArgs(bin, [
+            '-y',
+            '-i', sourcePath,
+            '-stream_loop', '-1', '-i', bgmPath,
+            '-filter_complex', `[1:a]volume=${vol.toFixed(3)}[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]`,
+            '-map', '0:v:0',
+            '-map', '[aout]',
+            '-c:v', 'copy',
+            ...audioArgs,
+            '-shortest',
+            outTmp
+          ]);
+        } catch {
+          // Fallback if the source video has no audio track
+          await runFfmpegArgs(bin, [
+            '-y',
+            '-i', sourcePath,
+            '-stream_loop', '-1', '-i', bgmPath,
+            '-filter_complex', `[1:a]volume=${vol.toFixed(3)}[bgm]`,
+            '-map', '0:v:0',
+            '-map', '[bgm]',
+            '-c:v', 'copy',
+            ...audioArgs,
+            '-shortest',
+            outTmp
+          ]);
+        }
+
+        // On Windows, renaming over targetPath throws EPERM/EBUSY if a browser tab or media player has it open.
+        // Retry briefly, then fall back cleanly to a fresh non-locked filename (e.g. episode-bgm.mp4).
+        let moved = false;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            fs.renameSync(outTmp, finalPath);
+            moved = true;
+            break;
+          } catch (renErr) {
+            if (!['EPERM', 'EBUSY', 'EACCES'].includes(renErr?.code)) throw renErr;
+            await new Promise(r => setTimeout(r, 150));
+          }
+        }
+        if (!moved) {
+          let n = 1;
+          while (n < 50) {
+            const altName = n === 1 ? `${baseStem}-bgm${ext}` : `${baseStem}-bgm-${n}${ext}`;
+            const altPath = path.join(epDir, altName);
+            try {
+              fs.renameSync(outTmp, altPath);
+              finalFileName = altName;
+              finalPath = altPath;
+              moved = true;
+              break;
+            } catch (altErr) {
+              if (!['EPERM', 'EBUSY', 'EACCES'].includes(altErr?.code)) throw altErr;
+              n++;
+            }
+          }
+          if (!moved) throw new Error('Target video file is locked by another app/tab. Close the open video tab and retry.');
+        }
+      } catch (err) {
+        try { if (fs.existsSync(outTmp)) fs.unlinkSync(outTmp); } catch {}
+        throw new Error(`FFmpeg BGM mix failed: ${err.message}`);
+      }
+
+      const stat = fs.statSync(finalPath);
+      return send(res, 200, {
+        ok: true,
+        fileName: finalFileName,
+        bgmTrack: bgmFile,
+        bgmVolume: Math.round(vol * 100),
+        size: stat.size,
+        url: `/projects/${project}/episodes/${episode}/${finalFileName}?t=${Math.floor(stat.mtimeMs)}`
+      });
+    }
     if (url.pathname === '/api/explainer/gemini') {
       const text = await callGeminiText(body.prompt);
       return send(res, 200, { ok: true, text });
@@ -547,6 +1279,32 @@ async function handleExplainerRoute(req, res, url) {
       meta.updatedAt = new Date().toISOString();
       fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
       return send(res, 200, { ok: true, blockId, count: meta.beatTimings.length });
+    }
+    if (url.pathname === '/api/explainer/align-block-audio') {
+      const project = body.project || 'ink-explainer';
+      const episode = typeof body.episode === 'string' && body.episode.trim() ? body.episode.trim() : 'ancient-humans-day';
+      const blockId = Number(body.blockId);
+      if (!PROJECT_ID.test(project) || !PROJECT_ID.test(episode) || !Number.isInteger(blockId) || blockId < 1 || blockId > 100) {
+        throw new Error('Invalid project, episode, or blockId.');
+      }
+      const wavPath = path.join(ROOT, 'projects', project, 'episodes', episode, 'audio', `block-${String(blockId).padStart(2, '0')}.wav`);
+      if (!fs.existsSync(wavPath)) throw new Error(`Block ${blockId} WAV audio not found.`);
+      const wavBytes = fs.readFileSync(wavPath);
+      const ep = loadEpisode(ROOT, project, episode);
+      const epBlk = Array.isArray(ep?.blocks) ? ep.blocks.find(b => Number(b.blockId) === blockId) : null;
+      const useBeats = Array.isArray(body.beats) && body.beats.length ? body.beats : (epBlk?.beats || []);
+      const result = await saveCustomBlockAudio({
+        root: ROOT,
+        project,
+        episodeId: episode,
+        blockId,
+        wavBytes,
+        beats: useBeats,
+        sourceFileName: `block-${String(blockId).padStart(2, '0')}.wav`,
+        language: body.language || 'en',
+        transcribe: true
+      });
+      return send(res, 200, result);
     }
     if (url.pathname === '/api/explainer/episode') {
       const episode = saveEpisode(ROOT, body.project || 'ink-explainer', body.delete ? { delete: true, id: body.id } : (body.episode || body));
@@ -886,6 +1644,7 @@ async function handleExplainerRoute(req, res, url) {
           title: body.title || 'Ink Explainer Episode',
           description: body.description || '',
           visibility: body.visibility || 'unlisted',
+          channelUrl: typeof body.channelUrl === 'string' ? body.channelUrl.trim() : '',
           log: m => console.log(`[youtube ${episode}] ${m}`)
         });
         return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, fileName });
@@ -1231,13 +1990,244 @@ async function handleLoksewaRoute(req, res, url) {
       });
     }
 
+    // ---- Gorkhapatra Online & Datewise Question Manager ----
+    if (url.pathname === '/api/loksewa/gorkhapatra/dates') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      const includeOnline = url.searchParams.get('online') === '1';
+      const baseUrl = url.searchParams.get('baseUrl') || DEFAULT_GORKHAPATRA_BASE_URL;
+      const usedMap = readUsedMap(ROOT);
+      if (includeOnline) {
+        const index = await fetchOnlineGorkhapatraIndex(ROOT, baseUrl);
+        return send(res, 200, { ok: true, ...index, usedMap });
+      }
+      const dates = listSavedGorkhapatraDates(ROOT);
+      return send(res, 200, {
+        ok: true,
+        baseUrl: DEFAULT_GORKHAPATRA_BASE_URL,
+        dates,
+        totalSaved: dates.length,
+        usedMap
+      });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/date') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      const dateStr = url.searchParams.get('date') || '';
+      const record = readSavedGorkhapatraDate(ROOT, dateStr);
+      if (!record) {
+        return send(res, 404, { ok: false, error: `Date ${dateStr} is not saved locally yet.` });
+      }
+      return send(res, 200, { ok: true, record, usedMap: readUsedMap(ROOT) });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/search') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      const q = url.searchParams.get('q') || '';
+      const limit = Math.max(1, Math.min(300, Number(url.searchParams.get('limit')) || 150));
+      const questions = searchSavedGorkhapatraQuestions(ROOT, q, limit);
+      return send(res, 200, { ok: true, query: q, count: questions.length, questions, usedMap: readUsedMap(ROOT) });
+    }
+
+    if (url.pathname === '/api/loksewa/tables') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      const tables = listSavedLoksewaTables(ROOT);
+      return send(res, 200, { ok: true, tables });
+    }
+
     if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
     const maxBytes = url.pathname === '/api/loksewa/upload-image' ? 15e6 : 2e6;
     const body = await readBody(req, maxBytes);
 
+    if (url.pathname === '/api/loksewa/gorkhapatra/download') {
+      const dates = Array.isArray(body.dates) ? body.dates : (body.date ? [body.date] : []);
+      const result = await downloadGorkhapatraDates(ROOT, {
+        baseUrl: body.baseUrl || DEFAULT_GORKHAPATRA_BASE_URL,
+        dates,
+        overwrite: Boolean(body.overwrite)
+      });
+      return send(res, 200, { ok: true, ...result, usedMap: readUsedMap(ROOT) });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/sync-pool') {
+      const result = await syncGorkhapatraQuestionPool(ROOT, {
+        baseUrl: body.baseUrl || DEFAULT_GORKHAPATRA_BASE_URL,
+        overwrite: Boolean(body.overwrite)
+      });
+      return send(res, 200, { ok: true, ...result, usedMap: readUsedMap(ROOT) });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/delete-date') {
+      const result = deleteSavedGorkhapatraDate(ROOT, body.date);
+      return send(res, 200, { ok: true, ...result, savedDates: listSavedGorkhapatraDates(ROOT) });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/mark-used') {
+      const usedMap = markGorkhapatraUsed(ROOT, body.uids || [], body.setName || '', Boolean(body.unmark));
+      return send(res, 200, { ok: true, usedMap });
+    }
+
+    if (url.pathname === '/api/loksewa/gorkhapatra/enrich-mcq') {
+      const qaList = Array.isArray(body.questions) ? body.questions : [];
+      const provider = String(body.provider || 'gemini-api').trim().toLowerCase();
+      if (provider === 'claude') {
+        const prompt = buildGorkhapatraEnrichPrompt(qaList);
+        const claudeRes = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[gorkhapatra-claude-enrich] ${m}`)
+        });
+        const enriched = normalizeEnrichedGorkhapatraQuestions(claudeRes?.text || '', qaList);
+        return send(res, 200, { ok: true, provider: 'claude', ...enriched });
+      }
+      if (provider === 'gemini-browser') {
+        const prompt = buildGorkhapatraEnrichPrompt(qaList);
+        const gemRes = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[gorkhapatra-gemini-browser-enrich] ${m}`)
+        });
+        const enriched = normalizeEnrichedGorkhapatraQuestions(gemRes?.text || '', qaList);
+        return send(res, 200, { ok: true, provider: 'gemini-browser', ...enriched });
+      }
+      const enriched = await enrichGorkhapatraQuestionsWithGemini(qaList);
+      return send(res, 200, { ok: true, provider: 'gemini-api', ...enriched });
+    }
+
+    if (url.pathname === '/api/loksewa/tabularize') {
+      const items = Array.isArray(body.items) ? body.items : (Array.isArray(body.questions) ? body.questions : []);
+      const title = String(body.title || '').trim();
+      const focusHint = String(body.focusHint || '').trim();
+      const userDemand = String(body.userDemand || '').trim();
+      const provider = String(body.provider || 'gemini-api').trim().toLowerCase();
+      if (provider === 'claude') {
+        const prompt = buildTabularizePrompt({ items, title, focusHint, userDemand });
+        const claudeRes = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[loksewa-claude-tabularize] ${m}`)
+        });
+        const table = normalizeTabularizeResponse(claudeRes?.text || '', items, title);
+        return send(res, 200, { ok: true, provider: 'claude', ...table });
+      }
+      if (provider === 'gemini-browser') {
+        const prompt = buildTabularizePrompt({ items, title, focusHint, userDemand });
+        const gemRes = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[loksewa-gemini-browser-tabularize] ${m}`)
+        });
+        const table = normalizeTabularizeResponse(gemRes?.text || '', items, title);
+        return send(res, 200, { ok: true, provider: 'gemini-browser', ...table });
+      }
+      const table = await tabularizeQuestionsWithGemini({ items, title, focusHint, userDemand });
+      return send(res, 200, { ok: true, provider: 'gemini-api', ...table });
+    }
+
+    if (url.pathname === '/api/loksewa/tables/save') {
+      const saved = saveLoksewaTable(ROOT, body || {});
+      return send(res, 200, { ok: true, ...saved });
+    }
+
+    if (url.pathname === '/api/loksewa/tables/delete') {
+      const result = deleteLoksewaTable(ROOT, body?.id);
+      return send(res, 200, { ok: true, ...result });
+    }
+
     if (url.pathname === '/api/loksewa/upload-image') {
       const saved = saveUploadedLoksewaImage(ROOT, body.setId, body.filename, body.dataUrl);
       return send(res, 200, { ok: true, image: saved });
+    }
+
+    if (url.pathname === '/api/loksewa/archive-suggest-queries') {
+      const queries = await suggestRealImageQueries({
+        title: body.title,
+        slides: body.slides
+      });
+      return send(res, 200, { ok: true, queries });
+    }
+
+    if (url.pathname === '/api/loksewa/archive-search') {
+      const result = await searchPublicArchiveImages(body.query, {
+        fallbackQuery: body.fallbackQuery || '',
+        limit: Math.max(1, Math.min(20, Number(body.limit) || 12))
+      });
+      return send(res, 200, { ok: true, ...result });
+    }
+
+    if (url.pathname === '/api/loksewa/save-image-url') {
+      const saved = await downloadAndSaveLoksewaImageUrl(ROOT, body.setId, body.filename, body.imageUrl);
+      return send(res, 200, { ok: true, image: saved });
+    }
+
+    if (url.pathname === '/api/loksewa/google-search-image') {
+      const safeSet = sanitizeSetId(body.setId);
+      const safeFile = sanitizeImageFile(body.filename);
+      const query = String(body.query || '').trim();
+      if (!query) throw new Error('A search query is required for Google Images.');
+      const outDir = loksewaImagesDir(ROOT, safeSet);
+      fs.mkdirSync(outDir, { recursive: true });
+      const outFile = path.join(outDir, safeFile);
+
+      const tracked = startTrackedJob({
+        project: 'loksewa-sheet',
+        day: Number(body.day) || 1,
+        mode: 'loksewa-image',
+        label: `Google Images: ${query}`,
+        outFile,
+        run: () => searchAndSaveImageInBrowser({
+          query,
+          outFile,
+          log: m => console.log(`[loksewa-gimg ${safeSet}/${safeFile}] ${m}`)
+        })
+      });
+      return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, filename: safeFile });
+    }
+
+    if (url.pathname === '/api/loksewa/google-search-batch') {
+      const safeSet = sanitizeSetId(body.setId);
+      const overwrite = Boolean(body.overwrite);
+      const rawItems = Array.isArray(body.items) ? body.items : [];
+      if (!rawItems.length) throw new Error('At least one slide item is required.');
+      const outDir = loksewaImagesDir(ROOT, safeSet);
+      fs.mkdirSync(outDir, { recursive: true });
+
+      const pending = [];
+      for (let i = 0; i < rawItems.length; i += 1) {
+        const it = rawItems[i];
+        const safeFile = sanitizeImageFile(it?.filename || `slide_${String(i + 1).padStart(2, '0')}.jpg`);
+        const query = String(it?.query || '').trim();
+        if (!query) continue;
+        const outFile = path.join(outDir, safeFile);
+        if (!overwrite && fs.existsSync(outFile)) continue;
+        if (overwrite && fs.existsSync(outFile)) {
+          try { fs.unlinkSync(outFile); } catch {}
+        }
+        pending.push({ filename: safeFile, query, outFile });
+      }
+
+      if (!pending.length) {
+        return send(res, 200, { ok: true, alreadyComplete: true, total: rawItems.length });
+      }
+
+      let tracked = null;
+      tracked = startTrackedJob({
+        project: 'loksewa-sheet',
+        day: 1,
+        mode: 'loksewa-image-batch',
+        label: `Google Images batch (${pending.length} slides)`,
+        total: pending.length,
+        run: () => searchAndSaveImageBatchInBrowser({
+          items: pending,
+          shouldStop: () => Boolean(tracked?.stopRequested),
+          onProgress: p => {
+            if (!tracked) return;
+            tracked.progress = p;
+            tracked.completed = p.savedCount || 0;
+          },
+          log: m => console.log(`[loksewa-gimg-batch ${safeSet}] ${m}`)
+        })
+      });
+      return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, total: pending.length });
     }
 
     if (url.pathname === '/api/loksewa/delete-image') {
@@ -1278,7 +2268,8 @@ async function handleLoksewaRoute(req, res, url) {
         topic: body.topic,
         language: body.language,
         count: body.count,
-        difficulty: body.difficulty
+        difficulty: body.difficulty,
+        includeRelated: Boolean(body.includeRelated)
       });
       return send(res, 200, { ok: true, provider: 'gemini-api', ...generated });
     }
@@ -1288,7 +2279,8 @@ async function handleLoksewaRoute(req, res, url) {
         topic: body.topic,
         language: body.language,
         count: body.count,
-        difficulty: body.difficulty
+        difficulty: body.difficulty,
+        includeRelated: Boolean(body.includeRelated)
       });
       const claudeRes = await queue.enqueue({
         mode: 'claude',
@@ -1308,7 +2300,8 @@ async function handleLoksewaRoute(req, res, url) {
         topic: body.topic,
         language: body.language,
         count: body.count,
-        difficulty: body.difficulty
+        difficulty: body.difficulty,
+        includeRelated: Boolean(body.includeRelated)
       });
       const gemRes = await queue.enqueue({
         mode: 'gemini-browser',
@@ -1607,6 +2600,280 @@ async function handlePurpleStickRoute(req, res, url) {
       }
       const concepts = parsePurpleStickConcepts(rawText, { fallbackCategory: body.category || 'couple', language });
       return send(res, 200, { ok: true, provider, account, language, concepts });
+    }
+
+    return send(res, 404, { ok: false, error: 'Not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+function buildCringyClipsStoryboardPrompt({ country, count, theme, backdrop }) {
+  const n = Math.max(1, Math.min(12, Number(count) || 5));
+  return [
+    `Generate ${n} distinct, stylish, platform-safe 9:16 vertical studio fashion lookbook video storyboard clips for a fashion channel.`,
+    `Target country / model diversity: ${country || 'Mix of countries (North Indian, Nepali, Korean, Brazilian, Italian, French, Thai, Turkish)'}.`,
+    `Fashion vibe / theme: ${theme || 'Bold, glamorous, figure-flattering fashion lookbook outfits (crop tops, off-shoulder bodycon, slit dresses, Indo-Western co-ords, resort wear) that remain tasteful and fully compliant with YouTube/TikTok/Google Flow content policies.'}`,
+    `Studio lighting & backdrop rule: ${backdrop || 'bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor. Complete silence. No music, no speech, no footsteps, no ambient audio.'}`,
+    `Each clip MUST vary the dress/outfit, hairstyle, shoes, and jewellery (including removing jewellery on some looks for minimal styling).`,
+    `Return ONLY a valid JSON array (no markdown fences, no commentary) of ${n} objects with these exact string fields:`,
+    `[`,
+    `  {`,
+    `    "title": "Short catchy look name",`,
+    `    "country": "e.g. North Indian / Korean / Brazilian / Nepali / Italian",`,
+    `    "look": "A young <Country> woman with <complexion & natural styling>",`,
+    `    "dress": "Detailed outfit description (top, bottoms or dress, fabric, color, cut)",`,
+    `    "hair": "Hairstyle description",`,
+    `    "shoes": "Footwear description",`,
+    `    "jewellery": "Jewellery description or empty string for no jewellery",`,
+    `    "set": "bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor",`,
+    `    "pose": "walks in from the left, pauses centered with one hand on her hip, smiles warmly, then turns smoothly 180 degrees",`,
+    `    "audio": "Complete silence. No music, no speech, no footsteps, no ambient audio.",`,
+    `    "tags": ["StyleTag1", "StyleTag2"]`,
+    `  }`,
+    `]`
+  ].join('\n');
+}
+
+function parseCringyClipsStoryboard(rawText) {
+  const text = String(rawText || '').trim();
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : text;
+  const start = candidate.indexOf('[');
+  const end = candidate.lastIndexOf(']');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('AI response did not contain a JSON array of clips.');
+  }
+  const parsed = JSON.parse(candidate.slice(start, end + 1));
+  if (!Array.isArray(parsed)) throw new Error('Expected a JSON array of clips.');
+  return parsed.filter(c => c && typeof c === 'object').map((c, idx) => ({
+    title: String(c.title || `Studio Look #${idx + 1}`).trim(),
+    country: String(c.country || 'Global').trim(),
+    look: String(c.look || `A young ${c.country || 'North Indian'} woman`).trim(),
+    dress: String(c.dress || c.outfit || '').trim(),
+    hair: String(c.hair || c.hairstyle || '').trim(),
+    shoes: String(c.shoes || c.footwear || '').trim(),
+    jewellery: String(c.jewellery ?? c.jewelry ?? '').trim(),
+    set: String(c.set || 'bright soft even studio lighting against a solid matte olive-green wall and beige tiled floor').trim(),
+    pose: String(c.pose || 'walks in from the left, pauses centered with one hand on her hip, smiles warmly, then turns smoothly 180 degrees').trim(),
+    audio: String(c.audio || 'Complete silence. No music, no speech, no footsteps, no ambient audio.').trim(),
+    tags: Array.isArray(c.tags) ? c.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 3) : ['AI Lookbook']
+  })).filter(c => c.dress || c.look);
+}
+
+function cringyVideosDir() {
+  return path.join(ROOT, 'projects', 'cringy-clips', 'videos');
+}
+function cringyTakesDir() {
+  return path.join(cringyVideosDir(), 'takes');
+}
+function archiveCringyClipTake(day) {
+  const num = Number(day);
+  if (!Number.isInteger(num) || num < 1 || num > 365) return null;
+  const pad = String(num).padStart(2, '0');
+  const activeFile = path.join(cringyVideosDir(), `day-${pad}.mp4`);
+  if (!fs.existsSync(activeFile)) return null;
+  const takesDir = cringyTakesDir();
+  fs.mkdirSync(takesDir, { recursive: true });
+  const prefix = `day-${pad}-take-`;
+  let maxN = 0;
+  for (const f of fs.readdirSync(takesDir)) {
+    const m = f.match(new RegExp(`^day-${pad}-take-(\\d+)\\.mp4$`, 'i'));
+    if (m) maxN = Math.max(maxN, Number(m[1]));
+  }
+  const nextName = `${prefix}${maxN + 1}.mp4`;
+  const dest = path.join(takesDir, nextName);
+  fs.renameSync(activeFile, dest);
+  return { name: nextName, file: dest };
+}
+function listCringyVideos() {
+  const vDir = cringyVideosDir();
+  const tDir = cringyTakesDir();
+  const byDay = {};
+  if (fs.existsSync(vDir)) {
+    for (const f of fs.readdirSync(vDir)) {
+      const m = f.match(/^day-(\d+)\.mp4$/i);
+      if (!m) continue;
+      const day = Number(m[1]);
+      const st = fs.statSync(path.join(vDir, f));
+      byDay[day] = byDay[day] || { active: null, takes: [] };
+      byDay[day].active = {
+        name: f,
+        url: `/projects/cringy-clips/videos/${f}?t=${Math.round(st.mtimeMs)}`,
+        mtimeMs: Math.round(st.mtimeMs),
+        size: st.size
+      };
+    }
+  }
+  if (fs.existsSync(tDir)) {
+    for (const f of fs.readdirSync(tDir)) {
+      const m = f.match(/^day-(\d+)-take-(\d+)\.mp4$/i);
+      if (!m) continue;
+      const day = Number(m[1]);
+      const takeNum = Number(m[2]);
+      const st = fs.statSync(path.join(tDir, f));
+      byDay[day] = byDay[day] || { active: null, takes: [] };
+      byDay[day].takes.push({
+        name: f,
+        takeNum,
+        url: `/projects/cringy-clips/videos/takes/${f}?t=${Math.round(st.mtimeMs)}`,
+        mtimeMs: Math.round(st.mtimeMs),
+        size: st.size
+      });
+    }
+  }
+  for (const entry of Object.values(byDay)) {
+    entry.takes.sort((a, b) => b.takeNum - a.takeNum);
+  }
+  return byDay;
+}
+
+async function handleCringyClipsRoute(req, res, url) {
+  try {
+    if (url.pathname === '/api/cringy-clips/videos' && req.method === 'GET') {
+      return send(res, 200, { ok: true, videos: listCringyVideos() });
+    }
+
+    if (url.pathname === '/api/cringy-clips/characters' && req.method === 'GET') {
+      const stored = loadWorkspaceCharacters(ROOT, 'cringy-clips');
+      const characters = Object.values(stored).map(c => {
+        const fileName = c.imageFile ? path.basename(c.imageFile) : '';
+        return {
+          code: c.code,
+          name: c.name,
+          refPrompt: c.refPrompt || '',
+          updatedAt: c.updatedAt || '',
+          url: fileName ? `/projects/cringy-clips/characters/${fileName}?t=${Date.now()}` : ''
+        };
+      });
+      return send(res, 200, { ok: true, characters });
+    }
+
+    if (url.pathname === '/api/cringy-clips/upload-character' && req.method === 'POST') {
+      const rawName = String(url.searchParams.get('name') || '').trim();
+      const rawCode = String(url.searchParams.get('code') || rawName || '').trim();
+      const refPrompt = String(url.searchParams.get('refPrompt') || '').trim();
+      if (!rawCode) throw new Error('Model name or code is required.');
+      const ct = String(req.headers['content-type'] || '').toLowerCase();
+      const ext = ct.includes('jpeg') || ct.includes('jpg') ? '.jpg' : ct.includes('webp') ? '.webp' : '.png';
+      const chunks = [];
+      let total = 0;
+      await new Promise((resolve, reject) => {
+        req.on('data', c => {
+          total += c.length;
+          if (total > 25 * 1024 * 1024) { reject(new Error('Image too large (max 25MB).')); return; }
+          chunks.push(c);
+        });
+        req.on('end', resolve);
+        req.on('error', reject);
+      });
+      const buf = Buffer.concat(chunks);
+      if (!buf.length) throw new Error('Image file is empty.');
+      const saved = saveWorkspaceCharacter(ROOT, 'cringy-clips', {
+        code: rawCode,
+        name: rawName || rawCode,
+        refPrompt,
+        imageBuffer: buf,
+        ext
+      });
+      const fileName = saved.imageFile ? path.basename(saved.imageFile) : '';
+      return send(res, 200, {
+        ok: true,
+        character: {
+          code: saved.code,
+          name: saved.name,
+          refPrompt: saved.refPrompt || '',
+          url: fileName ? `/projects/cringy-clips/characters/${fileName}?t=${Date.now()}` : ''
+        }
+      });
+    }
+
+    if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+    const body = await readBody(req, 2e6);
+
+    if (url.pathname === '/api/cringy-clips/delete-video') {
+      const day = Number(body.day);
+      if (!Number.isInteger(day) || day < 1 || day > 365) throw new Error('Invalid day.');
+      const pad = String(day).padStart(2, '0');
+      if (body.take) {
+        const safeTake = path.basename(String(body.take));
+        if (!new RegExp(`^day-${pad}-take-\\d+\\.mp4$`, 'i').test(safeTake)) throw new Error('Invalid take filename.');
+        const target = path.join(cringyTakesDir(), safeTake);
+        if (fs.existsSync(target)) fs.unlinkSync(target);
+        return send(res, 200, { ok: true, deleted: safeTake, videos: listCringyVideos() });
+      }
+      const activeFile = path.join(cringyVideosDir(), `day-${pad}.mp4`);
+      if (fs.existsSync(activeFile)) fs.unlinkSync(activeFile);
+      return send(res, 200, { ok: true, deleted: `day-${pad}.mp4`, videos: listCringyVideos() });
+    }
+
+    if (url.pathname === '/api/cringy-clips/select-take') {
+      const day = Number(body.day);
+      if (!Number.isInteger(day) || day < 1 || day > 365) throw new Error('Invalid day.');
+      const pad = String(day).padStart(2, '0');
+      const safeTake = path.basename(String(body.take || ''));
+      if (!new RegExp(`^day-${pad}-take-\\d+\\.mp4$`, 'i').test(safeTake)) throw new Error('Invalid take filename.');
+      const takePath = path.join(cringyTakesDir(), safeTake);
+      if (!fs.existsSync(takePath)) throw new Error('Take file not found.');
+      const activeFile = path.join(cringyVideosDir(), `day-${pad}.mp4`);
+      if (fs.existsSync(activeFile)) {
+        archiveCringyClipTake(day);
+      }
+      fs.mkdirSync(cringyVideosDir(), { recursive: true });
+      fs.renameSync(takePath, activeFile);
+      return send(res, 200, { ok: true, active: `day-${pad}.mp4`, videos: listCringyVideos() });
+    }
+
+    if (url.pathname === '/api/cringy-clips/delete-character') {
+      const cleanCode = String(body.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]+/g, '_');
+      if (!cleanCode) throw new Error('Character code is required.');
+      const dir = path.join(ROOT, 'projects', 'cringy-clips', 'characters');
+      for (const ext of ['.png', '.jpg', '.jpeg', '.webp']) {
+        const f = path.join(dir, `${cleanCode}${ext}`);
+        if (fs.existsSync(f)) fs.unlinkSync(f);
+      }
+      const metaPath = path.join(dir, 'characters.json');
+      if (fs.existsSync(metaPath)) {
+        try {
+          const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) || {};
+          delete meta[cleanCode];
+          fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
+        } catch {}
+      }
+      return send(res, 200, { ok: true, deleted: cleanCode });
+    }
+
+    if (url.pathname === '/api/cringy-clips/generate-storyboard') {
+      const provider = ['claude', 'gemini-browser', 'gemini-api'].includes(body.provider) ? body.provider : 'gemini-api';
+      const prompt = buildCringyClipsStoryboardPrompt({
+        country: body.country || '',
+        count: body.count || 5,
+        theme: body.theme || '',
+        backdrop: body.backdrop || ''
+      });
+      let rawText = '';
+      let account = '';
+      if (provider === 'claude') {
+        const out = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[cringy-clips-claude] ${m}`)
+        });
+        rawText = out?.text || '';
+        account = out?.account || '';
+      } else if (provider === 'gemini-browser') {
+        const out = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[cringy-clips-gemini-browser] ${m}`)
+        });
+        rawText = out?.text || '';
+        account = out?.account || '';
+      } else {
+        rawText = await callGeminiText(prompt);
+      }
+      const clips = parseCringyClipsStoryboard(rawText);
+      return send(res, 200, { ok: true, provider, account, clips });
     }
 
     return send(res, 404, { ok: false, error: 'Not found.' });
@@ -2181,14 +3448,876 @@ async function handleLive4QuestionsRoute(req, res, url) {
   }
 }
 
+async function handleVideoStudioRoute(req, res, url) {
+  try {
+    if (req.method === 'GET' && url.pathname === '/api/video-studio/state') {
+      ensureProceduralAudioAssets(ROOT);
+      const encoder = await detectHardwareEncoder();
+      return send(res, 200, {
+        ok: true,
+        encoder,
+        formats: VIDEO_FORMATS,
+        subtitlePresets: SUBTITLE_PRESETS,
+        bgmPresets: BGM_PRESETS,
+        voices: VOICE_CATALOG,
+        geminiVideoTemplates: GEMINI_VIDEO_TEMPLATES,
+        projects: listStudioProjects(ROOT),
+        renders: listStudioRenders(ROOT),
+        extractions: listVideoExtractions(ROOT),
+        assets: discoverWorkspaceAssets(ROOT)
+      });
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/video-studio/extractions') {
+      return send(res, 200, { ok: true, extractions: listVideoExtractions(ROOT) });
+    }
+
+    if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+
+    // Stream raw video binary directly to disk (supports large MP4/MOV/MKV/WebM files without base64 bloat)
+    if (url.pathname === '/api/video-studio/extract-audio-srt') {
+      req.setTimeout(0);
+      res.setTimeout(0);
+      const originalFilename = decodeURIComponent(url.searchParams.get('filename') || 'video.mp4');
+      const language = (url.searchParams.get('language') || 'en-US').trim();
+      const maxWords = Number(url.searchParams.get('maxWords') || 6);
+      const expectedText = decodeURIComponent(url.searchParams.get('expectedText') || '');
+      const ext = path.extname(originalFilename) || '.mp4';
+      const tmpDir = path.join(extractionsRootDir(ROOT), '_tmp');
+      fs.mkdirSync(tmpDir, { recursive: true });
+      const tmpVideoPath = path.join(tmpDir, `upload-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`);
+      try {
+        await new Promise((resolve, reject) => {
+          const ws = fs.createWriteStream(tmpVideoPath);
+          let bytes = 0;
+          const MAX_VIDEO_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
+          req.on('data', chunk => {
+            bytes += chunk.length;
+            if (bytes > MAX_VIDEO_BYTES) {
+              req.destroy();
+              ws.destroy();
+              reject(new Error('Video exceeds 2 GB upload limit.'));
+            }
+          });
+          req.on('aborted', () => { ws.destroy(); reject(new Error('Upload aborted.')); });
+          req.on('error', err => { ws.destroy(); reject(err); });
+          ws.on('error', reject);
+          ws.on('finish', () => {
+            if (bytes < 1024) reject(new Error('Uploaded video file is empty.'));
+            else resolve();
+          });
+          req.pipe(ws);
+        });
+        const extracted = await extractAudioAndSrtFromVideo({
+          root: ROOT,
+          videoPath: tmpVideoPath,
+          originalFilename,
+          language,
+          maxWords,
+          expectedText,
+          log: m => console.log(`[audio-srt] ${m}`)
+        });
+        return send(res, 200, { ...extracted, extractions: listVideoExtractions(ROOT) });
+      } finally {
+        try { if (fs.existsSync(tmpVideoPath)) fs.unlinkSync(tmpVideoPath); } catch {}
+      }
+    }
+
+    const maxBytes = url.pathname === '/api/video-studio/upload-image' ? 15e6 : 4e6;
+    const body = await readBody(req, maxBytes);
+
+    if (url.pathname === '/api/video-studio/delete-extraction') {
+      const result = deleteVideoExtraction(ROOT, body.id);
+      return send(res, 200, { ok: true, ...result, extractions: listVideoExtractions(ROOT) });
+    }
+
+    if (url.pathname === '/api/video-studio/reprocess-extraction') {
+      req.setTimeout(0);
+      res.setTimeout(0);
+      const updated = await reprocessSavedExtraction({
+        root: ROOT,
+        id: body.id,
+        language: body.language,
+        maxWords: body.maxWords,
+        expectedText: body.expectedText || '',
+        reTranscribe: Boolean(body.reTranscribe),
+        log: m => console.log(`[audio-srt] ${m}`)
+      });
+      return send(res, 200, { ...updated, extractions: listVideoExtractions(ROOT) });
+    }
+
+    if (url.pathname === '/api/video-studio/save-project') {
+      const saved = saveStudioProject(ROOT, body.project || body);
+      return send(res, 200, { ok: true, project: saved, projects: listStudioProjects(ROOT) });
+    }
+
+    if (url.pathname === '/api/video-studio/delete-project') {
+      const result = deleteStudioProject(ROOT, body.id);
+      return send(res, 200, { ok: true, ...result, projects: listStudioProjects(ROOT) });
+    }
+
+    if (url.pathname === '/api/video-studio/upload-image') {
+      const saved = saveStudioSceneImage(ROOT, body.projectId, body.filename, body.dataUrl);
+      return send(res, 200, { ok: true, ...saved });
+    }
+
+    if (url.pathname === '/api/video-studio/ai-script') {
+      const provider = String(body.provider || 'claude').trim().toLowerCase();
+      const prompt = generateUniversalScriptPrompt({
+        topic: body.topic,
+        format: body.format || 'explainer_story',
+        language: body.language || 'en',
+        sceneCount: body.sceneCount || 6,
+        speakerMode: body.speakerMode || 'single',
+        speaker1: body.speaker1 || 'Host',
+        speaker2: body.speaker2 || 'Guest',
+        visualStyle: body.visualStyle || 'Storybook gouache and warm editorial illustration, no stickmen'
+      });
+      let rawText = '';
+      if (provider === 'gemini-api') {
+        rawText = await callGeminiText(prompt);
+      } else if (provider === 'gemini-browser') {
+        const resAi = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[video-studio-gemini] ${m}`)
+        });
+        rawText = resAi?.text || '';
+      } else {
+        const resAi = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[video-studio-claude] ${m}`)
+        });
+        rawText = resAi?.text || '';
+      }
+      const script = parseUniversalScriptJson(rawText, body.topic);
+      return send(res, 200, { ok: true, provider, ...script });
+    }
+
+    if (url.pathname === '/api/video-studio/tts-preview') {
+      const vo = await generateStudioVoiceover({
+        scenes: Array.isArray(body.scenes) ? body.scenes : [{ narration: body.text || '' }],
+        voiceEngine: body.voiceEngine || 'gemini_single',
+        voice: body.voice || 'Kore',
+        edgeVoice: body.edgeVoice || 'en-US-AndrewMultilingualNeural',
+        speakers: Array.isArray(body.speakers) ? body.speakers : null,
+        language: body.language || 'en'
+      });
+      return send(res, 200, {
+        ok: true,
+        audioBase64: vo.wavBytes.toString('base64'),
+        mimeType: 'audio/wav',
+        duration: vo.duration,
+        voice: vo.voice,
+        wordCount: (vo.timestamps || []).length,
+        timestamps: vo.timestamps || [],
+        timings: vo.timings || []
+      });
+    }
+
+    if (url.pathname === '/api/video-studio/generate-images') {
+      const projectId = sanitizeStudioId(body.projectId || 'default');
+      const aspect = ASPECTS.includes(body.aspect) ? body.aspect : '9:16';
+      const rawItems = Array.isArray(body.items) ? body.items : [];
+      if (!rawItems.length) throw new Error('items array is required.');
+      const imgDir = studioImagesDir(ROOT, projectId);
+      fs.mkdirSync(imgDir, { recursive: true });
+      const mapped = rawItems.map((it, idx) => {
+        const num = Number(it.index || idx + 1);
+        const filename = `scene-${String(num).padStart(2, '0')}.png`;
+        return {
+          day: num,
+          filename,
+          relPath: `projects/video-studio/images/${projectId}/${filename}`,
+          prompt: String(it.prompt || '').trim(),
+          outFile: path.join(imgDir, filename)
+        };
+      }).filter(it => it.prompt.length >= 10);
+      if (!mapped.length) throw new Error('No valid scene prompts provided.');
+      const pending = body.overwrite ? mapped : mapped.filter(it => !fs.existsSync(it.outFile));
+      if (!pending.length) {
+        return send(res, 200, {
+          ok: true,
+          alreadyComplete: true,
+          total: mapped.length,
+          images: mapped.map(m => ({ day: m.day, relPath: m.relPath, url: `/${m.relPath}?t=${Date.now()}` }))
+        });
+      }
+      if (body.overwrite) {
+        for (const p of pending) {
+          try { if (fs.existsSync(p.outFile)) fs.unlinkSync(p.outFile); } catch {}
+        }
+      }
+      const jobId = randomUUID();
+      let tracked;
+      tracked = queue.submit(jobId, {
+        mode: 'video-studio-image-batch',
+        day: pending[0].day,
+        items: pending,
+        model: String(body.model || '').trim(),
+        aspect,
+        flowProject: `Video Studio - ${projectId}`,
+        charProject: '',
+        characters: [],
+        concurrency: Math.max(1, Math.min(8, Number(body.concurrency) || 4)),
+        shouldStop: () => Boolean(tracked?.stopRequested),
+        onProgress: p => {
+          tracked.progress = { ...(tracked.progress || {}), total: mapped.length, skipped: mapped.length - pending.length, ...p };
+        },
+        onItemSaved: entry => {
+          const prev = tracked.progress?.savedItems || [];
+          const relPath = `projects/video-studio/images/${projectId}/${entry.filename}`;
+          tracked.progress = {
+            ...(tracked.progress || {}),
+            total: mapped.length,
+            skipped: mapped.length - pending.length,
+            lastSavedDay: entry.day,
+            savedItems: [...prev, { day: entry.day, relPath, url: `/${relPath}?t=${Date.now()}` }]
+          };
+        },
+        log: m => console.log(`[video-studio-img ${projectId}] ${m}`)
+      });
+      tracked.progress = { total: mapped.length, skipped: mapped.length - pending.length, savedCount: 0, inFlight: 0, remaining: pending.length, savedItems: [] };
+      return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, progress: tracked.progress });
+    }
+
+    if (url.pathname === '/api/video-studio/generate-gemini-video') {
+      const projectId = sanitizeStudioId(body.projectId || 'default');
+      const aspect = ASPECTS.includes(body.aspect) ? body.aspect : '9:16';
+      const template = String(body.template || '').trim();
+      const rawItems = Array.isArray(body.items)
+        ? body.items
+        : (body.prompt ? [{ index: body.index || 1, prompt: body.prompt, imagePath: body.imagePath || '' }] : []);
+      const items = rawItems
+        .map((it, idx) => {
+          const num = Number(it.index || idx + 1);
+          const prompt = String(it.prompt || '').trim();
+          const imgRel = String(it.imagePath || '').trim().replace(/^\/+/, '');
+          const imagePath = imgRel ? path.resolve(ROOT, imgRel) : '';
+          return { day: num, prompt, imagePath: (imagePath && fs.existsSync(imagePath)) ? imagePath : '' };
+        })
+        .filter(it => it.prompt.length >= 10);
+      if (!items.length) throw new Error('At least one scene prompt (10+ chars) is required.');
+
+      const rendersDir = studioRendersDir(ROOT);
+      fs.mkdirSync(rendersDir, { recursive: true });
+      const jobId = randomUUID();
+      let tracked;
+      tracked = queue.submit(jobId, {
+        mode: 'gemini-video-batch',
+        day: items[0].day,
+        shouldStop: () => Boolean(tracked?.stopRequested),
+        run: async () => {
+          const savedItems = [];
+          for (let i = 0; i < items.length; i++) {
+            if (tracked.stopRequested) break;
+            const it = items[i];
+            const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const filename = `gemini_${projectId}_scene-${String(it.day).padStart(2, '0')}_${stamp}.mp4`;
+            const outFile = path.join(rendersDir, filename);
+            tracked.progress = {
+              total: items.length,
+              completedCount: savedItems.length,
+              currentScene: it.day,
+              savedItems: [...savedItems]
+            };
+            await generateVideoInGeminiBrowser({
+              prompt: it.prompt,
+              outFile,
+              aspect,
+              template,
+              imagePath: it.imagePath,
+              log: m => console.log(`[gemini-video ${projectId} s${it.day}] ${m}`)
+            });
+            const relPath = `projects/video-studio/renders/${filename}`;
+            savedItems.push({ day: it.day, filename, relPath, url: `/${relPath}?t=${Date.now()}` });
+            tracked.progress = {
+              total: items.length,
+              completedCount: savedItems.length,
+              currentScene: it.day,
+              savedItems: [...savedItems]
+            };
+          }
+          return { ok: true, savedItems };
+        }
+      });
+      tracked.progress = { total: items.length, completedCount: 0, currentScene: items[0].day, savedItems: [] };
+      return send(res, 202, { ok: true, id: tracked.id, status: tracked.status, progress: tracked.progress });
+    }
+
+    if (url.pathname === '/api/video-studio/render') {
+      const result = await renderStudioProjectMp4(ROOT, body, m => console.log(m));
+      return send(res, 200, result);
+    }
+
+    if (url.pathname === '/api/video-studio/delete-render') {
+      const result = deleteStudioRender(ROOT, body.filename);
+      return send(res, 200, { ok: true, ...result, renders: listStudioRenders(ROOT) });
+    }
+
+    if (url.pathname === '/api/video-studio/publish') {
+      const platform = String(body.platform || '').trim().toLowerCase();
+      const base = path.basename(String(body.filename || '').trim());
+      if (!base || !/\.mp4$/i.test(base)) throw new Error('Valid rendered filename is required.');
+      const filePath = path.join(studioRendersDir(ROOT), base);
+      if (!fs.existsSync(filePath)) throw new Error(`Rendered file not found: ${base}`);
+      const caption = String(body.caption || '').trim();
+      const title = String(body.title || base.replace(/\.mp4$/i, '')).trim();
+
+      if (platform === 'telegram') {
+        await uploadToTelegram({ file: filePath, caption });
+        return send(res, 200, { ok: true, platform: 'telegram', filename: base });
+      }
+      if (platform === 'youtube') {
+        const jobId = randomUUID();
+        const tracked = queue.submit(jobId, {
+          mode: 'youtube',
+          day: 1,
+          filePath,
+          title,
+          description: caption,
+          visibility: body.visibility || 'unlisted',
+          log: m => console.log(`[vs-youtube] ${m}`)
+        });
+        return send(res, 202, { ok: true, platform: 'youtube', id: tracked.id, status: tracked.status });
+      }
+      if (platform === 'facebook') {
+        const jobId = randomUUID();
+        const tracked = queue.submit(jobId, {
+          mode: 'facebook-direct',
+          day: 1,
+          filePath,
+          caption,
+          log: m => console.log(`[vs-facebook] ${m}`)
+        });
+        return send(res, 202, { ok: true, platform: 'facebook', id: tracked.id, status: tracked.status });
+      }
+      if (platform === 'tiktok') {
+        const jobId = randomUUID();
+        const tracked = queue.submit(jobId, {
+          mode: 'tiktok-direct',
+          day: 1,
+          filePath,
+          caption,
+          log: m => console.log(`[vs-tiktok] ${m}`)
+        });
+        return send(res, 202, { ok: true, platform: 'tiktok', id: tracked.id, status: tracked.status });
+      }
+      throw new Error(`Unknown publish platform: ${platform}`);
+    }
+
+    return send(res, 404, { ok: false, error: 'Not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+async function handleNotebookVideosRoute(req, res, url) {
+  const p = url.pathname.slice('/api/notebook-videos'.length);
+  try {
+    if (p === '/meta' && req.method === 'GET') {
+      return send(res, 200, { ok: true, templates: NV_TEMPLATES, voices: NV_VOICES, vault: getPublicVault(), projects: listNotebookProjects(ROOT) });
+    }
+    if (p === '/vault' && req.method === 'GET') {
+      return send(res, 200, { ok: true, vault: getPublicVault() });
+    }
+    if (p === '/vault' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      return send(res, 200, { ok: true, vault: saveVaultSettings(body) });
+    }
+    if (p === '/vault/youtube' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      return send(res, 200, { ok: true, vault: upsertYouTubeChannel(body) });
+    }
+    if (p.startsWith('/vault/youtube/') && req.method === 'DELETE') {
+      return send(res, 200, { ok: true, vault: deleteYouTubeChannel(decodeURIComponent(p.slice('/vault/youtube/'.length))) });
+    }
+    if (p === '/vault/facebook' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      return send(res, 200, { ok: true, vault: upsertFacebookPage(body) });
+    }
+    if (p.startsWith('/vault/facebook/') && req.method === 'DELETE') {
+      return send(res, 200, { ok: true, vault: deleteFacebookPage(decodeURIComponent(p.slice('/vault/facebook/'.length))) });
+    }
+    if (p === '/projects' && req.method === 'GET') {
+      return send(res, 200, { ok: true, projects: listNotebookProjects(ROOT) });
+    }
+    if (p === '/projects' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      return send(res, 200, { ok: true, project: saveNotebookProject(ROOT, body) });
+    }
+    if (p.startsWith('/projects/') && req.method === 'GET') {
+      const id = decodeURIComponent(p.slice('/projects/'.length));
+      const proj = loadNotebookProject(ROOT, id);
+      if (!proj) return send(res, 404, { ok: false, error: 'Project not found.' });
+      return send(res, 200, { ok: true, project: proj });
+    }
+    if (p.startsWith('/projects/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/projects/'.length));
+      return send(res, 200, { ok: true, ...deleteNotebookProject(ROOT, id) });
+    }
+    if (p.startsWith('/jobs/') && req.method === 'GET') {
+      const job = getNotebookJob(decodeURIComponent(p.slice('/jobs/'.length)));
+      if (!job) return send(res, 404, { ok: false, error: 'Job not found.' });
+      return send(res, 200, { ok: true, job });
+    }
+    // 1. Claude Browser Strategic Path Advisor ONLY
+    if (p === '/claude-advise' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const proj = saveNotebookProject(ROOT, body);
+      const job = startNotebookJob('claude-advise', async (log) => {
+        log('Opening Claude Browser to analyze best video generation path...');
+        const raw = await callClaudeInBrowser({ prompt: buildClaudeAdvicePrompt(proj), log });
+        const advice = extractJsonFromText(raw);
+        log(`Claude recommended: ${advice.recommendedTemplate} — "${advice.suggestedTitle}"`);
+        return saveNotebookProject(ROOT, { id: proj.id, claudeAdvice: advice });
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 2. Gemini Browser ONLY: Script, Chapters & Flow Hero Clips Planner
+    if (p === '/gemini-plan' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const proj = saveNotebookProject(ROOT, body);
+      const job = startNotebookJob('gemini-plan', async (log) => {
+        log('Opening Gemini Browser (exclusive main notebook engine) to research & write script...');
+        const raw = await callGeminiInBrowser({ prompt: buildGeminiPlanPrompt(proj), log });
+        const plan = extractJsonFromText(raw);
+        log(`Gemini generated ${plan.chapters?.length || 0} chapters and ${plan.flowClips?.length || 0} Flow hero clips.`);
+        return saveNotebookProject(ROOT, {
+          id: proj.id,
+          title: plan.title || proj.title,
+          notes: plan.description || proj.notes,
+          chapters: Array.isArray(plan.chapters) ? plan.chapters : proj.chapters,
+          flowClips: Array.isArray(plan.flowClips) ? plan.flowClips : proj.flowClips,
+          archivalQueries: Array.isArray(plan.archivalQueries) ? plan.archivalQueries : proj.archivalQueries,
+        });
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 3. Gemini TTS Narration + Word-Level Timestamps
+    if (p === '/generate-narration' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const proj = saveNotebookProject(ROOT, body);
+      const job = startNotebookJob('narration', async (log) => generateProjectNarration(ROOT, proj.id, log));
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 4. Generate Essential Short Flow Hero Clip (for Flow + Blender/Three.js Hybrid)
+    if (p === '/generate-flow-clip' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const proj = loadNotebookProject(ROOT, body.projectId);
+      if (!proj) return send(res, 404, { ok: false, error: 'Project not found.' });
+      const clipId = String(body.clipId || 'clip_01').replace(/[^a-zA-Z0-9_-]/g, '');
+      const prompt = String(body.prompt || '').trim();
+      if (!prompt) return send(res, 400, { ok: false, error: 'Flow clip prompt is required.' });
+      const outDir = path.join(nvProjectDir(ROOT, proj.id), 'flow_clips');
+      fs.mkdirSync(outDir, { recursive: true });
+      const outFile = path.join(outDir, `${clipId}.mp4`);
+      const job = startNotebookJob('flow-clip', async (log) => {
+        log(`Generating 16:9 Google Flow hero clip ${clipId}...`);
+        const eff = effectiveSettings(readSettings(), 'notebook-videos');
+        await generateVideo({
+          prompt,
+          outFile,
+          projectName: `NotebookVideos - ${proj.title.slice(0, 32)}`,
+          aspect: '16:9',
+          duration: `${Math.min(10, Math.max(4, Number(body.durationSec) || 6))}s`,
+          model: eff.videoModel || 'Veo 3.1 - Fast',
+          log,
+        });
+        log(`Saved Flow hero clip -> flow_clips/${clipId}.mp4`);
+        return loadNotebookProject(ROOT, proj.id);
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    // 5. Gemini Browser ONLY: Main 4K Colab Notebook + Pre-Configured YouTube & Facebook Uploaders
+    if (p === '/gemini-build-notebook' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const proj = saveNotebookProject(ROOT, body);
+      const useBrowser = body.skipGeminiVisualPass !== true;
+      const job = startNotebookJob('build-notebook', async (log) => {
+        let visualCode = proj.geminiVisualCode || '';
+        if (useBrowser) {
+          log('Opening Gemini Browser to author bespoke 3D / Blender / Manim visual specification...');
+          visualCode = await callGeminiInBrowser({ prompt: buildGeminiVisualCodePrompt(proj), log });
+          saveNotebookProject(ROOT, { id: proj.id, geminiVisualCode: visualCode });
+        }
+        log('Assembling AST-validated 4K Colab notebook + YouTube & Facebook publisher notebooks...');
+        const updated = assembleProjectNotebooks(ROOT, proj.id, visualCode);
+        log(`Built: ${updated.assets.mainNotebookFile}, ${updated.assets.youtubeUploaderFile}, ${updated.assets.facebookUploaderFile}`);
+        return updated;
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    if (p === '/open-folder' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 1e5) || '{}');
+      const dir = nvProjectDir(ROOT, body.id);
+      openInExplorer(dir);
+      return send(res, 200, { ok: true, dir });
+    }
+    // 6. Sync Project Folder (Notebooks + Audio + Captions + Flow Clips) to Google Drive
+    if (p === '/sync-drive' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const projectId = String(body.id || body.projectId || '').trim();
+      if (!projectId) return send(res, 400, { ok: false, error: 'Project id is required.' });
+      const job = startNotebookJob('sync-drive', async (log) => syncProjectToDrive(ROOT, projectId, log));
+      return send(res, 202, { ok: true, jobId: job.id, projectId });
+    }
+    // 7. Open & Run Colab Notebook in Chrome Debug Browser (CDP)
+    if (p === '/colab/run' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const colabUrl = String(body.colabUrl || '').trim();
+      const runtime = String(body.runtime || 'T4').trim();
+      const autoRun = body.autoRun !== false;
+      const changeRuntime = body.changeRuntime !== false;
+      const job = startNotebookJob('colab-run', async (log) => openAndRunColabInDebugBrowser({ colabUrl, runtime, autoRun, changeRuntime, log }));
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    // 8. Live Colab Debug Browser Controls (focus, run_all, interrupt, disconnect, change_runtime)
+    if (p === '/colab/control' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const out = await controlColabInDebugBrowser({
+        colabUrl: String(body.colabUrl || '').trim(),
+        action: String(body.action || 'focus').trim(),
+        runtime: String(body.runtime || 'T4').trim(),
+      });
+      return send(res, 200, out);
+    }
+    // 9. Poll Live Colab Tab Status & Output Tail from Chrome Debug Browser
+    if (p === '/colab/status' && req.method === 'GET') {
+      const colabUrl = url.searchParams.get('url') || '';
+      const out = await getColabStatusInDebugBrowser({ colabUrl });
+      return send(res, 200, out);
+    }
+    if (p.startsWith('/download/') && req.method === 'GET') {
+      const parts = p.slice('/download/'.length).split('/').map(decodeURIComponent);
+      if (parts.length < 2) return send(res, 400, { ok: false, error: 'Invalid download path.' });
+      const dir = nvProjectDir(ROOT, parts[0]);
+      const target = path.resolve(dir, parts.slice(1).join(path.sep));
+      if (!target.startsWith(dir) || !fs.existsSync(target)) return send(res, 404, { ok: false, error: 'File not found.' });
+      res.writeHead(200, {
+        'Content-Type': target.endsWith('.ipynb') ? 'application/json' : 'application/octet-stream',
+        'Content-Disposition': `attachment; filename="${path.basename(target)}"`,
+      });
+      return fs.createReadStream(target).pipe(res);
+    }
+    return send(res, 404, { ok: false, error: 'Not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+async function runTopicPlannerAi(provider, prompt, tag = 'topic-planner') {
+  const p = String(provider || 'gemini-api').toLowerCase();
+  if (p === 'gemini-api') {
+    const text = await callGeminiText(prompt);
+    return { text, provider: 'gemini-api', account: '' };
+  }
+  if (p === 'gemini-browser') {
+    const res = await queue.enqueue({
+      mode: 'gemini-browser',
+      prompt,
+      log: m => console.log(`[${tag}:gemini-browser] ${m}`)
+    });
+    return { text: res?.text || '', provider: 'gemini-browser', account: res?.account || '' };
+  }
+  if (p === 'claude-browser' || p === 'claude') {
+    const res = await queue.enqueue({
+      mode: 'claude',
+      prompt,
+      log: m => console.log(`[${tag}:claude-browser] ${m}`)
+    });
+    return { text: res?.text || '', provider: 'claude-browser', account: res?.account || '' };
+  }
+  if (p === 'chatgpt-browser' || p === 'chatgpt') {
+    const res = await queue.enqueue({
+      mode: 'chatgpt-browser',
+      prompt,
+      log: m => console.log(`[${tag}:chatgpt-browser] ${m}`)
+    });
+    return { text: res?.text || '', provider: 'chatgpt-browser', account: '' };
+  }
+  throw new Error(`Unsupported AI provider: ${provider}`);
+}
+
+async function handleTopicPlannerRoute(req, res, url) {
+  const p = url.pathname.slice('/api/topic-planner'.length);
+  try {
+    if (p === '/state' && req.method === 'GET') {
+      return send(res, 200, {
+        ok: true,
+        statuses: TP_STATUSES,
+        formatPresets: TP_FORMAT_PRESETS,
+        data: readPlannerData()
+      });
+    }
+    if (p === '/channels' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const out = upsertPlannerChannel(body);
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p.startsWith('/channels/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/channels/'.length));
+      const deleteTopics = url.searchParams.get('deleteTopics') === '1';
+      const out = deletePlannerChannel(id, { deleteTopics });
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p === '/import-vault' && req.method === 'POST') {
+      const out = importChannelsFromNotebookVault();
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p === '/topics' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 1e6) || '{}');
+      const out = upsertPlannerTopic(body);
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p === '/topics/bulk' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const out = bulkAddTopics(body.channelId, body.topics, {
+        aiProvider: body.aiProvider || 'manual',
+        defaultStatus: body.defaultStatus || 'idea'
+      });
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p.startsWith('/topics/') && p.endsWith('/duplicate') && req.method === 'POST') {
+      const id = decodeURIComponent(p.slice('/topics/'.length, -'/duplicate'.length));
+      const body = JSON.parse(await readBody(req, 2e5) || '{}');
+      const out = duplicateTopicToChannel(id, body.targetChannelId);
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p.startsWith('/topics/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/topics/'.length));
+      const out = deletePlannerTopic(id);
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p === '/browser/open' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 2e5) || '{}');
+      const targets = Array.isArray(body.targets) ? body.targets : ['chatgpt', 'claude', 'gemini'];
+      const out = await queue.enqueue({
+        mode: 'open-ai-tabs',
+        targets,
+        log: m => console.log(`[topic-planner:open-tabs] ${m}`)
+      });
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (p === '/ai/generate' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const data = readPlannerData();
+      const channel = data.channels.find(c => c.id === body.channelId);
+      if (!channel) return send(res, 400, { ok: false, error: 'Please select a channel or page first.' });
+      const prompt = buildGenerateTopicsPrompt(channel, body, data.topics);
+      const aiRes = await runTopicPlannerAi(body.provider || 'gemini-api', prompt, 'tp-gen');
+      const parsed = parseGeneratedTopicsResponse(aiRes.text);
+      let saved = null;
+      if (body.autoSave) {
+        saved = bulkAddTopics(channel.id, parsed.topics, {
+          aiProvider: aiRes.provider,
+          defaultStatus: body.mode === 'calendar' ? 'planned' : 'idea'
+        });
+      }
+      return send(res, 200, {
+        ok: true,
+        provider: aiRes.provider,
+        account: aiRes.account,
+        strategyNote: parsed.strategyNote,
+        topics: parsed.topics,
+        savedCount: saved ? saved.added.length : 0,
+        data: saved ? saved.data : undefined
+      });
+    }
+    if (p === '/ai/expand' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const data = readPlannerData();
+      const topic = data.topics.find(t => t.id === body.topicId);
+      if (!topic) return send(res, 404, { ok: false, error: 'Topic not found.' });
+      const channel = data.channels.find(c => c.id === topic.channelId);
+      if (!channel) return send(res, 404, { ok: false, error: 'Channel not found.' });
+      const prompt = buildExpandTopicPrompt(channel, topic, body.extraNotes || '');
+      const aiRes = await runTopicPlannerAi(body.provider || 'gemini-api', prompt, 'tp-expand');
+      const expanded = parseExpandedBriefResponse(aiRes.text);
+      const merged = upsertPlannerTopic({
+        ...topic,
+        title: expanded.title || topic.title,
+        altTitles: expanded.altTitles?.length ? expanded.altTitles : topic.altTitles,
+        hook: expanded.hook || topic.hook,
+        angle: expanded.angle || topic.angle,
+        outline: expanded.outline || topic.outline,
+        thumbnailConcept: expanded.thumbnailConcept || topic.thumbnailConcept,
+        caption: expanded.caption || topic.caption,
+        hashtags: expanded.hashtags?.length ? expanded.hashtags : topic.hashtags,
+        keywords: expanded.keywords?.length ? expanded.keywords : topic.keywords,
+        cta: expanded.cta || topic.cta,
+        whyItWorks: expanded.whyItWorks || topic.whyItWorks,
+        viralScore: expanded.viralScore ?? topic.viralScore,
+        aiProvider: aiRes.provider
+      });
+      return send(res, 200, { ok: true, provider: aiRes.provider, account: aiRes.account, ...merged });
+    }
+    if (p === '/ai/critique' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const data = readPlannerData();
+      const topic = data.topics.find(t => t.id === body.topicId);
+      if (!topic) return send(res, 404, { ok: false, error: 'Topic not found.' });
+      const channel = data.channels.find(c => c.id === topic.channelId);
+      if (!channel) return send(res, 404, { ok: false, error: 'Channel not found.' });
+      const prompt = buildCritiqueTopicPrompt(channel, topic, body.focus || '');
+      const aiRes = await runTopicPlannerAi(body.provider || 'claude-browser', prompt, 'tp-critique');
+      const critique = parseCritiqueResponse(aiRes.text);
+      const apply = Boolean(body.applyUpgrades);
+      const updated = upsertPlannerTopic({
+        ...topic,
+        aiCritique: `[${aiRes.provider}] ${critique.critique}`,
+        viralScore: critique.viralScore ?? topic.viralScore,
+        title: apply && critique.upgradedTitle ? critique.upgradedTitle : topic.title,
+        altTitles: critique.altTitles?.length ? [...new Set([...(topic.altTitles || []), ...critique.altTitles])] : topic.altTitles,
+        hook: apply && critique.upgradedHook ? critique.upgradedHook : topic.hook,
+        thumbnailConcept: apply && critique.upgradedThumbnail ? critique.upgradedThumbnail : topic.thumbnailConcept,
+        angle: apply && critique.upgradedAngle ? critique.upgradedAngle : topic.angle
+      });
+      return send(res, 200, { ok: true, provider: aiRes.provider, account: aiRes.account, critique, ...updated });
+    }
+    if (p === '/export' && req.method === 'GET') {
+      const format = (url.searchParams.get('format') || 'csv').toLowerCase();
+      const channelId = url.searchParams.get('channelId') || '';
+      const data = readPlannerData();
+      if (format === 'json') {
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="topic-planner-backup.json"'
+        });
+        return res.end(JSON.stringify(data, null, 2));
+      }
+      if (format === 'md' || format === 'markdown') {
+        const md = exportTopicsToMarkdown(data, channelId);
+        res.writeHead(200, {
+          'Content-Type': 'text/markdown; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="topic-planner-export.md"'
+        });
+        return res.end(md);
+      }
+      const csv = exportTopicsToCsv(data, channelId);
+      res.writeHead(200, {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="topic-planner-export.csv"'
+      });
+      return res.end('\uFEFF' + csv);
+    }
+    if (p === '/import-json' && req.method === 'POST') {
+      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      if (!Array.isArray(body.channels) || !Array.isArray(body.topics)) {
+        return send(res, 400, { ok: false, error: 'Backup JSON must contain channels and topics arrays.' });
+      }
+      const saved = savePlannerData(body);
+      return send(res, 200, { ok: true, data: saved });
+    }
+    return send(res, 404, { ok: false, error: 'Not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+async function handleNepalMapStudioRoute(req, res, url) {
+  try {
+    if (url.pathname === '/api/nepal-map-studio/episodes') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      return send(res, 200, { ok: true, ...listNepalEpisodes(ROOT) });
+    }
+    if (url.pathname === '/api/nepal-map-studio/preview-prompt') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const { nextEpisode } = listNepalEpisodes(ROOT);
+      const episodeNumber = Number(body.episodeNumber) > 0 ? Math.floor(Number(body.episodeNumber)) : nextEpisode;
+      const prompt = buildNepalMapStoryPrompt(ROOT, {
+        topic: String(body.topic || '').trim(),
+        rawData: String(body.rawData || '').trim(),
+        episodeNumber,
+        beatCount: Number(body.beatCount) || 0,
+        styleHint: String(body.styleHint || '').trim()
+      });
+      return send(res, 200, { ok: true, episodeNumber, prompt });
+    }
+    if (url.pathname === '/api/nepal-map-studio/generate-episode') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const topic = String(body.topic || '').trim();
+      const rawData = String(body.rawData || '').trim();
+      if (!topic && !rawData) {
+        return send(res, 400, { ok: false, error: 'Please provide a topic or data to generate a new episode.' });
+      }
+      const { nextEpisode } = listNepalEpisodes(ROOT);
+      const episodeNumber = Number(body.episodeNumber) > 0 ? Math.floor(Number(body.episodeNumber)) : nextEpisode;
+      const provider = String(body.provider || 'gemini-api').trim().toLowerCase();
+      const prompt = buildNepalMapStoryPrompt(ROOT, {
+        topic,
+        rawData,
+        episodeNumber,
+        beatCount: Number(body.beatCount) || 0,
+        styleHint: String(body.styleHint || '').trim()
+      });
+
+      let aiText = '';
+      let usedProvider = provider;
+      if (provider === 'claude' || provider === 'claude-browser') {
+        usedProvider = 'claude';
+        const claudeRes = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[nepal-map-claude] ${m}`)
+        });
+        aiText = claudeRes?.text || '';
+      } else if (provider === 'gemini-browser') {
+        usedProvider = 'gemini-browser';
+        const gemRes = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[nepal-map-gemini-browser] ${m}`)
+        });
+        aiText = gemRes?.text || '';
+      } else {
+        usedProvider = 'gemini-api';
+        aiText = await callGeminiText(prompt);
+      }
+
+      const created = normalizeAndSaveNepalEpisode(ROOT, aiText, { episodeNumber, topic });
+      const listing = listNepalEpisodes(ROOT);
+      return send(res, 200, { ok: true, provider: usedProvider, ...created, ...listing });
+    }
+    if (url.pathname === '/api/nepal-map-studio/save-story') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const storiesRoot = path.resolve(studioRoot, 'stories');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+        return send(res, 400, { ok: false, error: 'Invalid story file path.' });
+      }
+      if (!body.story || typeof body.story !== 'object' || !Array.isArray(body.story.beats)) {
+        return send(res, 400, { ok: false, error: 'Story JSON must contain a beats array.' });
+      }
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      fs.writeFileSync(targetPath, JSON.stringify(body.story, null, 2) + '\n', 'utf8');
+      return send(res, 200, { ok: true, saved: path.relative(studioRoot, targetPath).replace(/\\/g, '/') });
+    }
+    return send(res, 404, { ok: false, error: 'Not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
-  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
+  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
   if (url.pathname === '/api/server') return handleServerControl(req, res);
+  if (url.pathname.startsWith('/api/nepal-map-studio/')) return handleNepalMapStudioRoute(req, res, url);
+  if (url.pathname.startsWith('/api/topic-planner/')) return handleTopicPlannerRoute(req, res, url);
+  if (url.pathname.startsWith('/api/notebook-videos/')) return handleNotebookVideosRoute(req, res, url);
+  if (url.pathname.startsWith('/api/video-studio/')) return handleVideoStudioRoute(req, res, url);
   if (url.pathname.startsWith('/api/live4-questions/')) return handleLive4QuestionsRoute(req, res, url);
   if (url.pathname.startsWith('/api/live-host/')) return handleLiveHostRoute(req, res, url);
   if (url.pathname.startsWith('/api/fb-downloader/')) return handleFbDownloaderRoute(req, res, url);
   if (url.pathname.startsWith('/api/purplestick/')) return handlePurpleStickRoute(req, res, url);
+  if (url.pathname.startsWith('/api/cringy-clips/')) return handleCringyClipsRoute(req, res, url);
   if (url.pathname.startsWith('/api/loksewa/')) return handleLoksewaRoute(req, res, url);
   if (url.pathname.startsWith('/api/csv-images/')) return handleCsvImagesRoute(req, res, url);
   if (url.pathname.startsWith('/api/explainer/')) return handleExplainerRoute(req, res, url);

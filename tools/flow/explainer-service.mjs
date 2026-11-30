@@ -4,6 +4,7 @@ import { loadWorkspaceCharacters } from './flow-characters.mjs';
 
 export const GEMINI_TEXT_URL = 'https://mukeshpokharel-testing.hf.space/gemini';
 export const GEMINI_TTS_URL = 'https://mukeshpokharel-testing.hf.space/geminitts';
+export const GEMINI_TRANSCRIBE_URL = 'https://mukeshpokharel-testing.hf.space/transcribe';
 
 const PROJECT_ID = /^[a-z0-9-]+$/;
 const VALID_CARD_TYPES = new Set(['whiteboard-prop', 'split-compare', 'red-x', 'map-diagram', 'flat-scene']);
@@ -43,6 +44,25 @@ export function pcmToWav(pcmBuffer, sampleRate = 24000, channels = 1, bitDepth =
 /** Reads approximate playback duration in seconds from a RIFF/WAVE buffer. */
 export function wavDurationSeconds(wavBuffer) {
   if (!Buffer.isBuffer(wavBuffer) || wavBuffer.length < 44) return 0;
+  if (wavBuffer.subarray(0, 4).toString('ascii') === 'RIFF' && wavBuffer.subarray(8, 12).toString('ascii') === 'WAVE') {
+    let offset = 12;
+    let byteRate = 0;
+    let dataSize = 0;
+    while (offset + 8 <= wavBuffer.length) {
+      const id = wavBuffer.subarray(offset, offset + 4).toString('ascii');
+      const size = wavBuffer.readUInt32LE(offset + 4);
+      if (id === 'fmt ' && offset + 20 <= wavBuffer.length) {
+        byteRate = wavBuffer.readUInt32LE(offset + 16);
+      } else if (id === 'data') {
+        dataSize = Math.min(size, Math.max(0, wavBuffer.length - (offset + 8)));
+        break;
+      }
+      offset += 8 + size + (size & 1);
+    }
+    if (byteRate > 0 && dataSize > 0) {
+      return Math.round((dataSize / byteRate) * 1000) / 1000;
+    }
+  }
   const byteRate = wavBuffer.readUInt32LE(28);
   if (!byteRate) return 0;
   const dataSize = wavBuffer.readUInt32LE(40) || Math.max(0, wavBuffer.length - 44);
@@ -84,9 +104,14 @@ function stripEmotionTags(text) {
   return String(text || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-const EMOTION_PRESETS = {
-  romantic: 'warmly and tenderly',
+export const EMOTION_PRESETS = {
+  'space-doc': 'like a resonant, articulate science documentary narrator with clear full voice, steady engaging pace, and grounded cosmic awe, never whispering',
+  'science-explainer': 'clearly, thoughtfully, and engagingly like a science explainer narrator',
+  'cosmic-wonder': 'with warm, resonant cosmic wonder and crisp, natural documentary pacing',
+  'deep-mystery': 'with intriguing, clear, resonant suspense and steady documentary pacing, full natural voice',
+  'nature-doc': 'calmly, warmly, and observantly like a classic nature documentary',
   documentary: 'curious and conversational',
+  romantic: 'warmly and tenderly',
   dramatic: 'dramatic and expressive'
 };
 
@@ -100,7 +125,7 @@ export function buildExpressiveBlockPrompt(beats = [], emotionMode = 'auto') {
   if (emotionMode === 'none') {
     return list.map(b => stripEmotionTags(b?.narration || '')).filter(Boolean).join(' ');
   }
-  const presetTag = EMOTION_PRESETS[emotionMode] || 'expressively and naturally';
+  const presetTag = EMOTION_PRESETS[emotionMode] || '';
   let lastTag = '';
   return list
     .map((b, i) => {
@@ -109,7 +134,7 @@ export function buildExpressiveBlockPrompt(beats = [], emotionMode = 'auto') {
       const explicit = String(b?.emotion || '').trim().replace(/^\[|\]$/g, '');
       const tag = emotionMode === 'auto'
         ? (explicit || (i === 0 ? 'warmly and expressively' : ''))
-        : (i === 0 ? (explicit || presetTag) : explicit);
+        : (presetTag ? (i === 0 ? presetTag : '') : (i === 0 ? (explicit || 'expressively and naturally') : explicit));
       if (tag && tag !== lastTag) {
         lastTag = tag;
         return `[${tag}] ${narr}`;
@@ -453,6 +478,142 @@ export async function generateAndSaveBlockTts({
     timestamps: tts.wordTimestamps,
     beatTimings,
     voice: tts.selectedVoice
+  };
+}
+
+/** Calls the testing service /transcribe endpoint to get exact word-level timestamps for any WAV audio. */
+export async function transcribeAudioForTimestamps({
+  wavBytes,
+  text = '',
+  language = 'en',
+  duration = 0,
+  fetchImpl = fetch
+}) {
+  const buf = Buffer.isBuffer(wavBytes) ? wavBytes : Buffer.from(wavBytes || []);
+  if (buf.length < 44) return { timestamps: [], source: 'empty' };
+  const langCode = String(language || 'en').trim().toLowerCase().startsWith('ne') ? 'ne-NP' : 'en-US';
+  const payload = {
+    audioBase64: buf.toString('base64'),
+    mimeType: 'audio/wav',
+    language: langCode,
+    ...(text && String(text).trim() ? { text: stripEmotionTags(text) } : {}),
+    ...(duration > 0 ? { duration } : {})
+  };
+  const resp = await fetchImpl(GEMINI_TRANSCRIBE_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const body = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw new Error(body.detail || body.error || `Transcribe failed with HTTP ${resp.status}.`);
+  }
+  const ts = Array.isArray(body.timestamps) ? body.timestamps : [];
+  return { timestamps: ts, heard: Array.isArray(body.heard) ? body.heard : [], source: 'transcribe' };
+}
+
+/** Saves a user-uploaded WAV file for a narration block and generates aligned beat/word timings (using /transcribe when available). */
+export async function saveCustomBlockAudio({
+  root,
+  project = 'ink-explainer',
+  episodeId = 'ancient-humans-day',
+  blockId,
+  wavBytes,
+  beats = [],
+  expectedText = '',
+  sourceFileName = 'custom-audio.wav',
+  language = 'en',
+  transcribe = true,
+  fetchImpl = fetch
+}) {
+  const proj = validateId(project, 'project identifier');
+  const epId = validateId(episodeId, 'episode identifier');
+  const blkNum = Number(blockId);
+  if (!Number.isInteger(blkNum) || blkNum < 1 || blkNum > 100) {
+    throw new Error('blockId must be an integer from 1 to 100.');
+  }
+  const buf = Buffer.isBuffer(wavBytes) ? wavBytes : Buffer.from(wavBytes || []);
+  if (buf.length < 44) {
+    throw new Error('Uploaded audio file is empty or invalid.');
+  }
+  const duration = wavDurationSeconds(buf);
+  const cleanBeats = Array.isArray(beats) ? beats : [];
+  const joinedBeatText = cleanBeats.map(b => stripEmotionTags(b?.narration || '')).filter(Boolean).join(' ');
+  const alignText = String(expectedText || '').trim() || joinedBeatText;
+
+  let wordTimestamps = [];
+  let timestampsSource = 'estimated';
+  let timestampsWarning = '';
+
+  if (transcribe) {
+    try {
+      const tr = await transcribeAudioForTimestamps({
+        wavBytes: buf,
+        text: alignText,
+        language,
+        duration,
+        fetchImpl
+      });
+      if (Array.isArray(tr.timestamps) && tr.timestamps.length > 0) {
+        wordTimestamps = tr.timestamps;
+        timestampsSource = 'transcribe';
+      }
+    } catch (err) {
+      timestampsWarning = err?.message || 'Word transcription unavailable; used estimated timings.';
+    }
+  }
+
+  const beatTimings = alignBeatsToTimestamps(cleanBeats, wordTimestamps, duration);
+
+  // Fallback: if /transcribe returned no words or failed, distribute words proportionally across beats
+  if (!wordTimestamps.length && cleanBeats.length) {
+    cleanBeats.forEach((b, idx) => {
+      const bt = beatTimings[idx];
+      if (!bt) return;
+      const words = stripEmotionTags(b?.narration || '').split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      const span = Math.max(0.05, Number(bt.endSec) - Number(bt.startSec));
+      const step = span / words.length;
+      words.forEach((w, wi) => {
+        const st = roundSec(Number(bt.startSec) + wi * step);
+        const en = roundSec(wi === words.length - 1 ? Number(bt.endSec) : Number(bt.startSec) + (wi + 1) * step);
+        wordTimestamps.push({ word: w, start: st, end: Math.max(st, en), status: 'estimated' });
+      });
+    });
+  }
+
+  const audioDir = path.join(root, 'projects', proj, 'episodes', epId, 'audio');
+  const num = pad2(blkNum);
+  const wavFile = path.join(audioDir, `block-${num}.wav`);
+  const metaFile = path.join(audioDir, `block-${num}.json`);
+
+  writeAtomic(wavFile, buf);
+  const meta = {
+    episodeId: epId,
+    blockId: blkNum,
+    voice: 'custom-upload',
+    customSource: String(sourceFileName || 'custom-audio.wav').slice(0, 120),
+    language: typeof language === 'string' && language.trim() ? language.trim() : 'en',
+    mimeType: 'audio/wav',
+    duration,
+    timestamps: wordTimestamps,
+    timestampsSource,
+    beatTimings,
+    updatedAt: new Date().toISOString()
+  };
+  writeAtomic(metaFile, JSON.stringify(meta, null, 2));
+
+  return {
+    ok: true,
+    episodeId: epId,
+    blockId: blkNum,
+    audioUrl: `/projects/${proj}/episodes/${epId}/audio/block-${num}.wav`,
+    duration,
+    timestamps: wordTimestamps,
+    timestampsSource,
+    ...(timestampsWarning ? { timestampsWarning } : {}),
+    beatTimings,
+    voice: 'custom-upload'
   };
 }
 

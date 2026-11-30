@@ -325,9 +325,21 @@ export function getDownloadJob(id) {
   return jobs.get(id) || null;
 }
 
+export function normalizeQualityMode(quality) {
+  const clean = String(quality || '').trim().toLowerCase();
+  if (clean === '1080p') return '1080p';
+  if (clean === '360p') return '360p';
+  return '720p';
+}
+
+export function buildAutoMergeFormatSelector(mode) {
+  const maxDim = mode === '360p' ? 360 : 720;
+  return `bv*[height<=${maxDim}]+ba/bv*[width<=${maxDim}]+ba/b[height<=${maxDim}]/b[width<=${maxDim}]/bv*+ba/b`;
+}
+
 export function startFacebookDownload({ url, quality = '720p' }) {
   const cleanUrl = validateFacebookUrl(url);
-  const mode = quality === '1080p' ? '1080p' : '720p';
+  const mode = normalizeQualityMode(quality);
   const tools = getToolsStatus();
   if (!tools.ytdlpFound) {
     throw new Error(`yt-dlp.exe was not found at ${tools.ytdlpPath}.`);
@@ -342,7 +354,7 @@ export function startFacebookDownload({ url, quality = '720p' }) {
     url: cleanUrl,
     quality: mode,
     status: 'running',
-    stage: mode === '1080p' ? 'Downloading 1080p video stream…' : 'Downloading 720p video + audio…',
+    stage: mode === '1080p' ? 'Downloading 1080p video stream…' : `Downloading ${mode} video + audio…`,
     percent: 0,
     speed: '',
     eta: '',
@@ -364,15 +376,15 @@ export function startFacebookDownload({ url, quality = '720p' }) {
     const downloadDir = tools.downloadDir;
     let tempDir = null;
     try {
-      if (mode === '720p') {
+      if (mode === '360p' || mode === '720p') {
         tempDir = path.join(downloadDir, `.tmp-${id.slice(0, 8)}`);
         fs.mkdirSync(tempDir, { recursive: true });
-        pushJobLog(job, `Running 720p auto-merge into ${downloadDir}`);
+        pushJobLog(job, `Running ${mode} auto-merge into ${downloadDir}`);
         const args = [
           '--newline',
           '--no-playlist',
           '--ffmpeg-location', tools.ffmpegDir,
-          '-f', 'bv*[height<=720]+ba/bv*[width<=720]+ba/b[height<=720]/b[width<=720]/bv*+ba/b',
+          '-f', buildAutoMergeFormatSelector(mode),
           '--merge-output-format', 'mp4',
           '--windows-filenames',
           '--trim-filenames', '110',
@@ -400,7 +412,8 @@ export function startFacebookDownload({ url, quality = '720p' }) {
         if (!downloadedFile) throw new Error('Download finished, but the output MP4 file could not be located.');
         const ext = path.extname(downloadedFile) || '.mp4';
         const rawBase = path.basename(downloadedFile, ext);
-        const finalFile = uniqueFilePath(downloadDir, rawBase, ext);
+        const finalBase = mode === '360p' ? `${rawBase}_360p` : rawBase;
+        const finalFile = uniqueFilePath(downloadDir, finalBase, ext);
         moveFileSafely(downloadedFile, finalFile);
         pushJobLog(job, `Saved as ${path.basename(finalFile)}`);
         const stat = fs.statSync(finalFile);

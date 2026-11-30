@@ -1,0 +1,35 @@
+1
+00:00:00,200 --> 00:00:02,200
+The sun journeys through the galaxy
+
+2
+00:00:02,700 --> 00:00:03,900
+and its planets follow.
+
+3
+00:00:05,100 --> 00:00:07,500
+Mercury and Venus have no moons.
+
+4
+00:00:09,000 --> 00:00:09,900
+Earth has one.
+
+5
+00:00:10,700 --> 00:00:11,700
+Mars has two.
+
+6
+00:00:15,000 --> 00:00:17,500
+Jupiter has 115 moons.
+
+7
+00:00:17,900 --> 00:00:20,200
+Saturn has 293.
+
+8
+00:00:20,700 --> 00:00:23,700
+Uranus has 29 and Neptune has
+
+9
+00:00:23,700 --> 00:00:24,800
+16 moons.

@@ -20,7 +20,8 @@ const PROGRESS_STORAGE_KEYS = {
   "stickman-lantern": "stickman-lantern-v1",
   "ink-explainer": "ink-explainer-v1",
   "images-from-csv": "images-from-csv-v1",
-  "purplestick": "purplestick-v1"
+  "purplestick": "purplestick-v1",
+  "cringy-clips": "cringy-clips-v1"
 };
 const SERIES_LABELS = {
   "kam-nalagne": "काम नलाग्ने कोही हुँदैन",
@@ -29,7 +30,8 @@ const SERIES_LABELS = {
   "tarkari-katha": "तरकारीको कथा",
   "stickman-lantern": "The Last Lantern",
   "ink-explainer": "Ink Explainer",
-  "purplestick": "PurpleStick"
+  "purplestick": "PurpleStick",
+  "cringy-clips": "Cringy Clips"
 };
 
 function projectIdFromCard(project) {
@@ -288,20 +290,24 @@ function renderProjects(query = "") {
     description.className = "project-description";
     description.textContent = project.description;
 
-    const progWrap = document.createElement("div");
-    progWrap.className = "project-progress";
-    progWrap.dataset.progressProject = pid;
-    const progLabel = document.createElement("div");
-    progLabel.className = "project-progress-label";
-    const progLeft = document.createElement("span");
-    const progPct = document.createElement("span");
-    progLabel.append(progLeft, progPct);
-    const progBar = document.createElement("div");
-    progBar.className = "project-progress-bar";
-    const progFill = document.createElement("i");
-    progBar.append(progFill);
-    progWrap.append(progLabel, progBar);
-    updateProgressBarEl(progWrap, pid, project.totalClips || 30, isPhotoProject(pid));
+    const showProgress = hasClipProgress(project);
+    let progWrap = null;
+    if (showProgress) {
+      progWrap = document.createElement("div");
+      progWrap.className = "project-progress";
+      progWrap.dataset.progressProject = pid;
+      const progLabel = document.createElement("div");
+      progLabel.className = "project-progress-label";
+      const progLeft = document.createElement("span");
+      const progPct = document.createElement("span");
+      progLabel.append(progLeft, progPct);
+      const progBar = document.createElement("div");
+      progBar.className = "project-progress-bar";
+      const progFill = document.createElement("i");
+      progBar.append(progFill);
+      progWrap.append(progLabel, progBar);
+      updateProgressBarEl(progWrap, pid, project.totalClips, isPhotoProject(pid));
+    }
 
     const open = document.createElement("a");
     open.className = "open-project";
@@ -313,7 +319,8 @@ function renderProjects(query = "") {
     arrow.textContent = "↗";
     open.append(arrow);
 
-    card.append(top, title, description, progWrap, open);
+    if (progWrap) card.append(top, title, description, progWrap, open);
+    else card.append(top, title, description, open);
     if (project.flowNext && project.href.includes("gk-questions")) {
       const status = document.createElement("p");
       status.className = "generate-status";
@@ -334,6 +341,11 @@ function renderProjects(query = "") {
   projectCount.textContent = `${PROJECTS.length} ${PROJECTS.length === 1 ? "project" : "projects"} · ready to continue`;
   updateGkCard();
   window.dispatchEvent(new Event("projects-rendered"));
+}
+
+function hasClipProgress(project) {
+  if (!project || project.showProgress === false) return false;
+  return Number(project.totalClips) > 0;
 }
 
 function isPhotoProject(pid) {
@@ -420,7 +432,7 @@ async function hydrateCloudProgress() {
     mergeRemoteRecordIntoLocal(pid, rec);
     const wrap = document.querySelector(`.project-progress[data-progress-project="${pid}"]`);
     const proj = PROJECTS.find(p => projectIdFromCard(p) === pid);
-    if (wrap) updateProgressBarEl(wrap, pid, proj?.totalClips || 30, isPhotoProject(pid), rec);
+    if (wrap && proj && hasClipProgress(proj)) updateProgressBarEl(wrap, pid, proj.totalClips, isPhotoProject(pid), rec);
   });
   if (statusEl) {
     statusEl.textContent = error

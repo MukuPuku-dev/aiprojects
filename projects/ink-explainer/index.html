@@ -189,8 +189,13 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
     <label class="pill-lbl" title="Expressive emotion cues for Gemini TTS">Tone:
       <select id="emotion-sel">
         <option value="auto">Auto Emotion</option>
+        <option value="space-doc">🌌 Space &amp; Solar System Doc</option>
+        <option value="science-explainer">🔬 Science &amp; Concept Explainer</option>
+        <option value="cosmic-wonder">✨ Cosmic Wonder (Calm &amp; Awe)</option>
+        <option value="deep-mystery">🪐 Deep Space Mystery</option>
+        <option value="nature-doc">🌍 Classic Nature Documentary</option>
+        <option value="documentary">🎙 Witty Documentary</option>
         <option value="romantic">Warm &amp; Romantic</option>
-        <option value="documentary">Witty Documentary</option>
         <option value="dramatic">Dramatic &amp; Deep</option>
         <option value="none">Plain (No Tags)</option>
       </select>
@@ -264,10 +269,10 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
       </div>
     </div>
     <details id="audio-first-details" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
-      <summary style="cursor:pointer;font-size:13px"><b>🎙 Optional: Audio-First Mode</b> <span class="sub">(Generate Voiceover First → Auto-Slice Beats from Exact Word Timestamps → Generate Matching Visual Prompts)</span></summary>
+      <summary style="cursor:pointer;font-size:13px"><b>🎙 Optional: Audio-First Mode</b> <span class="sub">(Write/Copy Script → Generate Gemini Audio OR Upload ElevenLabs Audio → Exact Word Timestamps → Matching Visuals)</span></summary>
       <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px">
         <div class="row">
-          <input type="text" id="af-title" style="flex:1;min-width:220px" placeholder="Episode Title (e.g. Why Potatoes Grow Underground)">
+          <input type="text" id="af-title" style="flex:1;min-width:220px" placeholder="Episode Topic / Title (e.g. Incredible Secrets of Our Solar System)">
           <label class="pill-lbl" title="Target duration per visual beat when slicing real spoken timestamps">Beat Pace:
             <select id="af-beat-sec">
               <option value="1.8">1.8s (Fast)</option>
@@ -276,10 +281,16 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
               <option value="3.5">3.5s (Slow)</option>
             </select>
           </label>
+          <button type="button" class="primary" id="btn-af-gen-script" title="Use AI to write a spoken narration script from the topic above into the box below">✨ Write Script (AI)</button>
         </div>
-        <textarea id="af-script" rows="5" style="width:100%" placeholder="Paste your spoken narration script here (optional [emotion] tags supported). Separate paragraphs with a blank line to control narration blocks (~40–60s each)..."></textarea>
+        <textarea id="af-script" rows="5" style="width:100%" placeholder="Click '✨ Write Script (AI)' above, or paste your own spoken narration script here (separate paragraphs with a blank line for ~40–60s blocks). You can copy it clean for ElevenLabs, then upload the audio below..."></textarea>
         <div class="row">
-          <button type="button" class="ok" id="btn-audio-first">🎙→✨ Generate Audio First &amp; Build Timestamp-Locked Beats</button>
+          <button type="button" id="btn-af-copy-clean" title="Copy script without [emotion] tags (ready for ElevenLabs)">📋 Copy Script (Clean)</button>
+          <button type="button" id="btn-af-copy-emotions" title="Copy script WITH [emotion] tags">🎭 Copy Script (+Emotions)</button>
+          <button type="button" class="blue" id="btn-af-tone-script" title="Group your pasted script into ~200-word chapters and add 1 clean documentary [tone] tag per chapter without changing your words">🎭 AI Auto-Tone Script</button>
+          <button type="button" class="primary" id="btn-audio-only" title="Skip all Ink Explainer scene/visual generation — generate Gemini Audio + exact Word Timestamps & SRT only (~230 words/block)">🎙 Audio + SRT Only (Skip Visuals)</button>
+          <button type="button" class="ok" id="btn-audio-first">🎙→✨ Generate Audio (Gemini) &amp; Build Beats</button>
+          <button type="button" class="blue" id="btn-af-upload-audio" title="Upload an ElevenLabs / custom MP3 or WAV audio file, auto-extract word timestamps, and build matching visual beats">📁 Upload Custom Audio (ElevenLabs) &amp; Build Beats</button>
         </div>
         <div class="sub" id="af-status" style="color:var(--amber)"></div>
       </div>
@@ -308,8 +319,9 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
     </div>
 
     <div class="stage-wrap">
-      <canvas id="player-canvas" width="1280" height="720"></canvas>
+      <canvas id="player-canvas" width="1920" height="1080"></canvas>
       <audio id="player-audio" crossorigin="anonymous" preload="auto" hidden></audio>
+      <audio id="player-bgm" crossorigin="anonymous" preload="auto" loop hidden></audio>
     </div>
 
     <div class="row" style="justify-content:space-between;margin-top:8px;padding:6px 10px;background:#11141c;border:1px solid var(--line);border-radius:8px">
@@ -347,10 +359,24 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
         <label class="pill-lbl" title="Ken Burns pan &amp; zoom motion on still beat images">Motion:
           <select id="p-ken-burns">
             <option value="off">Off</option>
-            <option value="subtle" selected>Ken Burns · Subtle</option>
+            <option value="gentle">Ken Burns · Ultra Slow</option>
+            <option value="subtle" selected>Ken Burns · Subtle (Slow)</option>
             <option value="medium">Ken Burns · Medium</option>
           </select>
         </label>
+        <label class="pill-lbl" title="Shared loopable background music mixed into preview &amp; 1080p export">🎵 BGM:
+          <select id="p-bgm-track" style="max-width:190px">
+            <option value="">None</option>
+          </select>
+          <button type="button" id="btn-preview-bgm" style="padding:2px 8px;font-size:12px" title="Listen to the selected background music at this volume">▶ Listen</button>
+          <input type="range" id="p-bgm-vol" min="0" max="100" value="16" style="width:70px;vertical-align:middle" title="Background music volume">
+          <span id="p-bgm-vol-val" style="min-width:30px;text-align:right;font-size:11.5px;color:var(--amber);font-weight:700">16%</span>
+        </label>
+        <button type="button" id="btn-upload-bgm" title="Upload an MP3/WAV/M4A/OGG into the shared Ink Explainer music library">+ Music</button>
+        <button type="button" id="btn-apply-bgm-export" title="Mix the selected looped BGM directly into your already-exported video via FFmpeg without re-recording">✨ Apply BGM to Exported Video</button>
+        <button type="button" id="btn-apply-bgm-any" title="Pick any MP4/WebM/MOV video from your PC and mix the selected looped BGM into it without re-encoding">🎞 Apply BGM to Any Video…</button>
+        <input type="file" id="inp-upload-bgm" accept=".mp3,.wav,.ogg,.m4a,audio/*" hidden>
+        <input type="file" id="inp-apply-bgm-any" accept=".mp4,.webm,.mov,.mkv,video/*" hidden>
       </div>
       <div class="btns">
         <label class="pill-lbl" title="Export only a specific beat range (e.g. 1 to 50)">Beats:
@@ -373,6 +399,20 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
     </div>
     <div class="row" style="margin-top:8px;padding:8px 10px;background:var(--card2);border:1px solid var(--line);border-radius:9px;justify-content:space-between">
       <div class="row">
+        <span class="sub"><b>🔊 Audio &amp; Word Timestamps:</b></span>
+        <button type="button" class="blue" id="btn-export-audio" title="Export merged voiceover audio as a single .wav file (respects Beat Range &amp; Silence Cut)">⬇ Export Audio (.wav)</button>
+        <button type="button" class="ok" id="btn-export-audio-mp3" title="Export merged voiceover audio as a compact 192kbps .mp3 file (respects Beat Range &amp; Silence Cut)">⬇ Export Audio (.mp3)</button>
+        <button type="button" id="btn-export-word-ts-json" title="Download full word-level timestamps as JSON">⬇ Word Timestamps (.json)</button>
+        <button type="button" id="btn-export-word-ts-srt" title="Download 1-word-per-cue subtitles (.srt)">⬇ Word Subtitles (.srt)</button>
+        <button type="button" id="btn-copy-word-ts-json" title="Copy word-level timestamps JSON to clipboard">📋 Copy Timestamps (JSON)</button>
+        <button type="button" id="btn-copy-word-ts-txt" title="Copy readable word-level timestamps text to clipboard">📋 Copy Timestamps (Text)</button>
+        <button type="button" id="btn-copy-script-clean" title="Copy clean narration script without [emotion] tags (ready for ElevenLabs)">📋 Copy Script (Clean)</button>
+        <button type="button" id="btn-copy-script-emotions" title="Copy narration script WITH [emotion] delivery tags (for ElevenLabs v3 / Gemini TTS)">🎭 Copy Script (+Emotions)</button>
+      </div>
+      <span class="sub" id="audio-ts-status" style="color:var(--ok)"></span>
+    </div>
+    <div class="row" style="margin-top:8px;padding:8px 10px;background:var(--card2);border:1px solid var(--line);border-radius:9px;justify-content:space-between">
+      <div class="row">
         <span class="sub"><b>🎙 Voiceover Request Planner:</b></span>
         <label class="pill-lbl">Blocks:
           <input type="number" id="tts-from-blk" min="1" value="1" style="width:54px;padding:2px 6px">
@@ -389,6 +429,21 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
             <option value="4">4 calls</option>
           </select>
         </label>
+        <label class="pill-lbl" title="Narration tone / documentary delivery style">Tone:
+          <select id="tts-tone-quick">
+            <option value="auto">Auto Emotion</option>
+            <option value="space-doc">🌌 Space &amp; Solar System Doc</option>
+            <option value="science-explainer">🔬 Science &amp; Concept Explainer</option>
+            <option value="cosmic-wonder">✨ Cosmic Wonder (Calm &amp; Awe)</option>
+            <option value="deep-mystery">🪐 Deep Space Mystery</option>
+            <option value="nature-doc">🌍 Classic Nature Documentary</option>
+            <option value="documentary">🎙 Witty Documentary</option>
+            <option value="romantic">Warm &amp; Romantic</option>
+            <option value="dramatic">Dramatic &amp; Deep</option>
+            <option value="none">Plain (No Tags)</option>
+          </select>
+        </label>
+        <button type="button" class="blue" id="btn-regen-all-audio" title="Force regenerate voiceovers for the selected block range using the current Voice and Tone">🔄 Regenerate Selected</button>
       </div>
       <span class="sub" id="tts-plan-badge" style="color:var(--amber);font-weight:700">TTS Plan: calculating…</span>
     </div>
@@ -476,9 +531,15 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
         <textarea id="pub-yt-desc" rows="8" placeholder="Hook + summary + 00:00 chapter timestamps..."></textarea>
       </div>
     </div>
-    <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between">
-      <div class="row">
-        <label class="pill-lbl">YouTube Visibility:
+    <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <label class="pill-lbl">YouTube Channel:
+          <select id="yt-channel-select" style="max-width:240px"></select>
+        </label>
+        <button type="button" id="btn-add-yt-channel" title="Add another YouTube Studio channel URL or UC... channel ID">+ Channel</button>
+        <button type="button" id="btn-rename-yt-channel" title="Rename selected YouTube channel">✏️</button>
+        <button type="button" id="btn-del-yt-channel" title="Remove selected YouTube channel">🗑</button>
+        <label class="pill-lbl">Visibility:
           <select id="yt-visibility">
             <option value="unlisted" selected>Unlisted (Review First)</option>
             <option value="public">Public</option>
@@ -491,6 +552,83 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
       </div>
       <span class="sub" id="yt-status"></span>
     </div>
+  </section>
+
+  <!-- Multi-Video Comparison Maker (2-way or 3-way: Blender / Three.js / Google Flow) -->
+  <section class="card" id="compare-panel">
+    <details>
+      <summary style="cursor:pointer;font-weight:800;font-size:15px;color:#fff;display:flex;align-items:center;justify-content:space-between;list-style:none">
+        <span>⚖️ 2-Way / 3-Way Comparison Video Maker <span class="sub" style="font-weight:500">(Blender vs Three.js vs Google Flow · 1080p)</span></span>
+        <span class="sub">Click to expand ▾</span>
+      </summary>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <div class="sub">Pick 2 or 3 videos to render side-by-side or in a 1080p grid with labels. Strip duplicate audio, optionally supply a fresh voiceover track, and optionally loop BGM underneath.</div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:700;font-size:13px;color:var(--amber)">Video 1 (Required)</span>
+              <button type="button" id="cmp-clear-1" style="padding:1px 7px;font-size:11px" title="Remove Video 1">✕ Clear</button>
+            </div>
+            <input type="text" id="cmp-label-1" value="Blender + FFmpeg" placeholder="Label 1" style="padding:6px 8px">
+            <input type="file" id="cmp-file-1" accept=".mp4,.webm,.mov,.mkv,video/*">
+          </div>
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:700;font-size:13px;color:var(--amber)">Video 2 (Required)</span>
+              <button type="button" id="cmp-clear-2" style="padding:1px 7px;font-size:11px" title="Remove Video 2">✕ Clear</button>
+            </div>
+            <input type="text" id="cmp-label-2" value="Three.js Browser" placeholder="Label 2" style="padding:6px 8px">
+            <input type="file" id="cmp-file-2" accept=".mp4,.webm,.mov,.mkv,video/*">
+          </div>
+          <div style="padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:700;font-size:13px;color:#93c5fd">Video 3 (Optional)</span>
+              <button type="button" id="cmp-clear-3" style="padding:1px 7px;font-size:11px" title="Remove Video 3">✕ Clear</button>
+            </div>
+            <input type="text" id="cmp-label-3" value="Google Flow (Ink Explainer)" placeholder="Label 3" style="padding:6px 8px">
+            <input type="file" id="cmp-file-3" accept=".mp4,.webm,.mov,.mkv,video/*">
+          </div>
+        </div>
+
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <label class="pill-lbl">Layout:
+            <select id="cmp-layout">
+              <option value="auto" selected>Auto (2-up Side-by-Side / 3-up 16:9 Grid)</option>
+              <option value="side-by-side">Side-by-Side (1920×1080)</option>
+              <option value="grid-16x9">3-Way 16:9 Grid (2 Top + 1 Center · 1920×1080)</option>
+              <option value="stacked-16x9">Stacked Horizontal (1920×1080)</option>
+              <option value="stacked-9x16">Stacked Vertical Shorts (1080×1920)</option>
+            </select>
+          </label>
+          <label class="pill-lbl">Video Audio:
+            <select id="cmp-audio-mode">
+              <option value="v1" selected>Keep Video 1 Audio (strip others)</option>
+              <option value="v2">Keep Video 2 Audio (strip others)</option>
+              <option value="v3">Keep Video 3 Audio (strip others)</option>
+              <option value="none">Strip All Video Audio</option>
+            </select>
+          </label>
+          <label class="pill-lbl" title="Optional replacement voiceover/narration audio (overrides video audio)">🎤 New Audio (Optional):
+            <input type="file" id="cmp-custom-audio" accept=".mp3,.wav,.ogg,.m4a,audio/*" style="max-width:190px">
+          </label>
+          <label class="pill-lbl" title="Optional looped background music from your shared Ink Explainer music library">🎵 BGM (Optional):
+            <select id="cmp-bgm-track" style="max-width:180px">
+              <option value="">None</option>
+            </select>
+            <button type="button" id="btn-preview-cmp-bgm" style="padding:2px 8px;font-size:12px" title="Listen to the selected comparison BGM at this volume">▶ Listen</button>
+            <input type="range" id="cmp-bgm-vol" min="0" max="100" value="16" style="width:68px;vertical-align:middle">
+            <span id="cmp-bgm-vol-val" style="min-width:30px;text-align:right;font-size:11.5px;color:var(--amber);font-weight:700">16%</span>
+          </label>
+        </div>
+
+        <div class="row" style="gap:10px;align-items:center">
+          <button type="button" class="primary" id="btn-render-compare">⚖️ Render 1080p Comparison MP4</button>
+          <button type="button" id="btn-clear-compare-audio" title="Clear optional replacement audio">✕ Clear New Audio</button>
+          <span class="sub" id="cmp-status"></span>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- Narration Blocks + Rapid Beats -->
@@ -1114,9 +1252,16 @@ function renderBlocks() {
         <div class="block-audio">
           ${aud
             ? `<span class="sub" style="color:var(--ok)">✓ ${aud.duration.toFixed(1)}s · ${aud.timestamps?.length || 0} word cues</span>
-               <audio controls src="${esc(aud.url)}" preload="none"></audio>`
+               <audio controls src="${esc(aud.url)}" preload="none"></audio>
+               <button type="button" data-act="dl-block-wav" data-block="${blk.blockId}" title="Download this block's audio (.wav)">⬇ WAV</button>
+               <button type="button" data-act="dl-block-ts" data-block="${blk.blockId}" title="Download this block's word-level timestamps (.json)">⬇ Timestamps</button>
+               <button type="button" data-act="copy-block-ts" data-block="${blk.blockId}" title="Copy this block's word-level timestamps (JSON)">📋 Copy Timestamps</button>
+               <button type="button" data-act="align-block-ts" data-block="${blk.blockId}" title="Extract exact word-level timestamps from this block's audio via /transcribe">⏱ Align Timestamps</button>`
             : `<span class="sub">No voiceover generated yet</span>`}
-          <button type="button" class="blue" data-act="gen-block-tts" data-block="${blk.blockId}">🎙 Generate Block Voiceover</button>
+          <button type="button" class="blue" data-act="gen-block-tts" data-block="${blk.blockId}" title="${aud ? "Regenerate this block's voiceover using current Voice & Tone (overwrites existing audio)" : "Generate voiceover for this block"}">${aud ? "🔄 Regenerate Audio" : "🎙 Generate Block Voiceover"}</button>
+          <button type="button" data-act="upload-block-audio" data-block="${blk.blockId}" title="Upload your own custom audio file (.wav, .mp3, .m4a, .ogg, .webm) — auto-extracts word-level timestamps">📁 Upload Audio</button>
+          <button type="button" data-act="copy-block-script-clean" data-block="${blk.blockId}" title="Copy this block's clean script without [emotion] tags (for ElevenLabs)">📋 Script (Clean)</button>
+          <button type="button" data-act="copy-block-script-emotions" data-block="${blk.blockId}" title="Copy this block's script WITH [emotion] tags">🎭 Script (+Emotions)</button>
           <button type="button" data-act="clip-block" data-block="${blk.blockId}" title="Export only this chapter block as a standalone .webm clip">✂ Export Clip</button>
         </div>
       </div>
@@ -1207,7 +1352,8 @@ async function generateBlockVoiceover(blockId, silent = false) {
       beatTimings: j.beatTimings || [],
       voice: j.voice
     };
-    renderAll();
+    if (state.silenceCut) await rebuildAllSilenceCuts();
+    else renderAll();
     $("#batch-status").textContent = `✓ Block ${blockId} aligned (${j.duration.toFixed(1)}s across ${blk.beats.length} rapid beats).`;
     if (!silent) toast(`Block ${blockId} voiceover ready ✓`);
     return true;
@@ -1219,12 +1365,107 @@ async function generateBlockVoiceover(blockId, silent = false) {
   }
 }
 
-function plannedTtsBlocks() {
+async function uploadBlockAudioFile(blockId, file) {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to upload audio"); return false; }
+  if (!file || !file.size) return false;
+  const ep = inkExplainerActiveEpisode();
+  const blk = (ep.blocks || []).find(b => Number(b.blockId) === Number(blockId));
+  if (!blk) return false;
+  const btn = document.querySelector(`button[data-act="upload-block-audio"][data-block="${blockId}"]`);
+  if (btn) btn.disabled = true;
+  $("#batch-status").textContent = `Uploading custom audio "${file.name}" for Block ${blockId}…`;
+  try {
+    await persistActiveEpisode();
+    const qs = new URLSearchParams({
+      project: PROJECT_ID,
+      episode: ep.id,
+      block: String(blk.blockId),
+      filename: file.name || "custom-audio.wav",
+      language: activeLanguage()
+    });
+    const r = await fetch(`/api/explainer/upload-block-audio?${qs.toString()}`, {
+      method: "POST",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Audio upload failed");
+    assets.blockAudio[blk.blockId] = {
+      url: `${j.audioUrl}?t=${Date.now()}`,
+      duration: j.duration,
+      timestamps: j.timestamps || [],
+      beatTimings: j.beatTimings || [],
+      voice: j.voice || "custom-upload"
+    };
+    if (state.silenceCut) await rebuildAllSilenceCuts();
+    else renderAll();
+    const tsBadge = j.timestampsSource === "transcribe"
+      ? `${(j.timestamps || []).length} exact word timestamps`
+      : `estimated timings${j.timestampsWarning ? ` (${j.timestampsWarning})` : ""}`;
+    $("#batch-status").textContent = `✓ Block ${blockId} custom audio uploaded (${Number(j.duration || 0).toFixed(1)}s · ${tsBadge}).`;
+    toast(`Block ${blockId} uploaded (${Number(j.duration || 0).toFixed(1)}s · ${tsBadge}) ✓`);
+    return true;
+  } catch (err) {
+    $("#batch-status").textContent = `Block ${blockId} audio upload error: ${err.message}`;
+    toast(`Upload failed: ${err.message}`);
+    return false;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function alignBlockAudioTimestamps(blockId) {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to align timestamps"); return false; }
+  const ep = inkExplainerActiveEpisode();
+  const blk = (ep.blocks || []).find(b => Number(b.blockId) === Number(blockId));
+  if (!blk) return false;
+  const btn = document.querySelector(`button[data-act="align-block-ts"][data-block="${blockId}"]`);
+  if (btn) btn.disabled = true;
+  $("#batch-status").textContent = `Extracting exact word-level timestamps for Block ${blockId} via /transcribe…`;
+  try {
+    const r = await fetch("/api/explainer/align-block-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        project: PROJECT_ID,
+        episode: ep.id,
+        blockId: blk.blockId,
+        beats: blk.beats,
+        language: activeLanguage()
+      })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Timestamp alignment failed");
+    assets.blockAudio[blk.blockId] = {
+      ...(assets.blockAudio[blk.blockId] || {}),
+      url: `${j.audioUrl}?t=${Date.now()}`,
+      duration: j.duration,
+      timestamps: j.timestamps || [],
+      beatTimings: j.beatTimings || []
+    };
+    if (state.silenceCut) await rebuildAllSilenceCuts();
+    else renderAll();
+    const okMsg = j.timestampsSource === "transcribe"
+      ? `Block ${blockId} aligned (${(j.timestamps || []).length} exact word timestamps) ✓`
+      : `Block ${blockId} used estimated timings${j.timestampsWarning ? `: ${j.timestampsWarning}` : ""}`;
+    $("#batch-status").textContent = okMsg;
+    toast(okMsg);
+    return true;
+  } catch (err) {
+    $("#batch-status").textContent = `Block ${blockId} align error: ${err.message}`;
+    toast(`Align failed: ${err.message}`);
+    return false;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function plannedTtsBlocks(forceAll = false) {
   const ep = inkExplainerActiveEpisode();
   const blocks = ep.blocks || [];
   const fromEl = $("#tts-from-blk");
   const toEl = $("#tts-to-blk");
-  const onlyMissing = $("#tts-only-missing")?.checked !== false;
+  const onlyMissing = !forceAll && ($("#tts-only-missing")?.checked !== false);
   const fromB = Math.max(1, Number(fromEl?.value || 1));
   const toB = Math.max(fromB, Math.min(blocks.length || 1, Number(toEl?.value || blocks.length || 1)));
   return blocks.filter(b => {
@@ -1271,8 +1512,8 @@ function updateExportRangeSummary() {
   badge.textContent = `⏱ ${fmtSec(sec / spd)} (${count} beats · ${spd}x)`;
 }
 
-function plannedTtsGroups() {
-  const planned = plannedTtsBlocks();
+function plannedTtsGroups(forceAll = false) {
+  const planned = plannedTtsBlocks(forceAll);
   if (!planned.length) return [];
   const rawChoice = $("#tts-call-count")?.value || "auto";
   const targetCalls = rawChoice === "auto"
@@ -1345,7 +1586,8 @@ async function generateMultiBlockVoiceover(groupBlocks, callIdx, totalCalls) {
         voice: item.voice
       };
     }
-    renderAll();
+    if (state.silenceCut) await rebuildAllSilenceCuts();
+    else renderAll();
     $("#batch-status").textContent = `✓ ${label} aligned & sliced from TTS Call ${callIdx}/${totalCalls}.`;
     return true;
   } catch (err) {
@@ -1354,32 +1596,36 @@ async function generateMultiBlockVoiceover(groupBlocks, callIdx, totalCalls) {
   }
 }
 
-async function generateAllVoiceovers() {
+async function generateAllVoiceovers(forceRegenerate = false) {
   if (audioBatchBusy) return;
-  const planned = plannedTtsBlocks();
-  const groups = plannedTtsGroups();
+  const planned = plannedTtsBlocks(forceRegenerate);
+  const groups = plannedTtsGroups(forceRegenerate);
   if (!planned.length) {
-    toast("All selected blocks already have voiceovers ✓");
+    toast("All selected blocks already have voiceovers ✓ (Use 'Regenerate Selected' to overwrite)");
     return;
   }
   const totalWords = planned.reduce((sum, blk) =>
     sum + blk.beats.reduce((w, b) => w + String(b.narration || "").trim().split(/\s+/).filter(Boolean).length, 0)
   , 0);
   const groupDesc = groups.map(g => g.length === 1 ? `Block ${g[0].blockId}` : `Blocks ${g[0].blockId}–${g[g.length - 1].blockId}`).join(", ");
-  if (!confirm(`This will make ${groups.length} Gemini TTS request(s) (${groupDesc}, ~${totalWords} words total).\n\nProceed?`)) {
+  const toneLabel = $("#emotion-sel")?.selectedOptions?.[0]?.textContent || state.emotionMode || "auto";
+  const actionLabel = forceRegenerate ? "REGENERATE (overwrite existing audio)" : "generate";
+  if (!confirm(`This will ${actionLabel} via ${groups.length} Gemini TTS request(s) (${groupDesc}, ~${totalWords} words total).\nVoice: ${state.voice} · Tone: ${toneLabel}\n\nProceed?`)) {
     return;
   }
   audioBatchBusy = true;
   $("#btn-gen-all-audio").disabled = true;
+  if ($("#btn-regen-all-audio")) $("#btn-regen-all-audio").disabled = true;
   try {
     for (let i = 0; i < groups.length; i++) {
       const ok = await generateMultiBlockVoiceover(groups[i], i + 1, groups.length);
       if (!ok) break;
     }
-    toast("Planned voiceovers complete ✓");
+    toast(forceRegenerate ? "Selected voiceovers regenerated ✓" : "Planned voiceovers complete ✓");
   } finally {
     audioBatchBusy = false;
     $("#btn-gen-all-audio").disabled = false;
+    if ($("#btn-regen-all-audio")) $("#btn-regen-all-audio").disabled = false;
     updateTtsPlanSummary();
   }
 }
@@ -1690,6 +1936,183 @@ function sliceTimestampsIntoBeats(rawTimestamps, totalDur, targetSec = 2.2, fall
   return beats;
 }
 
+function splitScriptIntoAudioBlocks(rawScript, maxWords = 230) {
+  const paras = String(rawScript || "").trim().split(/\n\s*\n+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const out = [];
+  let cur = [];
+  let curWords = 0;
+  const flush = () => {
+    if (cur.length) {
+      out.push(cur.join(" "));
+      cur = [];
+      curWords = 0;
+    }
+  };
+  for (const p of paras) {
+    const hasLeadingTag = /^\[[^\]]+\]/.test(p);
+    const words = p.split(/\s+/);
+    if (hasLeadingTag && cur.length) flush();
+    if (words.length > maxWords + 50) {
+      flush();
+      for (let i = 0; i < words.length; i += maxWords) {
+        out.push(words.slice(i, i + maxWords).join(" "));
+      }
+      continue;
+    }
+    if (curWords > 0 && curWords + words.length > maxWords) flush();
+    cur.push(p);
+    curWords += words.length;
+  }
+  flush();
+  return out;
+}
+
+async function aiAutoToneAudioFirstScript() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to auto-tone scripts"); return; }
+  const raw = ($("#af-script").value || "").trim();
+  if (raw.length < 30) { toast("Paste your script into the Audio-First box first"); $("#af-script")?.focus(); return; }
+  const provider = $("#ep-ai-provider")?.value || "gemini";
+  const endpoint = provider === "claude" ? "/api/explainer/claude" : "/api/explainer/gemini";
+  const providerLabel = provider === "claude" ? "Claude AI (Browser)" : "Gemini";
+  const btn = $("#btn-af-tone-script");
+  const stEl = $("#af-status");
+  btn.disabled = true;
+  stEl.textContent = `Organizing chapters & adding documentary [tone] cues via ${providerLabel}…`;
+  try {
+    const prompt = [
+      "You are a documentary voice director preparing a narration script for Gemini TTS.",
+      "TASK:",
+      "1. Preserve EVERY SINGLE WORD of the user's script verbatim — do NOT rewrite, summarize, or drop any words.",
+      "2. Group the script into clean narrative chapters of ~180–260 words each, separated by a blank line (so a 1,400-word script becomes ~6–7 chapters, never 20+ tiny fragments).",
+      "3. Place EXACTLY ONE clear, resonant documentary delivery cue in square brackets at the VERY START of each chapter (e.g., [warm, clear, resonant documentary narrator at a steady natural pace, full voice] or [dramatic, intense, authoritative documentary narrator, clear full voice]).",
+      "4. NEVER put [brackets] in the middle of a chapter (Gemini TTS can accidentally read mid-paragraph tags out loud), and NEVER ask for whispering or hushed ASMR.",
+      "5. Output ONLY the formatted chapters — no titles, no markdown, no code fences, no commentary.",
+      "",
+      "USER SCRIPT:",
+      raw
+    ].join("\n");
+    const r = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok || !j.text) throw new Error(j.error || `${providerLabel} auto-tone failed`);
+    const cleaned = String(j.text).trim().replace(/^```[\w-]*\s*/i, "").replace(/\s*```$/, "").trim();
+    $("#af-script").value = cleaned;
+    const chCount = splitScriptIntoAudioBlocks(cleaned).length;
+    stEl.textContent = `✓ Script toned into ${chCount} clean chapter blocks! Click '🎙 Audio + SRT Only' below to generate audio & word timestamps.`;
+    toast(`Script auto-toned into ${chCount} chapters ✓`);
+  } catch (err) {
+    stEl.textContent = `Auto-Tone error: ${err.message}`;
+    toast(`Auto-Tone error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function createAudioOnlyEpisode() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to generate audio"); return; }
+  const title = ($("#af-title").value || "").trim() || "Audio & SRT Episode";
+  const script = ($("#af-script").value || "").trim();
+  if (script.length < 25) { toast("Paste your spoken narration script first"); $("#af-script")?.focus(); return; }
+  const targetSec = Number($("#af-beat-sec")?.value || 2.8);
+  const lang = /[\u0900-\u097F]/.test(script) ? "ne" : ($("#lang-sel")?.value || state.language || "en");
+  const blocksText = splitScriptIntoAudioBlocks(script, 230);
+  const epSlug = (title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || `audio-only-${Date.now().toString(36)}`);
+  const btn = $("#btn-audio-only");
+  const stEl = $("#af-status");
+  btn.disabled = true;
+  try {
+    const timedBlocks = [];
+    let globalBeat = 0;
+    for (let i = 0; i < blocksText.length; i++) {
+      const blkId = i + 1;
+      const rawBlk = blocksText[i];
+      const tagMatch = rawBlk.match(/^\[([^\]]+)\]\s*/);
+      const blkEmotion = tagMatch ? tagMatch[1].trim() : "";
+      const cleanBlk = stripInlineEmotionTags(rawBlk);
+      stEl.textContent = `Generating Audio + Word Timestamps for Block ${blkId}/${blocksText.length} (${state.voice})…`;
+      const afSpeakers = activeConversationSpeakers();
+      const tr = await fetch("/api/explainer/block-tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project: PROJECT_ID,
+          episode: epSlug,
+          blockId: blkId,
+          beats: [{ beat: 1, narration: cleanBlk, emotion: blkEmotion }],
+          prompt: rawBlk,
+          voice: state.voice,
+          emotionMode: blkEmotion ? "auto" : (state.emotionMode || "auto"),
+          language: lang,
+          ...(afSpeakers ? { speakers: afSpeakers } : {})
+        })
+      });
+      const tj = await tr.json();
+      if (!tr.ok || !tj.ok) throw new Error(tj.error || `Block ${blkId} TTS failed`);
+      const sliced = sliceTimestampsIntoBeats(tj.timestamps || [], tj.duration || 10, targetSec, cleanBlk);
+      const beatsWithNum = sliced.map(b => ({ ...b, beat: ++globalBeat }));
+      await fetch("/api/explainer/update-block-timings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project: PROJECT_ID,
+          episode: epSlug,
+          blockId: blkId,
+          beatTimings: beatsWithNum.map(b => ({ beat: b.beat, startSec: b.startSec, endSec: b.endSec, durationSec: b.durationSec }))
+        })
+      });
+      timedBlocks.push({ blockId: blkId, title: `Chapter ${blkId}`, emotion: blkEmotion, beats: beatsWithNum });
+    }
+
+    const finalEpisode = {
+      id: epSlug,
+      title,
+      subtitle: `Audio & SRT Only · ${timedBlocks.length} Blocks · ${globalBeat} Timed Phrases`,
+      language: lang,
+      hook: title,
+      niche: "Audio & SRT Documentary",
+      characters: [],
+      blocks: timedBlocks.map(tb => ({
+        blockId: tb.blockId,
+        title: tb.title,
+        beats: tb.beats.map(b => ({
+          beat: b.beat,
+          cardType: "flat-scene",
+          label: "",
+          emotion: tb.emotion || "",
+          characters: [],
+          narration: b.narration,
+          visual: "",
+          dynamic: false,
+          motionPrompt: ""
+        }))
+      }))
+    };
+
+    const sr = await fetch("/api/explainer/episode", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ project: PROJECT_ID, episode: finalEpisode })
+    });
+    const sj = await sr.json();
+    if (!sr.ok || !sj.ok || !sj.episode) throw new Error(sj.error || "Could not save audio-only episode");
+    state.episodeId = sj.episode.id;
+    saveState();
+    stopPlayback();
+    await refreshAssets(true);
+    stEl.textContent = `✓ Audio & SRT ready for "${sj.episode.title}" (${timedBlocks.length} blocks, zero visual generation)! Use Export Audio (.wav), Word Timestamps (.json), or Word Subtitles (.srt) below.`;
+    $("#new-episode-panel").classList.add("hide");
+    toast(`Audio + SRT ready (${timedBlocks.length} blocks) ✓`);
+  } catch (err) {
+    stEl.textContent = `Audio-Only error: ${err.message}`;
+    toast(`Audio-Only error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function createAudioFirstEpisode() {
   if (isFile) { toast("Open via http://127.0.0.1:8787 to use Audio-First Mode"); return; }
   const title = ($("#af-title").value || "").trim() || "Audio-First Episode";
@@ -1808,6 +2231,173 @@ async function createAudioFirstEpisode() {
   }
 }
 
+async function generateAudioFirstScript() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to generate a script"); return; }
+  const title = ($("#af-title").value || "").trim() || ($("#topic-input").value || "").trim();
+  if (!title) { toast("Enter an Episode Topic / Title first"); $("#af-title")?.focus(); return; }
+  if (!$("#af-title").value.trim()) $("#af-title").value = title;
+
+  const lang = ($("#lang-sel")?.value || state.language || "en") === "ne" ? "ne" : "en";
+  const blockCount = Number($("#block-count-sel")?.value || 4);
+  const hookStyle = $("#ep-hook-style")?.value || "auto";
+  const toneMode = state.emotionMode || "auto";
+  const toneHint = SCRIPT_TONE_TAGS[toneMode] || "engaging, clear documentary explainer";
+  const provider = $("#ep-ai-provider")?.value || "gemini";
+  const endpoint = provider === "claude" ? "/api/explainer/claude" : "/api/explainer/gemini";
+  const providerLabel = provider === "claude" ? "Claude AI (Browser)" : "Gemini";
+
+  const btn = $("#btn-af-gen-script");
+  const stEl = $("#af-status");
+  btn.disabled = true;
+  stEl.textContent = `Writing ${blockCount}-paragraph narration script via ${providerLabel}…`;
+  try {
+    const prompt = [
+      `Write a spoken voiceover narration script for a viral Ink Explainer video about: "${title}".`,
+      `Language: ${lang === "ne" ? "Natural Nepali (Devanagari script)" : "Clear, vivid English"}.`,
+      `Style & Tone: ${toneHint}.`,
+      `Opening Hook Style: ${hookStyle}. Start immediately with a punchy 2-sentence hook in paragraph 1.`,
+      `Structure: Write exactly ${blockCount} paragraphs separated by a blank line. Each paragraph should be ~70–100 words (~30–45 seconds spoken) with crisp, rhythmic sentences that cut well every 2 seconds.`,
+      `Formatting rules: Output ONLY the spoken narration paragraphs — no titles, no headings, no bullet points, no stage directions, no markdown bold/italics. If Tone is not "none", you may optionally place a brief inline delivery cue like [calmly] or [with awe] at the start of a paragraph.`
+    ].join("\n");
+
+    const r = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok || !j.text) throw new Error(j.error || `${providerLabel} script generation failed`);
+    const cleaned = String(j.text).trim().replace(/^```[\w-]*\s*/i, "").replace(/\s*```$/, "").trim();
+    $("#af-script").value = cleaned;
+    const words = stripInlineEmotionTags(cleaned).split(/\s+/).filter(Boolean).length;
+    stEl.textContent = `✓ Script ready (~${words} words). Copy clean for ElevenLabs, edit as needed, or generate/upload audio below!`;
+    toast(`Script generated (~${words} words) ✓`);
+  } catch (err) {
+    stEl.textContent = `Script error: ${err.message}`;
+    toast(`Script error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function createAudioFirstFromCustomAudio(file) {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to use Audio-First Mode"); return; }
+  if (!file || !file.size) return;
+  const fallbackTitle = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Custom Audio Episode";
+  const title = ($("#af-title").value || "").trim() || fallbackTitle;
+  if (!$("#af-title").value.trim()) $("#af-title").value = title;
+  const script = ($("#af-script").value || "").trim();
+  const targetSec = Number($("#af-beat-sec")?.value || 2.2);
+  const lang = /[\u0900-\u097F]/.test(script) ? "ne" : ($("#lang-sel")?.value || state.language || "en");
+  const epSlug = (title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || `audio-ep-${Date.now().toString(36)}`);
+  const provider = $("#ep-ai-provider")?.value || "gemini";
+  const endpoint = provider === "claude" ? "/api/explainer/claude" : "/api/explainer/gemini";
+  const providerLabel = provider === "claude" ? "Claude AI (Browser)" : "Gemini";
+
+  const btn = $("#btn-af-upload-audio");
+  const stEl = $("#af-status");
+  btn.disabled = true;
+  try {
+    stEl.textContent = `Step 1/2: Uploading "${file.name}" & extracting word-level timestamps via /transcribe…`;
+    const qs = new URLSearchParams({
+      project: PROJECT_ID,
+      episode: epSlug,
+      block: "1",
+      filename: file.name || "custom-audio.wav",
+      language: lang
+    });
+    const headers = { "Content-Type": file.type || "application/octet-stream" };
+    if (script) {
+      headers["x-expected-text"] = encodeURIComponent(stripInlineEmotionTags(script).slice(0, 6000));
+    }
+    const ur = await fetch(`/api/explainer/upload-block-audio?${qs.toString()}`, {
+      method: "POST",
+      headers,
+      body: file
+    });
+    const uj = await ur.json();
+    if (!ur.ok || !uj.ok) throw new Error(uj.error || "Custom audio upload failed");
+    const tsWords = Array.isArray(uj.timestamps) ? uj.timestamps : [];
+    const effectiveScript = script || tsWords.map(w => String(w.word ?? w.expected ?? "").trim()).filter(Boolean).join(" ");
+    if (!effectiveScript) throw new Error("No words were transcribed from the audio and the script box is empty.");
+    if (!script) $("#af-script").value = effectiveScript;
+
+    const sliced = sliceTimestampsIntoBeats(tsWords, uj.duration || 10, targetSec, effectiveScript);
+    const beatsWithNum = sliced.map((b, i) => ({ ...b, beat: i + 1 }));
+    await fetch("/api/explainer/update-block-timings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        project: PROJECT_ID,
+        episode: epSlug,
+        blockId: 1,
+        beatTimings: beatsWithNum.map(b => ({ beat: b.beat, startSec: b.startSec, endSec: b.endSec, durationSec: b.durationSec }))
+      })
+    });
+    const timedBlocks = [{ blockId: 1, title: title, beats: beatsWithNum }];
+
+    stEl.textContent = `Step 2/2: Extracted ${tsWords.length} word timestamps (${beatsWithNum.length} beats). Designing visuals via ${providerLabel}…`;
+    const vr = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: buildVisualsForTimedBeatsPrompt(title, lang, timedBlocks) })
+    });
+    const vj = await vr.json();
+    if (!vr.ok || !vj.ok) throw new Error(vj.error || `${providerLabel} visual generation failed`);
+    const parsed = parseGeminiJson(vj.text);
+
+    const aiBeatMap = new Map();
+    (parsed?.blocks || []).forEach(blk => (blk.beats || []).forEach(b => aiBeatMap.set(Number(b.beat), b)));
+    const finalEpisode = {
+      id: epSlug,
+      title: parsed?.title || title,
+      subtitle: parsed?.subtitle || "Custom Audio Rapid-Beat Explainer",
+      language: lang,
+      hook: parsed?.hook || title,
+      niche: parsed?.niche || "Explainer",
+      characters: Array.isArray(parsed?.characters) ? parsed.characters : [],
+      blocks: timedBlocks.map(tb => ({
+        blockId: tb.blockId,
+        title: (parsed?.blocks || []).find(b => Number(b.blockId) === tb.blockId)?.title || tb.title,
+        beats: tb.beats.map(b => {
+          const ai = aiBeatMap.get(b.beat) || {};
+          return {
+            beat: b.beat,
+            cardType: INK_EXPLAINER_CARD_STYLES[ai.cardType] ? ai.cardType : "flat-scene",
+            label: String(ai.label || "").trim(),
+            emotion: "",
+            characters: Array.isArray(ai.characters) ? ai.characters : [],
+            narration: b.narration,
+            visual: String(ai.visual || `2D Ink Explainer scene illustrating: ${b.narration}`).trim(),
+            dynamic: Boolean(ai.dynamic),
+            motionPrompt: String(ai.motionPrompt || "").trim()
+          };
+        })
+      }))
+    };
+
+    const sr = await fetch("/api/explainer/episode", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ project: PROJECT_ID, episode: finalEpisode })
+    });
+    const sj = await sr.json();
+    if (!sr.ok || !sj.ok || !sj.episode) throw new Error(sj.error || "Could not save custom audio episode");
+    state.episodeId = sj.episode.id;
+    saveState();
+    stopPlayback();
+    await refreshAssets(true);
+    stEl.textContent = `✓ Custom Audio episode "${sj.episode.title}" ready (${beatsWithNum.length} beats · ${tsWords.length} word timestamps)!`;
+    $("#new-episode-panel").classList.add("hide");
+    toast(`Custom Audio episode ready (${beatsWithNum.length} beats) ✓`);
+  } catch (err) {
+    stEl.textContent = `Custom Audio error: ${err.message}`;
+    toast(`Custom Audio error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function deleteActiveEpisode() {
   if (state.episodeId === "ancient-humans-day") return;
   if (!confirm(`Delete episode "${inkExplainerActiveEpisode().title}" and its generated images/audio?`)) return;
@@ -1827,11 +2417,15 @@ async function deleteActiveEpisode() {
 const canvas = $("#player-canvas");
 const ctx = canvas.getContext("2d");
 const audioEl = $("#player-audio");
+const bgmEl = $("#player-bgm");
 const imageCache = new Map();
 const transitionVideoCache = new Map();
 let audioCtx = null;
 let mediaSource = null;
+let bgmSource = null;
+let bgmGain = null;
 let streamDest = null;
+let musicTracks = [];
 
 const player = {
   playing: false,
@@ -1946,12 +2540,14 @@ function updateDynamicSummary() {
 }
 
 function ensureCanvasSize() {
-  const w = state.ar === "9:16" ? 720 : 1280;
-  const h = state.ar === "9:16" ? 1280 : 720;
+  const w = state.ar === "9:16" ? 1080 : 1920;
+  const h = state.ar === "9:16" ? 1920 : 1080;
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 }
 
 function drawStickFigure(c, cx, cy, scale, opts = {}) {
@@ -2149,15 +2745,20 @@ function activeSpokenWordCue(blk, beat, elapsedBlockSec) {
   };
 }
 
-function computeKenBurnsTransform(beat, progress, mode) {
+function computeKenBurnsTransform(beat, progress, mode, beatSpanSec = 2.2) {
   if (!mode || mode === "off") return { scale: 1, panXFrac: 0, panYFrac: 0 };
   const p = Math.max(0, Math.min(1, Number(progress) || 0));
-  // Blend linear + smoothstep so 1.5-2.5s beats stay visibly in motion from start to cut
-  const eased = 0.7 * p + 0.3 * (p * p * (3 - 2 * p));
+  const span = Math.max(0.4, Number(beatSpanSec) || 2.2);
+  // Smooth ease-in-out blend for calm, steady documentary drift
+  const eased = 0.55 * p + 0.45 * (p * p * (3 - 2 * p));
+  const isGentle = mode === "gentle";
   const isMedium = mode === "medium";
-  const zoomAmp = isMedium ? 0.14 : 0.08;
-  const panScale = isMedium ? 1.12 : 1.07;
-  const panAmp = isMedium ? 0.05 : 0.028;
+  // Constant per-second velocity so short 1–2s beats never whip fast
+  const zoomRatePerSec = isGentle ? 0.007 : (isMedium ? 0.022 : 0.012);
+  const panRatePerSec = isGentle ? 0.0035 : (isMedium ? 0.010 : 0.0055);
+  const zoomAmp = Math.min(isGentle ? 0.035 : (isMedium ? 0.09 : 0.055), zoomRatePerSec * span);
+  const panTravel = Math.min(isGentle ? 0.018 : (isMedium ? 0.045 : 0.025), panRatePerSec * span);
+  const panScale = 1 + panTravel + 0.012;
 
   const beatNum = Math.max(1, Number(beat?.beat) || 1);
   const ctype = String(beat?.cardType || "");
@@ -2177,7 +2778,7 @@ function computeKenBurnsTransform(beat, progress, mode) {
   }
   if (pattern === 1) {
     // Gentle pan left -> right
-    return { scale: panScale, panXFrac: (-0.5 + eased) * 2 * panAmp, panYFrac: 0 };
+    return { scale: panScale, panXFrac: (-0.5 + eased) * panTravel, panYFrac: 0 };
   }
   if (pattern === 2) {
     // Slow zoom out
@@ -2185,23 +2786,23 @@ function computeKenBurnsTransform(beat, progress, mode) {
   }
   if (pattern === 3) {
     // Gentle pan right -> left
-    return { scale: panScale, panXFrac: (0.5 - eased) * 2 * panAmp, panYFrac: 0 };
+    return { scale: panScale, panXFrac: (0.5 - eased) * panTravel, panYFrac: 0 };
   }
   if (pattern === 4) {
     // Zoom in + gentle drift right & slight upward tilt
-    const base = 1.03;
+    const base = 1 + panTravel * 0.6 + 0.008;
     return {
-      scale: base + zoomAmp * 0.85 * eased,
-      panXFrac: (-0.5 + eased) * panAmp * 1.1,
-      panYFrac: (0.5 - eased) * panAmp * 0.5
+      scale: base + zoomAmp * 0.75 * eased,
+      panXFrac: (-0.5 + eased) * panTravel * 0.7,
+      panYFrac: (0.5 - eased) * panTravel * 0.35
     };
   }
   // Zoom out + gentle drift left
-  const base = 1.03;
+  const base = 1 + panTravel * 0.6 + 0.008;
   return {
-    scale: base + zoomAmp * 0.85 * (1 - eased),
-    panXFrac: (0.5 - eased) * panAmp * 1.1,
-    panYFrac: (-0.5 + eased) * panAmp * 0.5
+    scale: base + zoomAmp * 0.75 * (1 - eased),
+    panXFrac: (0.5 - eased) * panTravel * 0.7,
+    panYFrac: (-0.5 + eased) * panTravel * 0.35
   };
 }
 
@@ -2269,15 +2870,16 @@ function drawCurrentFrame(elapsedBlockSec = 0) {
 
       const kbMode = state.kenBurns || $("#p-ken-burns")?.value || "subtle";
       let progress = 0;
+      let beatSpanSec = 2.2;
       if (kbMode !== "off") {
         const timings = getBlockTimings(blk);
         const bt = timings[player.localBeatIdx];
         if (bt) {
-          const span = Math.max(0.25, bt.endSec - bt.startSec);
-          progress = Math.max(0, Math.min(1, (elapsedBlockSec - bt.startSec) / span));
+          beatSpanSec = Math.max(0.25, bt.endSec - bt.startSec);
+          progress = Math.max(0, Math.min(1, (elapsedBlockSec - bt.startSec) / beatSpanSec));
         }
       }
-      const kb = computeKenBurnsTransform(beat, progress, kbMode);
+      const kb = computeKenBurnsTransform(beat, progress, kbMode, beatSpanSec);
       const sw = dw * kb.scale;
       const sh = dh * kb.scale;
       const maxTx = Math.max(0, (sw - W) / 2);
@@ -2361,14 +2963,327 @@ function updatePlayerChrome(elapsedInBlk = 0) {
   });
 }
 
+function activeBgmVolume() {
+  const v = Number(state.bgmVolume ?? $("#p-bgm-vol")?.value ?? 16);
+  return Math.max(0, Math.min(1, (Number.isFinite(v) ? v : 16) / 100));
+}
+
+function activeBgmTrackUrl() {
+  const file = state.bgmTrack || $("#p-bgm-track")?.value || "";
+  if (!file) return "";
+  const found = musicTracks.find(t => t.file === file);
+  return found ? found.url : "";
+}
+
+function renderMusicSelect() {
+  const sel = $("#p-bgm-track");
+  if (!sel) return;
+  const wanted = typeof state.bgmTrack === "string" ? state.bgmTrack : "";
+  sel.innerHTML = `<option value="">None</option>` + musicTracks.map(t =>
+    `<option value="${esc(t.file)}">${esc(t.label)}</option>`
+  ).join("");
+  if (wanted && musicTracks.some(t => t.file === wanted)) {
+    sel.value = wanted;
+  } else {
+    sel.value = "";
+  }
+  const pct = Math.round(activeBgmVolume() * 100);
+  if ($("#p-bgm-vol")) $("#p-bgm-vol").value = String(pct);
+  if ($("#p-bgm-vol-val")) $("#p-bgm-vol-val").textContent = `${pct}%`;
+  const cmpSel = $("#cmp-bgm-track");
+  if (cmpSel) {
+    const prev = cmpSel.value || "";
+    cmpSel.innerHTML = `<option value="">None</option>` + musicTracks.map(t =>
+      `<option value="${esc(t.file)}">${esc(t.label)}</option>`
+    ).join("");
+    if (prev && musicTracks.some(t => t.file === prev)) cmpSel.value = prev;
+  }
+}
+
+async function refreshMusicTracks() {
+  if (isFile) return;
+  try {
+    const r = await fetch(`/api/explainer/music?project=${PROJECT_ID}`);
+    const j = await r.json();
+    if (r.ok && j.ok && Array.isArray(j.tracks)) {
+      musicTracks = j.tracks;
+      renderMusicSelect();
+    }
+  } catch {}
+}
+
+async function uploadMusicTrack(file) {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to upload music"); return; }
+  if (!file || !file.size) return;
+  try {
+    const r = await fetch(`/api/explainer/upload-music?project=${PROJECT_ID}&file=${encodeURIComponent(file.name)}`, {
+      method: "POST",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Upload failed");
+    await refreshMusicTracks();
+    if (j.track?.file) {
+      state.bgmTrack = j.track.file;
+      saveState();
+      renderMusicSelect();
+    }
+    toast(`Music added: ${j.track?.label || file.name} ✓`);
+  } catch (err) {
+    toast(`Music upload failed: ${err.message}`);
+  }
+}
+
+async function applyBgmToExportedVideo() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to mix BGM into exported video"); return; }
+  const bgmTrack = state.bgmTrack || $("#p-bgm-track")?.value || "";
+  if (!bgmTrack) {
+    toast("Select a track in the 🎵 BGM dropdown first");
+    return;
+  }
+  const btn = $("#btn-apply-bgm-export");
+  const ep = inkExplainerActiveEpisode();
+  const fileName = player.lastSavedFileName || assets.exportedVideoFile || "episode.mp4";
+  const bgmVolume = Math.round(activeBgmVolume() * 100);
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Mixing BGM…"; }
+  $("#export-status").textContent = `Mixing looped BGM (${bgmTrack} @ ${bgmVolume}%) into ${fileName} without re-encoding video…`;
+  try {
+    const r = await fetch("/api/explainer/apply-bgm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        project: PROJECT_ID,
+        episode: ep.id,
+        fileName,
+        bgmTrack,
+        bgmVolume
+      })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "Could not apply BGM");
+    player.lastSavedFileName = j.fileName || fileName;
+    assets.exportedVideoUrl = j.url || assets.exportedVideoUrl;
+    const sizeMb = j.size ? `${(j.size / (1024 * 1024)).toFixed(1)} MB` : "";
+    $("#export-status").innerHTML = `<span style="color:var(--ok)">✓ BGM mixed into ${esc(j.fileName)} (${sizeMb}, ${j.bgmVolume}% vol):</span> <a href="${esc(j.url)}" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">Open updated video ↗</a> · <a href="${esc(j.url)}" download="${esc(ep.id)}.mp4" style="color:var(--ok)">⬇ Download</a>`;
+    toast(`Mixed BGM into ${j.fileName} ✓`);
+  } catch (err) {
+    $("#export-status").textContent = `BGM mix error: ${err.message}`;
+    toast(`BGM mix error: ${err.message}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "✨ Apply BGM to Exported Video"; }
+  }
+}
+
+async function applyBgmToAnyVideoFile(file) {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to mix BGM into a video"); return; }
+  if (!file || !file.size) return;
+  const bgmTrack = state.bgmTrack || $("#p-bgm-track")?.value || "";
+  if (!bgmTrack) {
+    toast("Select a track in the 🎵 BGM dropdown first");
+    return;
+  }
+  const btn = $("#btn-apply-bgm-any");
+  const bgmVolume = Math.round(activeBgmVolume() * 100);
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Mixing Video…"; }
+  $("#export-status").textContent = `Mixing looped BGM (${bgmTrack} @ ${bgmVolume}%) into ${file.name} without re-encoding video…`;
+  try {
+    const qs = new URLSearchParams({
+      project: PROJECT_ID,
+      bgmTrack,
+      bgmVolume: String(bgmVolume),
+      file: file.name
+    });
+    const r = await fetch(`/api/explainer/apply-bgm-file?${qs.toString()}`, {
+      method: "POST",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    if (!r.ok) {
+      let msg = "Could not mix BGM into video";
+      try { const j = await r.json(); if (j?.error) msg = j.error; } catch {}
+      throw new Error(msg);
+    }
+    const outName = r.headers.get("X-Output-Filename") || file.name.replace(/(\.[^.]+)?$/, "-bgm.mp4");
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const sizeMb = `${(blob.size / (1024 * 1024)).toFixed(1)} MB`;
+    $("#export-status").innerHTML = `<span style="color:var(--ok)">✓ Mixed BGM into ${esc(outName)} (${sizeMb}, ${bgmVolume}% vol):</span> <a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">Preview ↗</a> · <a href="${esc(url)}" download="${esc(outName)}" style="color:var(--ok)">⬇ Download ${esc(outName)}</a>`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = outName;
+    a.click();
+    toast(`Saved ${outName} ✓`);
+  } catch (err) {
+    $("#export-status").textContent = `BGM mix error: ${err.message}`;
+    toast(`BGM mix error: ${err.message}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "🎞 Apply BGM to Any Video…"; }
+  }
+}
+
+async function renderComparisonVideo() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to render comparison videos"); return; }
+  const f1 = $("#cmp-file-1")?.files?.[0];
+  const f2 = $("#cmp-file-2")?.files?.[0];
+  const f3 = $("#cmp-file-3")?.files?.[0];
+  const fAudio = $("#cmp-custom-audio")?.files?.[0];
+  if (!f1 || !f2) {
+    toast("Select at least Video 1 and Video 2 to compare");
+    return;
+  }
+  const btn = $("#btn-render-compare");
+  const statusEl = $("#cmp-status");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading & Rendering…"; }
+  try {
+    const session = `cmp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const uploads = [
+      { slot: "v1", file: f1, name: "Video 1" },
+      { slot: "v2", file: f2, name: "Video 2" },
+      ...(f3 ? [{ slot: "v3", file: f3, name: "Video 3" }] : []),
+      ...(fAudio ? [{ slot: "audio", file: fAudio, name: "New Audio" }] : [])
+    ];
+    for (let i = 0; i < uploads.length; i++) {
+      const u = uploads[i];
+      statusEl.textContent = `Uploading ${u.name} (${i + 1}/${uploads.length})…`;
+      const qs = new URLSearchParams({ project: PROJECT_ID, session, slot: u.slot, file: u.file.name });
+      const ur = await fetch(`/api/explainer/compare-upload?${qs.toString()}`, {
+        method: "POST",
+        headers: { "Content-Type": u.file.type || "application/octet-stream" },
+        body: u.file
+      });
+      const uj = await ur.json();
+      if (!ur.ok || !uj.ok) throw new Error(uj.error || `Failed uploading ${u.name}`);
+    }
+
+    statusEl.textContent = `Rendering ${f3 ? "3-way" : "2-way"} 1080p comparison MP4 with FFmpeg…`;
+    const r = await fetch("/api/explainer/compare-render", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        project: PROJECT_ID,
+        session,
+        labels: [
+          $("#cmp-label-1")?.value || "Blender + FFmpeg",
+          $("#cmp-label-2")?.value || "Three.js Browser",
+          $("#cmp-label-3")?.value || "Google Flow (Ink Explainer)"
+        ],
+        layout: $("#cmp-layout")?.value || "auto",
+        audioMode: $("#cmp-audio-mode")?.value || "v1",
+        bgmTrack: $("#cmp-bgm-track")?.value || "",
+        bgmVolume: Number($("#cmp-bgm-vol")?.value || 16)
+      })
+    });
+    if (!r.ok) {
+      let msg = "Comparison render failed";
+      try { const j = await r.json(); if (j?.error) msg = j.error; } catch {}
+      throw new Error(msg);
+    }
+    const outName = r.headers.get("X-Output-Filename") || "comparison-1080p.mp4";
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const sizeMb = `${(blob.size / (1024 * 1024)).toFixed(1)} MB`;
+    statusEl.innerHTML = `<span style="color:var(--ok)">✓ Comparison ready (${sizeMb}):</span> <a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">Preview ↗</a> · <a href="${esc(url)}" download="${esc(outName)}" style="color:var(--ok)">⬇ Download ${esc(outName)}</a>`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = outName;
+    a.click();
+    toast(`Comparison video ready (${outName}) ✓`);
+  } catch (err) {
+    statusEl.textContent = `Error: ${err.message}`;
+    toast(`Comparison error: ${err.message}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "⚖️ Render 1080p Comparison MP4"; }
+  }
+}
+
+let bgmPreviewMode = ""; // "" | "main" | "cmp"
+
+function updateBgmPreviewButtons() {
+  const b1 = $("#btn-preview-bgm");
+  const b2 = $("#btn-preview-cmp-bgm");
+  if (b1) b1.textContent = bgmPreviewMode === "main" ? "⏹ Stop" : "▶ Listen";
+  if (b2) b2.textContent = bgmPreviewMode === "cmp" ? "⏹ Stop" : "▶ Listen";
+}
+
+function stopBgmPreview() {
+  if (!bgmPreviewMode) return;
+  bgmPreviewMode = "";
+  if (!player.playing && !bgmEl.paused) bgmEl.pause();
+  updateBgmPreviewButtons();
+}
+
+async function toggleBgmPreview(which) {
+  if (bgmPreviewMode === which) {
+    stopBgmPreview();
+    return;
+  }
+  const file = which === "cmp"
+    ? ($("#cmp-bgm-track")?.value || "")
+    : (state.bgmTrack || $("#p-bgm-track")?.value || "");
+  const found = musicTracks.find(t => t.file === file);
+  if (!found) {
+    toast("Select a track in the 🎵 BGM dropdown first");
+    return;
+  }
+  if (player.playing) pausePlayback();
+  await initAudioGraphOnce().catch(() => {});
+  const vol = which === "cmp"
+    ? Math.max(0, Math.min(1, (Number($("#cmp-bgm-vol")?.value ?? 16) || 0) / 100))
+    : activeBgmVolume();
+  if (bgmGain) bgmGain.gain.value = vol;
+  const absUrl = new URL(found.url, location.href).href;
+  if (bgmEl.src !== absUrl) {
+    bgmEl.src = absUrl;
+    bgmEl.loop = true;
+    try { bgmEl.currentTime = 0; } catch {}
+  }
+  bgmPreviewMode = which;
+  updateBgmPreviewButtons();
+  await bgmEl.play().catch(err => {
+    bgmPreviewMode = "";
+    updateBgmPreviewButtons();
+    toast(`Could not play BGM: ${err?.message || "audio blocked"}`);
+  });
+}
+
+async function syncBgmPlayback(resetToStart = false) {
+  bgmPreviewMode = "";
+  updateBgmPreviewButtons();
+  const url = activeBgmTrackUrl();
+  if (!url) {
+    if (!bgmEl.paused) bgmEl.pause();
+    return;
+  }
+  await initAudioGraphOnce().catch(() => {});
+  if (bgmGain) bgmGain.gain.value = activeBgmVolume();
+  const absUrl = new URL(url, location.href).href;
+  if (bgmEl.src !== absUrl) {
+    bgmEl.src = absUrl;
+    bgmEl.loop = true;
+  }
+  if (resetToStart) {
+    try { bgmEl.currentTime = 0; } catch {}
+  }
+  if (bgmEl.paused) {
+    await bgmEl.play().catch(() => {});
+  }
+}
+
 function initAudioGraphOnce() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AC();
     mediaSource = audioCtx.createMediaElementSource(audioEl);
+    bgmSource = audioCtx.createMediaElementSource(bgmEl);
+    bgmGain = audioCtx.createGain();
+    bgmGain.gain.value = activeBgmVolume();
     streamDest = audioCtx.createMediaStreamDestination();
     mediaSource.connect(audioCtx.destination);
     mediaSource.connect(streamDest);
+    bgmSource.connect(bgmGain);
+    bgmGain.connect(audioCtx.destination);
+    bgmGain.connect(streamDest);
   }
   if (audioCtx.state === "suspended") return audioCtx.resume();
   return Promise.resolve();
@@ -2402,6 +3317,7 @@ async function startBlockPlayback(blkIdx, startLocalBeatIdx = 0) {
     audioEl.preservesPitch = true;
     audioEl.playbackRate = speed;
     audioEl.currentTime = offsetSec;
+    syncBgmPlayback(false);
     try {
       await audioEl.play();
     } catch (err) {
@@ -2413,6 +3329,7 @@ async function startBlockPlayback(blkIdx, startLocalBeatIdx = 0) {
   } else {
     audioEl.pause();
     audioEl.removeAttribute("src");
+    syncBgmPlayback(false);
     player.timerStartMs = performance.now() - (offsetSec / speed) * 1000;
   }
 
@@ -2476,6 +3393,7 @@ function finishEpisodePlayback() {
   player.playing = false;
   cancelAnimationFrame(player.rafId);
   clearInterval(player.bgTimer);
+  if (!bgmEl.paused) bgmEl.pause();
   if (player.exporting && player.recorder && player.recorder.state === "recording") {
     $("#export-status").textContent = "Finalizing video (converting to TikTok-ready MP4)…";
     player.recorder.stop();
@@ -2489,6 +3407,7 @@ function pausePlayback() {
   cancelAnimationFrame(player.rafId);
   clearInterval(player.bgTimer);
   if (!audioEl.paused) audioEl.pause();
+  if (!bgmEl.paused) bgmEl.pause();
   pauseAllTransitionVideos();
   $("#player-status").textContent = "Paused.";
 }
@@ -2498,6 +3417,7 @@ function stopPlayback() {
   player.blkIdx = 0;
   player.localBeatIdx = 0;
   audioEl.removeAttribute("src");
+  try { bgmEl.currentTime = 0; } catch {}
   drawCurrentFrame(0);
   updatePlayerChrome(0);
 }
@@ -2568,7 +3488,7 @@ async function exportWebmVideo(startBlkIdx = 0, endBlkIdx = null, startLocalIdx 
   player.clipEndSec = endSecCutoff;
   player.chunks = [];
   player.exporting = true;
-  player.recorder = new MediaRecorder(combined, { mimeType: fmt.mimeType, videoBitsPerSecond: 4_500_000 });
+  player.recorder = new MediaRecorder(combined, { mimeType: fmt.mimeType, videoBitsPerSecond: 10_000_000 });
   player.recorder.ondataavailable = e => { if (e.data && e.data.size > 0) player.chunks.push(e.data); };
   player.recorder.onstop = async () => {
     player.exporting = false;
@@ -2627,6 +3547,7 @@ async function exportWebmVideo(startBlkIdx = 0, endBlkIdx = null, startLocalIdx 
     ? `Recording ${fmt.ext.toUpperCase()} selected range at ${spd}x…`
     : `Recording ${fmt.ext.toUpperCase()} at ${spd}x (~${fmtSec(totalEpisodeDuration() / spd)} real time). Click "Finish & Save Now" anytime to save early.`;
   player.recorder.start(1000);
+  await syncBgmPlayback(true);
   await startBlockPlayback(startBlkIdx, startLocalIdx);
 }
 
@@ -2832,13 +3753,136 @@ function downloadSrtSubtitles() {
   toast(`Downloaded .srt subtitles${isSubset ? ` (Beats ${fromB}–${toB})` : ""} ✓`);
 }
 
+const YT_CHANNELS_STORAGE_KEY = "ink_explainer_yt_channels_v1";
+const YT_SELECTED_CHANNEL_KEY = "ink_explainer_yt_selected_channel_v1";
+const DEFAULT_YT_CHANNELS = [
+  {
+    name: "Channel 1 (UCcaV6...JdQ)",
+    url: "https://studio.youtube.com/channel/UCcaV6jyvkgbjdaCt9eICJdQ"
+  }
+];
+
+function normalizeClientYtChannelUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^UC[a-zA-Z0-9_-]{10,}$/.test(s)) return `https://studio.youtube.com/channel/${s}`;
+  const m = s.match(/channel\/(UC[a-zA-Z0-9_-]+)/i);
+  if (m) return `https://studio.youtube.com/channel/${m[1]}`;
+  if (/^https?:\/\/studio\.youtube\.com/i.test(s)) return s.replace(/\/+$/, "");
+  return "";
+}
+
+function loadYtChannels() {
+  try {
+    const raw = localStorage.getItem(YT_CHANNELS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) {
+        const list = parsed.filter(c => c && c.url).map(c => ({
+          name: String(c.name || c.url).trim(),
+          url: normalizeClientYtChannelUrl(c.url) || c.url
+        }));
+        if (!list.some(c => c.url === DEFAULT_YT_CHANNELS[0].url)) {
+          list.unshift({ ...DEFAULT_YT_CHANNELS[0] });
+        }
+        return list;
+      }
+    }
+  } catch (_) {}
+  return DEFAULT_YT_CHANNELS.map(c => ({ ...c }));
+}
+
+function saveYtChannels(list) {
+  try { localStorage.setItem(YT_CHANNELS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+}
+
+function renderYtChannelSelect(preferredUrl = null) {
+  const sel = $("#yt-channel-select");
+  if (!sel) return;
+  const channels = loadYtChannels();
+  const savedSel = preferredUrl || localStorage.getItem(YT_SELECTED_CHANNEL_KEY) || channels[0].url;
+  sel.innerHTML = "";
+  for (const ch of channels) {
+    const opt = document.createElement("option");
+    opt.value = ch.url;
+    opt.textContent = ch.name;
+    opt.title = ch.url;
+    sel.appendChild(opt);
+  }
+  sel.value = channels.some(c => c.url === savedSel) ? savedSel : channels[0].url;
+  try { localStorage.setItem(YT_SELECTED_CHANNEL_KEY, sel.value); } catch (_) {}
+  const delBtn = $("#btn-del-yt-channel");
+  if (delBtn) delBtn.disabled = channels.length <= 1;
+}
+
+function addYtChannel() {
+  const rawUrl = prompt("Paste YouTube Studio channel URL or Channel ID (e.g. https://studio.youtube.com/channel/UC...):");
+  if (!rawUrl) return;
+  const cleanUrl = normalizeClientYtChannelUrl(rawUrl);
+  if (!cleanUrl) {
+    toast("Please enter a valid YouTube Studio channel URL or UC... channel ID");
+    return;
+  }
+  const idMatch = cleanUrl.match(/channel\/(UC[a-zA-Z0-9_-]+)/i);
+  const defaultLabel = idMatch ? `Channel (${idMatch[1].slice(0, 6)}...${idMatch[1].slice(-3)})` : "My YouTube Channel";
+  const name = (prompt("Channel Name (label for dropdown):", defaultLabel) || defaultLabel).trim();
+  const channels = loadYtChannels();
+  const existing = channels.find(c => c.url === cleanUrl);
+  if (existing) {
+    existing.name = name || existing.name;
+  } else {
+    channels.push({ name: name || defaultLabel, url: cleanUrl });
+  }
+  saveYtChannels(channels);
+  renderYtChannelSelect(cleanUrl);
+  toast(`Saved YouTube channel "${name || defaultLabel}" ✓`);
+}
+
+function renameSelectedYtChannel() {
+  const sel = $("#yt-channel-select");
+  if (!sel) return;
+  const channels = loadYtChannels();
+  const cur = channels.find(c => c.url === sel.value);
+  if (!cur) return;
+  const newName = prompt(`Enter a recognizable name for:\n${cur.url}`, cur.name);
+  if (newName === null) return;
+  const clean = newName.trim();
+  if (!clean) return;
+  cur.name = clean;
+  saveYtChannels(channels);
+  renderYtChannelSelect(cur.url);
+  toast(`Renamed channel to "${clean}" ✓`);
+}
+
+function deleteSelectedYtChannel() {
+  const sel = $("#yt-channel-select");
+  if (!sel) return;
+  const channels = loadYtChannels();
+  if (channels.length <= 1) {
+    toast("At least one YouTube channel is required");
+    return;
+  }
+  const cur = channels.find(c => c.url === sel.value);
+  if (!cur) return;
+  if (!confirm(`Remove YouTube channel "${cur.name}" from the list?`)) return;
+  const next = channels.filter(c => c.url !== cur.url);
+  saveYtChannels(next);
+  renderYtChannelSelect(next[0].url);
+  toast(`Removed "${cur.name}"`);
+}
+
 async function uploadEpisodeToYouTube() {
   if (isFile) { toast("Open via http://127.0.0.1:8787 to upload"); return; }
   const ep = inkExplainerActiveEpisode();
   const btn = $("#btn-upload-yt");
   const fileName = player.lastSavedFileName || assets.exportedVideoFile || "episode.mp4";
+  const chSel = $("#yt-channel-select");
+  const channelUrl = (chSel && chSel.value) || DEFAULT_YT_CHANNELS[0].url;
+  const channelName = (chSel && chSel.selectedOptions && chSel.selectedOptions[0])
+    ? chSel.selectedOptions[0].textContent
+    : "YouTube Studio";
   btn.disabled = true;
-  $("#yt-status").textContent = `Opening YouTube Studio in Flow Chrome & uploading ${fileName}…`;
+  $("#yt-status").textContent = `Opening ${channelName} in Flow Chrome & uploading ${fileName}…`;
   try {
     const jobId = crypto.randomUUID();
     const r = await fetch("/api/explainer/upload-youtube", {
@@ -2851,7 +3895,8 @@ async function uploadEpisodeToYouTube() {
         fileName,
         title: $("#pub-yt-title").value.trim() || ep.title,
         description: $("#pub-yt-desc").value.trim(),
-        visibility: $("#yt-visibility").value || "unlisted"
+        visibility: $("#yt-visibility").value || "unlisted",
+        channelUrl
       })
     });
     const j = await r.json();
@@ -2862,8 +3907,8 @@ async function uploadEpisodeToYouTube() {
       const sj = await sr.json();
       if (!sr.ok || !sj.ok) throw new Error(sj.error || "Lost connection to YouTube upload");
       if (sj.status === "completed") {
-        $("#yt-status").innerHTML = `✓ Uploaded to YouTube Studio! <a href="${esc(sj.videoUrl || "https://studio.youtube.com")}" target="_blank" rel="noopener" style="color:var(--ok)">Open YouTube ↗</a>`;
-        toast("YouTube upload complete ✓");
+        $("#yt-status").innerHTML = `✓ Uploaded to ${esc(channelName)}! <a href="${esc(sj.videoUrl || channelUrl)}" target="_blank" rel="noopener" style="color:var(--ok)">Open YouTube ↗</a>`;
+        toast(`YouTube upload complete (${channelName}) ✓`);
         break;
       }
       if (sj.status === "failed") throw new Error(sj.error || "YouTube upload failed");
@@ -2986,6 +4031,443 @@ function downloadCapCutTimeline() {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+/* ---------- Audio & Word-Level Timestamps Export / Copy ---------- */
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function copyTextToClipboard(text, okMsg = "Copied ✓") {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch {}
+    ta.remove();
+  }
+  toast(okMsg);
+}
+
+function fmtSecPrecise(s) {
+  const v = Math.max(0, Number(s) || 0);
+  const m = Math.floor(v / 60);
+  const rem = (v % 60).toFixed(2).padStart(5, "0");
+  return `${String(m).padStart(2, "0")}:${rem}`;
+}
+
+function exportRangeFileTag() {
+  const { fromB, toB, isSubset } = selectedBeatRange();
+  const rangePart = isSubset ? `-beats-${String(fromB).padStart(2, "0")}-${String(toB).padStart(2, "0")}` : "";
+  const cutPart = state.silenceCut ? "-cut" : "";
+  return `${rangePart}${cutPart}`;
+}
+
+function buildEpisodeWordTimestampsPayload() {
+  const ep = inkExplainerActiveEpisode();
+  const { fromB, toB, isSubset } = selectedBeatRange();
+  let globalOffset = 0;
+  const words = [];
+  const beats = [];
+  const blocks = [];
+
+  for (const blk of ep.blocks || []) {
+    const aud = effectiveBlockAudio(blk.blockId);
+    const timings = getBlockTimings(blk);
+    const selIndices = [];
+    blk.beats.forEach((b, idx) => {
+      if (b.beat >= fromB && b.beat <= toB) selIndices.push(idx);
+    });
+    if (!selIndices.length) continue;
+
+    const fullBlockSelected = selIndices.length === blk.beats.length;
+    const clipStartSec = fullBlockSelected ? 0 : (timings[selIndices[0]]?.startSec || 0);
+    const rawClipEnd = timings[selIndices[selIndices.length - 1]]?.endSec || clipStartSec;
+    const clipEndSec = (fullBlockSelected && aud?.duration > 0) ? Number(aud.duration) : rawClipEnd;
+    const clipSpan = Math.max(0, clipEndSec - clipStartSec);
+
+    const rawTs = Array.isArray(aud?.timestamps) ? aud.timestamps : [];
+    const spoken = filterSpokenTimestampWords(rawTs).filter(t =>
+      Number(t.start) >= clipStartSec - 0.05 && Number(t.start) < clipEndSec
+    );
+
+    const blockStartGlobal = globalOffset;
+    let blockWordCount = 0;
+    for (const w of spoken) {
+      const localStart = Number(w.start);
+      const localEnd = Number(w.end);
+      const st = Math.round((globalOffset + Math.max(0, localStart - clipStartSec)) * 1000) / 1000;
+      const en = Math.round((globalOffset + Math.max(0, Math.min(clipEndSec, localEnd) - clipStartSec)) * 1000) / 1000;
+      let beatNum = blk.beats[selIndices[0]]?.beat ?? null;
+      for (const idx of selIndices) {
+        const bt = timings[idx];
+        if (bt && localStart >= bt.startSec - 0.05 && localStart <= bt.endSec + 0.05) {
+          beatNum = blk.beats[idx].beat;
+          break;
+        }
+      }
+      const entry = {
+        word: String(w.word ?? w.expected ?? w.text ?? "").trim(),
+        start: st,
+        end: Math.max(st, en),
+        blockId: blk.blockId,
+        beat: beatNum
+      };
+      if (w.speaker) entry.speaker = w.speaker;
+      words.push(entry);
+      blockWordCount++;
+    }
+
+    for (const idx of selIndices) {
+      const b = blk.beats[idx];
+      const t = timings[idx];
+      const st = Math.round((globalOffset + Math.max(0, t.startSec - clipStartSec)) * 1000) / 1000;
+      const en = Math.round((globalOffset + Math.max(0, Math.min(clipEndSec, t.endSec) - clipStartSec)) * 1000) / 1000;
+      beats.push({
+        beat: b.beat,
+        blockId: blk.blockId,
+        start: st,
+        end: Math.max(st, en),
+        duration: Math.round(Math.max(0, en - st) * 1000) / 1000,
+        narration: b.narration
+      });
+    }
+
+    blocks.push({
+      blockId: blk.blockId,
+      title: blk.title,
+      start: Math.round(blockStartGlobal * 1000) / 1000,
+      end: Math.round((blockStartGlobal + clipSpan) * 1000) / 1000,
+      duration: Math.round(clipSpan * 1000) / 1000,
+      wordCount: blockWordCount
+    });
+
+    globalOffset += clipSpan;
+  }
+
+  return {
+    episodeId: ep.id,
+    title: ep.title,
+    language: activeLanguage(),
+    silenceCut: Boolean(state.silenceCut),
+    beatRange: { from: fromB, to: toB, isSubset },
+    totalDurationSec: Math.round(globalOffset * 1000) / 1000,
+    wordCount: words.length,
+    words,
+    beats,
+    blocks
+  };
+}
+
+function formatWordTimestampsText(words) {
+  return (words || []).map(w =>
+    `[${fmtSecPrecise(w.start)} - ${fmtSecPrecise(w.end)}] ${w.word}`
+  ).join("\n");
+}
+
+function resamplePcm16(samples, srcRate, srcChannels, dstRate, dstChannels) {
+  const srcFrames = Math.floor(samples.length / srcChannels);
+  if (srcRate === dstRate && srcChannels === dstChannels) return samples;
+  const dstFrames = Math.max(1, Math.round((srcFrames * dstRate) / srcRate));
+  const out = new Int16Array(dstFrames * dstChannels);
+  const ratio = srcRate / dstRate;
+  for (let i = 0; i < dstFrames; i++) {
+    const pos = i * ratio;
+    const i0 = Math.min(srcFrames - 1, Math.floor(pos));
+    const i1 = Math.min(srcFrames - 1, i0 + 1);
+    const frac = pos - i0;
+    for (let ch = 0; ch < dstChannels; ch++) {
+      const sCh = Math.min(ch, srcChannels - 1);
+      const v0 = samples[i0 * srcChannels + sCh];
+      const v1 = samples[i1 * srcChannels + sCh];
+      out[i * dstChannels + ch] = Math.round(v0 + (v1 - v0) * frac);
+    }
+  }
+  return out;
+}
+
+async function exportEpisodeAudioWav(format = "wav") {
+  const ep = inkExplainerActiveEpisode();
+  const { fromB, toB, isSubset } = selectedBeatRange();
+  const isMp3 = format === "mp3";
+  const btn = $(isMp3 ? "#btn-export-audio-mp3" : "#btn-export-audio");
+  const stEl = $("#audio-ts-status");
+  const chunks = [];
+  let targetRate = 0;
+  let targetChannels = 0;
+
+  btn.disabled = true;
+  if (stEl) stEl.textContent = isMp3 ? "Merging audio & encoding MP3…" : "Merging WAV audio…";
+  try {
+    for (const blk of ep.blocks || []) {
+      const aud = effectiveBlockAudio(blk.blockId);
+      if (!aud || !aud.url) continue;
+      const timings = getBlockTimings(blk);
+      const selIndices = [];
+      blk.beats.forEach((b, idx) => {
+        if (b.beat >= fromB && b.beat <= toB) selIndices.push(idx);
+      });
+      if (!selIndices.length) continue;
+
+      const resp = await fetch(aud.url, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`Failed to fetch audio for Block ${blk.blockId}`);
+      const buf = await resp.arrayBuffer();
+      const wav = parseWavPcm16(buf);
+      if (!wav || wav.totalSamples === 0) continue;
+
+      if (!targetRate) {
+        targetRate = wav.sampleRate;
+        targetChannels = wav.numChannels;
+      }
+
+      const fullBlockSelected = selIndices.length === blk.beats.length;
+      let startFrame = 0;
+      let endFrame = wav.totalSamples;
+      if (!fullBlockSelected) {
+        const clipStartSec = timings[selIndices[0]]?.startSec || 0;
+        const clipEndSec = timings[selIndices[selIndices.length - 1]]?.endSec || (wav.totalSamples / wav.sampleRate);
+        startFrame = Math.max(0, Math.min(wav.totalSamples, Math.round(clipStartSec * wav.sampleRate)));
+        endFrame = Math.max(startFrame, Math.min(wav.totalSamples, Math.round(clipEndSec * wav.sampleRate)));
+      }
+      if (endFrame <= startFrame) continue;
+
+      let slice = wav.samples.slice(startFrame * wav.numChannels, endFrame * wav.numChannels);
+      slice = resamplePcm16(slice, wav.sampleRate, wav.numChannels, targetRate, targetChannels);
+      chunks.push(slice);
+    }
+
+    if (!chunks.length) {
+      if (stEl) stEl.textContent = "";
+      toast("No voiceover audio generated yet for the selected beats");
+      return;
+    }
+
+    const totalLen = chunks.reduce((sum, c) => sum + c.length, 0);
+    const merged = new Int16Array(totalLen);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.length;
+    }
+
+    const wavBlob = encodeWavPcm16(merged, targetRate, targetChannels);
+    const totalSec = (totalLen / targetChannels) / targetRate;
+    if (isMp3) {
+      if (isFile) throw new Error("Open via http://127.0.0.1:8787 to encode MP3");
+      if (stEl) stEl.textContent = "Encoding 192 kbps MP3 via ffmpeg…";
+      const r = await fetch("/api/explainer/wav-to-mp3", {
+        method: "POST",
+        headers: { "Content-Type": "audio/wav" },
+        body: wavBlob
+      });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(j.error || `MP3 encode failed (HTTP ${r.status})`);
+      }
+      const mp3Blob = await r.blob();
+      const filename = `${ep.id}${exportRangeFileTag()}.mp3`;
+      triggerBlobDownload(mp3Blob, filename);
+      if (stEl) stEl.textContent = `✓ Exported ${filename} (${fmtSec(totalSec)} · ${(mp3Blob.size / 1e6).toFixed(1)} MB)`;
+      toast(`Exported MP3 ${filename} (${fmtSec(totalSec)}) ✓`);
+    } else {
+      const filename = `${ep.id}${exportRangeFileTag()}.wav`;
+      triggerBlobDownload(wavBlob, filename);
+      if (stEl) stEl.textContent = `✓ Exported ${filename} (${fmtSec(totalSec)})`;
+      toast(`Exported audio ${filename} (${fmtSec(totalSec)}) ✓`);
+    }
+  } catch (err) {
+    if (stEl) stEl.textContent = `Audio export error: ${err.message}`;
+    toast(`Audio export failed: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function downloadWordTimestampsJson() {
+  const payload = buildEpisodeWordTimestampsPayload();
+  if (!payload.words.length) {
+    toast("No word-level timestamps available yet — generate voiceover first");
+    return;
+  }
+  const filename = `${payload.episodeId}${exportRangeFileTag()}-word-timestamps.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  triggerBlobDownload(blob, filename);
+  const stEl = $("#audio-ts-status");
+  if (stEl) stEl.textContent = `✓ Downloaded ${payload.wordCount} word timestamps (.json)`;
+  toast(`Downloaded ${filename} (${payload.wordCount} words) ✓`);
+}
+
+function downloadWordTimestampsSrt() {
+  const payload = buildEpisodeWordTimestampsPayload();
+  if (!payload.words.length) {
+    toast("No word-level timestamps available yet — generate voiceover first");
+    return;
+  }
+  const cues = payload.words.map((w, idx) =>
+    `${idx + 1}\n${fmtSrtTime(w.start)} --> ${fmtSrtTime(Math.max(w.start + 0.05, w.end))}\n${w.word}\n`
+  );
+  const filename = `${payload.episodeId}${exportRangeFileTag()}-words.srt`;
+  const blob = new Blob([cues.join("\n")], { type: "text/plain;charset=utf-8" });
+  triggerBlobDownload(blob, filename);
+  const stEl = $("#audio-ts-status");
+  if (stEl) stEl.textContent = `✓ Downloaded ${payload.wordCount} word cues (.srt)`;
+  toast(`Downloaded ${filename} (${payload.wordCount} words) ✓`);
+}
+
+async function copyWordTimestampsJson() {
+  const payload = buildEpisodeWordTimestampsPayload();
+  if (!payload.words.length) {
+    toast("No word-level timestamps available yet — generate voiceover first");
+    return;
+  }
+  await copyTextToClipboard(JSON.stringify(payload, null, 2), `Copied ${payload.wordCount} word timestamps (JSON) ✓`);
+  const stEl = $("#audio-ts-status");
+  if (stEl) stEl.textContent = `✓ Copied ${payload.wordCount} word timestamps (JSON)`;
+}
+
+async function copyWordTimestampsText() {
+  const payload = buildEpisodeWordTimestampsPayload();
+  if (!payload.words.length) {
+    toast("No word-level timestamps available yet — generate voiceover first");
+    return;
+  }
+  await copyTextToClipboard(formatWordTimestampsText(payload.words), `Copied ${payload.wordCount} word timestamps (Text) ✓`);
+  const stEl = $("#audio-ts-status");
+  if (stEl) stEl.textContent = `✓ Copied ${payload.wordCount} word timestamps (Text)`;
+}
+
+function buildBlockTimestampsPayload(blockId) {
+  const ep = inkExplainerActiveEpisode();
+  const blk = (ep.blocks || []).find(b => Number(b.blockId) === Number(blockId));
+  const aud = effectiveBlockAudio(blockId);
+  if (!blk || !aud) return null;
+  const words = filterSpokenTimestampWords(aud.timestamps).map(w => {
+    const entry = {
+      word: String(w.word ?? w.expected ?? w.text ?? "").trim(),
+      start: Math.round(Number(w.start) * 1000) / 1000,
+      end: Math.round(Number(w.end) * 1000) / 1000
+    };
+    if (w.speaker) entry.speaker = w.speaker;
+    return entry;
+  });
+  return {
+    episodeId: ep.id,
+    blockId: blk.blockId,
+    title: blk.title,
+    language: activeLanguage(),
+    silenceCut: Boolean(state.silenceCut),
+    durationSec: Math.round(Number(aud.duration || 0) * 1000) / 1000,
+    wordCount: words.length,
+    words,
+    beatTimings: getBlockTimings(blk)
+  };
+}
+
+async function downloadBlockAudioWav(blockId) {
+  const ep = inkExplainerActiveEpisode();
+  const aud = effectiveBlockAudio(blockId);
+  if (!aud || !aud.url) { toast("No audio generated for this block"); return; }
+  try {
+    const resp = await fetch(aud.url, { cache: "no-store" });
+    if (!resp.ok) throw new Error("Failed to fetch block audio");
+    const blob = await resp.blob();
+    const filename = `${ep.id}-block-${String(blockId).padStart(2, "0")}${state.silenceCut ? "-cut" : ""}.wav`;
+    triggerBlobDownload(blob, filename);
+    toast(`Downloaded ${filename} ✓`);
+  } catch (err) {
+    toast(`Download failed: ${err.message}`);
+  }
+}
+
+function downloadBlockTimestampsJson(blockId) {
+  const payload = buildBlockTimestampsPayload(blockId);
+  if (!payload || !payload.words.length) { toast("No word timestamps for this block"); return; }
+  const filename = `${payload.episodeId}-block-${String(blockId).padStart(2, "0")}${state.silenceCut ? "-cut" : ""}-timestamps.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  triggerBlobDownload(blob, filename);
+  toast(`Downloaded ${filename} (${payload.wordCount} words) ✓`);
+}
+
+async function copyBlockTimestampsJson(blockId) {
+  const payload = buildBlockTimestampsPayload(blockId);
+  if (!payload || !payload.words.length) { toast("No word timestamps for this block"); return; }
+  await copyTextToClipboard(JSON.stringify(payload, null, 2), `Copied Block ${blockId} timestamps (${payload.wordCount} words) ✓`);
+}
+
+const SCRIPT_TONE_TAGS = {
+  "space-doc": "like a resonant, articulate science documentary narrator with clear full voice, steady engaging pace, and grounded cosmic awe, never whispering",
+  "science-explainer": "clearly, thoughtfully, and engagingly like a science explainer narrator",
+  "cosmic-wonder": "with warm, resonant cosmic wonder and crisp, natural documentary pacing",
+  "deep-mystery": "with intriguing, clear, resonant suspense and steady documentary pacing, full natural voice",
+  "nature-doc": "calmly, warmly, and observantly like a classic nature documentary",
+  "documentary": "curious and conversational",
+  "romantic": "warmly and tenderly",
+  "dramatic": "dramatic and expressive"
+};
+
+function stripInlineEmotionTags(text) {
+  return String(text || "").replace(/\[[^\]]+\]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function formatBeatsScript(beats, includeEmotions = false) {
+  const list = Array.isArray(beats) ? beats : [];
+  if (!includeEmotions) {
+    return list.map(b => stripInlineEmotionTags(b?.narration || "")).filter(Boolean).join(" ");
+  }
+  const mode = state.emotionMode || "auto";
+  const presetTag = SCRIPT_TONE_TAGS[mode] || "";
+  let lastTag = "";
+  return list.map((b, i) => {
+    const narr = String(b?.narration || "").trim();
+    if (!narr) return "";
+    const explicit = String(b?.emotion || "").trim().replace(/^\[|\]$/g, "");
+    const tag = mode === "auto"
+      ? (explicit || (i === 0 ? "warmly and expressively" : ""))
+      : (mode === "none" ? "" : (presetTag ? (i === 0 ? presetTag : "") : explicit));
+    if (tag && tag !== lastTag) {
+      lastTag = tag;
+      return `[${tag}] ${narr}`;
+    }
+    return narr;
+  }).filter(Boolean).join(" ");
+}
+
+async function copyEpisodeScript(includeEmotions = false) {
+  const ep = inkExplainerActiveEpisode();
+  const { fromB, toB, isSubset } = selectedBeatRange();
+  const paragraphs = [];
+  for (const blk of ep.blocks || []) {
+    const selBeats = (blk.beats || []).filter(b => b.beat >= fromB && b.beat <= toB);
+    if (!selBeats.length) continue;
+    const text = formatBeatsScript(selBeats, includeEmotions);
+    if (text) paragraphs.push(text);
+  }
+  const fullText = paragraphs.join("\n\n");
+  if (!fullText) { toast("No script text in selected beats"); return; }
+  const modeLbl = includeEmotions ? "with emotions" : "clean (ElevenLabs-ready)";
+  const rangeLbl = isSubset ? ` · Beats ${fromB}–${toB}` : "";
+  await copyTextToClipboard(fullText, `Copied script ${modeLbl}${rangeLbl} ✓`);
+  const stEl = $("#audio-ts-status");
+  if (stEl) stEl.textContent = `✓ Copied script (${modeLbl}${rangeLbl})`;
+}
+
+async function copyBlockScript(blockId, includeEmotions = false) {
+  const ep = inkExplainerActiveEpisode();
+  const blk = (ep.blocks || []).find(b => Number(b.blockId) === Number(blockId));
+  if (!blk) return;
+  const text = formatBeatsScript(blk.beats, includeEmotions);
+  if (!text) { toast("No script text in this block"); return; }
+  await copyTextToClipboard(text, `Copied Block ${blockId} script (${includeEmotions ? "with emotions" : "clean"}) ✓`);
+}
+
 /* ---------- DOM Event Wiring ---------- */
 $("#ar-sel").value = state.ar;
 $("#ar-sel").addEventListener("change", () => { state.ar = $("#ar-sel").value; saveState(); renderAll(); drawCurrentFrame(); });
@@ -3010,8 +4492,16 @@ $("#spk1-voice").addEventListener("change", () => { state.spk1Voice = $("#spk1-v
 $("#spk2-name").addEventListener("input", () => { state.spk2Name = $("#spk2-name").value; saveState(); });
 $("#spk2-voice").addEventListener("change", () => { state.spk2Voice = $("#spk2-voice").value; saveState(); });
 
-$("#emotion-sel").value = state.emotionMode || "auto";
-$("#emotion-sel").addEventListener("change", () => { state.emotionMode = $("#emotion-sel").value; saveState(); });
+function syncEmotionSelects(val) {
+  state.emotionMode = val || "auto";
+  if ($("#emotion-sel")) $("#emotion-sel").value = state.emotionMode;
+  if ($("#tts-tone-quick")) $("#tts-tone-quick").value = state.emotionMode;
+}
+syncEmotionSelects(state.emotionMode || "auto");
+$("#emotion-sel").addEventListener("change", () => { syncEmotionSelects($("#emotion-sel").value); saveState(); });
+if ($("#tts-tone-quick")) {
+  $("#tts-tone-quick").addEventListener("change", () => { syncEmotionSelects($("#tts-tone-quick").value); saveState(); });
+}
 $("#silence-cut-on").checked = Boolean(state.silenceCut);
 $("#silence-level").value = state.silenceLevel || "normal";
 $("#silence-skip-beats").value = state.silenceSkip || "";
@@ -3351,7 +4841,27 @@ $("#topic-chips").addEventListener("click", e => {
 });
 $("#btn-create-episode").addEventListener("click", createGeminiEpisode);
 $("#btn-convert-story").addEventListener("click", createEpisodeFromPastedStory);
+$("#btn-af-tone-script").addEventListener("click", aiAutoToneAudioFirstScript);
+$("#btn-audio-only").addEventListener("click", createAudioOnlyEpisode);
 $("#btn-audio-first").addEventListener("click", createAudioFirstEpisode);
+$("#btn-af-gen-script")?.addEventListener("click", generateAudioFirstScript);
+$("#btn-af-copy-clean")?.addEventListener("click", async () => {
+  const txt = stripInlineEmotionTags($("#af-script")?.value || "");
+  if (!txt) { toast("No script text to copy yet"); return; }
+  await copyTextToClipboard(txt, "Copied clean Audio-First script (ElevenLabs-ready) ✓");
+});
+$("#btn-af-copy-emotions")?.addEventListener("click", async () => {
+  const txt = ($("#af-script")?.value || "").trim();
+  if (!txt) { toast("No script text to copy yet"); return; }
+  await copyTextToClipboard(txt, "Copied Audio-First script (with emotions) ✓");
+});
+$("#btn-af-upload-audio")?.addEventListener("click", () => {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac,.aac";
+  inp.onchange = () => { if (inp.files?.[0]) createAudioFirstFromCustomAudio(inp.files[0]); };
+  inp.click();
+});
 $("#btn-gen-cast").addEventListener("click", () => generateEpisodeCharacters());
 async function uploadCharacterImageBlob(code, blobOrFile) {
   if (isFile) { toast("Open via http://127.0.0.1:8787 to save character images"); return; }
@@ -3454,7 +4964,10 @@ $("#cast-grid").addEventListener("change", async e => {
   await persistActiveEpisode().catch(() => {});
   toast("Character prompt saved ✓");
 });
-$("#btn-gen-all-audio").addEventListener("click", generateAllVoiceovers);
+$("#btn-gen-all-audio").addEventListener("click", () => generateAllVoiceovers(false));
+if ($("#btn-regen-all-audio")) {
+  $("#btn-regen-all-audio").addEventListener("click", () => generateAllVoiceovers(true));
+}
 $("#btn-batch-flow").addEventListener("click", runFlowImageBatch);
 $("#btn-stop-flow").addEventListener("click", async () => {
   if (!activeBatchJobId) return;
@@ -3679,7 +5192,71 @@ $("#btn-refresh").addEventListener("click", () => refreshAssets(false));
 
 $("#p-play").addEventListener("click", () => startBlockPlayback(player.blkIdx, player.localBeatIdx));
 $("#p-pause").addEventListener("click", pausePlayback);
-$("#p-restart").addEventListener("click", () => startBlockPlayback(0, 0));
+$("#p-restart").addEventListener("click", () => { try { bgmEl.currentTime = 0; } catch {} startBlockPlayback(0, 0); });
+$("#p-bgm-track").addEventListener("change", () => {
+  state.bgmTrack = $("#p-bgm-track").value || "";
+  saveState();
+  if (player.playing) syncBgmPlayback(false);
+  else if (bgmPreviewMode === "main") {
+    if (!state.bgmTrack) stopBgmPreview();
+    else { bgmPreviewMode = ""; toggleBgmPreview("main"); }
+  } else if (!state.bgmTrack && !bgmEl.paused) bgmEl.pause();
+});
+$("#btn-preview-bgm")?.addEventListener("click", e => {
+  e.preventDefault();
+  toggleBgmPreview("main");
+});
+$("#p-bgm-vol").addEventListener("input", () => {
+  const pct = Number($("#p-bgm-vol").value) || 0;
+  state.bgmVolume = pct;
+  $("#p-bgm-vol-val").textContent = `${pct}%`;
+  if (bgmGain && (player.playing || bgmPreviewMode === "main")) bgmGain.gain.value = pct / 100;
+  saveState();
+});
+$("#btn-upload-bgm").addEventListener("click", () => $("#inp-upload-bgm").click());
+$("#btn-apply-bgm-export").addEventListener("click", applyBgmToExportedVideo);
+$("#btn-apply-bgm-any").addEventListener("click", () => {
+  const bgmTrack = state.bgmTrack || $("#p-bgm-track")?.value || "";
+  if (!bgmTrack) { toast("Select a track in the 🎵 BGM dropdown first"); return; }
+  $("#inp-apply-bgm-any").click();
+});
+$("#inp-apply-bgm-any").addEventListener("change", async e => {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (f) await applyBgmToAnyVideoFile(f);
+});
+$("#cmp-bgm-track")?.addEventListener("change", () => {
+  if (bgmPreviewMode === "cmp") {
+    if (!$("#cmp-bgm-track").value) stopBgmPreview();
+    else { bgmPreviewMode = ""; toggleBgmPreview("cmp"); }
+  }
+});
+$("#btn-preview-cmp-bgm")?.addEventListener("click", e => {
+  e.preventDefault();
+  toggleBgmPreview("cmp");
+});
+$("#cmp-bgm-vol")?.addEventListener("input", () => {
+  const pct = Number($("#cmp-bgm-vol").value) || 0;
+  if ($("#cmp-bgm-vol-val")) $("#cmp-bgm-vol-val").textContent = `${pct}%`;
+  if (bgmGain && bgmPreviewMode === "cmp") bgmGain.gain.value = pct / 100;
+});
+$("#btn-clear-compare-audio")?.addEventListener("click", () => {
+  if ($("#cmp-custom-audio")) $("#cmp-custom-audio").value = "";
+  toast("Cleared replacement audio");
+});
+[1, 2, 3].forEach(n => {
+  $(`#cmp-clear-${n}`)?.addEventListener("click", () => {
+    const inp = $(`#cmp-file-${n}`);
+    if (inp) inp.value = "";
+    toast(`Cleared Video ${n}`);
+  });
+});
+$("#btn-render-compare")?.addEventListener("click", renderComparisonVideo);
+$("#inp-upload-bgm").addEventListener("change", async e => {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (f) await uploadMusicTrack(f);
+});
 $("#p-prev").addEventListener("click", () => jumpToBeatNumber(Math.max(1, activeGlobalBeatNum() - 1), false));
 $("#p-next").addEventListener("click", () => jumpToBeatNumber(Math.min(inkExplainerActiveBeats().length, activeGlobalBeatNum() + 1), false));
 $("#p-captions").addEventListener("change", () => { if (!player.playing) drawCurrentFrame(); });
@@ -3698,6 +5275,13 @@ $("#p-speed").addEventListener("change", () => {
 $("#btn-gen-publish").addEventListener("click", generatePublishPack);
 $("#btn-dl-srt").addEventListener("click", downloadSrtSubtitles);
 $("#btn-upload-yt").addEventListener("click", uploadEpisodeToYouTube);
+$("#btn-add-yt-channel").addEventListener("click", addYtChannel);
+$("#btn-rename-yt-channel").addEventListener("click", renameSelectedYtChannel);
+$("#btn-del-yt-channel").addEventListener("click", deleteSelectedYtChannel);
+$("#yt-channel-select").addEventListener("change", () => {
+  try { localStorage.setItem(YT_SELECTED_CHANNEL_KEY, $("#yt-channel-select").value); } catch (_) {}
+});
+renderYtChannelSelect();
 $("#btn-upload-fb").addEventListener("click", uploadEpisodeToFacebook);
 $("#btn-send-tg").addEventListener("click", sendEpisodeToTelegram);
 $("#export-from-beat").addEventListener("input", () => { updateExportRangeSummary(); populatePublishDefaults(true); });
@@ -3717,6 +5301,14 @@ $("#publish-panel").addEventListener("click", async e => {
 $("#p-export").addEventListener("click", exportBeatRange);
 $("#p-stop-export").addEventListener("click", finishEpisodePlayback);
 $("#p-manifest").addEventListener("click", downloadCapCutTimeline);
+$("#btn-export-audio").addEventListener("click", () => exportEpisodeAudioWav("wav"));
+$("#btn-export-audio-mp3").addEventListener("click", () => exportEpisodeAudioWav("mp3"));
+$("#btn-export-word-ts-json").addEventListener("click", downloadWordTimestampsJson);
+$("#btn-export-word-ts-srt").addEventListener("click", downloadWordTimestampsSrt);
+$("#btn-copy-word-ts-json").addEventListener("click", copyWordTimestampsJson);
+$("#btn-copy-word-ts-txt").addEventListener("click", copyWordTimestampsText);
+$("#btn-copy-script-clean").addEventListener("click", () => copyEpisodeScript(false));
+$("#btn-copy-script-emotions").addEventListener("click", () => copyEpisodeScript(true));
 $("#player-pills").addEventListener("click", e => {
   const btn = e.target.closest("[data-jump-beat]");
   if (btn) jumpToBeatNumber(Number(btn.dataset.jumpBeat), player.playing);
@@ -3751,6 +5343,25 @@ $("#blocks-container").addEventListener("click", async e => {
   const act = btn.dataset.act;
   if (act === "gen-block-tts") {
     await generateBlockVoiceover(Number(btn.dataset.block));
+  } else if (act === "upload-block-audio") {
+    const bId = Number(btn.dataset.block);
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac,.aac";
+    inp.onchange = () => { if (inp.files?.[0]) uploadBlockAudioFile(bId, inp.files[0]); };
+    inp.click();
+  } else if (act === "dl-block-wav") {
+    await downloadBlockAudioWav(Number(btn.dataset.block));
+  } else if (act === "dl-block-ts") {
+    downloadBlockTimestampsJson(Number(btn.dataset.block));
+  } else if (act === "copy-block-ts") {
+    await copyBlockTimestampsJson(Number(btn.dataset.block));
+  } else if (act === "align-block-ts") {
+    await alignBlockAudioTimestamps(Number(btn.dataset.block));
+  } else if (act === "copy-block-script-clean") {
+    await copyBlockScript(Number(btn.dataset.block), false);
+  } else if (act === "copy-block-script-emotions") {
+    await copyBlockScript(Number(btn.dataset.block), true);
   } else if (act === "clip-block") {
     const bId = Number(btn.dataset.block);
     const ep = inkExplainerActiveEpisode();
@@ -3911,6 +5522,7 @@ renderViralFormula();
 renderAll();
 drawCurrentFrame(0);
 checkApi();
+refreshMusicTracks();
 refreshAssets(true);
 </script>
 </body>

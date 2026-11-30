@@ -1,0 +1,96 @@
+{
+  "border_both_china_and_india": [
+    "darchula",
+    "taplejung"
+  ],
+  "border_china_only": [
+    "bajhang",
+    "dhading",
+    "dolakha",
+    "dolpa",
+    "gorkha",
+    "humla",
+    "manang",
+    "mugu",
+    "mustang",
+    "rasuwa",
+    "sankhuwasabha",
+    "sindhupalchok",
+    "solukhumbu"
+  ],
+  "border_india_only": [
+    "baitadi",
+    "banke",
+    "bara",
+    "bardiya",
+    "chitwan",
+    "dadeldhura",
+    "dang",
+    "dhanusha",
+    "ilam",
+    "jhapa",
+    "kailali",
+    "kanchanpur",
+    "kapilvastu",
+    "mahottari",
+    "morang",
+    "nawalparasi_east",
+    "nawalparasi_west",
+    "panchthar",
+    "parsa",
+    "rautahat",
+    "rupandehi",
+    "saptari",
+    "sarlahi",
+    "siraha",
+    "sunsari"
+  ],
+  "largest_district": {
+    "key": "dolpa",
+    "ne": "डोल्पा",
+    "area_km2": 7889
+  },
+  "smallest_district": {
+    "key": "bhaktapur",
+    "ne": "भक्तपुर",
+    "area_km2": 119
+  },
+  "northernmost": {
+    "ne": "च्याङ्ला भञ्ज्याङ (हुम्ला)",
+    "district": "humla",
+    "lon": 81.9,
+    "lat": 30.44
+  },
+  "southernmost": {
+    "ne": "लोदाबारी (झापा)",
+    "district": "jhapa",
+    "lon": 87.92,
+    "lat": 26.35
+  },
+  "easternmost": {
+    "ne": "ओलाङ्चुङ्गोला / च्याङ्थापु (ताप्लेजुङ)",
+    "district": "taplejung",
+    "lon": 88.2,
+    "lat": 27.68
+  },
+  "westernmost": {
+    "ne": "दोधारा चाँदनी (कञ्चनपुर)",
+    "district": "kanchanpur",
+    "lon": 80.06,
+    "lat": 28.92
+  },
+  "lowest_point": {
+    "ne": "केचना कवल (झापा)",
+    "elev_m": 60,
+    "district": "jhapa",
+    "lon": 87.98,
+    "lat": 26.4
+  },
+  "highest_point": {
+    "ne": "सगरमाथा (सोलुखुम्बु)",
+    "elev_m": 8848.86,
+    "district": "solukhumbu",
+    "lon": 86.925,
+    "lat": 27.9881
+  }
+}

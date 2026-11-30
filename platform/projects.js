@@ -1,5 +1,38 @@
 const PROJECTS = [
   {
+    name: "Topic Generator And Planner",
+    type: "Multi-Channel YouTube & Facebook Hub · Gemini API + Gemini/Claude/ChatGPT Debug Chrome",
+    description: "Manage all your YouTube Channels and Facebook Pages in one place, generate duplicate-free topic ideas & auto-dated calendars using Gemini API, Gemini Browser, Claude Browser, or ChatGPT Browser (persistent debug Chrome profile), expand briefs, run cross-AI critiques, and track Kanban & Calendar pipelines.",
+    href: "projects/topic-planner/index.html",
+    id: "topic-planner",
+    totalClips: 0,
+    mark: "🧭",
+    accent: "gold",
+    flowNext: false,
+  },
+  {
+    name: "Notebook Videos",
+    type: "4K Colab Documentary & 3D Studio · Gemini Browser + Claude Advisor + Flow/Blender/Three.js",
+    description: "Create 4K Google Colab documentary notebooks via Gemini Browser (Three.js + GLSL, Blender bpy, Python Manim, and Flow AI Clips + 3D Hybrid), with Claude Browser strategy advice and a one-time local YouTube Channels & Facebook Pages credentials vault.",
+    href: "projects/notebook-videos/index.html",
+    id: "notebook-videos",
+    totalClips: 0,
+    mark: "📓",
+    accent: "gold",
+    flowNext: false,
+  },
+  {
+    name: "Video Studio (All-in-One)",
+    type: "Universal Video Creator · Stories, Reels, Quizzes, Audio/SRT Extractor & Mastering",
+    description: "Unified all-format studio with a Video → Audio & SRT Extractor (upload any video to download MP3/WAV + SRT + word timestamps), Intel Quick Sync (h264_qsv), Gemini & Edge-TTS, auto-ducked BGM, and -14 LUFS mastering.",
+    href: "projects/video-studio/index.html",
+    id: "video-studio",
+    totalClips: 0,
+    mark: "🎬",
+    accent: "coral",
+    flowNext: false,
+  },
+  {
     name: "Daily Motivations",
     type: "Nepali motivation shorts",
     description: "30 cinematic 10-second Flow clips with original Nepali motivational lines, voice-over scripts, and ready-to-post captions.",
@@ -126,9 +159,20 @@ const PROJECTS = [
     description: "Build Loksewa & GK exam-sheet videos with 6 built-in Nepali/English sets, custom questions, Gemini AI question generation, Google Flow illustration batching, and direct HF Space rendering.",
     href: "projects/loksewa-sheet/index.html",
     id: "loksewa-sheet",
-    totalClips: 60,
+    totalClips: 0,
     mark: "📝",
     accent: "gold",
+    flowNext: false
+  },
+  {
+    name: "Nepal 2.5D Map Studio",
+    type: "WebGL 3D Himalayan Terrain · 77 Enriched Districts + Smart Kinetics",
+    description: "GPU-accelerated 2.5D parallax Nepal geography video studio with all 77 enriched districts (China/India borders, belts), 14 peaks, cities, Koshi River, and 18 Geographical Nicknames story.",
+    href: "projects/nepal-map-studio/index.html",
+    id: "nepal-map-studio",
+    totalClips: 18,
+    mark: "🗺️",
+    accent: "teal",
     flowNext: false
   },
   {
@@ -159,7 +203,7 @@ const PROJECTS = [
     description: "Generate a consistent ultra-realistic live quiz host in Google Flow (1 master portrait + 8× 3x3 expression/gaze grids = 72 frames), auto-slice & 95% lossy-compress, preview live lip-sync, and export directly to Quiz App.",
     href: "projects/live-host-studio/index.html",
     id: "live-host-studio",
-    totalClips: 8,
+    totalClips: 0,
     mark: "🎙️",
     accent: "coral",
     flowNext: false
@@ -170,9 +214,20 @@ const PROJECTS = [
     description: "Control the exact questions playing in Quiz App Live 4 (Loksewa Sheet). Generate & fact-check questions via Claude or Gemini browser, paste & auto-format raw MCQs, edit/reorder/remove live, and push zero-disruption mid-show updates directly to Firestore.",
     href: "projects/quiz-app-live4-questions/index.html",
     id: "quiz-app-live4-questions",
-    totalClips: 25,
+    totalClips: 0,
     mark: "📡",
     accent: "gold",
     flowNext: false
+  },
+  {
+    name: "Cringy Clips",
+    type: "9:16 Studio Fashion Lookbook · Multi-Country Google Flow Pipeline",
+    description: "Vertical 9:16 silent studio fashion lookbook clips with customizable dress, hairstyle, shoes, jewellery, country/model look, and backdrop. Build, AI-generate, or paste/upload your storyboard first, then generate directly in Google Flow.",
+    href: "projects/cringy-clips/index.html",
+    id: "cringy-clips",
+    totalClips: 12,
+    mark: "💃",
+    accent: "coral",
+    flowNext: true
   }
 ];

@@ -18,7 +18,7 @@
       "autoPost": false
     },
     "telegram": {
-      "autoPost": true,
+      "autoPost": false,
       "botToken": "9070921190:AAENc-X0hY_Hv11DD6MoVAhY5gPKqH7b8mE",
       "chatId": "7223190114"
     },
@@ -71,7 +71,6 @@
         "aspect": "16:9"
       },
       "image": {
-        "model": "",
         "aspect": "16:9"
       },
       "characters": {

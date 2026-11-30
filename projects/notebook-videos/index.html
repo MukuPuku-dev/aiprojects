@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notebook Videos — 4K Colab Documentary &amp; 3D Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="back-link" href="../../index.html">← All Projects</a>
+      <span class="brand-mark">📓</span>
+      <div>
+        <h1>Notebook Videos</h1>
+        <p class="subtitle">Gemini Browser Notebook Studio · Claude Path Advisor · Three.js / Blender / Manim / Flow Hybrid</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="engine-lock-pill" title="Main notebook preparation strictly uses Gemini Browser">⚡ Main Builder: Gemini Browser Only</span>
+      <button id="btnVault" class="btn btn-secondary">🔐 Credentials Vault</button>
+      <button id="btnNewProject" class="btn btn-primary">+ New Project</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Saved Projects</h2>
+        <span id="projectCount" class="badge">0</span>
+      </div>
+      <div id="projectList" class="project-list"></div>
+
+      <div class="sidebar-card">
+        <h3>Live Activity Log</h3>
+        <pre id="jobLog" class="log-box">Ready. Create or select a project to begin.</pre>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <nav class="step-tabs">
+        <button class="tab active" data-tab="brief">1. Brief &amp; Claude Path Advisor</button>
+        <button class="tab" data-tab="script">2. Gemini Script &amp; Narration</button>
+        <button class="tab" data-tab="flow">3. Flow Hero Clips (Hybrid)</button>
+        <button class="tab" data-tab="build">4. Build Colab 4K &amp; Publish</button>
+      </nav>
+
+      <!-- TAB 1: BRIEF, TEMPLATES, TARGETS & CLAUDE ADVISOR -->
+      <section id="tab-brief" class="panel active">
+        <div class="card">
+          <div class="card-head">
+            <h2>Project Brief &amp; Publishing Targets</h2>
+            <button id="btnSaveBrief" class="btn btn-secondary">💾 Save Draft</button>
+          </div>
+          <div class="form-grid">
+            <label class="span-2">
+              <span>Video Topic / Core Question</span>
+              <input id="inTopic" type="text" placeholder="e.g. How the Library of Alexandria Actually Fell — And How AI Is Reading Buried Scrolls Today" />
+            </label>
+            <label class="span-2">
+              <span>Working Title</span>
+              <input id="inTitle" type="text" placeholder="Optional — Gemini or Claude can suggest a viral title" />
+            </label>
+            <label>
+              <span>Desired Length (minutes)</span>
+              <div class="inline-row">
+                <input id="inMinutes" type="number" min="1" max="45" value="15" />
+                <div class="quick-chips">
+                  <button type="button" class="chip" data-min="5">5m</button>
+                  <button type="button" class="chip" data-min="10">10m</button>
+                  <button type="button" class="chip" data-min="15">15m</button>
+                  <button type="button" class="chip" data-min="20">20m</button>
+                </div>
+              </div>
+            </label>
+            <label>
+              <span>Render Resolution</span>
+              <select id="inResolution">
+                <option value="4K">Native 4K (3840×2160) + Auto GPU 1080p Facebook Copy</option>
+                <option value="1080p">Fast Native 1080p (1920×1080)</option>
+              </select>
+            </label>
+            <label>
+              <span>Narrator Voice (Gemini TTS)</span>
+              <select id="inVoice"></select>
+            </label>
+            <label>
+              <span>Google Drive Folder Name</span>
+              <input id="inDriveFolder" type="text" placeholder="Auto-generated from topic" />
+            </label>
+            <label>
+              <span>Target YouTube Channel (from Vault)</span>
+              <select id="inYouTubeChannel"></select>
+            </label>
+            <label>
+              <span>Target Facebook Page (from Vault)</span>
+              <select id="inFacebookPage"></select>
+            </label>
+            <label class="checkbox-row">
+              <input id="inCaptions" type="checkbox" checked />
+              <span>Burn native 4K word-highlight captions onto HUD</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="inArchival" type="checkbox" checked />
+              <span>Blend real public-domain archival photos / video</span>
+            </label>
+            <label class="span-2">
+              <span>Extra Direction / Must-Include Facts</span>
+              <textarea id="inNotes" rows="3" placeholder="Optional facts, style cues, or references to emphasize..."></textarea>
+            </label>
+          </div>
+        </div>
+
+        <!-- CLAUDE BROWSER ADVISOR CARD -->
+        <div class="card claude-card">
+          <div class="card-head">
+            <div>
+              <h2>🧠 Claude Browser — Best Path Strategist</h2>
+              <p class="muted">Ask Claude Browser which engine/style (Three.js, Blender, Manim, or Flow + 3D Hybrid) will make this topic go viral. Main notebook generation remains strictly on Gemini Browser.</p>
+            </div>
+            <button id="btnClaudeAdvise" class="btn btn-claude">🧠 Ask Claude Browser for Best Path</button>
+          </div>
+          <div id="claudeAdviceBox" class="advice-box hidden"></div>
+        </div>
+
+        <!-- VIDEO GENERATION STYLE PICKER -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Video Generation Style (Default Styles + Python / Blender / Three.js / Flow Hybrid)</h2>
+              <p class="muted">Pick a default proven notebook pipeline or one of the Blender / Manim / Flow-Hybrid archetypes.</p>
+            </div>
+            <div id="hybridEngineWrap" class="inline-row hidden">
+              <span class="muted">Hybrid 3D Engine:</span>
+              <select id="inHybridEngine">
+                <option value="threejs">Three.js + GLSL 4K</option>
+                <option value="blender">Blender Python (bpy) 4K</option>
+              </select>
+            </div>
+          </div>
+          <div id="templateGrid" class="template-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GEMINI BROWSER SCRIPT & NARRATION -->
+      <section id="tab-script" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>⚡ Gemini Browser — Research, Script &amp; Chapter Planner</h2>
+              <p class="muted">Exclusively powered by Gemini Browser. Writes factually accurate chapters matched to your desired length (~150 words/min) and plans archival media + Flow hero clips.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btnGeminiPlan" class="btn btn-primary">⚡ Generate Script in Gemini Browser</button>
+              <button id="btnGenNarration" class="btn btn-gold">🎙️ Generate Gemini TTS + Timestamps</button>
+            </div>
+          </div>
+
+          <div id="narrationStatus" class="status-strip hidden"></div>
+          <div id="chaptersContainer" class="chapters-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GOOGLE FLOW HERO CLIPS (HYBRID) -->
+      <section id="tab-flow" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>🎬 Flow Clips + Three.js / Blender Hybrid Studio</h2>
+              <p class="muted">Generate essential short 4–8s cinematic hero clips in Google Flow, then upload them with your project folder to Colab — Cell 3 automatically strips audio (<code>-an</code>) and integrates them into the 3D scene!</p>
+            </div>
+            <button id="btnAddFlowClip" class="btn btn-secondary">+ Add Flow Clip</button>
+          </div>
+          <div id="flowClipsContainer" class="flow-clips-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BUILD COLAB 4K NOTEBOOK & PUBLISHERS -->
+      <section id="tab-build" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>🚀 Build Colab 4K Notebook &amp; Auto-Wired Publishers</h2>
+              <p class="muted">Gemini Browser authors the visual engine spec, wrapped in our AST-validated 4K Colab pipeline (NVIDIA EGL Ubuntu 24.04 safe, BT.709 NVENC, 24-segment Drive cache, auto GPU 1080p Facebook copy) + dedicated YouTube &amp; Facebook uploader notebooks.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btnGeminiBuild" class="btn btn-primary">🚀 Build Notebook (Gemini Browser)</button>
+              <button id="btnQuickAssemble" class="btn btn-secondary" title="Assemble immediately from current script without re-opening Gemini Browser">⚙️ Quick Assemble</button>
+            </div>
+          </div>
+
+          <div id="deliverablesBox" class="deliverables-grid"></div>
+        </div>
+
+        <!-- COLAB DEBUG BROWSER CONTROLLER -->
+        <div class="card colab-runner-card">
+          <div class="card-head">
+            <div>
+              <h2>⚡ Colab Runner — Direct Chrome Debug Browser Control</h2>
+              <p class="muted">Sync your project to Google Drive, open any Colab notebook directly in your signed-in Chrome Debug Browser, switch GPU/CPU runtime, click <strong>Run all</strong>, and watch live cell output without leaving this workspace.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btnSyncDrive" class="btn btn-gold">☁️ Sync Project to Drive</button>
+              <button id="btnColabStatus" class="btn btn-secondary">🔄 Refresh Live Status</button>
+            </div>
+          </div>
+
+          <div id="driveSyncStrip" class="status-strip hidden"></div>
+
+          <div class="form-grid" style="margin-top:12px">
+            <label class="span-2">
+              <span>Colab Notebook URL (auto-filled after Drive sync, or paste ANY existing Colab URL)</span>
+              <input id="inColabUrl" type="text" placeholder="https://colab.research.google.com/drive/..." />
+            </label>
+            <label>
+              <span>Target Colab Runtime</span>
+              <select id="inColabRuntime">
+                <option value="L4">L4 GPU (Fast 2K/4K Render)</option>
+                <option value="T4" selected>T4 GPU (Standard Render)</option>
+                <option value="A100">A100 GPU (Max Speed)</option>
+                <option value="CPU">CPU (Free — YouTube / Facebook Upload)</option>
+              </select>
+            </label>
+            <label class="checkbox-row" style="align-self:end">
+              <input id="inColabAutoRun" type="checkbox" checked />
+              <span>Auto-select runtime &amp; click "Run all" immediately</span>
+            </label>
+          </div>
+
+          <div class="btn-group" style="margin-top:14px; flex-wrap:wrap">
+            <button id="btnColabRunUrl" class="btn btn-primary">▶ Open &amp; Run in Debug Chrome</button>
+            <button id="btnColabRunMain" class="btn btn-secondary hidden">🎬 Run Render Notebook</button>
+            <button id="btnColabRunYt" class="btn btn-secondary hidden">📺 Run YouTube Uploader (CPU)</button>
+            <button id="btnColabRunFb" class="btn btn-secondary hidden">📘 Run Facebook Uploader (CPU)</button>
+            <button id="btnColabFocus" class="btn btn-secondary">👁 Focus Tab</button>
+            <button id="btnColabInterrupt" class="btn btn-secondary">⏹ Interrupt</button>
+            <button id="btnColabDisconnect" class="btn btn-secondary">🔌 Disconnect Runtime</button>
+          </div>
+
+          <div id="colabLiveBox" class="colab-live-box hidden">
+            <div class="colab-live-head">
+              <span id="colabLiveBadge" class="badge">Idle</span>
+              <span id="colabLiveMeta" class="muted"></span>
+              <label class="checkbox-row" style="margin-left:auto">
+                <input id="inColabAutoPoll" type="checkbox" checked />
+                <span>Auto-refresh (5s)</span>
+              </label>
+            </div>
+            <pre id="colabLiveOutput" class="colab-live-output"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ONE-TIME LOCAL CREDENTIALS VAULT MODAL -->
+  <div id="vaultModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>🔐 Local Credentials Vault (Saved Once Locally — Gitignored)</h2>
+        <button id="btnCloseVault" class="btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Add your YouTube Channels and Facebook Pages once here. Secrets stay in <code>tools/flow/notebook-videos-vault.json</code> (ignored by git) and are auto-wired into every generated Colab publisher notebook.</p>
+
+        <div class="vault-section">
+          <h3>Google Drive &amp; Studio Defaults</h3>
+          <div class="form-grid">
+            <label>
+              <span>Default Drive Root Folder</span>
+              <input id="vDriveRoot" type="text" placeholder="NotebookVideos4K" />
+            </label>
+            <label>
+              <span>Default Resolution</span>
+              <select id="vRes">
+                <option value="4K">4K (3840×2160)</option>
+                <option value="1080p">1080p (1920×1080)</option>
+              </select>
+            </label>
+          </div>
+          <button id="btnSaveVaultDefaults" class="btn btn-secondary" style="margin-top:10px">Save Defaults</button>
+        </div>
+
+        <div class="vault-section">
+          <h3>YouTube Channels</h3>
+          <div id="ytChannelList" class="vault-list"></div>
+          <div class="form-grid" style="margin-top:10px">
+            <label>
+              <span>Channel Name</span>
+              <input id="vYtName" type="text" placeholder="e.g. Science & History 4K" />
+            </label>
+            <label>
+              <span>Drive Token Folder</span>
+              <input id="vYtTokenDir" type="text" value="TheSun4K" placeholder="MyDrive folder holding yt_token.json" />
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="vYtCat">
+                <option value="27">27 — Education</option>
+                <option value="28">28 — Science &amp; Technology</option>
+                <option value="24">24 — Entertainment</option>
+                <option value="1">1 — Film &amp; Animation</option>
+              </select>
+            </label>
+            <label>
+              <span>Default Privacy</span>
+              <select id="vYtPrivacy">
+                <option value="private">Private (Review First)</option>
+                <option value="unlisted">Unlisted</option>
+                <option value="public">Public</option>
+              </select>
+            </label>
+            <label class="span-2">
+              <span>Google OAuth client_secret.json (optional paste — stored locally)</span>
+              <textarea id="vYtSecret" rows="2" placeholder='{"installed":{"client_id":"..."}}'></textarea>
+            </label>
+          </div>
+          <button id="btnAddYt" class="btn btn-primary" style="margin-top:10px">+ Save YouTube Channel</button>
+        </div>
+
+        <div class="vault-section">
+          <h3>Facebook Pages (Graph API v21.0 — Auto Live Publish)</h3>
+          <div id="fbPageList" class="vault-list"></div>
+          <div class="form-grid" style="margin-top:10px">
+            <label>
+              <span>Page Display Name</span>
+              <input id="vFbName" type="text" placeholder="e.g. History 4K Page" />
+            </label>
+            <label>
+              <span>Profile Key (matches fb_credentials.json)</span>
+              <input id="vFbKey" type="text" placeholder="e.g. default or page2" />
+            </label>
+            <label>
+              <span>Facebook Page ID</span>
+              <input id="vFbPageId" type="text" placeholder="Numeric Page ID" />
+            </label>
+            <label>
+              <span>Facebook Max Resolution</span>
+              <select id="vFbMaxH">
+                <option value="1080">1080p Supersampled (Recommended &amp; Fast)</option>
+                <option value="2160">4K (2160p, under 10 GB)</option>
+              </select>
+            </label>
+            <label class="span-2">
+              <span>Never-Expiring Page Access Token (stored locally)</span>
+              <input id="vFbToken" type="password" placeholder="EAAG..." />
+            </label>
+          </div>
+          <button id="btnAddFb" class="btn btn-primary" style="margin-top:10px">+ Save Facebook Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

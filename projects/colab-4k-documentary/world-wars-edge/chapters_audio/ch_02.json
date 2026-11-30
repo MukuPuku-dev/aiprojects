@@ -1,0 +1,1566 @@
+{
+  "duration": 108.131,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "[clear,",
+      "start": 0,
+      "end": 0.028,
+      "status": "estimated"
+    },
+    {
+      "word": "engaging",
+      "start": 0.028,
+      "end": 0.073,
+      "status": "estimated"
+    },
+    {
+      "word": "historical",
+      "start": 0.073,
+      "end": 0.13,
+      "status": "estimated"
+    },
+    {
+      "word": "documentary",
+      "start": 0.13,
+      "end": 0.192,
+      "status": "estimated"
+    },
+    {
+      "word": "narrator",
+      "start": 0.192,
+      "end": 0.237,
+      "status": "estimated"
+    },
+    {
+      "word": "at",
+      "start": 0.237,
+      "end": 0.248,
+      "status": "estimated"
+    },
+    {
+      "word": "a",
+      "start": 0.248,
+      "end": 0.254,
+      "status": "estimated"
+    },
+    {
+      "word": "steady",
+      "start": 0.254,
+      "end": 0.287,
+      "status": "estimated"
+    },
+    {
+      "word": "natural",
+      "start": 0.287,
+      "end": 0.327,
+      "status": "estimated"
+    },
+    {
+      "word": "pace,",
+      "start": 0.327,
+      "end": 0.349,
+      "status": "estimated"
+    },
+    {
+      "word": "full",
+      "start": 0.349,
+      "end": 0.372,
+      "status": "estimated"
+    },
+    {
+      "word": "voice]",
+      "start": 0.372,
+      "end": 0.4,
+      "status": "estimated"
+    },
+    {
+      "word": "Go",
+      "start": 0.4,
+      "end": 0.6,
+      "status": "exact"
+    },
+    {
+      "word": "back",
+      "start": 0.6,
+      "end": 1,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1,
+      "end": 1.1,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.1,
+      "end": 1.2,
+      "status": "exact"
+    },
+    {
+      "word": "summer",
+      "start": 1.2,
+      "end": 1.8,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 1.8,
+      "end": 1.9,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 1.9,
+      "end": 2.9,
+      "status": "estimated"
+    },
+    {
+      "word": "fourteen.",
+      "start": 2.9,
+      "end": 3.9,
+      "status": "estimated"
+    },
+    {
+      "word": "If",
+      "start": 3.9,
+      "end": 4.1,
+      "status": "exact"
+    },
+    {
+      "word": "you",
+      "start": 4.1,
+      "end": 4.2,
+      "status": "exact"
+    },
+    {
+      "word": "walked",
+      "start": 4.2,
+      "end": 4.6,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.6,
+      "end": 4.7,
+      "status": "exact"
+    },
+    {
+      "word": "boulevards",
+      "start": 4.7,
+      "end": 5.4,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 5.4,
+      "end": 5.6,
+      "status": "exact"
+    },
+    {
+      "word": "London,",
+      "start": 5.6,
+      "end": 6.3,
+      "status": "exact"
+    },
+    {
+      "word": "Paris,",
+      "start": 6.4,
+      "end": 7.1,
+      "status": "exact"
+    },
+    {
+      "word": "Vienna,",
+      "start": 7.1,
+      "end": 7.6,
+      "status": "exact"
+    },
+    {
+      "word": "or",
+      "start": 7.7,
+      "end": 7.8,
+      "status": "exact"
+    },
+    {
+      "word": "Berlin,",
+      "start": 7.8,
+      "end": 8.5,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.8,
+      "end": 8.9,
+      "status": "exact"
+    },
+    {
+      "word": "world",
+      "start": 8.9,
+      "end": 9.5,
+      "status": "exact"
+    },
+    {
+      "word": "war",
+      "start": 9.5,
+      "end": 9.9,
+      "status": "exact"
+    },
+    {
+      "word": "sounded",
+      "start": 9.9,
+      "end": 10.5,
+      "status": "exact"
+    },
+    {
+      "word": "absurd.",
+      "start": 10.5,
+      "end": 11.3,
+      "status": "exact"
+    },
+    {
+      "word": "Europe",
+      "start": 12,
+      "end": 12.4,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 12.4,
+      "end": 12.6,
+      "status": "exact"
+    },
+    {
+      "word": "richer,",
+      "start": 12.6,
+      "end": 13.2,
+      "status": "exact"
+    },
+    {
+      "word": "more",
+      "start": 13.4,
+      "end": 13.7,
+      "status": "exact"
+    },
+    {
+      "word": "educated,",
+      "start": 13.7,
+      "end": 14.5,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.6,
+      "end": 14.8,
+      "status": "exact"
+    },
+    {
+      "word": "more",
+      "start": 14.8,
+      "end": 15.1,
+      "status": "exact"
+    },
+    {
+      "word": "economically",
+      "start": 15.1,
+      "end": 15.9,
+      "status": "exact"
+    },
+    {
+      "word": "interconnected",
+      "start": 15.9,
+      "end": 16.9,
+      "status": "exact"
+    },
+    {
+      "word": "than",
+      "start": 17,
+      "end": 17.1,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 17.1,
+      "end": 17.4,
+      "status": "exact"
+    },
+    {
+      "word": "any",
+      "start": 17.4,
+      "end": 17.6,
+      "status": "exact"
+    },
+    {
+      "word": "point",
+      "start": 17.6,
+      "end": 18.1,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 18.1,
+      "end": 18.2,
+      "status": "exact"
+    },
+    {
+      "word": "human",
+      "start": 18.2,
+      "end": 18.6,
+      "status": "exact"
+    },
+    {
+      "word": "history.",
+      "start": 18.6,
+      "end": 19.1,
+      "status": "exact"
+    },
+    {
+      "word": "Britain",
+      "start": 19.9,
+      "end": 20.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 20.3,
+      "end": 20.5,
+      "status": "exact"
+    },
+    {
+      "word": "Germany",
+      "start": 20.5,
+      "end": 20.9,
+      "status": "exact"
+    },
+    {
+      "word": "were",
+      "start": 20.9,
+      "end": 21.1,
+      "status": "exact"
+    },
+    {
+      "word": "each",
+      "start": 21.1,
+      "end": 21.3,
+      "status": "exact"
+    },
+    {
+      "word": "other's",
+      "start": 21.3,
+      "end": 21.7,
+      "status": "exact"
+    },
+    {
+      "word": "largest",
+      "start": 21.7,
+      "end": 22.2,
+      "status": "exact"
+    },
+    {
+      "word": "trading",
+      "start": 22.2,
+      "end": 22.5,
+      "status": "exact"
+    },
+    {
+      "word": "partners.",
+      "start": 22.5,
+      "end": 23,
+      "status": "exact"
+    },
+    {
+      "word": "Railways,",
+      "start": 23.6,
+      "end": 24.4,
+      "status": "exact"
+    },
+    {
+      "word": "telegraphs,",
+      "start": 24.5,
+      "end": 25.3,
+      "status": "partial"
+    },
+    {
+      "word": "and",
+      "start": 25.4,
+      "end": 25.6,
+      "status": "exact"
+    },
+    {
+      "word": "global",
+      "start": 25.6,
+      "end": 26,
+      "status": "exact"
+    },
+    {
+      "word": "banking",
+      "start": 26,
+      "end": 26.5,
+      "status": "exact"
+    },
+    {
+      "word": "tied",
+      "start": 26.5,
+      "end": 27,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 27,
+      "end": 27.1,
+      "status": "exact"
+    },
+    {
+      "word": "great",
+      "start": 27.1,
+      "end": 27.3,
+      "status": "exact"
+    },
+    {
+      "word": "powers",
+      "start": 27.3,
+      "end": 27.8,
+      "status": "exact"
+    },
+    {
+      "word": "together.",
+      "start": 27.8,
+      "end": 28.3,
+      "status": "exact"
+    },
+    {
+      "word": "A",
+      "start": 29,
+      "end": 29,
+      "status": "exact"
+    },
+    {
+      "word": "bestselling",
+      "start": 29,
+      "end": 29.6,
+      "status": "exact"
+    },
+    {
+      "word": "book",
+      "start": 29.6,
+      "end": 29.9,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 29.9,
+      "end": 30,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 30,
+      "end": 30.1,
+      "status": "exact"
+    },
+    {
+      "word": "era",
+      "start": 30.1,
+      "end": 30.4,
+      "status": "exact"
+    },
+    {
+      "word": "argued",
+      "start": 30.4,
+      "end": 30.8,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 30.8,
+      "end": 31,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 31,
+      "end": 31,
+      "status": "exact"
+    },
+    {
+      "word": "major",
+      "start": 31,
+      "end": 31.5,
+      "status": "exact"
+    },
+    {
+      "word": "European",
+      "start": 31.5,
+      "end": 32.1,
+      "status": "exact"
+    },
+    {
+      "word": "war",
+      "start": 32.1,
+      "end": 32.6,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 32.7,
+      "end": 32.9,
+      "status": "exact"
+    },
+    {
+      "word": "become",
+      "start": 32.9,
+      "end": 33.3,
+      "status": "exact"
+    },
+    {
+      "word": "economically",
+      "start": 33.3,
+      "end": 34.1,
+      "status": "exact"
+    },
+    {
+      "word": "impossible.",
+      "start": 34.1,
+      "end": 34.8,
+      "status": "exact"
+    },
+    {
+      "word": "Then",
+      "start": 35.7,
+      "end": 36,
+      "status": "exact"
+    },
+    {
+      "word": "came",
+      "start": 36,
+      "end": 36.4,
+      "status": "exact"
+    },
+    {
+      "word": "June",
+      "start": 36.4,
+      "end": 36.7,
+      "status": "exact"
+    },
+    {
+      "word": "twenty-eighth,",
+      "start": 36.7,
+      "end": 37.5,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "nineteen",
+      "start": 37.5,
+      "end": 38.3,
+      "status": "estimated"
+    },
+    {
+      "word": "fourteen,",
+      "start": 38.3,
+      "end": 39.1,
+      "status": "estimated"
+    },
+    {
+      "word": "in",
+      "start": 39.1,
+      "end": 39.2,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 39.2,
+      "end": 39.3,
+      "status": "exact"
+    },
+    {
+      "word": "Bosnian",
+      "start": 39.3,
+      "end": 39.8,
+      "status": "exact"
+    },
+    {
+      "word": "city",
+      "start": 39.8,
+      "end": 40.2,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 40.3,
+      "end": 40.4,
+      "status": "exact"
+    },
+    {
+      "word": "Sarajevo.",
+      "start": 40.4,
+      "end": 41.2,
+      "status": "exact"
+    },
+    {
+      "word": "That",
+      "start": 42,
+      "end": 42.2,
+      "status": "exact"
+    },
+    {
+      "word": "morning,",
+      "start": 42.2,
+      "end": 42.7,
+      "status": "exact"
+    },
+    {
+      "word": "Archduke",
+      "start": 42.9,
+      "end": 43.4,
+      "status": "exact"
+    },
+    {
+      "word": "Franz",
+      "start": 43.4,
+      "end": 43.8,
+      "status": "exact"
+    },
+    {
+      "word": "Ferdinand,",
+      "start": 43.8,
+      "end": 44.6,
+      "status": "exact"
+    },
+    {
+      "word": "heir",
+      "start": 44.7,
+      "end": 45,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 45,
+      "end": 45.1,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 45.1,
+      "end": 45.3,
+      "status": "exact"
+    },
+    {
+      "word": "Austro-Hungarian",
+      "start": 45.3,
+      "end": 46.2,
+      "status": "exact"
+    },
+    {
+      "word": "throne,",
+      "start": 46.2,
+      "end": 46.7,
+      "status": "exact"
+    },
+    {
+      "word": "narrowly",
+      "start": 47,
+      "end": 47.5,
+      "status": "exact"
+    },
+    {
+      "word": "survived",
+      "start": 47.5,
+      "end": 48.1,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 48.1,
+      "end": 48.2,
+      "status": "exact"
+    },
+    {
+      "word": "grenade",
+      "start": 48.2,
+      "end": 48.8,
+      "status": "exact"
+    },
+    {
+      "word": "thrown",
+      "start": 48.8,
+      "end": 49.2,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 49.2,
+      "end": 49.3,
+      "status": "exact"
+    },
+    {
+      "word": "his",
+      "start": 49.3,
+      "end": 49.4,
+      "status": "exact"
+    },
+    {
+      "word": "motorcade.",
+      "start": 49.4,
+      "end": 50,
+      "status": "exact"
+    },
+    {
+      "word": "Hours",
+      "start": 50.8,
+      "end": 51.2,
+      "status": "exact"
+    },
+    {
+      "word": "later,",
+      "start": 51.2,
+      "end": 51.6,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 51.8,
+      "end": 51.9,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 51.9,
+      "end": 52,
+      "status": "exact"
+    },
+    {
+      "word": "way",
+      "start": 52,
+      "end": 52.2,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 52.2,
+      "end": 52.4,
+      "status": "exact"
+    },
+    {
+      "word": "visit",
+      "start": 52.4,
+      "end": 52.6,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 52.6,
+      "end": 52.8,
+      "status": "exact"
+    },
+    {
+      "word": "wounded",
+      "start": 52.8,
+      "end": 53.1,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 53.1,
+      "end": 53.2,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 53.2,
+      "end": 53.3,
+      "status": "exact"
+    },
+    {
+      "word": "hospital,",
+      "start": 53.3,
+      "end": 53.8,
+      "status": "exact"
+    },
+    {
+      "word": "his",
+      "start": 54,
+      "end": 54.2,
+      "status": "exact"
+    },
+    {
+      "word": "driver",
+      "start": 54.2,
+      "end": 54.7,
+      "status": "exact"
+    },
+    {
+      "word": "took",
+      "start": 54.7,
+      "end": 54.9,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 54.9,
+      "end": 55,
+      "status": "exact"
+    },
+    {
+      "word": "wrong",
+      "start": 55,
+      "end": 55.3,
+      "status": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 55.3,
+      "end": 55.7,
+      "status": "exact"
+    },
+    {
+      "word": "onto",
+      "start": 55.7,
+      "end": 56,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 56,
+      "end": 56.1,
+      "status": "exact"
+    },
+    {
+      "word": "narrow",
+      "start": 56.1,
+      "end": 56.5,
+      "status": "exact"
+    },
+    {
+      "word": "side",
+      "start": 56.5,
+      "end": 56.8,
+      "status": "exact"
+    },
+    {
+      "word": "street",
+      "start": 56.8,
+      "end": 57.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 57.3,
+      "end": 57.5,
+      "status": "exact"
+    },
+    {
+      "word": "stalled",
+      "start": 57.5,
+      "end": 57.9,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 57.9,
+      "end": 58,
+      "status": "exact"
+    },
+    {
+      "word": "engine",
+      "start": 58,
+      "end": 58.4,
+      "status": "exact"
+    },
+    {
+      "word": "directly",
+      "start": 58.4,
+      "end": 58.9,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 58.9,
+      "end": 59.1,
+      "status": "exact"
+    },
+    {
+      "word": "front",
+      "start": 59.1,
+      "end": 59.4,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 59.4,
+      "end": 59.6,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 59.6,
+      "end": 59.6,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen-year-old",
+      "start": 59.6,
+      "end": 60.5,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "Bosnian",
+      "start": 60.5,
+      "end": 61,
+      "status": "exact"
+    },
+    {
+      "word": "Serb",
+      "start": 61,
+      "end": 61.4,
+      "status": "exact"
+    },
+    {
+      "word": "named",
+      "start": 61.4,
+      "end": 61.7,
+      "status": "exact"
+    },
+    {
+      "word": "Gavrilo",
+      "start": 61.7,
+      "end": 62.3,
+      "status": "exact"
+    },
+    {
+      "word": "Princip.",
+      "start": 62.3,
+      "end": 62.8,
+      "status": "exact"
+    },
+    {
+      "word": "Two",
+      "start": 63.5,
+      "end": 63.7,
+      "status": "exact"
+    },
+    {
+      "word": "pistol",
+      "start": 63.7,
+      "end": 64,
+      "status": "exact"
+    },
+    {
+      "word": "shots",
+      "start": 64,
+      "end": 64.4,
+      "status": "exact"
+    },
+    {
+      "word": "rang",
+      "start": 64.4,
+      "end": 64.6,
+      "status": "exact"
+    },
+    {
+      "word": "out.",
+      "start": 64.6,
+      "end": 65,
+      "status": "exact"
+    },
+    {
+      "word": "Even",
+      "start": 65.8,
+      "end": 66.1,
+      "status": "exact"
+    },
+    {
+      "word": "then,",
+      "start": 66.1,
+      "end": 66.6,
+      "status": "exact"
+    },
+    {
+      "word": "Europe",
+      "start": 66.7,
+      "end": 67,
+      "status": "exact"
+    },
+    {
+      "word": "did",
+      "start": 67,
+      "end": 67.2,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 67.2,
+      "end": 67.5,
+      "status": "exact"
+    },
+    {
+      "word": "explode",
+      "start": 67.5,
+      "end": 68,
+      "status": "exact"
+    },
+    {
+      "word": "overnight.",
+      "start": 68,
+      "end": 68.6,
+      "status": "exact"
+    },
+    {
+      "word": "Stock",
+      "start": 69.1,
+      "end": 69.4,
+      "status": "exact"
+    },
+    {
+      "word": "markets",
+      "start": 69.4,
+      "end": 69.8,
+      "status": "exact"
+    },
+    {
+      "word": "barely",
+      "start": 69.8,
+      "end": 70.2,
+      "status": "exact"
+    },
+    {
+      "word": "twitched.",
+      "start": 70.2,
+      "end": 70.8,
+      "status": "exact"
+    },
+    {
+      "word": "Leaders",
+      "start": 71.1,
+      "end": 71.5,
+      "status": "exact"
+    },
+    {
+      "word": "went",
+      "start": 71.5,
+      "end": 71.7,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 71.7,
+      "end": 71.8,
+      "status": "exact"
+    },
+    {
+      "word": "summer",
+      "start": 71.8,
+      "end": 72.1,
+      "status": "exact"
+    },
+    {
+      "word": "vacation.",
+      "start": 72.1,
+      "end": 72.7,
+      "status": "exact"
+    },
+    {
+      "word": "Yet",
+      "start": 73.3,
+      "end": 73.5,
+      "status": "exact"
+    },
+    {
+      "word": "over",
+      "start": 73.5,
+      "end": 73.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 73.7,
+      "end": 73.8,
+      "status": "exact"
+    },
+    {
+      "word": "next",
+      "start": 73.8,
+      "end": 74.2,
+      "status": "exact"
+    },
+    {
+      "word": "thirty-seven",
+      "start": 74.2,
+      "end": 74.9,
+      "status": "estimated"
+    },
+    {
+      "word": "days,",
+      "start": 74.9,
+      "end": 75.4,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 75.5,
+      "end": 75.6,
+      "status": "exact"
+    },
+    {
+      "word": "hidden",
+      "start": 75.6,
+      "end": 76,
+      "status": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 76,
+      "end": 76.6,
+      "status": "exact"
+    },
+    {
+      "word": "snapped",
+      "start": 76.6,
+      "end": 77.1,
+      "status": "exact"
+    },
+    {
+      "word": "shut.",
+      "start": 77.1,
+      "end": 77.4,
+      "status": "exact"
+    },
+    {
+      "word": "Austria-Hungary",
+      "start": 78.2,
+      "end": 79,
+      "status": "exact"
+    },
+    {
+      "word": "blamed",
+      "start": 79,
+      "end": 79.4,
+      "status": "exact"
+    },
+    {
+      "word": "Serbia.",
+      "start": 79.4,
+      "end": 80,
+      "status": "exact"
+    },
+    {
+      "word": "Russia",
+      "start": 80.3,
+      "end": 80.7,
+      "status": "exact"
+    },
+    {
+      "word": "mobilized",
+      "start": 80.7,
+      "end": 81.3,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 81.3,
+      "end": 81.4,
+      "status": "exact"
+    },
+    {
+      "word": "protect",
+      "start": 81.4,
+      "end": 81.8,
+      "status": "exact"
+    },
+    {
+      "word": "Serbia.",
+      "start": 81.8,
+      "end": 82.3,
+      "status": "exact"
+    },
+    {
+      "word": "Germany's",
+      "start": 82.8,
+      "end": 83.3,
+      "status": "exact"
+    },
+    {
+      "word": "war",
+      "start": 83.3,
+      "end": 83.5,
+      "status": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 83.5,
+      "end": 83.8,
+      "status": "exact"
+    },
+    {
+      "word": "depended",
+      "start": 83.8,
+      "end": 84.3,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 84.3,
+      "end": 84.5,
+      "status": "exact"
+    },
+    {
+      "word": "rigid",
+      "start": 84.5,
+      "end": 84.9,
+      "status": "exact"
+    },
+    {
+      "word": "railway",
+      "start": 84.9,
+      "end": 85.3,
+      "status": "exact"
+    },
+    {
+      "word": "timetables",
+      "start": 85.3,
+      "end": 86.1,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 86.2,
+      "end": 86.4,
+      "status": "exact"
+    },
+    {
+      "word": "required",
+      "start": 86.4,
+      "end": 86.9,
+      "status": "exact"
+    },
+    {
+      "word": "striking",
+      "start": 86.9,
+      "end": 87.3,
+      "status": "exact"
+    },
+    {
+      "word": "France",
+      "start": 87.3,
+      "end": 87.8,
+      "status": "exact"
+    },
+    {
+      "word": "before",
+      "start": 87.8,
+      "end": 88.3,
+      "status": "exact"
+    },
+    {
+      "word": "Russia",
+      "start": 88.3,
+      "end": 88.7,
+      "status": "exact"
+    },
+    {
+      "word": "could",
+      "start": 88.7,
+      "end": 88.9,
+      "status": "exact"
+    },
+    {
+      "word": "fully",
+      "start": 88.9,
+      "end": 89.1,
+      "status": "exact"
+    },
+    {
+      "word": "mobilize.",
+      "start": 89.1,
+      "end": 89.7,
+      "status": "exact"
+    },
+    {
+      "word": "Once",
+      "start": 90.5,
+      "end": 90.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 90.7,
+      "end": 90.8,
+      "status": "exact"
+    },
+    {
+      "word": "trains",
+      "start": 90.8,
+      "end": 91.1,
+      "status": "exact"
+    },
+    {
+      "word": "began",
+      "start": 91.1,
+      "end": 91.5,
+      "status": "exact"
+    },
+    {
+      "word": "rolling,",
+      "start": 91.5,
+      "end": 91.9,
+      "status": "exact"
+    },
+    {
+      "word": "generals",
+      "start": 92.1,
+      "end": 92.5,
+      "status": "exact"
+    },
+    {
+      "word": "told",
+      "start": 92.5,
+      "end": 92.7,
+      "status": "exact"
+    },
+    {
+      "word": "their",
+      "start": 92.7,
+      "end": 92.8,
+      "status": "exact"
+    },
+    {
+      "word": "emperors",
+      "start": 92.8,
+      "end": 93.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 93.3,
+      "end": 93.4,
+      "status": "exact"
+    },
+    {
+      "word": "schedule",
+      "start": 93.4,
+      "end": 93.8,
+      "status": "exact"
+    },
+    {
+      "word": "could",
+      "start": 93.8,
+      "end": 94,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 94,
+      "end": 94.2,
+      "status": "exact"
+    },
+    {
+      "word": "be",
+      "start": 94.2,
+      "end": 94.3,
+      "status": "exact"
+    },
+    {
+      "word": "stopped",
+      "start": 94.3,
+      "end": 94.7,
+      "status": "exact"
+    },
+    {
+      "word": "without",
+      "start": 94.7,
+      "end": 95,
+      "status": "exact"
+    },
+    {
+      "word": "national",
+      "start": 95,
+      "end": 95.4,
+      "status": "exact"
+    },
+    {
+      "word": "suicide.",
+      "start": 95.4,
+      "end": 96,
+      "status": "exact"
+    },
+    {
+      "word": "A",
+      "start": 96.8,
+      "end": 96.8,
+      "status": "exact"
+    },
+    {
+      "word": "single",
+      "start": 96.8,
+      "end": 97.3,
+      "status": "exact"
+    },
+    {
+      "word": "wrong",
+      "start": 97.3,
+      "end": 97.6,
+      "status": "exact"
+    },
+    {
+      "word": "turn",
+      "start": 97.6,
+      "end": 97.9,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 97.9,
+      "end": 98.1,
+      "status": "exact"
+    },
+    {
+      "word": "Sarajevo",
+      "start": 98.1,
+      "end": 98.8,
+      "status": "exact"
+    },
+    {
+      "word": "pulled",
+      "start": 99,
+      "end": 99.2,
+      "status": "exact"
+    },
+    {
+      "word": "twenty",
+      "start": 99.2,
+      "end": 99.6,
+      "status": "estimated"
+    },
+    {
+      "word": "million",
+      "start": 99.6,
+      "end": 100,
+      "status": "exact"
+    },
+    {
+      "word": "people",
+      "start": 100,
+      "end": 100.4,
+      "status": "exact"
+    },
+    {
+      "word": "into",
+      "start": 100.4,
+      "end": 100.6,
+      "status": "exact"
+    },
+    {
+      "word": "their",
+      "start": 100.6,
+      "end": 100.8,
+      "status": "exact"
+    },
+    {
+      "word": "graves",
+      "start": 100.8,
+      "end": 101.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 101.5,
+      "end": 101.6,
+      "status": "exact"
+    },
+    {
+      "word": "shattered",
+      "start": 101.6,
+      "end": 102.1,
+      "status": "exact"
+    },
+    {
+      "word": "four",
+      "start": 102.1,
+      "end": 102.4,
+      "status": "exact"
+    },
+    {
+      "word": "empires.",
+      "start": 102.4,
+      "end": 103.1,
+      "status": "exact"
+    },
+    {
+      "word": "Interdependence",
+      "start": 103.8,
+      "end": 104.6,
+      "status": "exact"
+    },
+    {
+      "word": "did",
+      "start": 104.6,
+      "end": 104.7,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 104.7,
+      "end": 105,
+      "status": "exact"
+    },
+    {
+      "word": "save",
+      "start": 105,
+      "end": 105.2,
+      "status": "exact"
+    },
+    {
+      "word": "them.",
+      "start": 105.2,
+      "end": 105.5,
+      "status": "exact"
+    },
+    {
+      "word": "The",
+      "start": 106,
+      "end": 106,
+      "status": "exact"
+    },
+    {
+      "word": "machine",
+      "start": 106,
+      "end": 106.6,
+      "status": "exact"
+    },
+    {
+      "word": "did",
+      "start": 106.6,
+      "end": 106.8,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 106.8,
+      "end": 107,
+      "status": "exact"
+    },
+    {
+      "word": "have",
+      "start": 107,
+      "end": 107.2,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 107.2,
+      "end": 107.2,
+      "status": "exact"
+    },
+    {
+      "word": "reverse",
+      "start": 107.2,
+      "end": 107.6,
+      "status": "exact"
+    },
+    {
+      "word": "gear.",
+      "start": 107.6,
+      "end": 107.9,
+      "status": "exact"
+    }
+  ]
+}

@@ -1,0 +1,2227 @@
+{
+  "title": "The Tortoise and the Hare — 3D Animated Short Film",
+  "totalDuration": 221.515,
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_cu",
+      "start": 1.8,
+      "end": 7.19,
+      "duration": 5.39,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-01.wav",
+      "text": "Out of the way, everybody! Coming through! Whoa—look at that speed! Did you see that blur?",
+      "words": [
+        {
+          "word": "Out",
+          "start": 1.933,
+          "end": 2
+        },
+        {
+          "word": "of",
+          "start": 2,
+          "end": 2.1
+        },
+        {
+          "word": "the",
+          "start": 2.1,
+          "end": 2.2
+        },
+        {
+          "word": "way,",
+          "start": 2.2,
+          "end": 2.4
+        },
+        {
+          "word": "everybody!",
+          "start": 2.4,
+          "end": 3
+        },
+        {
+          "word": "Coming",
+          "start": 3,
+          "end": 3.3
+        },
+        {
+          "word": "through!",
+          "start": 3.3,
+          "end": 3.7
+        },
+        {
+          "word": "Whoa—look",
+          "start": 4.2,
+          "end": 4.4
+        },
+        {
+          "word": "at",
+          "start": 4.4,
+          "end": 4.5
+        },
+        {
+          "word": "that",
+          "start": 4.5,
+          "end": 4.7
+        },
+        {
+          "word": "speed!",
+          "start": 4.7,
+          "end": 5.5
+        },
+        {
+          "word": "Did",
+          "start": 5.5,
+          "end": 5.7
+        },
+        {
+          "word": "you",
+          "start": 5.7,
+          "end": 5.8
+        },
+        {
+          "word": "see",
+          "start": 5.8,
+          "end": 6
+        },
+        {
+          "word": "that",
+          "start": 6,
+          "end": 6.2
+        },
+        {
+          "word": "blur?",
+          "start": 6.2,
+          "end": 6.6
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "speaker": "FOX",
+      "voice": "Kore",
+      "shot": "crowd_cu",
+      "start": 7.59,
+      "end": 12.41,
+      "duration": 4.82,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-02.wav",
+      "text": "Whoa, slow down, Hare! You nearly blew my tail off!",
+      "words": [
+        {
+          "word": "Whoa,",
+          "start": 7.69,
+          "end": 8.39
+        },
+        {
+          "word": "slow",
+          "start": 8.59,
+          "end": 8.99
+        },
+        {
+          "word": "down,",
+          "start": 8.99,
+          "end": 9.59
+        },
+        {
+          "word": "Hare!",
+          "start": 9.715,
+          "end": 10.09
+        },
+        {
+          "word": "You",
+          "start": 10.39,
+          "end": 10.49
+        },
+        {
+          "word": "nearly",
+          "start": 10.49,
+          "end": 10.79
+        },
+        {
+          "word": "blew",
+          "start": 10.79,
+          "end": 10.99
+        },
+        {
+          "word": "my",
+          "start": 10.99,
+          "end": 11.19
+        },
+        {
+          "word": "tail",
+          "start": 11.19,
+          "end": 11.79
+        },
+        {
+          "word": "off!",
+          "start": 11.79,
+          "end": 12.19
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_taunt",
+      "start": 12.81,
+      "end": 20.59,
+      "duration": 7.78,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-03.wav",
+      "text": "Can't help it, Fox! Born to fly! Wait a second... well, well, well. Look who's crawling down the trail.",
+      "words": [
+        {
+          "word": "Can't",
+          "start": 12.91,
+          "end": 13.21
+        },
+        {
+          "word": "help",
+          "start": 13.21,
+          "end": 13.31
+        },
+        {
+          "word": "it,",
+          "start": 13.31,
+          "end": 13.51
+        },
+        {
+          "word": "Fox!",
+          "start": 13.51,
+          "end": 13.91
+        },
+        {
+          "word": "Born",
+          "start": 13.91,
+          "end": 14.21
+        },
+        {
+          "word": "to",
+          "start": 14.21,
+          "end": 14.31
+        },
+        {
+          "word": "fly!",
+          "start": 14.31,
+          "end": 14.91
+        },
+        {
+          "word": "Wait",
+          "start": 15.21,
+          "end": 15.41
+        },
+        {
+          "word": "a",
+          "start": 15.41,
+          "end": 15.51
+        },
+        {
+          "word": "second...",
+          "start": 15.51,
+          "end": 15.91
+        },
+        {
+          "word": "well,",
+          "start": 16.685,
+          "end": 17.21
+        },
+        {
+          "word": "well,",
+          "start": 17.21,
+          "end": 17.71
+        },
+        {
+          "word": "well.",
+          "start": 17.71,
+          "end": 18.31
+        },
+        {
+          "word": "Look",
+          "start": 18.36,
+          "end": 18.51
+        },
+        {
+          "word": "who's",
+          "start": 18.51,
+          "end": 18.81
+        },
+        {
+          "word": "crawling",
+          "start": 18.81,
+          "end": 19.41
+        },
+        {
+          "word": "down",
+          "start": 19.41,
+          "end": 19.61
+        },
+        {
+          "word": "the",
+          "start": 19.61,
+          "end": 19.71
+        },
+        {
+          "word": "trail.",
+          "start": 19.71,
+          "end": 20.31
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "two_shot",
+      "start": 21.09,
+      "end": 25.41,
+      "duration": 4.32,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-04.wav",
+      "text": "Hey, Tortoise! Are you actually moving, or are you just posing as a rock?",
+      "words": [
+        {
+          "word": "Hey,",
+          "start": 21.19,
+          "end": 21.29
+        },
+        {
+          "word": "Tortoise!",
+          "start": 21.39,
+          "end": 22.09
+        },
+        {
+          "word": "Are",
+          "start": 22.09,
+          "end": 22.19
+        },
+        {
+          "word": "you",
+          "start": 22.19,
+          "end": 22.49
+        },
+        {
+          "word": "actually",
+          "start": 22.49,
+          "end": 22.89
+        },
+        {
+          "word": "moving,",
+          "start": 22.89,
+          "end": 23.39
+        },
+        {
+          "word": "or",
+          "start": 23.39,
+          "end": 23.49
+        },
+        {
+          "word": "are",
+          "start": 23.49,
+          "end": 23.59
+        },
+        {
+          "word": "you",
+          "start": 23.59,
+          "end": 23.69
+        },
+        {
+          "word": "just",
+          "start": 23.69,
+          "end": 23.99
+        },
+        {
+          "word": "posing",
+          "start": 23.99,
+          "end": 24.39
+        },
+        {
+          "word": "as",
+          "start": 24.39,
+          "end": 24.59
+        },
+        {
+          "word": "a",
+          "start": 24.59,
+          "end": 24.59
+        },
+        {
+          "word": "rock?",
+          "start": 24.59,
+          "end": 25.19
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "tort_cu",
+      "start": 26.01,
+      "end": 32.55,
+      "duration": 6.54,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-05.wav",
+      "text": "Good morning, Hare. I'm getting where I need to go. Same as always.",
+      "words": [
+        {
+          "word": "Good",
+          "start": 26.11,
+          "end": 26.21
+        },
+        {
+          "word": "morning,",
+          "start": 26.21,
+          "end": 26.71
+        },
+        {
+          "word": "Hare.",
+          "start": 26.81,
+          "end": 27.11
+        },
+        {
+          "word": "I'm",
+          "start": 28.41,
+          "end": 28.71
+        },
+        {
+          "word": "getting",
+          "start": 28.71,
+          "end": 29.11
+        },
+        {
+          "word": "where",
+          "start": 29.11,
+          "end": 29.41
+        },
+        {
+          "word": "I",
+          "start": 29.41,
+          "end": 29.51
+        },
+        {
+          "word": "need",
+          "start": 29.51,
+          "end": 29.81
+        },
+        {
+          "word": "to",
+          "start": 29.81,
+          "end": 29.91
+        },
+        {
+          "word": "go.",
+          "start": 29.91,
+          "end": 30.21
+        },
+        {
+          "word": "Same",
+          "start": 31.21,
+          "end": 31.51
+        },
+        {
+          "word": "as",
+          "start": 31.51,
+          "end": 31.71
+        },
+        {
+          "word": "always.",
+          "start": 31.71,
+          "end": 32.31
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_cu",
+      "start": 32.95,
+      "end": 40.36,
+      "duration": 7.41,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-06.wav",
+      "text": "By the time you cross this meadow, it'll be winter! Nobody in this entire forest could ever beat me in a race!",
+      "words": [
+        {
+          "word": "By",
+          "start": 33.25,
+          "end": 33.35
+        },
+        {
+          "word": "the",
+          "start": 33.35,
+          "end": 33.45
+        },
+        {
+          "word": "time",
+          "start": 33.45,
+          "end": 33.75
+        },
+        {
+          "word": "you",
+          "start": 33.75,
+          "end": 33.85
+        },
+        {
+          "word": "cross",
+          "start": 33.85,
+          "end": 34.15
+        },
+        {
+          "word": "this",
+          "start": 34.15,
+          "end": 34.35
+        },
+        {
+          "word": "meadow,",
+          "start": 34.35,
+          "end": 34.85
+        },
+        {
+          "word": "it'll",
+          "start": 34.95,
+          "end": 35.15
+        },
+        {
+          "word": "be",
+          "start": 35.15,
+          "end": 35.25
+        },
+        {
+          "word": "winter!",
+          "start": 35.25,
+          "end": 35.85
+        },
+        {
+          "word": "Nobody",
+          "start": 36.45,
+          "end": 36.85
+        },
+        {
+          "word": "in",
+          "start": 36.85,
+          "end": 36.95
+        },
+        {
+          "word": "this",
+          "start": 36.95,
+          "end": 37.15
+        },
+        {
+          "word": "entire",
+          "start": 37.15,
+          "end": 37.75
+        },
+        {
+          "word": "forest",
+          "start": 37.75,
+          "end": 38.35
+        },
+        {
+          "word": "could",
+          "start": 38.35,
+          "end": 38.65
+        },
+        {
+          "word": "ever",
+          "start": 38.65,
+          "end": 39.15
+        },
+        {
+          "word": "beat",
+          "start": 39.15,
+          "end": 39.35
+        },
+        {
+          "word": "me",
+          "start": 39.35,
+          "end": 39.55
+        },
+        {
+          "word": "in",
+          "start": 39.55,
+          "end": 39.55
+        },
+        {
+          "word": "a",
+          "start": 39.55,
+          "end": 39.75
+        },
+        {
+          "word": "race!",
+          "start": 39.75,
+          "end": 40.15
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "tort_cu",
+      "start": 41.06,
+      "end": 47.31,
+      "duration": 6.25,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-07.wav",
+      "text": "Is that so? Then race me. From this meadow to the old red oak on the ridge.",
+      "words": [
+        {
+          "word": "Is",
+          "start": 41.16,
+          "end": 41.26
+        },
+        {
+          "word": "that",
+          "start": 41.26,
+          "end": 41.56
+        },
+        {
+          "word": "so?",
+          "start": 41.56,
+          "end": 42.06
+        },
+        {
+          "word": "Then",
+          "start": 42.66,
+          "end": 42.86
+        },
+        {
+          "word": "race",
+          "start": 42.86,
+          "end": 43.16
+        },
+        {
+          "word": "me.",
+          "start": 43.16,
+          "end": 43.26
+        },
+        {
+          "word": "From",
+          "start": 43.985,
+          "end": 44.06
+        },
+        {
+          "word": "this",
+          "start": 44.06,
+          "end": 44.36
+        },
+        {
+          "word": "meadow",
+          "start": 44.36,
+          "end": 44.86
+        },
+        {
+          "word": "to",
+          "start": 44.96,
+          "end": 45.06
+        },
+        {
+          "word": "the",
+          "start": 45.06,
+          "end": 45.26
+        },
+        {
+          "word": "old",
+          "start": 45.26,
+          "end": 45.66
+        },
+        {
+          "word": "red",
+          "start": 45.66,
+          "end": 46.06
+        },
+        {
+          "word": "oak",
+          "start": 46.06,
+          "end": 46.36
+        },
+        {
+          "word": "on",
+          "start": 46.36,
+          "end": 46.46
+        },
+        {
+          "word": "the",
+          "start": 46.46,
+          "end": 46.56
+        },
+        {
+          "word": "ridge.",
+          "start": 46.56,
+          "end": 47.06
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "speaker": "FOX",
+      "voice": "Kore",
+      "shot": "crowd_cu",
+      "start": 47.61,
+      "end": 51.16,
+      "duration": 3.55,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-08.wav",
+      "text": "Ooh! Did the Tortoise just challenge the Hare?!",
+      "words": [
+        {
+          "word": "Ooh!",
+          "start": 47.71,
+          "end": 48.11
+        },
+        {
+          "word": "Did",
+          "start": 48.443,
+          "end": 48.51
+        },
+        {
+          "word": "the",
+          "start": 48.51,
+          "end": 48.61
+        },
+        {
+          "word": "Tortoise",
+          "start": 48.672,
+          "end": 49.11
+        },
+        {
+          "word": "just",
+          "start": 49.11,
+          "end": 49.41
+        },
+        {
+          "word": "challenge",
+          "start": 49.41,
+          "end": 50.01
+        },
+        {
+          "word": "the",
+          "start": 50.01,
+          "end": 50.11
+        },
+        {
+          "word": "Hare?!",
+          "start": 50.26,
+          "end": 50.71
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_taunt",
+      "start": 51.56,
+      "end": 58.17,
+      "duration": 6.61,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-09.wav",
+      "text": "Ha! You? Race me?! Oh, this is going to be hilarious! You're on, slowpoke!",
+      "words": [
+        {
+          "word": "Ha!",
+          "start": 52.334,
+          "end": 52.36
+        },
+        {
+          "word": "You?",
+          "start": 52.36,
+          "end": 52.76
+        },
+        {
+          "word": "Race",
+          "start": 53.04,
+          "end": 53.36
+        },
+        {
+          "word": "me?!",
+          "start": 53.36,
+          "end": 53.86
+        },
+        {
+          "word": "Oh,",
+          "start": 54.16,
+          "end": 54.36
+        },
+        {
+          "word": "this",
+          "start": 54.46,
+          "end": 54.66
+        },
+        {
+          "word": "is",
+          "start": 54.66,
+          "end": 54.76
+        },
+        {
+          "word": "going",
+          "start": 54.76,
+          "end": 54.86
+        },
+        {
+          "word": "to",
+          "start": 54.86,
+          "end": 54.86
+        },
+        {
+          "word": "be",
+          "start": 54.86,
+          "end": 55.06
+        },
+        {
+          "word": "hilarious!",
+          "start": 55.06,
+          "end": 56.06
+        },
+        {
+          "word": "You're",
+          "start": 56.16,
+          "end": 56.56
+        },
+        {
+          "word": "on,",
+          "start": 56.56,
+          "end": 56.96
+        },
+        {
+          "word": "slowpoke!",
+          "start": 56.96,
+          "end": 57.76
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "speaker": "OWL",
+      "voice": "Fenrir",
+      "shot": "owl_wide",
+      "start": 59.57,
+      "end": 75.33,
+      "duration": 15.76,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-10.wav",
+      "text": "Attention, woodland friends! Today's grand race from the meadow to the ridge oak! Racers, take your marks!",
+      "words": [
+        {
+          "word": "Attention,",
+          "start": 65.87,
+          "end": 66.77
+        },
+        {
+          "word": "woodland",
+          "start": 66.858,
+          "end": 67.47
+        },
+        {
+          "word": "friends!",
+          "start": 67.47,
+          "end": 68.27
+        },
+        {
+          "word": "Today's",
+          "start": 68.67,
+          "end": 69.37
+        },
+        {
+          "word": "grand",
+          "start": 69.37,
+          "end": 70.07
+        },
+        {
+          "word": "race",
+          "start": 70.07,
+          "end": 70.57
+        },
+        {
+          "word": "from",
+          "start": 70.57,
+          "end": 70.77
+        },
+        {
+          "word": "the",
+          "start": 70.77,
+          "end": 70.87
+        },
+        {
+          "word": "meadow",
+          "start": 70.87,
+          "end": 71.37
+        },
+        {
+          "word": "to",
+          "start": 71.37,
+          "end": 71.57
+        },
+        {
+          "word": "the",
+          "start": 71.57,
+          "end": 71.77
+        },
+        {
+          "word": "ridge",
+          "start": 71.83,
+          "end": 72.07
+        },
+        {
+          "word": "oak!",
+          "start": 72.203,
+          "end": 72.47
+        },
+        {
+          "word": "Racers,",
+          "start": 72.87,
+          "end": 73.67
+        },
+        {
+          "word": "take",
+          "start": 73.87,
+          "end": 74.17
+        },
+        {
+          "word": "your",
+          "start": 74.17,
+          "end": 74.47
+        },
+        {
+          "word": "marks!",
+          "start": 74.47,
+          "end": 75.07
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "start_two",
+      "start": 75.83,
+      "end": 80.1,
+      "duration": 4.27,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-11.wav",
+      "text": "Hope you packed a lunch, Tortoise—you're going to be eating my dust all day!",
+      "words": [
+        {
+          "word": "Hope",
+          "start": 76.405,
+          "end": 76.63
+        },
+        {
+          "word": "you",
+          "start": 76.63,
+          "end": 76.73
+        },
+        {
+          "word": "packed",
+          "start": 76.73,
+          "end": 77.03
+        },
+        {
+          "word": "a",
+          "start": 77.03,
+          "end": 77.03
+        },
+        {
+          "word": "lunch,",
+          "start": 77.03,
+          "end": 77.33
+        },
+        {
+          "word": "Tortoise—you're",
+          "start": 77.392,
+          "end": 78.13
+        },
+        {
+          "word": "going",
+          "start": 78.13,
+          "end": 78.23
+        },
+        {
+          "word": "to",
+          "start": 78.23,
+          "end": 78.33
+        },
+        {
+          "word": "be",
+          "start": 78.33,
+          "end": 78.43
+        },
+        {
+          "word": "eating",
+          "start": 78.43,
+          "end": 78.63
+        },
+        {
+          "word": "my",
+          "start": 78.63,
+          "end": 78.93
+        },
+        {
+          "word": "dust",
+          "start": 78.93,
+          "end": 79.33
+        },
+        {
+          "word": "all",
+          "start": 79.33,
+          "end": 79.43
+        },
+        {
+          "word": "day!",
+          "start": 79.43,
+          "end": 79.73
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "tort_cu",
+      "start": 80.6,
+      "end": 85.38,
+      "duration": 4.78,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-12.wav",
+      "text": "Just run your race, Hare. I'll run mine.",
+      "words": [
+        {
+          "word": "Just",
+          "start": 80.7,
+          "end": 81.3
+        },
+        {
+          "word": "run",
+          "start": 81.3,
+          "end": 81.6
+        },
+        {
+          "word": "your",
+          "start": 81.6,
+          "end": 82
+        },
+        {
+          "word": "race,",
+          "start": 82,
+          "end": 82.6
+        },
+        {
+          "word": "Hare.",
+          "start": 82.775,
+          "end": 83
+        },
+        {
+          "word": "I'll",
+          "start": 83.8,
+          "end": 84.2
+        },
+        {
+          "word": "run",
+          "start": 84.2,
+          "end": 84.4
+        },
+        {
+          "word": "mine.",
+          "start": 84.4,
+          "end": 84.9
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "speaker": "OWL",
+      "voice": "Fenrir",
+      "shot": "owl_cu",
+      "start": 85.98,
+      "end": 91.791,
+      "duration": 5.811,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-13.wav",
+      "text": "On your marks! Get set! GO!",
+      "words": [
+        {
+          "word": "On",
+          "start": 86.38,
+          "end": 86.78
+        },
+        {
+          "word": "your",
+          "start": 86.78,
+          "end": 87.08
+        },
+        {
+          "word": "marks!",
+          "start": 87.08,
+          "end": 87.98
+        },
+        {
+          "word": "Get",
+          "start": 88.38,
+          "end": 88.78
+        },
+        {
+          "word": "set!",
+          "start": 88.78,
+          "end": 89.48
+        },
+        {
+          "word": "GO!",
+          "start": 89.48,
+          "end": 91.791
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_sprint",
+      "start": 92.591,
+      "end": 97.402,
+      "duration": 4.811,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-14.wav",
+      "text": "Woohoo! See ya at the finish line! Haha, too easy!",
+      "words": [
+        {
+          "word": "Woohoo!",
+          "start": 92.891,
+          "end": 93.491
+        },
+        {
+          "word": "See",
+          "start": 94.291,
+          "end": 94.491
+        },
+        {
+          "word": "ya",
+          "start": 94.491,
+          "end": 94.524
+        },
+        {
+          "word": "at",
+          "start": 94.591,
+          "end": 94.591
+        },
+        {
+          "word": "the",
+          "start": 94.591,
+          "end": 94.691
+        },
+        {
+          "word": "finish",
+          "start": 94.691,
+          "end": 95.091
+        },
+        {
+          "word": "line!",
+          "start": 95.091,
+          "end": 95.591
+        },
+        {
+          "word": "Haha,",
+          "start": 95.591,
+          "end": 96.458
+        },
+        {
+          "word": "too",
+          "start": 96.458,
+          "end": 96.591
+        },
+        {
+          "word": "easy!",
+          "start": 96.591,
+          "end": 97.191
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "speaker": "FOX",
+      "voice": "Kore",
+      "shot": "start_tort",
+      "start": 98.602,
+      "end": 103.653,
+      "duration": 5.051,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-15.wav",
+      "text": "He's already over the first hill! Come on, Tortoise, you can do it!",
+      "words": [
+        {
+          "word": "He's",
+          "start": 99.102,
+          "end": 99.402
+        },
+        {
+          "word": "already",
+          "start": 99.402,
+          "end": 100.002
+        },
+        {
+          "word": "over",
+          "start": 100.002,
+          "end": 100.302
+        },
+        {
+          "word": "the",
+          "start": 100.302,
+          "end": 100.402
+        },
+        {
+          "word": "first",
+          "start": 100.402,
+          "end": 100.802
+        },
+        {
+          "word": "hill!",
+          "start": 100.802,
+          "end": 101.202
+        },
+        {
+          "word": "Come",
+          "start": 101.502,
+          "end": 101.702
+        },
+        {
+          "word": "on,",
+          "start": 101.702,
+          "end": 101.902
+        },
+        {
+          "word": "Tortoise,",
+          "start": 101.989,
+          "end": 102.602
+        },
+        {
+          "word": "you",
+          "start": 102.635,
+          "end": 102.702
+        },
+        {
+          "word": "can",
+          "start": 102.702,
+          "end": 102.902
+        },
+        {
+          "word": "do",
+          "start": 102.902,
+          "end": 103.102
+        },
+        {
+          "word": "it!",
+          "start": 103.102,
+          "end": 103.402
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "tort_walk",
+      "start": 104.253,
+      "end": 111.264,
+      "duration": 7.011,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-16.wav",
+      "text": "One step. Then the next. No rush. Just keep going.",
+      "words": [
+        {
+          "word": "One",
+          "start": 104.553,
+          "end": 105.053
+        },
+        {
+          "word": "step.",
+          "start": 105.053,
+          "end": 105.553
+        },
+        {
+          "word": "Then",
+          "start": 106.428,
+          "end": 106.653
+        },
+        {
+          "word": "the",
+          "start": 106.653,
+          "end": 106.753
+        },
+        {
+          "word": "next.",
+          "start": 106.753,
+          "end": 107.253
+        },
+        {
+          "word": "No",
+          "start": 108.153,
+          "end": 108.453
+        },
+        {
+          "word": "rush.",
+          "start": 108.453,
+          "end": 108.953
+        },
+        {
+          "word": "Just",
+          "start": 109.653,
+          "end": 110.053
+        },
+        {
+          "word": "keep",
+          "start": 110.053,
+          "end": 110.453
+        },
+        {
+          "word": "going.",
+          "start": 110.453,
+          "end": 110.953
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_hill",
+      "start": 113.764,
+      "end": 120.095,
+      "duration": 6.331,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-17.wav",
+      "text": "Hah! Look back there—he's barely a green dot in the valley! He won't reach this hill before sunset.",
+      "words": [
+        {
+          "word": "Hah!",
+          "start": 114.525,
+          "end": 114.564
+        },
+        {
+          "word": "Look",
+          "start": 114.564,
+          "end": 114.764
+        },
+        {
+          "word": "back",
+          "start": 114.764,
+          "end": 114.964
+        },
+        {
+          "word": "there—he's",
+          "start": 114.964,
+          "end": 115.764
+        },
+        {
+          "word": "barely",
+          "start": 115.764,
+          "end": 116.264
+        },
+        {
+          "word": "a",
+          "start": 116.264,
+          "end": 116.364
+        },
+        {
+          "word": "green",
+          "start": 116.364,
+          "end": 116.764
+        },
+        {
+          "word": "dot",
+          "start": 116.764,
+          "end": 117.064
+        },
+        {
+          "word": "in",
+          "start": 117.064,
+          "end": 117.164
+        },
+        {
+          "word": "the",
+          "start": 117.164,
+          "end": 117.264
+        },
+        {
+          "word": "valley!",
+          "start": 117.264,
+          "end": 117.964
+        },
+        {
+          "word": "He",
+          "start": 117.964,
+          "end": 118.064
+        },
+        {
+          "word": "won't",
+          "start": 118.064,
+          "end": 118.264
+        },
+        {
+          "word": "reach",
+          "start": 118.264,
+          "end": 118.564
+        },
+        {
+          "word": "this",
+          "start": 118.564,
+          "end": 118.764
+        },
+        {
+          "word": "hill",
+          "start": 118.764,
+          "end": 118.964
+        },
+        {
+          "word": "before",
+          "start": 118.964,
+          "end": 119.264
+        },
+        {
+          "word": "sunset.",
+          "start": 119.264,
+          "end": 119.964
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_oak",
+      "start": 120.895,
+      "end": 131.695,
+      "duration": 10.8,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-18.wav",
+      "text": "Mmm, look at that shady oak tree. A quick ten-minute nap won't hurt a thing... wake me up when—",
+      "words": [
+        {
+          "word": "Mmm,",
+          "start": 122.634,
+          "end": 122.745
+        },
+        {
+          "word": "look",
+          "start": 122.745,
+          "end": 122.895
+        },
+        {
+          "word": "at",
+          "start": 122.895,
+          "end": 122.995
+        },
+        {
+          "word": "that",
+          "start": 122.995,
+          "end": 123.295
+        },
+        {
+          "word": "shady",
+          "start": 123.295,
+          "end": 124.295
+        },
+        {
+          "word": "oak",
+          "start": 124.295,
+          "end": 124.695
+        },
+        {
+          "word": "tree.",
+          "start": 124.695,
+          "end": 125.395
+        },
+        {
+          "word": "A",
+          "start": 126.695,
+          "end": 126.695
+        },
+        {
+          "word": "quick",
+          "start": 126.695,
+          "end": 127.095
+        },
+        {
+          "word": "ten-minute",
+          "start": 127.095,
+          "end": 127.795
+        },
+        {
+          "word": "nap",
+          "start": 127.795,
+          "end": 128.195
+        },
+        {
+          "word": "won't",
+          "start": 128.195,
+          "end": 128.495
+        },
+        {
+          "word": "hurt",
+          "start": 128.495,
+          "end": 128.795
+        },
+        {
+          "word": "a",
+          "start": 128.795,
+          "end": 128.895
+        },
+        {
+          "word": "thing...",
+          "start": 128.895,
+          "end": 129.395
+        },
+        {
+          "word": "wake",
+          "start": 130.37,
+          "end": 130.595
+        },
+        {
+          "word": "me",
+          "start": 130.595,
+          "end": 130.695
+        },
+        {
+          "word": "up",
+          "start": 130.695,
+          "end": 130.995
+        },
+        {
+          "word": "when—",
+          "start": 130.995,
+          "end": 131.295
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "tort_climb",
+      "start": 135.195,
+      "end": 144.955,
+      "duration": 9.76,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-19.wav",
+      "text": "Steep hill... legs are burning... but the red banner is right up there. Don't stop now.",
+      "words": [
+        {
+          "word": "Steep",
+          "start": 135.695,
+          "end": 136.495
+        },
+        {
+          "word": "hill...",
+          "start": 136.495,
+          "end": 137.495
+        },
+        {
+          "word": "legs",
+          "start": 137.845,
+          "end": 138.295
+        },
+        {
+          "word": "are",
+          "start": 138.295,
+          "end": 138.495
+        },
+        {
+          "word": "burning...",
+          "start": 138.495,
+          "end": 139.295
+        },
+        {
+          "word": "but",
+          "start": 140.462,
+          "end": 140.595
+        },
+        {
+          "word": "the",
+          "start": 140.595,
+          "end": 140.695
+        },
+        {
+          "word": "red",
+          "start": 140.695,
+          "end": 141.095
+        },
+        {
+          "word": "banner",
+          "start": 141.095,
+          "end": 141.595
+        },
+        {
+          "word": "is",
+          "start": 141.595,
+          "end": 141.895
+        },
+        {
+          "word": "right",
+          "start": 141.895,
+          "end": 142.395
+        },
+        {
+          "word": "up",
+          "start": 142.395,
+          "end": 142.595
+        },
+        {
+          "word": "there.",
+          "start": 142.595,
+          "end": 142.995
+        },
+        {
+          "word": "Don't",
+          "start": 143.595,
+          "end": 143.795
+        },
+        {
+          "word": "stop",
+          "start": 143.795,
+          "end": 144.195
+        },
+        {
+          "word": "now.",
+          "start": 144.195,
+          "end": 144.695
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "overtake",
+      "start": 146.755,
+      "end": 153.795,
+      "duration": 7.04,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-20.wav",
+      "text": "Well, look who's dreaming. Sleep tight, Hare. I've got a race to finish.",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 147.355,
+          "end": 147.855
+        },
+        {
+          "word": "look",
+          "start": 147.855,
+          "end": 148.155
+        },
+        {
+          "word": "who's",
+          "start": 148.155,
+          "end": 148.555
+        },
+        {
+          "word": "dreaming.",
+          "start": 148.555,
+          "end": 149.155
+        },
+        {
+          "word": "Sleep",
+          "start": 150.355,
+          "end": 150.755
+        },
+        {
+          "word": "tight,",
+          "start": 150.755,
+          "end": 151.155
+        },
+        {
+          "word": "Hare.",
+          "start": 151.255,
+          "end": 151.555
+        },
+        {
+          "word": "I've",
+          "start": 152.055,
+          "end": 152.255
+        },
+        {
+          "word": "got",
+          "start": 152.255,
+          "end": 152.455
+        },
+        {
+          "word": "a",
+          "start": 152.455,
+          "end": 152.555
+        },
+        {
+          "word": "race",
+          "start": 152.555,
+          "end": 152.855
+        },
+        {
+          "word": "to",
+          "start": 152.855,
+          "end": 152.955
+        },
+        {
+          "word": "finish.",
+          "start": 152.955,
+          "end": 153.455
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "speaker": "FOX",
+      "voice": "Kore",
+      "shot": "finish_crowd",
+      "start": 155.995,
+      "end": 163.955,
+      "duration": 7.96,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-21.wav",
+      "text": "Look! Look! It's the Tortoise! He's almost at the finish line! Go, Tortoise, go!",
+      "words": [
+        {
+          "word": "Look!",
+          "start": 156.295,
+          "end": 156.795
+        },
+        {
+          "word": "Look!",
+          "start": 157.32,
+          "end": 157.695
+        },
+        {
+          "word": "It's",
+          "start": 158.095,
+          "end": 158.295
+        },
+        {
+          "word": "the",
+          "start": 158.295,
+          "end": 158.395
+        },
+        {
+          "word": "Tortoise!",
+          "start": 158.495,
+          "end": 159.195
+        },
+        {
+          "word": "He's",
+          "start": 159.595,
+          "end": 159.895
+        },
+        {
+          "word": "almost",
+          "start": 159.895,
+          "end": 160.295
+        },
+        {
+          "word": "at",
+          "start": 160.295,
+          "end": 160.395
+        },
+        {
+          "word": "the",
+          "start": 160.395,
+          "end": 160.495
+        },
+        {
+          "word": "finish",
+          "start": 160.495,
+          "end": 160.995
+        },
+        {
+          "word": "line!",
+          "start": 160.995,
+          "end": 161.395
+        },
+        {
+          "word": "Go,",
+          "start": 161.895,
+          "end": 162.195
+        },
+        {
+          "word": "Tortoise,",
+          "start": 162.283,
+          "end": 162.895
+        },
+        {
+          "word": "go!",
+          "start": 162.895,
+          "end": 163.595
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_wake",
+      "start": 164.455,
+      "end": 169.095,
+      "duration": 4.64,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-22.wav",
+      "text": "Huh?! Wait—what?! No, no, no, NO! How did he get all the way up there?!",
+      "words": [
+        {
+          "word": "Huh?!",
+          "start": 164.655,
+          "end": 165.355
+        },
+        {
+          "word": "Wait—what?!",
+          "start": 165.455,
+          "end": 166.255
+        },
+        {
+          "word": "No,",
+          "start": 166.355,
+          "end": 166.455
+        },
+        {
+          "word": "no,",
+          "start": 166.455,
+          "end": 166.655
+        },
+        {
+          "word": "no,",
+          "start": 166.655,
+          "end": 166.755
+        },
+        {
+          "word": "NO!",
+          "start": 166.755,
+          "end": 167.055
+        },
+        {
+          "word": "How",
+          "start": 167.055,
+          "end": 167.255
+        },
+        {
+          "word": "did",
+          "start": 167.255,
+          "end": 167.355
+        },
+        {
+          "word": "he",
+          "start": 167.355,
+          "end": 167.455
+        },
+        {
+          "word": "get",
+          "start": 167.455,
+          "end": 167.655
+        },
+        {
+          "word": "all",
+          "start": 167.655,
+          "end": 167.755
+        },
+        {
+          "word": "the",
+          "start": 167.755,
+          "end": 167.855
+        },
+        {
+          "word": "way",
+          "start": 167.855,
+          "end": 168.055
+        },
+        {
+          "word": "up",
+          "start": 168.055,
+          "end": 168.155
+        },
+        {
+          "word": "there?!",
+          "start": 168.155,
+          "end": 168.855
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "hare_chase",
+      "start": 169.695,
+      "end": 178.015,
+      "duration": 8.32,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-23.wav",
+      "text": "Move, legs, move! I'm not losing to a tortoise! Almost there—hold on!",
+      "words": [
+        {
+          "word": "Move,",
+          "start": 171.295,
+          "end": 171.595
+        },
+        {
+          "word": "legs,",
+          "start": 171.595,
+          "end": 172.195
+        },
+        {
+          "word": "move!",
+          "start": 172.42,
+          "end": 172.795
+        },
+        {
+          "word": "I'm",
+          "start": 173.495,
+          "end": 173.495
+        },
+        {
+          "word": "not",
+          "start": 173.495,
+          "end": 173.695
+        },
+        {
+          "word": "losing",
+          "start": 173.695,
+          "end": 173.995
+        },
+        {
+          "word": "to",
+          "start": 173.995,
+          "end": 174.095
+        },
+        {
+          "word": "a",
+          "start": 174.095,
+          "end": 174.195
+        },
+        {
+          "word": "tortoise!",
+          "start": 174.195,
+          "end": 174.795
+        },
+        {
+          "word": "Almost",
+          "start": 175.595,
+          "end": 175.895
+        },
+        {
+          "word": "there—hold",
+          "start": 175.895,
+          "end": 176.995
+        },
+        {
+          "word": "on!",
+          "start": 176.995,
+          "end": 177.395
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "speaker": "OWL",
+      "voice": "Fenrir",
+      "shot": "finish_break",
+      "start": 179.015,
+      "end": 189.135,
+      "duration": 10.12,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-24.wav",
+      "text": "Incredible! Unbelievable! The Tortoise breaks the ribbon! The Tortoise wins the race!",
+      "words": [
+        {
+          "word": "Incredible!",
+          "start": 179.415,
+          "end": 180.815
+        },
+        {
+          "word": "Unbelievable!",
+          "start": 181.115,
+          "end": 183.015
+        },
+        {
+          "word": "The",
+          "start": 183.115,
+          "end": 183.315
+        },
+        {
+          "word": "Tortoise",
+          "start": 183.415,
+          "end": 184.115
+        },
+        {
+          "word": "breaks",
+          "start": 184.115,
+          "end": 184.815
+        },
+        {
+          "word": "the",
+          "start": 184.815,
+          "end": 185.015
+        },
+        {
+          "word": "ribbon!",
+          "start": 185.015,
+          "end": 185.615
+        },
+        {
+          "word": "The",
+          "start": 185.815,
+          "end": 186.115
+        },
+        {
+          "word": "Tortoise",
+          "start": 186.203,
+          "end": 186.815
+        },
+        {
+          "word": "wins",
+          "start": 187.215,
+          "end": 187.615
+        },
+        {
+          "word": "the",
+          "start": 187.615,
+          "end": 187.815
+        },
+        {
+          "word": "race!",
+          "start": 187.815,
+          "end": 188.615
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "speaker": "FOX",
+      "voice": "Kore",
+      "shot": "victory_wide",
+      "start": 189.735,
+      "end": 194.575,
+      "duration": 4.84,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-25.wav",
+      "text": "He actually did it! Hurray for the Tortoise!",
+      "words": [
+        {
+          "word": "He",
+          "start": 189.935,
+          "end": 190.335
+        },
+        {
+          "word": "actually",
+          "start": 190.335,
+          "end": 191.135
+        },
+        {
+          "word": "did",
+          "start": 191.135,
+          "end": 191.535
+        },
+        {
+          "word": "it!",
+          "start": 191.535,
+          "end": 192.035
+        },
+        {
+          "word": "Hurray",
+          "start": 192.235,
+          "end": 192.835
+        },
+        {
+          "word": "for",
+          "start": 192.835,
+          "end": 193.035
+        },
+        {
+          "word": "the",
+          "start": 193.035,
+          "end": 193.235
+        },
+        {
+          "word": "Tortoise!",
+          "start": 193.36,
+          "end": 194.235
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "speaker": "HARE",
+      "voice": "Puck",
+      "shot": "ending_two",
+      "start": 195.575,
+      "end": 205.175,
+      "duration": 9.6,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-26.wav",
+      "text": "Whoa... I... I can't believe it. You never stopped once, did you? You earned that win, my friend.",
+      "words": [
+        {
+          "word": "Whoa...",
+          "start": 197.019,
+          "end": 197.375
+        },
+        {
+          "word": "I...",
+          "start": 197.375,
+          "end": 197.575
+        },
+        {
+          "word": "I",
+          "start": 198.475,
+          "end": 198.575
+        },
+        {
+          "word": "can't",
+          "start": 198.575,
+          "end": 198.775
+        },
+        {
+          "word": "believe",
+          "start": 198.775,
+          "end": 199.175
+        },
+        {
+          "word": "it.",
+          "start": 199.175,
+          "end": 199.375
+        },
+        {
+          "word": "You",
+          "start": 200.375,
+          "end": 200.475
+        },
+        {
+          "word": "never",
+          "start": 200.475,
+          "end": 200.775
+        },
+        {
+          "word": "stopped",
+          "start": 200.775,
+          "end": 201.275
+        },
+        {
+          "word": "once,",
+          "start": 201.275,
+          "end": 201.575
+        },
+        {
+          "word": "did",
+          "start": 201.575,
+          "end": 201.975
+        },
+        {
+          "word": "you?",
+          "start": 201.975,
+          "end": 202.175
+        },
+        {
+          "word": "You",
+          "start": 203.075,
+          "end": 203.375
+        },
+        {
+          "word": "earned",
+          "start": 203.375,
+          "end": 203.775
+        },
+        {
+          "word": "that",
+          "start": 203.775,
+          "end": 203.975
+        },
+        {
+          "word": "win,",
+          "start": 203.975,
+          "end": 204.275
+        },
+        {
+          "word": "my",
+          "start": 204.275,
+          "end": 204.375
+        },
+        {
+          "word": "friend.",
+          "start": 204.375,
+          "end": 204.875
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "speaker": "TORTOISE",
+      "voice": "Charon",
+      "shot": "ending_cu",
+      "start": 205.775,
+      "end": 218.015,
+      "duration": 12.24,
+      "wavFile": "C:\\Users\\ai genius\\Documents\\aiprojects\\projects\\ink-explainer\\episodes\\the-tortoise-and-the-hare-movie\\audio\\block-27.wav",
+      "text": "Speed gives you a head start, Hare. But patience, focus, and refusing to quit—that's what finishes the race.",
+      "words": [
+        {
+          "word": "Speed",
+          "start": 206.175,
+          "end": 206.875
+        },
+        {
+          "word": "gives",
+          "start": 206.875,
+          "end": 207.275
+        },
+        {
+          "word": "you",
+          "start": 207.275,
+          "end": 207.475
+        },
+        {
+          "word": "a",
+          "start": 207.475,
+          "end": 207.475
+        },
+        {
+          "word": "head",
+          "start": 207.475,
+          "end": 207.975
+        },
+        {
+          "word": "start,",
+          "start": 207.975,
+          "end": 208.775
+        },
+        {
+          "word": "Hare.",
+          "start": 208.775,
+          "end": 209.275
+        },
+        {
+          "word": "But",
+          "start": 209.975,
+          "end": 210.275
+        },
+        {
+          "word": "patience,",
+          "start": 210.275,
+          "end": 211.375
+        },
+        {
+          "word": "focus,",
+          "start": 211.575,
+          "end": 212.475
+        },
+        {
+          "word": "and",
+          "start": 212.575,
+          "end": 212.775
+        },
+        {
+          "word": "refusing",
+          "start": 212.775,
+          "end": 213.675
+        },
+        {
+          "word": "to",
+          "start": 213.675,
+          "end": 213.775
+        },
+        {
+          "word": "quit—that's",
+          "start": 213.775,
+          "end": 215.775
+        },
+        {
+          "word": "what",
+          "start": 215.775,
+          "end": 216.075
+        },
+        {
+          "word": "finishes",
+          "start": 216.075,
+          "end": 216.875
+        },
+        {
+          "word": "the",
+          "start": 216.875,
+          "end": 217.075
+        },
+        {
+          "word": "race.",
+          "start": 217.075,
+          "end": 217.675
+        }
+      ]
+    }
+  ]
+}

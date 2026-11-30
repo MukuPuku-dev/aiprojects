@@ -1,0 +1,834 @@
+{
+  "duration": 66.11,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "Which",
+      "start": 4.36,
+      "end": 4.6,
+      "status": "partial"
+    },
+    {
+      "word": "brings",
+      "start": 4.6,
+      "end": 5,
+      "status": "exact"
+    },
+    {
+      "word": "us",
+      "start": 5,
+      "end": 5.2,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 5.2,
+      "end": 5.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.3,
+      "end": 5.6,
+      "status": "exact"
+    },
+    {
+      "word": "extraordinary",
+      "start": 5.6,
+      "end": 6.7,
+      "status": "exact"
+    },
+    {
+      "word": "secret",
+      "start": 6.7,
+      "end": 7.2,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 7.3,
+      "end": 7.4,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 7.4,
+      "end": 7.5,
+      "status": "exact"
+    },
+    {
+      "word": "heart",
+      "start": 7.5,
+      "end": 8.1,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 8.1,
+      "end": 8.3,
+      "status": "exact"
+    },
+    {
+      "word": "Heal.",
+      "start": 8.3,
+      "end": 9.5,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "Determined",
+      "start": 9.5,
+      "end": 9.9,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 9.9,
+      "end": 10,
+      "status": "exact"
+    },
+    {
+      "word": "test",
+      "start": 10,
+      "end": 10.3,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 10.3,
+      "end": 10.4,
+      "status": "exact"
+    },
+    {
+      "word": "own",
+      "start": 10.4,
+      "end": 10.6,
+      "status": "exact"
+    },
+    {
+      "word": "strength",
+      "start": 10.6,
+      "end": 11.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.4,
+      "end": 11.7,
+      "status": "exact"
+    },
+    {
+      "word": "raise",
+      "start": 11.7,
+      "end": 12,
+      "status": "exact"
+    },
+    {
+      "word": "funds",
+      "start": 12,
+      "end": 12.4,
+      "status": "exact"
+    },
+    {
+      "word": "for",
+      "start": 12.4,
+      "end": 12.5,
+      "status": "exact"
+    },
+    {
+      "word": "The",
+      "start": 12.533,
+      "end": 12.6,
+      "status": "partial"
+    },
+    {
+      "word": "Royal",
+      "start": 12.6,
+      "end": 13,
+      "status": "exact"
+    },
+    {
+      "word": "Marsden",
+      "start": 13,
+      "end": 13.5,
+      "status": "exact"
+    },
+    {
+      "word": "Cancer",
+      "start": 13.5,
+      "end": 13.9,
+      "status": "exact"
+    },
+    {
+      "word": "Charity,",
+      "start": 13.9,
+      "end": 14.5,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 14.8,
+      "end": 14.9,
+      "status": "exact"
+    },
+    {
+      "word": "which",
+      "start": 14.9,
+      "end": 15.1,
+      "status": "exact"
+    },
+    {
+      "word": "she",
+      "start": 15.1,
+      "end": 15.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.3,
+      "end": 15.5,
+      "status": "exact"
+    },
+    {
+      "word": "Prince",
+      "start": 15.5,
+      "end": 15.7,
+      "status": "exact"
+    },
+    {
+      "word": "William",
+      "start": 15.7,
+      "end": 16.1,
+      "status": "exact"
+    },
+    {
+      "word": "became",
+      "start": 16.1,
+      "end": 16.4,
+      "status": "exact"
+    },
+    {
+      "word": "Joint",
+      "start": 16.48,
+      "end": 16.8,
+      "status": "partial"
+    },
+    {
+      "word": "Patrons,",
+      "start": 16.886,
+      "end": 17.4,
+      "status": "partial"
+    },
+    {
+      "word": "Catherine",
+      "start": 18.1,
+      "end": 18.6,
+      "status": "exact"
+    },
+    {
+      "word": "quietly",
+      "start": 18.7,
+      "end": 19.3,
+      "status": "exact"
+    },
+    {
+      "word": "attempted",
+      "start": 19.3,
+      "end": 20,
+      "status": "exact"
+    },
+    {
+      "word": "Britain's",
+      "start": 20,
+      "end": 20.6,
+      "status": "exact"
+    },
+    {
+      "word": "legendary",
+      "start": 20.7,
+      "end": 21.5,
+      "status": "exact"
+    },
+    {
+      "word": "National",
+      "start": 21.5,
+      "end": 21.9,
+      "status": "exact"
+    },
+    {
+      "word": "Three",
+      "start": 21.9,
+      "end": 22.2,
+      "status": "exact"
+    },
+    {
+      "word": "Peaks",
+      "start": 22.2,
+      "end": 22.4,
+      "status": "exact"
+    },
+    {
+      "word": "Challenge.",
+      "start": 22.4,
+      "end": 23,
+      "status": "exact"
+    },
+    {
+      "word": "The",
+      "start": 23.5,
+      "end": 23.6,
+      "status": "exact"
+    },
+    {
+      "word": "goal:",
+      "start": 23.6,
+      "end": 24,
+      "status": "exact"
+    },
+    {
+      "word": "climb",
+      "start": 24.28,
+      "end": 24.6,
+      "status": "partial"
+    },
+    {
+      "word": "the",
+      "start": 24.6,
+      "end": 24.8,
+      "status": "exact"
+    },
+    {
+      "word": "highest",
+      "start": 24.8,
+      "end": 25.2,
+      "status": "exact"
+    },
+    {
+      "word": "mountains",
+      "start": 25.2,
+      "end": 25.6,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 25.6,
+      "end": 25.7,
+      "status": "exact"
+    },
+    {
+      "word": "Scotland,",
+      "start": 25.7,
+      "end": 26.4,
+      "status": "exact"
+    },
+    {
+      "word": "England,",
+      "start": 26.6,
+      "end": 27.1,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 27.2,
+      "end": 27.4,
+      "status": "exact"
+    },
+    {
+      "word": "Wales",
+      "start": 27.4,
+      "end": 28,
+      "status": "exact"
+    },
+    {
+      "word": "inside",
+      "start": 28.3,
+      "end": 28.7,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 28.7,
+      "end": 28.9,
+      "status": "exact"
+    },
+    {
+      "word": "single",
+      "start": 28.9,
+      "end": 29.4,
+      "status": "exact"
+    },
+    {
+      "word": "twenty-four-hour",
+      "start": 29.4,
+      "end": 30.3,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "window.",
+      "start": 30.3,
+      "end": 30.7,
+      "status": "exact"
+    },
+    {
+      "word": "First,",
+      "start": 31.4,
+      "end": 31.9,
+      "status": "exact"
+    },
+    {
+      "word": "Ben",
+      "start": 32,
+      "end": 32.2,
+      "status": "exact"
+    },
+    {
+      "word": "Nevis",
+      "start": 32.2,
+      "end": 32.6,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 32.6,
+      "end": 32.7,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 32.7,
+      "end": 32.8,
+      "status": "exact"
+    },
+    {
+      "word": "Scottish",
+      "start": 32.8,
+      "end": 33.3,
+      "status": "exact"
+    },
+    {
+      "word": "Highlands,",
+      "start": 33.3,
+      "end": 33.8,
+      "status": "exact"
+    },
+    {
+      "word": "towering",
+      "start": 34,
+      "end": 34.6,
+      "status": "exact"
+    },
+    {
+      "word": "four",
+      "start": 36.7,
+      "end": 36.9,
+      "status": "weak"
+    },
+    {
+      "word": "thousand",
+      "start": 36.9,
+      "end": 36.9,
+      "status": "estimated"
+    },
+    {
+      "word": "four",
+      "start": 36.9,
+      "end": 36.9,
+      "status": "estimated"
+    },
+    {
+      "word": "hundred",
+      "start": 36.9,
+      "end": 36.9,
+      "status": "estimated"
+    },
+    {
+      "word": "thirteen",
+      "start": 36.9,
+      "end": 36.9,
+      "status": "estimated"
+    },
+    {
+      "word": "feet",
+      "start": 36.9,
+      "end": 37.1,
+      "status": "weak"
+    },
+    {
+      "word": "into",
+      "start": 37.1,
+      "end": 37.3,
+      "status": "exact"
+    },
+    {
+      "word": "cold",
+      "start": 37.3,
+      "end": 37.8,
+      "status": "exact"
+    },
+    {
+      "word": "mist.",
+      "start": 37.8,
+      "end": 38.2,
+      "status": "exact"
+    },
+    {
+      "word": "Next,",
+      "start": 38.7,
+      "end": 39.2,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 39.3,
+      "end": 39.4,
+      "status": "exact"
+    },
+    {
+      "word": "breathless",
+      "start": 39.4,
+      "end": 40.1,
+      "status": "exact"
+    },
+    {
+      "word": "overnight",
+      "start": 40.1,
+      "end": 40.6,
+      "status": "exact"
+    },
+    {
+      "word": "drive",
+      "start": 40.6,
+      "end": 40.9,
+      "status": "exact"
+    },
+    {
+      "word": "south",
+      "start": 40.9,
+      "end": 41.5,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 41.6,
+      "end": 41.7,
+      "status": "exact"
+    },
+    {
+      "word": "England's",
+      "start": 41.7,
+      "end": 42.2,
+      "status": "exact"
+    },
+    {
+      "word": "rugged",
+      "start": 42.2,
+      "end": 42.8,
+      "status": "exact"
+    },
+    {
+      "word": "Scafell",
+      "start": 42.8,
+      "end": 43.3,
+      "status": "exact"
+    },
+    {
+      "word": "Pike.",
+      "start": 43.3,
+      "end": 43.8,
+      "status": "exact"
+    },
+    {
+      "word": "Finally,",
+      "start": 44.3,
+      "end": 44.8,
+      "status": "exact"
+    },
+    {
+      "word": "Wales's",
+      "start": 45.1,
+      "end": 45.8,
+      "status": "exact"
+    },
+    {
+      "word": "iconic",
+      "start": 45.8,
+      "end": 46.4,
+      "status": "exact"
+    },
+    {
+      "word": "Snowdon,",
+      "start": 46.4,
+      "end": 47,
+      "status": "exact"
+    },
+    {
+      "word": "Yr",
+      "start": 47.2,
+      "end": 47.4,
+      "status": "exact"
+    },
+    {
+      "word": "Wyddfa,",
+      "start": 47.4,
+      "end": 48,
+      "status": "exact"
+    },
+    {
+      "word": "climbing",
+      "start": 48.3,
+      "end": 48.7,
+      "status": "exact"
+    },
+    {
+      "word": "through",
+      "start": 48.7,
+      "end": 48.9,
+      "status": "exact"
+    },
+    {
+      "word": "exhaustion",
+      "start": 48.9,
+      "end": 49.9,
+      "status": "exact"
+    },
+    {
+      "word": "toward",
+      "start": 49.9,
+      "end": 50.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 50.3,
+      "end": 50.4,
+      "status": "exact"
+    },
+    {
+      "word": "clouds.",
+      "start": 50.4,
+      "end": 50.9,
+      "status": "exact"
+    },
+    {
+      "word": "Beside",
+      "start": 51.6,
+      "end": 51.9,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 51.9,
+      "end": 52.2,
+      "status": "exact"
+    },
+    {
+      "word": "every",
+      "start": 52.2,
+      "end": 52.5,
+      "status": "exact"
+    },
+    {
+      "word": "step",
+      "start": 52.5,
+      "end": 52.8,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 52.8,
+      "end": 52.9,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 52.9,
+      "end": 53,
+      "status": "exact"
+    },
+    {
+      "word": "way",
+      "start": 53,
+      "end": 53.3,
+      "status": "exact"
+    },
+    {
+      "word": "was",
+      "start": 53.5,
+      "end": 53.7,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 53.7,
+      "end": 53.8,
+      "status": "exact"
+    },
+    {
+      "word": "brother,",
+      "start": 53.8,
+      "end": 54.3,
+      "status": "exact"
+    },
+    {
+      "word": "James",
+      "start": 54.4,
+      "end": 54.7,
+      "status": "exact"
+    },
+    {
+      "word": "Middleton.",
+      "start": 54.7,
+      "end": 55.2,
+      "status": "exact"
+    },
+    {
+      "word": "No",
+      "start": 55.8,
+      "end": 56,
+      "status": "exact"
+    },
+    {
+      "word": "royal",
+      "start": 56,
+      "end": 56.3,
+      "status": "exact"
+    },
+    {
+      "word": "fanfare.",
+      "start": 56.3,
+      "end": 57,
+      "status": "exact"
+    },
+    {
+      "word": "No",
+      "start": 57.3,
+      "end": 57.4,
+      "status": "partial"
+    },
+    {
+      "word": "red",
+      "start": 57.4,
+      "end": 57.6,
+      "status": "exact"
+    },
+    {
+      "word": "carpet.",
+      "start": 57.6,
+      "end": 58.2,
+      "status": "exact"
+    },
+    {
+      "word": "Just",
+      "start": 58.6,
+      "end": 58.9,
+      "status": "partial"
+    },
+    {
+      "word": "boots",
+      "start": 58.9,
+      "end": 59.2,
+      "status": "exact"
+    },
+    {
+      "word": "on",
+      "start": 59.2,
+      "end": 59.4,
+      "status": "exact"
+    },
+    {
+      "word": "stone,",
+      "start": 59.4,
+      "end": 60.1,
+      "status": "exact"
+    },
+    {
+      "word": "thin",
+      "start": 60.3,
+      "end": 60.6,
+      "status": "exact"
+    },
+    {
+      "word": "air,",
+      "start": 60.6,
+      "end": 61,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 61.3,
+      "end": 61.5,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 61.5,
+      "end": 61.5,
+      "status": "exact"
+    },
+    {
+      "word": "woman",
+      "start": 61.5,
+      "end": 61.9,
+      "status": "exact"
+    },
+    {
+      "word": "proving",
+      "start": 61.9,
+      "end": 62.3,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 62.3,
+      "end": 62.4,
+      "status": "exact"
+    },
+    {
+      "word": "herself",
+      "start": 62.4,
+      "end": 63.1,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 63.2,
+      "end": 63.4,
+      "status": "exact"
+    },
+    {
+      "word": "cancer",
+      "start": 63.4,
+      "end": 64,
+      "status": "exact"
+    },
+    {
+      "word": "did",
+      "start": 64.2,
+      "end": 64.4,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 64.4,
+      "end": 64.8,
+      "status": "exact"
+    },
+    {
+      "word": "own",
+      "start": 64.8,
+      "end": 65,
+      "status": "exact"
+    },
+    {
+      "word": "her",
+      "start": 65,
+      "end": 65.2,
+      "status": "exact"
+    },
+    {
+      "word": "future.",
+      "start": 65.2,
+      "end": 65.7,
+      "status": "exact"
+    }
+  ]
+}

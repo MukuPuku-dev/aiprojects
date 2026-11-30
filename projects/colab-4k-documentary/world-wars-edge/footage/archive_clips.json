@@ -1,0 +1,23 @@
+{
+  "ww1_trench": {
+    "id": "SeeingLo1920",
+    "title": "Seeing London",
+    "url": "https://archive.org/download/SeeingLo1920/SeeingLo1920_512kb.mp4",
+    "size": 58255137,
+    "file": "SeeingLo1920_512kb.mp4"
+  },
+  "nuke_blast": {
+    "id": "MakeMine1948",
+    "title": "Make Mine Freedom",
+    "url": "https://archive.org/download/MakeMine1948/MakeMine1948_512kb.mp4",
+    "size": 40442228,
+    "file": "MakeMine1948_512kb.mp4"
+  },
+  "icbm_launch": {
+    "id": "AllOutfo1943",
+    "title": "All Out for Victory",
+    "url": "https://archive.org/download/AllOutfo1943/AllOutfo1943_512kb.mp4",
+    "size": 87538856,
+    "file": "AllOutfo1943_512kb.mp4"
+  }
+}

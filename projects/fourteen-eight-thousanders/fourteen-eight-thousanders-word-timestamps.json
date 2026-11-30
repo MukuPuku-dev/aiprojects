@@ -1,0 +1,2680 @@
+{
+  "title": "Fourteen Eight-Thousanders",
+  "voice": "Charon",
+  "language": "en",
+  "sampleRate": 24000,
+  "totalDuration": 247.36,
+  "wordCount": 442,
+  "blocks": [
+    {
+      "block": 1,
+      "title": "Hook, Intro & Peaks 14 to 8",
+      "start": 0,
+      "end": 126.04,
+      "duration": 126.04,
+      "wordCount": 236
+    },
+    {
+      "block": 2,
+      "title": "Peaks 7 to 1 & Outro",
+      "start": 126.49,
+      "end": 247.36,
+      "duration": 120.87,
+      "wordCount": 206
+    }
+  ],
+  "words": [
+    {
+      "word": "Fourteen",
+      "start": 1.091,
+      "end": 1.2,
+      "block": 1
+    },
+    {
+      "word": "mountains",
+      "start": 1.2,
+      "end": 1.7,
+      "block": 1
+    },
+    {
+      "word": "on",
+      "start": 1.7,
+      "end": 2,
+      "block": 1
+    },
+    {
+      "word": "Earth",
+      "start": 2,
+      "end": 2.4,
+      "block": 1
+    },
+    {
+      "word": "rise",
+      "start": 2.4,
+      "end": 2.9,
+      "block": 1
+    },
+    {
+      "word": "above",
+      "start": 2.9,
+      "end": 3.4,
+      "block": 1
+    },
+    {
+      "word": "eight",
+      "start": 3.4,
+      "end": 3.785,
+      "block": 1
+    },
+    {
+      "word": "thousand",
+      "start": 3.785,
+      "end": 4.4,
+      "block": 1
+    },
+    {
+      "word": "meters...",
+      "start": 4.4,
+      "end": 4.8,
+      "block": 1
+    },
+    {
+      "word": "Up",
+      "start": 5.6,
+      "end": 5.7,
+      "block": 1
+    },
+    {
+      "word": "there,",
+      "start": 5.7,
+      "end": 6.2,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 6.3,
+      "end": 6.5,
+      "block": 1
+    },
+    {
+      "word": "air",
+      "start": 6.5,
+      "end": 6.8,
+      "block": 1
+    },
+    {
+      "word": "holds",
+      "start": 6.8,
+      "end": 7.3,
+      "block": 1
+    },
+    {
+      "word": "just",
+      "start": 7.3,
+      "end": 7.7,
+      "block": 1
+    },
+    {
+      "word": "a",
+      "start": 7.7,
+      "end": 7.8,
+      "block": 1
+    },
+    {
+      "word": "third",
+      "start": 7.8,
+      "end": 8.4,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 8.4,
+      "end": 8.5,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 8.5,
+      "end": 8.7,
+      "block": 1
+    },
+    {
+      "word": "oxygen",
+      "start": 8.7,
+      "end": 9.2,
+      "block": 1
+    },
+    {
+      "word": "you're",
+      "start": 9.2,
+      "end": 9.4,
+      "block": 1
+    },
+    {
+      "word": "breathing",
+      "start": 9.4,
+      "end": 9.8,
+      "block": 1
+    },
+    {
+      "word": "right",
+      "start": 9.8,
+      "end": 10.1,
+      "block": 1
+    },
+    {
+      "word": "now.",
+      "start": 10.1,
+      "end": 10.5,
+      "block": 1
+    },
+    {
+      "word": "Your",
+      "start": 11.1,
+      "end": 11.3,
+      "block": 1
+    },
+    {
+      "word": "body",
+      "start": 11.3,
+      "end": 11.7,
+      "block": 1
+    },
+    {
+      "word": "can't",
+      "start": 11.7,
+      "end": 12.2,
+      "block": 1
+    },
+    {
+      "word": "adapt.",
+      "start": 12.2,
+      "end": 12.8,
+      "block": 1
+    },
+    {
+      "word": "It",
+      "start": 13.1,
+      "end": 13.3,
+      "block": 1
+    },
+    {
+      "word": "slowly",
+      "start": 13.3,
+      "end": 13.9,
+      "block": 1
+    },
+    {
+      "word": "shuts",
+      "start": 13.9,
+      "end": 14.3,
+      "block": 1
+    },
+    {
+      "word": "down.",
+      "start": 14.3,
+      "end": 14.7,
+      "block": 1
+    },
+    {
+      "word": "Climbers",
+      "start": 15.3,
+      "end": 15.7,
+      "block": 1
+    },
+    {
+      "word": "call",
+      "start": 15.7,
+      "end": 16,
+      "block": 1
+    },
+    {
+      "word": "it",
+      "start": 16,
+      "end": 16.2,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 16.5,
+      "end": 16.7,
+      "block": 1
+    },
+    {
+      "word": "death",
+      "start": 16.7,
+      "end": 17,
+      "block": 1
+    },
+    {
+      "word": "zone...",
+      "start": 17,
+      "end": 17.5,
+      "block": 1
+    },
+    {
+      "word": "You're",
+      "start": 18.2,
+      "end": 18.7,
+      "block": 1
+    },
+    {
+      "word": "about",
+      "start": 18.7,
+      "end": 19,
+      "block": 1
+    },
+    {
+      "word": "to",
+      "start": 19,
+      "end": 19.1,
+      "block": 1
+    },
+    {
+      "word": "see",
+      "start": 19.1,
+      "end": 19.4,
+      "block": 1
+    },
+    {
+      "word": "all",
+      "start": 19.4,
+      "end": 19.8,
+      "block": 1
+    },
+    {
+      "word": "fourteen.",
+      "start": 19.8,
+      "end": 21.1,
+      "block": 1
+    },
+    {
+      "word": "Ranked.",
+      "start": 21.1,
+      "end": 21.6,
+      "block": 1
+    },
+    {
+      "word": "Starting",
+      "start": 21.863,
+      "end": 22.3,
+      "block": 1
+    },
+    {
+      "word": "from",
+      "start": 22.3,
+      "end": 22.5,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 22.5,
+      "end": 22.6,
+      "block": 1
+    },
+    {
+      "word": "bottom.",
+      "start": 22.6,
+      "end": 23.1,
+      "block": 1
+    },
+    {
+      "word": "Every",
+      "start": 24.1,
+      "end": 24.5,
+      "block": 1
+    },
+    {
+      "word": "one",
+      "start": 24.5,
+      "end": 24.7,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 24.7,
+      "end": 24.8,
+      "block": 1
+    },
+    {
+      "word": "them",
+      "start": 24.8,
+      "end": 24.9,
+      "block": 1
+    },
+    {
+      "word": "sits",
+      "start": 24.9,
+      "end": 25.3,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 25.3,
+      "end": 25.4,
+      "block": 1
+    },
+    {
+      "word": "just",
+      "start": 25.4,
+      "end": 25.8,
+      "block": 1
+    },
+    {
+      "word": "two",
+      "start": 25.8,
+      "end": 26.1,
+      "block": 1
+    },
+    {
+      "word": "ranges,",
+      "start": 26.1,
+      "end": 26.7,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 27,
+      "end": 27.1,
+      "block": 1
+    },
+    {
+      "word": "Himalaya",
+      "start": 27.1,
+      "end": 27.7,
+      "block": 1
+    },
+    {
+      "word": "and",
+      "start": 27.9,
+      "end": 28,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 28,
+      "end": 28.1,
+      "block": 1
+    },
+    {
+      "word": "Karakoram,",
+      "start": 28.1,
+      "end": 28.9,
+      "block": 1
+    },
+    {
+      "word": "across",
+      "start": 29.2,
+      "end": 29.6,
+      "block": 1
+    },
+    {
+      "word": "Nepal,",
+      "start": 29.6,
+      "end": 30.2,
+      "block": 1
+    },
+    {
+      "word": "Pakistan,",
+      "start": 30.4,
+      "end": 31.2,
+      "block": 1
+    },
+    {
+      "word": "China",
+      "start": 31.4,
+      "end": 31.9,
+      "block": 1
+    },
+    {
+      "word": "and",
+      "start": 32,
+      "end": 32.2,
+      "block": 1
+    },
+    {
+      "word": "India.",
+      "start": 32.2,
+      "end": 32.6,
+      "block": 1
+    },
+    {
+      "word": "Nowhere",
+      "start": 33.2,
+      "end": 33.8,
+      "block": 1
+    },
+    {
+      "word": "else",
+      "start": 33.8,
+      "end": 34.1,
+      "block": 1
+    },
+    {
+      "word": "on",
+      "start": 34.1,
+      "end": 34.3,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 34.3,
+      "end": 34.4,
+      "block": 1
+    },
+    {
+      "word": "planet",
+      "start": 34.4,
+      "end": 35,
+      "block": 1
+    },
+    {
+      "word": "comes",
+      "start": 35.1,
+      "end": 35.4,
+      "block": 1
+    },
+    {
+      "word": "close.",
+      "start": 35.4,
+      "end": 35.9,
+      "block": 1
+    },
+    {
+      "word": "Let's",
+      "start": 36.7,
+      "end": 37,
+      "block": 1
+    },
+    {
+      "word": "climb.",
+      "start": 37,
+      "end": 37.4,
+      "block": 1
+    },
+    {
+      "word": "14:",
+      "start": 38.9,
+      "end": 39.5,
+      "block": 1
+    },
+    {
+      "word": "Shishapangma,",
+      "start": 40.1,
+      "end": 40.9,
+      "block": 1
+    },
+    {
+      "word": "8,027",
+      "start": 41.5,
+      "end": 42.8,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 42.8,
+      "end": 43.2,
+      "block": 1
+    },
+    {
+      "word": "The",
+      "start": 43.833,
+      "end": 43.9,
+      "block": 1
+    },
+    {
+      "word": "lowest",
+      "start": 43.9,
+      "end": 44.3,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 44.3,
+      "end": 44.4,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 44.4,
+      "end": 44.5,
+      "block": 1
+    },
+    {
+      "word": "fourteen,",
+      "start": 44.5,
+      "end": 45.3,
+      "block": 1
+    },
+    {
+      "word": "and",
+      "start": 45.3,
+      "end": 45.4,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 45.4,
+      "end": 45.6,
+      "block": 1
+    },
+    {
+      "word": "only",
+      "start": 45.6,
+      "end": 45.9,
+      "block": 1
+    },
+    {
+      "word": "one",
+      "start": 45.9,
+      "end": 46.2,
+      "block": 1
+    },
+    {
+      "word": "entirely",
+      "start": 46.2,
+      "end": 47,
+      "block": 1
+    },
+    {
+      "word": "inside",
+      "start": 47,
+      "end": 47.5,
+      "block": 1
+    },
+    {
+      "word": "Tibet.",
+      "start": 47.5,
+      "end": 47.9,
+      "block": 1
+    },
+    {
+      "word": "First",
+      "start": 48.7,
+      "end": 48.9,
+      "block": 1
+    },
+    {
+      "word": "climbed",
+      "start": 48.9,
+      "end": 49.3,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 49.3,
+      "end": 49.4,
+      "block": 1
+    },
+    {
+      "word": "1964,",
+      "start": 49.4,
+      "end": 50.5,
+      "block": 1
+    },
+    {
+      "word": "it",
+      "start": 50.7,
+      "end": 50.8,
+      "block": 1
+    },
+    {
+      "word": "was",
+      "start": 50.8,
+      "end": 51,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 51,
+      "end": 51.1,
+      "block": 1
+    },
+    {
+      "word": "last",
+      "start": 51.1,
+      "end": 51.6,
+      "block": 1
+    },
+    {
+      "word": "giant",
+      "start": 51.6,
+      "end": 52.1,
+      "block": 1
+    },
+    {
+      "word": "to",
+      "start": 52.1,
+      "end": 52.2,
+      "block": 1
+    },
+    {
+      "word": "fall.",
+      "start": 52.2,
+      "end": 52.6,
+      "block": 1
+    },
+    {
+      "word": "13:",
+      "start": 53.9,
+      "end": 54.4,
+      "block": 1
+    },
+    {
+      "word": "Gasherbrum",
+      "start": 54.9,
+      "end": 55.5,
+      "block": 1
+    },
+    {
+      "word": "Two,",
+      "start": 55.5,
+      "end": 56.3,
+      "block": 1
+    },
+    {
+      "word": "8,035",
+      "start": 56.3,
+      "end": 57.5,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 57.5,
+      "end": 58,
+      "block": 1
+    },
+    {
+      "word": "Deep",
+      "start": 58.675,
+      "end": 58.9,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 58.9,
+      "end": 59,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 59,
+      "end": 59.1,
+      "block": 1
+    },
+    {
+      "word": "Karakoram,",
+      "start": 59.1,
+      "end": 59.8,
+      "block": 1
+    },
+    {
+      "word": "first",
+      "start": 60,
+      "end": 60.3,
+      "block": 1
+    },
+    {
+      "word": "climbed",
+      "start": 60.3,
+      "end": 60.6,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 60.6,
+      "end": 60.8,
+      "block": 1
+    },
+    {
+      "word": "1956.",
+      "start": 60.8,
+      "end": 61.9,
+      "block": 1
+    },
+    {
+      "word": "One",
+      "start": 62.433,
+      "end": 62.5,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 62.5,
+      "end": 62.6,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 62.6,
+      "end": 62.7,
+      "block": 1
+    },
+    {
+      "word": "more",
+      "start": 62.7,
+      "end": 62.9,
+      "block": 1
+    },
+    {
+      "word": "approachable",
+      "start": 62.9,
+      "end": 63.6,
+      "block": 1
+    },
+    {
+      "word": "giants,",
+      "start": 63.6,
+      "end": 64,
+      "block": 1
+    },
+    {
+      "word": "but",
+      "start": 64.2,
+      "end": 64.4,
+      "block": 1
+    },
+    {
+      "word": "still",
+      "start": 64.4,
+      "end": 64.7,
+      "block": 1
+    },
+    {
+      "word": "far",
+      "start": 64.7,
+      "end": 65.2,
+      "block": 1
+    },
+    {
+      "word": "above",
+      "start": 65.2,
+      "end": 65.5,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 65.5,
+      "end": 65.6,
+      "block": 1
+    },
+    {
+      "word": "clouds.",
+      "start": 65.6,
+      "end": 66.1,
+      "block": 1
+    },
+    {
+      "word": "12:",
+      "start": 67.3,
+      "end": 67.7,
+      "block": 1
+    },
+    {
+      "word": "Broad",
+      "start": 68.2,
+      "end": 68.6,
+      "block": 1
+    },
+    {
+      "word": "Peak,",
+      "start": 68.6,
+      "end": 69,
+      "block": 1
+    },
+    {
+      "word": "8,051",
+      "start": 69.4,
+      "end": 70.7,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 70.7,
+      "end": 71.1,
+      "block": 1
+    },
+    {
+      "word": "Its",
+      "start": 71.6,
+      "end": 71.8,
+      "block": 1
+    },
+    {
+      "word": "name",
+      "start": 71.8,
+      "end": 72.2,
+      "block": 1
+    },
+    {
+      "word": "is",
+      "start": 72.2,
+      "end": 72.4,
+      "block": 1
+    },
+    {
+      "word": "literal.",
+      "start": 72.4,
+      "end": 72.8,
+      "block": 1
+    },
+    {
+      "word": "The",
+      "start": 73.4,
+      "end": 73.5,
+      "block": 1
+    },
+    {
+      "word": "summit",
+      "start": 73.5,
+      "end": 73.8,
+      "block": 1
+    },
+    {
+      "word": "ridge",
+      "start": 73.8,
+      "end": 74.2,
+      "block": 1
+    },
+    {
+      "word": "stretches",
+      "start": 74.2,
+      "end": 74.6,
+      "block": 1
+    },
+    {
+      "word": "more",
+      "start": 74.6,
+      "end": 74.8,
+      "block": 1
+    },
+    {
+      "word": "than",
+      "start": 74.8,
+      "end": 75,
+      "block": 1
+    },
+    {
+      "word": "a",
+      "start": 75,
+      "end": 75.04,
+      "block": 1
+    },
+    {
+      "word": "kilometer.",
+      "start": 75,
+      "end": 75.7,
+      "block": 1
+    },
+    {
+      "word": "First",
+      "start": 76.3,
+      "end": 76.5,
+      "block": 1
+    },
+    {
+      "word": "climbed",
+      "start": 76.5,
+      "end": 76.8,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 76.8,
+      "end": 77,
+      "block": 1
+    },
+    {
+      "word": "1957.",
+      "start": 77,
+      "end": 78,
+      "block": 1
+    },
+    {
+      "word": "11:",
+      "start": 79.3,
+      "end": 79.6,
+      "block": 1
+    },
+    {
+      "word": "Gasherbrum",
+      "start": 80.3,
+      "end": 80.8,
+      "block": 1
+    },
+    {
+      "word": "One,",
+      "start": 80.8,
+      "end": 81.6,
+      "block": 1
+    },
+    {
+      "word": "8,080",
+      "start": 81.6,
+      "end": 82.6,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 82.6,
+      "end": 83.1,
+      "block": 1
+    },
+    {
+      "word": "Nicknamed",
+      "start": 83.667,
+      "end": 84.2,
+      "block": 1
+    },
+    {
+      "word": "Hidden",
+      "start": 84.2,
+      "end": 84.6,
+      "block": 1
+    },
+    {
+      "word": "Peak,",
+      "start": 84.6,
+      "end": 85,
+      "block": 1
+    },
+    {
+      "word": "because",
+      "start": 85.1,
+      "end": 85.4,
+      "block": 1
+    },
+    {
+      "word": "it's",
+      "start": 85.4,
+      "end": 85.5,
+      "block": 1
+    },
+    {
+      "word": "tucked",
+      "start": 85.5,
+      "end": 85.9,
+      "block": 1
+    },
+    {
+      "word": "so",
+      "start": 85.9,
+      "end": 86.2,
+      "block": 1
+    },
+    {
+      "word": "deep",
+      "start": 86.2,
+      "end": 86.5,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 86.5,
+      "end": 86.6,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 86.6,
+      "end": 86.7,
+      "block": 1
+    },
+    {
+      "word": "range",
+      "start": 86.7,
+      "end": 87.1,
+      "block": 1
+    },
+    {
+      "word": "you",
+      "start": 87.1,
+      "end": 87.2,
+      "block": 1
+    },
+    {
+      "word": "can't",
+      "start": 87.2,
+      "end": 87.5,
+      "block": 1
+    },
+    {
+      "word": "see",
+      "start": 87.5,
+      "end": 87.7,
+      "block": 1
+    },
+    {
+      "word": "it",
+      "start": 87.7,
+      "end": 87.8,
+      "block": 1
+    },
+    {
+      "word": "from",
+      "start": 87.8,
+      "end": 88,
+      "block": 1
+    },
+    {
+      "word": "afar.",
+      "start": 88,
+      "end": 88.4,
+      "block": 1
+    },
+    {
+      "word": "Climbed",
+      "start": 89,
+      "end": 89.4,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 89.4,
+      "end": 89.5,
+      "block": 1
+    },
+    {
+      "word": "1958.",
+      "start": 89.5,
+      "end": 90.4,
+      "block": 1
+    },
+    {
+      "word": "10:",
+      "start": 91.8,
+      "end": 92,
+      "block": 1
+    },
+    {
+      "word": "Annapurna",
+      "start": 92.7,
+      "end": 93.2,
+      "block": 1
+    },
+    {
+      "word": "One,",
+      "start": 93.2,
+      "end": 94.1,
+      "block": 1
+    },
+    {
+      "word": "8,091",
+      "start": 94.1,
+      "end": 95.2,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 95.2,
+      "end": 95.6,
+      "block": 1
+    },
+    {
+      "word": "In",
+      "start": 96.2,
+      "end": 96.4,
+      "block": 1
+    },
+    {
+      "word": "1950,",
+      "start": 96.4,
+      "end": 97.2,
+      "block": 1
+    },
+    {
+      "word": "it",
+      "start": 97.4,
+      "end": 97.5,
+      "block": 1
+    },
+    {
+      "word": "became",
+      "start": 97.5,
+      "end": 97.8,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 97.8,
+      "end": 97.9,
+      "block": 1
+    },
+    {
+      "word": "first",
+      "start": 97.9,
+      "end": 98.4,
+      "block": 1
+    },
+    {
+      "word": "eight-thousander",
+      "start": 98.4,
+      "end": 99.1,
+      "block": 1
+    },
+    {
+      "word": "ever",
+      "start": 99.1,
+      "end": 99.4,
+      "block": 1
+    },
+    {
+      "word": "climbed...",
+      "start": 99.4,
+      "end": 99.9,
+      "block": 1
+    },
+    {
+      "word": "And",
+      "start": 100.467,
+      "end": 100.6,
+      "block": 1
+    },
+    {
+      "word": "one",
+      "start": 100.6,
+      "end": 100.8,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 100.8,
+      "end": 100.84,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 100.8,
+      "end": 101,
+      "block": 1
+    },
+    {
+      "word": "deadliest.",
+      "start": 101,
+      "end": 101.7,
+      "block": 1
+    },
+    {
+      "word": "9:",
+      "start": 101.7,
+      "end": 103.9,
+      "block": 1
+    },
+    {
+      "word": "Nanga",
+      "start": 103.9,
+      "end": 104.3,
+      "block": 1
+    },
+    {
+      "word": "Parbat,",
+      "start": 104.3,
+      "end": 104.8,
+      "block": 1
+    },
+    {
+      "word": "8,126",
+      "start": 105.2,
+      "end": 107,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 107,
+      "end": 107.4,
+      "block": 1
+    },
+    {
+      "word": "They",
+      "start": 107.8,
+      "end": 107.9,
+      "block": 1
+    },
+    {
+      "word": "call",
+      "start": 107.9,
+      "end": 108.2,
+      "block": 1
+    },
+    {
+      "word": "it",
+      "start": 108.2,
+      "end": 108.5,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 108.5,
+      "end": 108.7,
+      "block": 1
+    },
+    {
+      "word": "Killer",
+      "start": 108.7,
+      "end": 109.1,
+      "block": 1
+    },
+    {
+      "word": "Mountain.",
+      "start": 109.1,
+      "end": 109.6,
+      "block": 1
+    },
+    {
+      "word": "In",
+      "start": 110.2,
+      "end": 110.3,
+      "block": 1
+    },
+    {
+      "word": "1953,",
+      "start": 110.3,
+      "end": 111.4,
+      "block": 1
+    },
+    {
+      "word": "Hermann",
+      "start": 111.6,
+      "end": 112,
+      "block": 1
+    },
+    {
+      "word": "Buhl",
+      "start": 112,
+      "end": 112.4,
+      "block": 1
+    },
+    {
+      "word": "reached",
+      "start": 112.4,
+      "end": 112.7,
+      "block": 1
+    },
+    {
+      "word": "its",
+      "start": 112.7,
+      "end": 112.8,
+      "block": 1
+    },
+    {
+      "word": "summit",
+      "start": 112.8,
+      "end": 113.1,
+      "block": 1
+    },
+    {
+      "word": "alone,",
+      "start": 113.1,
+      "end": 113.6,
+      "block": 1
+    },
+    {
+      "word": "after",
+      "start": 113.8,
+      "end": 114.1,
+      "block": 1
+    },
+    {
+      "word": "climbing",
+      "start": 114.1,
+      "end": 114.6,
+      "block": 1
+    },
+    {
+      "word": "through",
+      "start": 114.6,
+      "end": 114.7,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 114.7,
+      "end": 114.8,
+      "block": 1
+    },
+    {
+      "word": "night.",
+      "start": 114.8,
+      "end": 115.2,
+      "block": 1
+    },
+    {
+      "word": "8:",
+      "start": 115.2,
+      "end": 117.3,
+      "block": 1
+    },
+    {
+      "word": "Manaslu,",
+      "start": 117.3,
+      "end": 117.8,
+      "block": 1
+    },
+    {
+      "word": "8,163",
+      "start": 118.4,
+      "end": 120.1,
+      "block": 1
+    },
+    {
+      "word": "meters.",
+      "start": 120.1,
+      "end": 120.5,
+      "block": 1
+    },
+    {
+      "word": "The",
+      "start": 121.033,
+      "end": 121.1,
+      "block": 1
+    },
+    {
+      "word": "Mountain",
+      "start": 121.1,
+      "end": 121.6,
+      "block": 1
+    },
+    {
+      "word": "of",
+      "start": 121.6,
+      "end": 121.7,
+      "block": 1
+    },
+    {
+      "word": "the",
+      "start": 121.7,
+      "end": 121.8,
+      "block": 1
+    },
+    {
+      "word": "Spirit.",
+      "start": 121.8,
+      "end": 122.3,
+      "block": 1
+    },
+    {
+      "word": "First",
+      "start": 122.86,
+      "end": 123.1,
+      "block": 1
+    },
+    {
+      "word": "climbed",
+      "start": 123.1,
+      "end": 123.4,
+      "block": 1
+    },
+    {
+      "word": "by",
+      "start": 123.4,
+      "end": 123.5,
+      "block": 1
+    },
+    {
+      "word": "a",
+      "start": 123.5,
+      "end": 123.6,
+      "block": 1
+    },
+    {
+      "word": "Japanese",
+      "start": 123.6,
+      "end": 124.2,
+      "block": 1
+    },
+    {
+      "word": "team",
+      "start": 124.2,
+      "end": 124.5,
+      "block": 1
+    },
+    {
+      "word": "in",
+      "start": 124.6,
+      "end": 124.7,
+      "block": 1
+    },
+    {
+      "word": "1956.",
+      "start": 124.7,
+      "end": 125.8,
+      "block": 1
+    },
+    {
+      "word": "7:",
+      "start": 133.89,
+      "end": 136.09,
+      "block": 2
+    },
+    {
+      "word": "Dhaulagiri,",
+      "start": 136.09,
+      "end": 136.89,
+      "block": 2
+    },
+    {
+      "word": "8,167",
+      "start": 137.59,
+      "end": 139.49,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 139.49,
+      "end": 140.59,
+      "block": 2
+    },
+    {
+      "word": "The",
+      "start": 140.59,
+      "end": 140.69,
+      "block": 2
+    },
+    {
+      "word": "White",
+      "start": 140.69,
+      "end": 140.99,
+      "block": 2
+    },
+    {
+      "word": "Mountain.",
+      "start": 140.99,
+      "end": 141.39,
+      "block": 2
+    },
+    {
+      "word": "Europeans",
+      "start": 142.19,
+      "end": 142.89,
+      "block": 2
+    },
+    {
+      "word": "once",
+      "start": 142.89,
+      "end": 143.09,
+      "block": 2
+    },
+    {
+      "word": "believed",
+      "start": 143.09,
+      "end": 143.49,
+      "block": 2
+    },
+    {
+      "word": "it",
+      "start": 143.49,
+      "end": 143.59,
+      "block": 2
+    },
+    {
+      "word": "was",
+      "start": 143.59,
+      "end": 143.79,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 143.79,
+      "end": 143.89,
+      "block": 2
+    },
+    {
+      "word": "highest",
+      "start": 143.89,
+      "end": 144.29,
+      "block": 2
+    },
+    {
+      "word": "on",
+      "start": 144.29,
+      "end": 144.39,
+      "block": 2
+    },
+    {
+      "word": "Earth.",
+      "start": 144.39,
+      "end": 144.69,
+      "block": 2
+    },
+    {
+      "word": "It",
+      "start": 145.29,
+      "end": 145.39,
+      "block": 2
+    },
+    {
+      "word": "was",
+      "start": 145.39,
+      "end": 145.59,
+      "block": 2
+    },
+    {
+      "word": "first",
+      "start": 145.59,
+      "end": 145.89,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 145.89,
+      "end": 146.39,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 146.39,
+      "end": 146.49,
+      "block": 2
+    },
+    {
+      "word": "1960.",
+      "start": 146.49,
+      "end": 147.39,
+      "block": 2
+    },
+    {
+      "word": "6:",
+      "start": 147.39,
+      "end": 149.29,
+      "block": 2
+    },
+    {
+      "word": "Cho",
+      "start": 149.29,
+      "end": 149.59,
+      "block": 2
+    },
+    {
+      "word": "Oyu,",
+      "start": 149.59,
+      "end": 150.09,
+      "block": 2
+    },
+    {
+      "word": "8,188",
+      "start": 150.69,
+      "end": 152.39,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 152.39,
+      "end": 153.39,
+      "block": 2
+    },
+    {
+      "word": "The",
+      "start": 153.39,
+      "end": 153.49,
+      "block": 2
+    },
+    {
+      "word": "Turquoise",
+      "start": 153.49,
+      "end": 154.09,
+      "block": 2
+    },
+    {
+      "word": "Goddess.",
+      "start": 154.09,
+      "end": 154.59,
+      "block": 2
+    },
+    {
+      "word": "Often",
+      "start": 155.39,
+      "end": 155.59,
+      "block": 2
+    },
+    {
+      "word": "called",
+      "start": 155.59,
+      "end": 155.89,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 155.89,
+      "end": 155.93,
+      "block": 2
+    },
+    {
+      "word": "most",
+      "start": 155.89,
+      "end": 156.19,
+      "block": 2
+    },
+    {
+      "word": "accessible",
+      "start": 156.19,
+      "end": 156.79,
+      "block": 2
+    },
+    {
+      "word": "eight-thousander,",
+      "start": 156.79,
+      "end": 157.59,
+      "block": 2
+    },
+    {
+      "word": "first",
+      "start": 157.89,
+      "end": 158.19,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 158.19,
+      "end": 158.49,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 158.49,
+      "end": 158.59,
+      "block": 2
+    },
+    {
+      "word": "1954.",
+      "start": 158.59,
+      "end": 159.69,
+      "block": 2
+    },
+    {
+      "word": "5:",
+      "start": 159.69,
+      "end": 161.39,
+      "block": 2
+    },
+    {
+      "word": "Makalu,",
+      "start": 161.39,
+      "end": 161.99,
+      "block": 2
+    },
+    {
+      "word": "8,485",
+      "start": 162.59,
+      "end": 164.49,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 164.49,
+      "end": 165.49,
+      "block": 2
+    },
+    {
+      "word": "A",
+      "start": 165.49,
+      "end": 165.59,
+      "block": 2
+    },
+    {
+      "word": "perfect",
+      "start": 165.59,
+      "end": 166.19,
+      "block": 2
+    },
+    {
+      "word": "four-sided",
+      "start": 166.19,
+      "end": 166.89,
+      "block": 2
+    },
+    {
+      "word": "pyramid",
+      "start": 166.89,
+      "end": 167.29,
+      "block": 2
+    },
+    {
+      "word": "of",
+      "start": 167.29,
+      "end": 167.49,
+      "block": 2
+    },
+    {
+      "word": "rock",
+      "start": 167.49,
+      "end": 167.79,
+      "block": 2
+    },
+    {
+      "word": "and",
+      "start": 167.79,
+      "end": 167.89,
+      "block": 2
+    },
+    {
+      "word": "ice.",
+      "start": 167.89,
+      "end": 168.19,
+      "block": 2
+    },
+    {
+      "word": "Sharp.",
+      "start": 168.79,
+      "end": 169.39,
+      "block": 2
+    },
+    {
+      "word": "Steep.",
+      "start": 169.77,
+      "end": 170.09,
+      "block": 2
+    },
+    {
+      "word": "First",
+      "start": 170.69,
+      "end": 170.89,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 170.89,
+      "end": 171.29,
+      "block": 2
+    },
+    {
+      "word": "by",
+      "start": 171.29,
+      "end": 171.39,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 171.39,
+      "end": 171.49,
+      "block": 2
+    },
+    {
+      "word": "French",
+      "start": 171.49,
+      "end": 171.99,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 171.99,
+      "end": 172.19,
+      "block": 2
+    },
+    {
+      "word": "1955.",
+      "start": 172.19,
+      "end": 173.19,
+      "block": 2
+    },
+    {
+      "word": "4:",
+      "start": 173.19,
+      "end": 174.89,
+      "block": 2
+    },
+    {
+      "word": "Lhotse,",
+      "start": 174.89,
+      "end": 175.39,
+      "block": 2
+    },
+    {
+      "word": "8,516",
+      "start": 175.99,
+      "end": 177.79,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 177.79,
+      "end": 178.79,
+      "block": 2
+    },
+    {
+      "word": "Everest's",
+      "start": 178.79,
+      "end": 179.29,
+      "block": 2
+    },
+    {
+      "word": "neighbor,",
+      "start": 179.29,
+      "end": 179.69,
+      "block": 2
+    },
+    {
+      "word": "joined",
+      "start": 180.19,
+      "end": 180.49,
+      "block": 2
+    },
+    {
+      "word": "to",
+      "start": 180.49,
+      "end": 180.69,
+      "block": 2
+    },
+    {
+      "word": "it",
+      "start": 180.69,
+      "end": 180.79,
+      "block": 2
+    },
+    {
+      "word": "by",
+      "start": 180.79,
+      "end": 180.99,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 180.99,
+      "end": 181.09,
+      "block": 2
+    },
+    {
+      "word": "South",
+      "start": 181.09,
+      "end": 181.49,
+      "block": 2
+    },
+    {
+      "word": "Col.",
+      "start": 181.49,
+      "end": 181.79,
+      "block": 2
+    },
+    {
+      "word": "Same",
+      "start": 182.29,
+      "end": 182.59,
+      "block": 2
+    },
+    {
+      "word": "storms,",
+      "start": 182.59,
+      "end": 183.19,
+      "block": 2
+    },
+    {
+      "word": "far",
+      "start": 183.59,
+      "end": 183.79,
+      "block": 2
+    },
+    {
+      "word": "fewer",
+      "start": 183.79,
+      "end": 184.19,
+      "block": 2
+    },
+    {
+      "word": "climbers.",
+      "start": 184.19,
+      "end": 184.69,
+      "block": 2
+    },
+    {
+      "word": "3:",
+      "start": 184.69,
+      "end": 186.49,
+      "block": 2
+    },
+    {
+      "word": "Kangchenjunga,",
+      "start": 186.49,
+      "end": 187.29,
+      "block": 2
+    },
+    {
+      "word": "8,586",
+      "start": 187.89,
+      "end": 189.59,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 189.59,
+      "end": 190.69,
+      "block": 2
+    },
+    {
+      "word": "First",
+      "start": 190.69,
+      "end": 190.89,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 190.89,
+      "end": 191.29,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 191.29,
+      "end": 191.39,
+      "block": 2
+    },
+    {
+      "word": "1955,",
+      "start": 191.39,
+      "end": 192.59,
+      "block": 2
+    },
+    {
+      "word": "but",
+      "start": 192.89,
+      "end": 192.99,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 192.99,
+      "end": 193.09,
+      "block": 2
+    },
+    {
+      "word": "team",
+      "start": 193.09,
+      "end": 193.39,
+      "block": 2
+    },
+    {
+      "word": "stopped",
+      "start": 193.39,
+      "end": 193.79,
+      "block": 2
+    },
+    {
+      "word": "just",
+      "start": 193.79,
+      "end": 194.09,
+      "block": 2
+    },
+    {
+      "word": "short",
+      "start": 194.09,
+      "end": 194.39,
+      "block": 2
+    },
+    {
+      "word": "of",
+      "start": 194.39,
+      "end": 194.49,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 194.49,
+      "end": 194.53,
+      "block": 2
+    },
+    {
+      "word": "summit,",
+      "start": 194.49,
+      "end": 194.99,
+      "block": 2
+    },
+    {
+      "word": "out",
+      "start": 195.19,
+      "end": 195.29,
+      "block": 2
+    },
+    {
+      "word": "of",
+      "start": 195.29,
+      "end": 195.39,
+      "block": 2
+    },
+    {
+      "word": "respect",
+      "start": 195.39,
+      "end": 195.99,
+      "block": 2
+    },
+    {
+      "word": "for",
+      "start": 195.99,
+      "end": 196.19,
+      "block": 2
+    },
+    {
+      "word": "its",
+      "start": 196.19,
+      "end": 196.39,
+      "block": 2
+    },
+    {
+      "word": "sacredness.",
+      "start": 196.39,
+      "end": 196.89,
+      "block": 2
+    },
+    {
+      "word": "Many",
+      "start": 197.49,
+      "end": 197.69,
+      "block": 2
+    },
+    {
+      "word": "climbers",
+      "start": 197.69,
+      "end": 198.19,
+      "block": 2
+    },
+    {
+      "word": "still",
+      "start": 198.19,
+      "end": 198.49,
+      "block": 2
+    },
+    {
+      "word": "follow",
+      "start": 198.49,
+      "end": 198.79,
+      "block": 2
+    },
+    {
+      "word": "that",
+      "start": 198.79,
+      "end": 198.89,
+      "block": 2
+    },
+    {
+      "word": "tradition",
+      "start": 198.89,
+      "end": 199.29,
+      "block": 2
+    },
+    {
+      "word": "today.",
+      "start": 199.29,
+      "end": 199.69,
+      "block": 2
+    },
+    {
+      "word": "2:",
+      "start": 199.69,
+      "end": 201.49,
+      "block": 2
+    },
+    {
+      "word": "K2,",
+      "start": 201.49,
+      "end": 201.99,
+      "block": 2
+    },
+    {
+      "word": "8,611",
+      "start": 202.59,
+      "end": 204.29,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 204.29,
+      "end": 205.39,
+      "block": 2
+    },
+    {
+      "word": "Not",
+      "start": 205.39,
+      "end": 205.59,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 205.59,
+      "end": 205.69,
+      "block": 2
+    },
+    {
+      "word": "tallest...",
+      "start": 205.69,
+      "end": 206.19,
+      "block": 2
+    },
+    {
+      "word": "The",
+      "start": 206.723,
+      "end": 206.79,
+      "block": 2
+    },
+    {
+      "word": "hardest.",
+      "start": 206.79,
+      "end": 207.39,
+      "block": 2
+    },
+    {
+      "word": "The",
+      "start": 207.99,
+      "end": 208.09,
+      "block": 2
+    },
+    {
+      "word": "Savage",
+      "start": 208.09,
+      "end": 208.49,
+      "block": 2
+    },
+    {
+      "word": "Mountain",
+      "start": 208.49,
+      "end": 208.89,
+      "block": 2
+    },
+    {
+      "word": "was",
+      "start": 208.89,
+      "end": 209.09,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 209.09,
+      "end": 209.19,
+      "block": 2
+    },
+    {
+      "word": "last",
+      "start": 209.19,
+      "end": 209.59,
+      "block": 2
+    },
+    {
+      "word": "eight-thousander",
+      "start": 209.59,
+      "end": 210.39,
+      "block": 2
+    },
+    {
+      "word": "to",
+      "start": 210.39,
+      "end": 210.49,
+      "block": 2
+    },
+    {
+      "word": "be",
+      "start": 210.49,
+      "end": 210.59,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 210.59,
+      "end": 210.99,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 210.99,
+      "end": 211.09,
+      "block": 2
+    },
+    {
+      "word": "winter,",
+      "start": 211.09,
+      "end": 211.49,
+      "block": 2
+    },
+    {
+      "word": "and",
+      "start": 212.09,
+      "end": 212.19,
+      "block": 2
+    },
+    {
+      "word": "that",
+      "start": 212.19,
+      "end": 212.29,
+      "block": 2
+    },
+    {
+      "word": "didn't",
+      "start": 212.29,
+      "end": 212.49,
+      "block": 2
+    },
+    {
+      "word": "happen",
+      "start": 212.49,
+      "end": 212.79,
+      "block": 2
+    },
+    {
+      "word": "until",
+      "start": 212.79,
+      "end": 213.09,
+      "block": 2
+    },
+    {
+      "word": "2021.",
+      "start": 213.09,
+      "end": 214.09,
+      "block": 2
+    },
+    {
+      "word": "1:",
+      "start": 214.09,
+      "end": 215.69,
+      "block": 2
+    },
+    {
+      "word": "Mount",
+      "start": 215.69,
+      "end": 215.99,
+      "block": 2
+    },
+    {
+      "word": "Everest,",
+      "start": 215.99,
+      "end": 216.39,
+      "block": 2
+    },
+    {
+      "word": "8,848",
+      "start": 216.99,
+      "end": 218.79,
+      "block": 2
+    },
+    {
+      "word": "meters.",
+      "start": 218.79,
+      "end": 219.69,
+      "block": 2
+    },
+    {
+      "word": "The",
+      "start": 219.69,
+      "end": 219.89,
+      "block": 2
+    },
+    {
+      "word": "roof",
+      "start": 219.89,
+      "end": 220.09,
+      "block": 2
+    },
+    {
+      "word": "of",
+      "start": 220.09,
+      "end": 220.19,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 220.19,
+      "end": 220.29,
+      "block": 2
+    },
+    {
+      "word": "world.",
+      "start": 220.29,
+      "end": 220.69,
+      "block": 2
+    },
+    {
+      "word": "First",
+      "start": 221.39,
+      "end": 221.69,
+      "block": 2
+    },
+    {
+      "word": "climbed",
+      "start": 221.69,
+      "end": 221.99,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 221.99,
+      "end": 222.09,
+      "block": 2
+    },
+    {
+      "word": "1953",
+      "start": 222.09,
+      "end": 223.19,
+      "block": 2
+    },
+    {
+      "word": "by",
+      "start": 223.29,
+      "end": 223.49,
+      "block": 2
+    },
+    {
+      "word": "Edmund",
+      "start": 223.49,
+      "end": 223.89,
+      "block": 2
+    },
+    {
+      "word": "Hillary",
+      "start": 223.89,
+      "end": 224.29,
+      "block": 2
+    },
+    {
+      "word": "and",
+      "start": 224.39,
+      "end": 224.59,
+      "block": 2
+    },
+    {
+      "word": "Tenzing",
+      "start": 224.59,
+      "end": 224.99,
+      "block": 2
+    },
+    {
+      "word": "Norgay.",
+      "start": 224.99,
+      "end": 225.39,
+      "block": 2
+    },
+    {
+      "word": "Reinhold",
+      "start": 226.09,
+      "end": 226.49,
+      "block": 2
+    },
+    {
+      "word": "Messner",
+      "start": 226.49,
+      "end": 226.89,
+      "block": 2
+    },
+    {
+      "word": "was",
+      "start": 226.99,
+      "end": 227.09,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 227.09,
+      "end": 227.19,
+      "block": 2
+    },
+    {
+      "word": "first",
+      "start": 227.19,
+      "end": 227.49,
+      "block": 2
+    },
+    {
+      "word": "to",
+      "start": 227.49,
+      "end": 227.59,
+      "block": 2
+    },
+    {
+      "word": "climb",
+      "start": 227.59,
+      "end": 227.99,
+      "block": 2
+    },
+    {
+      "word": "all",
+      "start": 227.99,
+      "end": 228.19,
+      "block": 2
+    },
+    {
+      "word": "fourteen,",
+      "start": 228.19,
+      "end": 229.19,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 229.19,
+      "end": 229.29,
+      "block": 2
+    },
+    {
+      "word": "1986.",
+      "start": 229.29,
+      "end": 230.29,
+      "block": 2
+    },
+    {
+      "word": "In",
+      "start": 230.99,
+      "end": 231.09,
+      "block": 2
+    },
+    {
+      "word": "2019,",
+      "start": 231.09,
+      "end": 231.99,
+      "block": 2
+    },
+    {
+      "word": "Nirmal",
+      "start": 232.19,
+      "end": 232.59,
+      "block": 2
+    },
+    {
+      "word": "Purja",
+      "start": 232.59,
+      "end": 233.09,
+      "block": 2
+    },
+    {
+      "word": "did",
+      "start": 233.09,
+      "end": 233.29,
+      "block": 2
+    },
+    {
+      "word": "it",
+      "start": 233.29,
+      "end": 233.39,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 233.39,
+      "end": 233.49,
+      "block": 2
+    },
+    {
+      "word": "six",
+      "start": 233.49,
+      "end": 233.89,
+      "block": 2
+    },
+    {
+      "word": "months",
+      "start": 233.89,
+      "end": 234.19,
+      "block": 2
+    },
+    {
+      "word": "and",
+      "start": 234.19,
+      "end": 234.39,
+      "block": 2
+    },
+    {
+      "word": "six",
+      "start": 234.39,
+      "end": 234.69,
+      "block": 2
+    },
+    {
+      "word": "days...",
+      "start": 234.69,
+      "end": 235.09,
+      "block": 2
+    },
+    {
+      "word": "In",
+      "start": 235.69,
+      "end": 235.79,
+      "block": 2
+    },
+    {
+      "word": "2023,",
+      "start": 235.79,
+      "end": 236.69,
+      "block": 2
+    },
+    {
+      "word": "Kristin",
+      "start": 237.09,
+      "end": 237.49,
+      "block": 2
+    },
+    {
+      "word": "Harila",
+      "start": 237.49,
+      "end": 237.99,
+      "block": 2
+    },
+    {
+      "word": "did",
+      "start": 238.09,
+      "end": 238.29,
+      "block": 2
+    },
+    {
+      "word": "it",
+      "start": 238.29,
+      "end": 238.39,
+      "block": 2
+    },
+    {
+      "word": "in",
+      "start": 238.39,
+      "end": 238.59,
+      "block": 2
+    },
+    {
+      "word": "just",
+      "start": 238.59,
+      "end": 238.89,
+      "block": 2
+    },
+    {
+      "word": "ninety-two",
+      "start": 238.89,
+      "end": 239.49,
+      "block": 2
+    },
+    {
+      "word": "days...",
+      "start": 239.49,
+      "end": 239.99,
+      "block": 2
+    },
+    {
+      "word": "Fourteen",
+      "start": 239.99,
+      "end": 241.09,
+      "block": 2
+    },
+    {
+      "word": "peaks.",
+      "start": 241.09,
+      "end": 241.49,
+      "block": 2
+    },
+    {
+      "word": "Which",
+      "start": 242.09,
+      "end": 242.29,
+      "block": 2
+    },
+    {
+      "word": "one",
+      "start": 242.29,
+      "end": 242.49,
+      "block": 2
+    },
+    {
+      "word": "would",
+      "start": 242.49,
+      "end": 242.69,
+      "block": 2
+    },
+    {
+      "word": "you",
+      "start": 242.69,
+      "end": 242.79,
+      "block": 2
+    },
+    {
+      "word": "climb?",
+      "start": 242.79,
+      "end": 243.19,
+      "block": 2
+    },
+    {
+      "word": "Comment",
+      "start": 243.79,
+      "end": 244.09,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 244.09,
+      "end": 244.19,
+      "block": 2
+    },
+    {
+      "word": "number.",
+      "start": 244.19,
+      "end": 244.59,
+      "block": 2
+    },
+    {
+      "word": "And",
+      "start": 245.057,
+      "end": 245.19,
+      "block": 2
+    },
+    {
+      "word": "follow",
+      "start": 245.19,
+      "end": 245.49,
+      "block": 2
+    },
+    {
+      "word": "for",
+      "start": 245.49,
+      "end": 245.69,
+      "block": 2
+    },
+    {
+      "word": "the",
+      "start": 245.69,
+      "end": 245.79,
+      "block": 2
+    },
+    {
+      "word": "next",
+      "start": 245.79,
+      "end": 246.19,
+      "block": 2
+    },
+    {
+      "word": "impossible",
+      "start": 246.19,
+      "end": 246.79,
+      "block": 2
+    },
+    {
+      "word": "place.",
+      "start": 246.79,
+      "end": 247.09,
+      "block": 2
+    }
+  ]
+}

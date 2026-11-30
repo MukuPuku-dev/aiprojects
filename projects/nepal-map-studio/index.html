@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>नेपाल चिनौं — 2.5D Parallax Map Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root {
+      --accent: #F5B82E;
+      --bg: #070B12;
+      --panel: #0F1623;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+      background: var(--bg);
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    body.render-mode {
+      padding: 0;
+      margin: 0;
+      background: #000;
+      overflow: hidden;
+      display: block;
+    }
+    body.render-mode #controlsPanel { display: none !important; }
+    body.render-mode #stageWrap {
+      width: 720px;
+      height: 1280px;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+      transform: none !important;
+    }
+
+    /* 9:16 Vertical Video Stage (exact 720x1280) */
+    #stageWrap {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      background: #081018;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.75);
+      flex-shrink: 0;
+      transform-origin: top center;
+    }
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-logo { display: none !important; }
+
+    /* Cinematic Vignette + Subtle 2.5D Atmospheric Depth */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(6,10,16,0.88) 0%, rgba(6,10,16,0.28) 22%, rgba(6,10,16,0.0) 45%, rgba(6,10,16,0.12) 68%, rgba(6,10,16,0.92) 100%),
+        radial-gradient(circle at 50% 52%, rgba(0,0,0,0) 48%, rgba(4,8,14,0.52) 100%);
+      z-index: 5;
+    }
+    .parallax-mist {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.22;
+      background:
+        radial-gradient(ellipse 360px 120px at 20% 34%, rgba(255,255,255,0.26), transparent 70%),
+        radial-gradient(ellipse 420px 140px at 82% 62%, rgba(186,230,253,0.22), transparent 70%);
+      will-change: transform;
+    }
+
+    /* Top Brand Bar + Progress */
+    .top-hud {
+      position: absolute;
+      top: 48px;
+      left: 32px;
+      right: 32px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 16, 24, 0.84);
+      border: 2px solid rgba(245, 184, 46, 0.85);
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #F8FAFC;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 12px #EF4444;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F5B82E, #38BDF8);
+    }
+
+    /* Kinetic Hero Hook & Outro Overlay */
+    #heroCard {
+      position: absolute;
+      top: 158px;
+      left: 34px;
+      right: 34px;
+      z-index: 22;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-20px) scale(0.94);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #F5B82E, #F97316);
+      color: #0B1018;
+      font-size: 21px;
+      font-weight: 900;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(245,184,46,0.45);
+    }
+    .hero-title {
+      font-size: 46px;
+      line-height: 1.24;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 6px 26px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,0.95);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      display: inline-block;
+      background: rgba(10, 16, 26, 0.82);
+      border: 1.5px solid rgba(245,184,46,0.65);
+      border-radius: 16px;
+      padding: 10px 22px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FDE68A;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    }
+
+    /* Smart Kinetic Nickname Card (Beats 1..18) */
+    #nickCard {
+      position: absolute;
+      top: 146px;
+      left: 30px;
+      right: 30px;
+      z-index: 22;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-18px) scale(0.95);
+    }
+    .nick-glass {
+      background: rgba(9, 14, 22, 0.86);
+      border: 2.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 18px 22px 20px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.65), 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+    .nick-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .nick-counter {
+      background: var(--accent);
+      color: #090E16;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+    .nick-tag {
+      font-size: 17px;
+      font-weight: 700;
+      color: #CBD5E1;
+      letter-spacing: 0.3px;
+    }
+    .nick-title {
+      font-size: 34px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+    }
+    .nick-answer-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #FFFFFF));
+      color: #070B12;
+      font-size: 31px;
+      font-weight: 900;
+      padding: 8px 26px;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      transform-origin: center;
+    }
+    .nick-fact {
+      margin-top: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #E2E8F0;
+      opacity: 0.92;
+    }
+
+    /* Floating 2.5D Map Pins */
+    .pin-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      transform: translateY(-12px);
+    }
+    .pin-label {
+      background: rgba(8, 13, 21, 0.92);
+      border: 2px solid var(--accent);
+      color: #FFFFFF;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      padding: 5px 15px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+      margin-bottom: 6px;
+    }
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(245,184,46,0.32), 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    /* Bottom Word-Synced Karaoke Captions */
+    #captionBar {
+      position: absolute;
+      bottom: 92px;
+      left: 28px;
+      right: 28px;
+      z-index: 24;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 10px;
+      pointer-events: none;
+    }
+    .cap-word {
+      font-size: 31px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 4px 14px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.95);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .cap-word.active {
+      background: var(--accent);
+      color: #080C14;
+      text-shadow: none;
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Interactive Editor / Preview Controls Panel (hidden in ?render=1) */
+    #controlsPanel {
+      width: 430px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ctrl-h { font-size: 19px; font-weight: 800; color: #F8FAFC; }
+    .ctrl-sub { font-size: 13px; color: #94A3B8; line-height: 1.45; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1E293B;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn.primary { background: #F5B82E; color: #090E16; border-color: #F5B82E; }
+    button.btn:hover { filter: brightness(1.08); }
+    button.btn:disabled { opacity: 0.6; cursor: wait; }
+    input[type="range"] { width: 100%; accent-color: #F5B82E; }
+    .beat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .beat-btn {
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .beat-btn.active { border-color: #F5B82E; background: rgba(245,184,46,0.16); color: #FDE68A; }
+    .time-readout { font-size: 13px; color: #CBD5E1; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; }
+
+    /* Inline Beat Text Editor */
+    .editor-card {
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(245, 184, 46, 0.3);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ed-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+    .ed-dirty {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #F59E0B;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .ed-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ed-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .ed-input, .ed-textarea {
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .ed-input:focus, .ed-textarea:focus {
+      border-color: #F5B82E;
+      box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.18);
+    }
+    .ed-textarea {
+      resize: vertical;
+      min-height: 62px;
+      line-height: 1.45;
+    }
+    .ed-status {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #94A3B8;
+      min-height: 16px;
+    }
+    .ed-status.ok { color: #34D399; }
+    .ed-status.err { color: #F87171; }
+    .opt-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+    .opt-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #E2E8F0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .opt-chk input {
+      accent-color: #F5B82E;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .ep-bar {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .ep-select {
+      flex: 1;
+      min-width: 0;
+      background: #0F172A;
+      border: 1px solid rgba(245,184,46,0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    .btn.compact {
+      flex: 0 0 auto;
+      min-width: auto;
+      padding: 8px 11px;
+      font-size: 12.5px;
+    }
+    .new-ep-card {
+      background: rgba(14, 23, 38, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .new-ep-card[hidden] { display: none !important; }
+    details.motion-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+    details.motion-box summary {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FDE68A;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.motion-box summary::-webkit-details-marker { display: none; }
+    .motion-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ed-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ed-grid3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .ed-input.color-pick {
+      padding: 2px 4px;
+      height: 34px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="stageWrap">
+    <div id="map"></div>
+    <div class="vignette"></div>
+    <div class="parallax-mist" id="parallaxMist"></div>
+
+    <div class="top-hud">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span id="brandText">नेपाल चिनौं • भूगोल</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="heroCard">
+      <div class="hero-badge" id="heroBadge">लोकसेवा विशेष</div>
+      <div class="hero-title" id="heroTitle"></div>
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+
+    <div id="nickCard">
+      <div class="nick-glass">
+        <div class="nick-top-row">
+          <span class="nick-counter" id="nickCounter">#१ / १८</span>
+          <span class="nick-tag" id="nickTag">भौगोलिक उपनाम</span>
+        </div>
+        <div class="nick-title" id="nickTitle"></div>
+        <div class="nick-answer-wrap" id="nickAnswer"></div>
+        <div class="nick-fact" id="nickFact"></div>
+      </div>
+    </div>
+
+    <div id="captionBar"></div>
+  </div>
+
+  <aside id="controlsPanel">
+    <div>
+      <div class="ctrl-h">🎬 2.5D Nepal Map Video Studio</div>
+      <div class="ctrl-sub">GPU WebGL 3D Himalayan Terrain + 77 Enriched Districts + Custom Camera Motions & AI Episode Builder.</div>
+    </div>
+
+    <div class="ep-bar">
+      <select class="ep-select" id="episodeSelect" title="Switch Episode"></select>
+      <button class="btn primary compact" id="btnToggleNewEp" type="button">➕ New Ep</button>
+    </div>
+
+    <div class="new-ep-card" id="newEpCard" hidden>
+      <div class="ed-header">
+        <div class="ed-title" style="color:#7DD3FC;">✨ Create New Episode with AI</div>
+        <button class="btn compact" id="btnCloseNewEp" type="button" style="padding:3px 8px;">✕</button>
+      </div>
+      <div class="ed-grid2">
+        <div class="ed-field">
+          <label class="ed-label">AI Provider</label>
+          <select class="ed-input" id="newEpProvider">
+            <option value="gemini-api">Gemini API</option>
+            <option value="gemini-browser">Gemini Browser</option>
+            <option value="claude">Claude Browser</option>
+          </select>
+        </div>
+        <div class="ed-grid2">
+          <div class="ed-field">
+            <label class="ed-label">Episode #</label>
+            <input class="ed-input" id="newEpNum" type="number" min="1" value="2" />
+          </div>
+          <div class="ed-field">
+            <label class="ed-label">Beats</label>
+            <input class="ed-input" id="newEpBeats" type="number" min="3" max="25" placeholder="Auto" />
+          </div>
+        </div>
+      </div>
+      <div class="ed-field">
+        <label class="ed-label">Topic / Episode Title</label>
+        <input class="ed-input" id="newEpTopic" type="text" placeholder="e.g. नेपालका चीन र भारत सीमावर्ती जिल्लाहरू" />
+      </div>
+      <div class="ed-field">
+        <label class="ed-label">Provided Data / Facts / Q&A (optional)</label>
+        <textarea class="ed-textarea" id="newEpData" placeholder="Paste facts, list of districts/places, or notes here..."></textarea>
+      </div>
+      <div class="ed-field">
+        <label class="ed-label">Camera Motion / Color / Kinetics Direction (optional)</label>
+        <input class="ed-input" id="newEpStyle" type="text" placeholder="e.g. Dramatic high pitch, fast Nepal hop, slide cards, cyan/gold palette" />
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnGenEpisode" type="button">✨ Generate & Open</button>
+        <button class="btn compact" id="btnCopyPrompt" type="button" title="Copy the full Director's Manual prompt with all 77 district keys">📋 Copy Prompt</button>
+      </div>
+      <div class="ed-status" id="newEpStatus">AI receives full camera motion, color, border, text kinetics & 77-district coordinate instructions.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="btnPlay">▶ Play Preview</button>
+      <button class="btn" id="btnRestart">⏮ Restart</button>
+    </div>
+    <div>
+      <div class="time-readout">
+        <span id="curTimeTxt">00:00.0</span>
+        <span id="totTimeTxt">00:00.0</span>
+      </div>
+      <input type="range" id="scrubber" min="0" max="100" step="0.05" value="0" />
+    </div>
+    <div class="opt-row">
+      <label class="opt-chk" title="Toggle the Fact Chip subtitle under the answer badge">
+        <input type="checkbox" id="optShowFactChip" checked />
+        <span>Fact Chip Subtitle</span>
+      </label>
+      <label class="opt-chk" title="Toggle the bottom word-synced text chips">
+        <input type="checkbox" id="optShowCaptions" checked />
+        <span>Bottom Text Chips</span>
+      </label>
+      <label class="opt-chk" title="Quickly zoom out to whole Nepal and zoom back in when moving to the next point">
+        <input type="checkbox" id="optZoomOutHop" checked />
+        <span>Zoom-Out Nepal Hop</span>
+      </label>
+    </div>
+
+    <details class="motion-box" id="globalMotionBox">
+      <summary><span>🎥 Camera Motions, Border & Kinetics</span><span style="font-size:11px;color:#94A3B8;">Customize</span></summary>
+      <div class="motion-body" id="globalMotionFields"></div>
+    </details>
+
+    <div class="ctrl-sub" style="font-weight:700;color:#F8FAFC;">Jump to Beat (click any beat to preview & edit):</div>
+    <div class="beat-grid" id="beatGrid"></div>
+
+    <div class="editor-card" id="beatEditor">
+      <div class="ed-header">
+        <div class="ed-title" id="edBeatTitle">✏️ Edit Beat</div>
+        <span class="ed-dirty" id="edDirtyBadge" hidden>● Unsaved</span>
+      </div>
+      <div id="edFields" style="display:flex;flex-direction:column;gap:9px;"></div>
+      <div class="btn-row" style="margin-top:2px;">
+        <button class="btn primary" id="btnSaveStory" type="button">💾 Save Changes</button>
+        <button class="btn" id="btnDownloadStory" type="button">⬇ Download JSON</button>
+      </div>
+      <div class="ed-status" id="saveStatus">Edit any field above to preview live on the map, then click Save Changes.</div>
+    </div>
+
+    <audio id="voiceAudio" style="display:none;"></audio>
+  </aside>
+
+  <script>
+    const NEP_DIGITS = ['०','१','२','३','४','५','६','७','८','९'];
+    const toNep = n => String(n).replace(/\d/g, d => NEP_DIGITS[Number(d)]);
+    const clamp01 = x => Math.max(0, Math.min(1, x));
+    const easeInOutCubic = x => x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+    const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    const lerp = (a, b, u) => a + (b - a) * u;
+
+    const params = new URLSearchParams(location.search);
+    const isRenderMode = params.get('render') === '1';
+    let storyFile = params.get('story') || 'stories/geographical_nicknames.json';
+    let timelineFile = params.get('timeline') || '';
+    if (isRenderMode) document.body.classList.add('render-mode');
+
+    const DEFAULT_MOTION = {
+      zoom_out_hop: true,
+      hop_zoom: 5.95,
+      hop_pitch: 36,
+      hop_center_pull: 0.65,
+      fly_duration_sec: 1.25,
+      fly_duration_direct_sec: 1.05,
+      fly_ratio: 0.38,
+      hold_zoom_delta: 0.16,
+      hold_pitch_delta: 2.5,
+      hold_bearing_delta: 4.5,
+      hook_lon_drift: 0.18,
+      hook_zoom_drift: 0.22,
+      hook_pitch_drift: 4,
+      hook_bearing_drift: 5,
+      terrain_exaggeration: 2.0,
+      show_nepal_border: true,
+      border_color: '#FDE047',
+      border_glow_color: '#FACC15',
+      border_width: 3.2,
+      card_anim_style: 'pop',
+      caption_chunk_size: 5,
+      mist_opacity: 0.22
+    };
+
+    function getMotion(beat) {
+      const sm = (story && story.motion && typeof story.motion === 'object') ? story.motion : {};
+      const bm = (beat && beat.motion && typeof beat.motion === 'object') ? beat.motion : {};
+      const legacyHop = (story && story.zoom_out_between_beats !== undefined && sm.zoom_out_hop === undefined)
+        ? { zoom_out_hop: story.zoom_out_between_beats !== false }
+        : {};
+      return { ...DEFAULT_MOTION, ...legacyHop, ...sm, ...bm };
+    }
+
+    // Scale preview stage nicely on laptop screens (never in render mode!)
+    function fitPreviewScale() {
+      if (isRenderMode) return;
+      const availH = window.innerHeight - 36;
+      const sc = Math.min(1, availH / 1280);
+      const wrap = document.getElementById('stageWrap');
+      wrap.style.transform = `scale(${sc})`;
+      wrap.style.marginBottom = `${Math.round(1280 * (sc - 1))}px`;
+    }
+    window.addEventListener('resize', fitPreviewScale);
+    fitPreviewScale();
+
+    let map = null;
+    let story = null;
+    let districtsGeo = null;
+    let borderGeo = null;
+    let placesData = null;
+    let timelineBeats = [];
+    let totalDuration = 0;
+    let totalNickBeats = 18;
+    let activeMarkers = [];
+    let lastHighlightKey = '';
+    let lastPinKey = '';
+    let lastRiverKey = '';
+    let isPlaying = false;
+    let currentT = 0;
+    let rafId = null;
+    let lastPerf = 0;
+    let activeBeatIdx = -1;
+    let hasUnsavedChanges = false;
+
+    function markDirty(dirty) {
+      hasUnsavedChanges = dirty;
+      const badge = document.getElementById('edDirtyBadge');
+      if (badge) badge.hidden = !dirty;
+    }
+
+    function setSaveStatus(msg, kind = '') {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'ed-status' + (kind ? ` ${kind}` : '');
+    }
+
+    function setNewEpStatus(msg, kind = '') {
+      const el = document.getElementById('newEpStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'ed-status' + (kind ? ` ${kind}` : '');
+    }
+
+    function ensureStoryMotion() {
+      if (!story) return DEFAULT_MOTION;
+      if (!story.motion || typeof story.motion !== 'object') {
+        story.motion = { ...DEFAULT_MOTION };
+      } else {
+        story.motion = { ...DEFAULT_MOTION, ...story.motion };
+      }
+      if (story.zoom_out_between_beats !== undefined && story.motion.zoom_out_hop === undefined) {
+        story.motion.zoom_out_hop = story.zoom_out_between_beats !== false;
+      }
+      story.zoom_out_between_beats = story.motion.zoom_out_hop !== false;
+      return story.motion;
+    }
+
+    function applyVisualStyleFromMotion() {
+      const m = getMotion(null);
+      const mist = document.getElementById('parallaxMist');
+      if (mist) mist.style.opacity = String(clamp01(Number(m.mist_opacity ?? 0.22)));
+      if (!map || !map.isStyleLoaded()) return;
+      try {
+        map.setTerrain({ source: 'terrainDem', exaggeration: Math.max(0.2, Math.min(4.0, Number(m.terrain_exaggeration ?? 2.0))) });
+      } catch {}
+      const vis = m.show_nepal_border !== false ? 'visible' : 'none';
+      if (map.getLayer('nepal-border-line')) {
+        map.setLayoutProperty('nepal-border-line', 'visibility', vis);
+        map.setPaintProperty('nepal-border-line', 'line-color', m.border_color || '#FDE047');
+        map.setPaintProperty('nepal-border-line', 'line-width', Math.max(0.5, Number(m.border_width ?? 3.2)));
+      }
+      if (map.getLayer('nepal-border-glow')) {
+        map.setLayoutProperty('nepal-border-glow', 'visibility', vis);
+        map.setPaintProperty('nepal-border-glow', 'line-color', m.border_glow_color || '#FACC15');
+      }
+    }
+
+    function populateGlobalMotionEditor() {
+      if (isRenderMode || !story) return;
+      const box = document.getElementById('globalMotionFields');
+      if (!box) return;
+      const m = ensureStoryMotion();
+      box.innerHTML = '';
+
+      const makeNum = (label, key, min, max, step) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ed-field';
+        wrap.innerHTML = `<label class="ed-label">${label}</label>`;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'ed-input';
+        inp.min = String(min);
+        inp.max = String(max);
+        inp.step = String(step);
+        inp.value = String(m[key]);
+        inp.addEventListener('input', () => {
+          const v = parseFloat(inp.value);
+          if (!Number.isFinite(v)) return;
+          story.motion[key] = v;
+          markDirty(true);
+          applyVisualStyleFromMotion();
+          applyStateAt(currentT);
+        });
+        wrap.appendChild(inp);
+        return wrap;
+      };
+
+      const makeColor = (label, key) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ed-field';
+        wrap.innerHTML = `<label class="ed-label">${label}</label>`;
+        const inp = document.createElement('input');
+        inp.type = 'color';
+        inp.className = 'ed-input color-pick';
+        inp.value = m[key] || '#FDE047';
+        inp.addEventListener('input', () => {
+          story.motion[key] = inp.value;
+          markDirty(true);
+          applyVisualStyleFromMotion();
+        });
+        wrap.appendChild(inp);
+        return wrap;
+      };
+
+      // Row 1: Card Animation Style & Caption Chunk Size
+      const r1 = document.createElement('div');
+      r1.className = 'ed-grid2';
+      const animWrap = document.createElement('div');
+      animWrap.className = 'ed-field';
+      animWrap.innerHTML = `<label class="ed-label">Card Kinetics</label>`;
+      const animSel = document.createElement('select');
+      animSel.className = 'ed-input';
+      [['pop', 'Pop Spring (Default)'], ['slide', 'Slide Glide'], ['zoom', 'Punch Zoom'], ['fade', 'Clean Fade']].forEach(([val, txt]) => {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = txt;
+        if ((m.card_anim_style || 'pop') === val) o.selected = true;
+        animSel.appendChild(o);
+      });
+      animSel.onchange = () => {
+        story.motion.card_anim_style = animSel.value;
+        markDirty(true);
+        applyStateAt(currentT);
+      };
+      animWrap.appendChild(animSel);
+      r1.appendChild(animWrap);
+      r1.appendChild(makeNum('Caption Words/Bar', 'caption_chunk_size', 2, 9, 1));
+      box.appendChild(r1);
+
+      // Row 2: Hop Zoom, Hop Pitch, Fly Duration
+      const r2 = document.createElement('div');
+      r2.className = 'ed-grid3';
+      r2.appendChild(makeNum('Hop Zoom', 'hop_zoom', 4.8, 7.5, 0.05));
+      r2.appendChild(makeNum('Hop Pitch°', 'hop_pitch', 0, 60, 1));
+      r2.appendChild(makeNum('Fly Sec', 'fly_duration_sec', 0.4, 2.5, 0.05));
+      box.appendChild(r2);
+
+      // Row 3: Hold Zoom, Hold Pitch, Hold Orbit
+      const r3 = document.createElement('div');
+      r3.className = 'ed-grid3';
+      r3.appendChild(makeNum('Hold Zoom+', 'hold_zoom_delta', -0.4, 0.6, 0.02));
+      r3.appendChild(makeNum('Hold Tilt°', 'hold_pitch_delta', -8, 10, 0.5));
+      r3.appendChild(makeNum('Hold Orbit°', 'hold_bearing_delta', -15, 15, 0.5));
+      box.appendChild(r3);
+
+      // Row 4: 3D Terrain, Mist Opacity, Border Width
+      const r4 = document.createElement('div');
+      r4.className = 'ed-grid3';
+      r4.appendChild(makeNum('3D Terrain', 'terrain_exaggeration', 0.5, 3.5, 0.1));
+      r4.appendChild(makeNum('Mist Opacity', 'mist_opacity', 0, 0.6, 0.02));
+      r4.appendChild(makeNum('Border px', 'border_width', 1, 8, 0.2));
+      box.appendChild(r4);
+
+      // Row 5: Border Show + Colors
+      const r5 = document.createElement('div');
+      r5.className = 'ed-grid3';
+      const brdChkWrap = document.createElement('label');
+      brdChkWrap.className = 'opt-chk';
+      brdChkWrap.style.paddingTop = '16px';
+      const brdChk = document.createElement('input');
+      brdChk.type = 'checkbox';
+      brdChk.checked = m.show_nepal_border !== false;
+      brdChk.onchange = () => {
+        story.motion.show_nepal_border = brdChk.checked;
+        markDirty(true);
+        applyVisualStyleFromMotion();
+      };
+      brdChkWrap.appendChild(brdChk);
+      const sp = document.createElement('span');
+      sp.textContent = 'Nepal Border';
+      brdChkWrap.appendChild(sp);
+      r5.appendChild(brdChkWrap);
+      r5.appendChild(makeColor('Border Line', 'border_color'));
+      r5.appendChild(makeColor('Border Glow', 'border_glow_color'));
+      box.appendChild(r5);
+    }
+
+    function rebuildBeatWords(tlBeat) {
+      const dur = Math.max(0.5, Number(tlBeat.duration || (tlBeat.end - tlBeat.start) || 3.8));
+      const words = String(tlBeat.narration || '').trim().split(/\s+/).filter(Boolean);
+      const wDur = words.length ? (dur - 0.35) / words.length : 0.3;
+      tlBeat.words = words.map((w, idx) => ({
+        word: w,
+        start: tlBeat.start + 0.12 + idx * wDur,
+        end: tlBeat.start + 0.12 + (idx + 1) * wDur,
+      }));
+    }
+
+    function refreshBeatButtonLabel(bIdx) {
+      const btns = document.querySelectorAll('#beatGrid .beat-btn');
+      const btn = btns[bIdx];
+      const b = timelineBeats[bIdx];
+      if (!btn || !b) return;
+      btn.textContent = b.kind === 'nickname' ? `${b.index}. ${b.nickname}` : (b.kind === 'hook' ? '🔥 Hook' : '💬 Outro');
+    }
+
+    function populateBeatEditor(bIdx) {
+      if (isRenderMode || !story || !timelineBeats[bIdx]) return;
+      activeBeatIdx = bIdx;
+      const sBeat = story.beats[bIdx];
+      const tBeat = timelineBeats[bIdx];
+      const titleEl = document.getElementById('edBeatTitle');
+      const fieldsEl = document.getElementById('edFields');
+      if (!titleEl || !fieldsEl || !sBeat) return;
+
+      titleEl.textContent = sBeat.kind === 'nickname'
+        ? `✏️ Edit Beat #${sBeat.index || bIdx}`
+        : (sBeat.kind === 'hook' ? '✏️ Edit Hook (Intro)' : '✏️ Edit Outro');
+
+      fieldsEl.innerHTML = '';
+
+      const addField = (label, value, onChange, multiline = false, placeholder = '') => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ed-field';
+        const lbl = document.createElement('label');
+        lbl.className = 'ed-label';
+        lbl.textContent = label;
+        const inp = document.createElement(multiline ? 'textarea' : 'input');
+        inp.className = multiline ? 'ed-textarea' : 'ed-input';
+        if (!multiline) inp.type = 'text';
+        inp.value = value ?? '';
+        if (placeholder) inp.placeholder = placeholder;
+        inp.addEventListener('input', () => {
+          onChange(inp.value);
+          markDirty(true);
+          applyStateAt(currentT);
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        fieldsEl.appendChild(wrap);
+      };
+
+      if (sBeat.kind === 'hook') {
+        addField('Top Brand Pill (all beats)', story.brand_pill || '', val => {
+          story.brand_pill = val;
+          document.getElementById('brandText').textContent = val || 'नेपाल चिनौं • भूगोल';
+        });
+      }
+
+      if (sBeat.kind === 'hook' || sBeat.kind === 'outro') {
+        addField('Badge', sBeat.badge || '', val => { sBeat.badge = val; tBeat.badge = val; });
+        addField('Headline', sBeat.headline || '', val => { sBeat.headline = val; tBeat.headline = val; });
+        addField('Subline', sBeat.subline || '', val => { sBeat.subline = val; tBeat.subline = val; });
+      } else {
+        addField('Nickname / Question', sBeat.nickname || '', val => {
+          sBeat.nickname = val;
+          tBeat.nickname = val;
+          refreshBeatButtonLabel(bIdx);
+        });
+        addField('Answer / Target (📍)', sBeat.target || '', val => {
+          sBeat.target = val;
+          tBeat.target = val;
+        });
+        addField('Fact Chip (subtitle)', sBeat.fact_chip || '', val => {
+          sBeat.fact_chip = val;
+          tBeat.fact_chip = val;
+        });
+        if (Array.isArray(sBeat.pins) && sBeat.pins.length) {
+          sBeat.pins.forEach((pin, pIdx) => {
+            addField(
+              sBeat.pins.length > 1 ? `Map Pin Label #${pIdx + 1}` : 'Map Pin Label',
+              pin.ne || '',
+              val => {
+                sBeat.pins[pIdx].ne = val;
+                if (tBeat.pins && tBeat.pins[pIdx]) tBeat.pins[pIdx].ne = val;
+                lastPinKey = '';
+              }
+            );
+          });
+        }
+        addField(
+          'Highlighted Districts (comma-separated keys)',
+          (sBeat.highlight_districts || []).join(', '),
+          val => {
+            const keys = val.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+            sBeat.highlight_districts = keys;
+            tBeat.highlight_districts = keys;
+            lastHighlightKey = '';
+          },
+          false,
+          'e.g. sankhuwasabha or manang, mustang'
+        );
+      }
+
+      addField(
+        'Voice Narration & Bottom Captions',
+        sBeat.narration || '',
+        val => {
+          sBeat.narration = val;
+          tBeat.narration = val;
+          rebuildBeatWords(tBeat);
+        },
+        true
+      );
+
+      // Per-beat Camera, Color & Motion override controls
+      const camDet = document.createElement('details');
+      camDet.className = 'motion-box';
+      camDet.innerHTML = `<summary><span>🎯 Beat Camera, Color & Motion</span><span style="font-size:11px;color:#94A3B8;">Override</span></summary>`;
+      const camBody = document.createElement('div');
+      camBody.className = 'motion-body';
+
+      const camInputs = {};
+      const makeCamNum = (label, key, step = '0.05') => {
+        const w = document.createElement('div');
+        w.className = 'ed-field';
+        w.innerHTML = `<label class="ed-label">${label}</label>`;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = step;
+        inp.className = 'ed-input';
+        inp.value = String(Number(sBeat.camera?.[key] ?? 0));
+        inp.addEventListener('input', () => {
+          const v = parseFloat(inp.value);
+          if (!Number.isFinite(v)) return;
+          sBeat.camera[key] = v;
+          tBeat.camera[key] = v;
+          markDirty(true);
+          applyStateAt(currentT);
+        });
+        camInputs[key] = inp;
+        w.appendChild(inp);
+        return w;
+      };
+
+      const rowC1 = document.createElement('div');
+      rowC1.className = 'ed-grid3';
+      rowC1.appendChild(makeCamNum('Lon', 'lon', '0.01'));
+      rowC1.appendChild(makeCamNum('Lat', 'lat', '0.01'));
+      rowC1.appendChild(makeCamNum('Zoom', 'zoom', '0.1'));
+      camBody.appendChild(rowC1);
+
+      const rowC2 = document.createElement('div');
+      rowC2.className = 'ed-grid3';
+      rowC2.appendChild(makeCamNum('Pitch°', 'pitch', '1'));
+      rowC2.appendChild(makeCamNum('Bearing°', 'bearing', '1'));
+      const accWrap = document.createElement('div');
+      accWrap.className = 'ed-field';
+      accWrap.innerHTML = `<label class="ed-label">Accent</label>`;
+      const accInp = document.createElement('input');
+      accInp.type = 'color';
+      accInp.className = 'ed-input color-pick';
+      accInp.value = sBeat.accent || '#F5B82E';
+      accInp.addEventListener('input', () => {
+        sBeat.accent = accInp.value;
+        tBeat.accent = accInp.value;
+        lastHighlightKey = '';
+        lastPinKey = '';
+        markDirty(true);
+        applyStateAt(currentT);
+      });
+      accWrap.appendChild(accInp);
+      rowC2.appendChild(accWrap);
+      camBody.appendChild(rowC2);
+
+      // Grab current interactive map camera button
+      const grabBtn = document.createElement('button');
+      grabBtn.type = 'button';
+      grabBtn.className = 'btn compact';
+      grabBtn.textContent = '📍 Grab Current Map View into Beat Camera';
+      grabBtn.onclick = () => {
+        if (!map) return;
+        const c = map.getCenter();
+        const upd = {
+          lon: Number(c.lng.toFixed(3)),
+          lat: Number(c.lat.toFixed(3)),
+          zoom: Number(map.getZoom().toFixed(2)),
+          pitch: Number(map.getPitch().toFixed(1)),
+          bearing: Number(map.getBearing().toFixed(1)),
+        };
+        Object.assign(sBeat.camera, upd);
+        Object.assign(tBeat.camera, upd);
+        Object.entries(upd).forEach(([k, v]) => { if (camInputs[k]) camInputs[k].value = String(v); });
+        markDirty(true);
+        setSaveStatus(`📍 Grabbed camera view for beat #${sBeat.index || bIdx}. Click Save Changes to keep it.`, 'ok');
+      };
+      camBody.appendChild(grabBtn);
+
+      // Per-beat motion overrides (Hop + Card Kinetics)
+      const rowOv = document.createElement('div');
+      rowOv.className = 'ed-grid2';
+
+      const hopOvWrap = document.createElement('div');
+      hopOvWrap.className = 'ed-field';
+      hopOvWrap.innerHTML = `<label class="ed-label">Beat Nepal Hop</label>`;
+      const hopOv = document.createElement('select');
+      hopOv.className = 'ed-input';
+      [['', 'Use Episode Default'], ['true', 'Force ON'], ['false', 'Force OFF']].forEach(([v, t]) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = t;
+        const cur = sBeat.motion?.zoom_out_hop;
+        if ((cur === undefined && v === '') || (cur === true && v === 'true') || (cur === false && v === 'false')) o.selected = true;
+        hopOv.appendChild(o);
+      });
+      hopOv.onchange = () => {
+        if (!sBeat.motion) sBeat.motion = {};
+        if (!tBeat.motion) tBeat.motion = {};
+        if (hopOv.value === '') {
+          delete sBeat.motion.zoom_out_hop;
+          delete tBeat.motion.zoom_out_hop;
+        } else {
+          sBeat.motion.zoom_out_hop = hopOv.value === 'true';
+          tBeat.motion.zoom_out_hop = hopOv.value === 'true';
+        }
+        markDirty(true);
+        applyStateAt(currentT);
+      };
+      hopOvWrap.appendChild(hopOv);
+      rowOv.appendChild(hopOvWrap);
+
+      const animOvWrap = document.createElement('div');
+      animOvWrap.className = 'ed-field';
+      animOvWrap.innerHTML = `<label class="ed-label">Beat Card Kinetics</label>`;
+      const animOv = document.createElement('select');
+      animOv.className = 'ed-input';
+      [['', 'Use Episode Default'], ['pop', 'Pop Spring'], ['slide', 'Slide Glide'], ['zoom', 'Punch Zoom'], ['fade', 'Clean Fade']].forEach(([v, t]) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = t;
+        if ((sBeat.motion?.card_anim_style || '') === v) o.selected = true;
+        animOv.appendChild(o);
+      });
+      animOv.onchange = () => {
+        if (!sBeat.motion) sBeat.motion = {};
+        if (!tBeat.motion) tBeat.motion = {};
+        if (!animOv.value) {
+          delete sBeat.motion.card_anim_style;
+          delete tBeat.motion.card_anim_style;
+        } else {
+          sBeat.motion.card_anim_style = animOv.value;
+          tBeat.motion.card_anim_style = animOv.value;
+        }
+        markDirty(true);
+        applyStateAt(currentT);
+      };
+      animOvWrap.appendChild(animOv);
+      rowOv.appendChild(animOvWrap);
+      camBody.appendChild(rowOv);
+
+      camDet.appendChild(camBody);
+      fieldsEl.appendChild(camDet);
+    }
+
+    function buildEstimatedTimeline(st) {
+      let cur = 0;
+      const out = [];
+      for (const b of st.beats) {
+        const dur = Number(b.duration_est || 3.8);
+        const words = String(b.narration || '').trim().split(/\s+/).filter(Boolean);
+        const wDur = words.length ? (dur - 0.35) / words.length : 0.3;
+        const wordTimings = words.map((w, idx) => ({
+          word: w,
+          start: cur + 0.12 + idx * wDur,
+          end: cur + 0.12 + (idx + 1) * wDur,
+        }));
+        out.push({ ...b, start: cur, end: cur + dur, duration: dur, words: wordTimings });
+        cur += dur;
+      }
+      return { beats: out, total_duration: cur };
+    }
+
+    function setAccent(hex) {
+      document.documentElement.style.setProperty('--accent', hex || '#F5B82E');
+    }
+
+    function updateMapHighlights(districtKeys, accentHex, showRiver) {
+      if (!map || !map.isStyleLoaded()) return;
+      const hKey = (districtKeys || []).join(',') + '|' + accentHex;
+      if (hKey !== lastHighlightKey) {
+        lastHighlightKey = hKey;
+        const filterExpr = districtKeys && districtKeys.length
+          ? ['in', ['get', 'key'], ['literal', districtKeys]]
+          : ['==', ['get', 'key'], '__none__'];
+        if (map.getLayer('district-hl-fill')) {
+          map.setFilter('district-hl-fill', filterExpr);
+          map.setPaintProperty('district-hl-fill', 'fill-color', accentHex || '#F5B82E');
+        }
+        if (map.getLayer('district-hl-glow')) {
+          map.setFilter('district-hl-glow', filterExpr);
+          map.setPaintProperty('district-hl-glow', 'line-color', accentHex || '#F5B82E');
+        }
+        if (map.getLayer('district-hl-line')) {
+          map.setFilter('district-hl-line', filterExpr);
+        }
+      }
+      const rKey = showRiver || '';
+      if (rKey !== lastRiverKey) {
+        lastRiverKey = rKey;
+        if (map.getLayer('koshi-river-glow')) {
+          map.setLayoutProperty('koshi-river-glow', 'visibility', rKey === 'koshi' ? 'visible' : 'none');
+          map.setLayoutProperty('koshi-river-core', 'visibility', rKey === 'koshi' ? 'visible' : 'none');
+        }
+      }
+    }
+
+    function updatePins(pins, accentHex) {
+      const pKey = JSON.stringify(pins || []) + '|' + accentHex;
+      if (pKey === lastPinKey) return;
+      lastPinKey = pKey;
+      for (const m of activeMarkers) m.remove();
+      activeMarkers = [];
+      if (!pins || !pins.length || !map) return;
+      for (const p of pins) {
+        const el = document.createElement('div');
+        el.className = 'pin-marker';
+        el.innerHTML = `<div class="pin-label" style="border-color:${accentHex || '#F5B82E'}">${p.ne}</div><div class="pin-dot" style="background:${accentHex || '#F5B82E'}"></div>`;
+        const mk = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+          .setLngLat([p.lon, p.lat])
+          .addTo(map);
+        activeMarkers.push(mk);
+      }
+    }
+
+    function renderCaptions(beat, t) {
+      const bar = document.getElementById('captionBar');
+      if (story && story.show_captions === false) {
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+      bar.style.display = 'flex';
+      const words = beat.words || [];
+      if (!words.length) { bar.innerHTML = ''; return; }
+      const m = getMotion(beat);
+      let activeIdx = 0;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start) activeIdx = i;
+      }
+      const chunkSize = Math.max(2, Math.min(10, Math.round(Number(m.caption_chunk_size || 5))));
+      const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+      const slice = words.slice(chunkStart, chunkStart + chunkSize);
+      bar.innerHTML = slice.map((w, k) => {
+        const isAct = (chunkStart + k) === activeIdx;
+        return `<span class="cap-word${isAct ? ' active' : ''}">${w.word}</span>`;
+      }).join('');
+    }
+
+    function evalCameraAt(beatIdx, beatLocalT) {
+      const curBeat = timelineBeats[beatIdx];
+      const prevBeat = beatIdx > 0 ? timelineBeats[beatIdx - 1] : curBeat;
+      const c0 = prevBeat.camera;
+      const c1 = curBeat.camera;
+      const m = getMotion(curBeat);
+      const wantNepalHop = (m.zoom_out_hop !== false)
+        && beatIdx > 0
+        && curBeat.kind === 'nickname'
+        && prevBeat.kind === 'nickname';
+      const flyRatio = Math.max(0.15, Math.min(0.75, Number(m.fly_ratio ?? 0.38)));
+      const flyDur = wantNepalHop
+        ? Math.min(Number(m.fly_duration_sec ?? 1.25), curBeat.duration * flyRatio)
+        : Math.min(Number(m.fly_duration_direct_sec ?? 1.05), curBeat.duration * Math.min(flyRatio, 0.34));
+      let lon, lat, zoom, pitch, bearing;
+      if (beatIdx === 0) {
+        // Gentle cinematic 2.5D drift during Hook!
+        const u = clamp01(beatLocalT / Math.max(0.5, curBeat.duration));
+        const lonD = Number(m.hook_lon_drift ?? 0.18);
+        const zD = Number(m.hook_zoom_drift ?? 0.22);
+        const pD = Number(m.hook_pitch_drift ?? 4);
+        const bD = Number(m.hook_bearing_drift ?? 5);
+        lon = c1.lon + lerp(-lonD, lonD, u);
+        lat = c1.lat;
+        zoom = c1.zoom + lerp(-lonD, zD, u);
+        pitch = c1.pitch + lerp(-pD, pD, u);
+        bearing = c1.bearing + lerp(-pD, bD, u);
+      } else if (beatLocalT < flyDur) {
+        const rawU = clamp01(beatLocalT / Math.max(0.05, flyDur));
+        const u = easeInOutCubic(rawU);
+        const baseLon = lerp(c0.lon, c1.lon, u);
+        const baseLat = lerp(c0.lat, c1.lat, u);
+        const baseZoom = lerp(c0.zoom, c1.zoom, u);
+        const basePitch = lerp(c0.pitch, c1.pitch, u);
+        bearing = lerp(c0.bearing, c1.bearing, u);
+        if (wantNepalHop) {
+          // Additive quick zoom-out to whole Nepal & zoom-in to next location
+          const hopArc = Math.sin(Math.PI * rawU);
+          const hopEase = hopArc * hopArc;
+          const pull = clamp01(Number(m.hop_center_pull ?? 0.65));
+          lon = lerp(baseLon, 84.15, hopEase * pull);
+          lat = lerp(baseLat, 28.32, hopEase * pull);
+          zoom = lerp(baseZoom, Number(m.hop_zoom ?? 5.95), hopEase * 0.94);
+          pitch = lerp(basePitch, Number(m.hop_pitch ?? 36), hopEase * 0.45);
+        } else {
+          lon = baseLon;
+          lat = baseLat;
+          zoom = baseZoom;
+          pitch = basePitch;
+        }
+      } else {
+        // Subtle 2.5D parallax slow-orbit while holding on the district!
+        const holdU = clamp01((beatLocalT - flyDur) / Math.max(0.4, curBeat.duration - flyDur));
+        lon = c1.lon;
+        lat = c1.lat;
+        zoom = c1.zoom + Number(m.hold_zoom_delta ?? 0.16) * holdU;
+        pitch = c1.pitch + Number(m.hold_pitch_delta ?? 2.5) * holdU;
+        bearing = c1.bearing + Number(m.hold_bearing_delta ?? 4.5) * holdU;
+      }
+      return { center: [lon, lat], zoom, pitch, bearing };
+    }
+
+    function applyCardAnim(el, localT, style, isHero) {
+      const dur = isHero ? 0.38 : 0.34;
+      const u = clamp01(localT / dur);
+      const op = clamp01(localT / (isHero ? 0.25 : 0.22));
+      el.style.opacity = String(op);
+      if (style === 'slide') {
+        const e = easeInOutCubic(u);
+        el.style.transform = `translateY(${(1 - e) * -46}px) scale(1)`;
+      } else if (style === 'zoom') {
+        const sc = easeOutBack(u);
+        el.style.transform = `translateY(0px) scale(${0.76 + 0.24 * sc})`;
+      } else if (style === 'fade') {
+        el.style.transform = 'translateY(0px) scale(1)';
+      } else {
+        // Default 'pop' (original exact motion)
+        if (isHero) {
+          const sc = easeOutBack(u);
+          el.style.transform = `translateY(${(1 - u) * -22}px) scale(${0.90 + 0.10 * sc})`;
+        } else {
+          el.style.transform = `translateY(${(1 - u) * -20}px) scale(${0.94 + 0.06 * u})`;
+        }
+      }
+    }
+
+    function applyStateAt(t) {
+      if (!timelineBeats.length) return;
+      currentT = Math.max(0, Math.min(totalDuration, t));
+      let bIdx = timelineBeats.length - 1;
+      for (let i = 0; i < timelineBeats.length; i++) {
+        if (currentT < timelineBeats[i].end) { bIdx = i; break; }
+      }
+      const beat = timelineBeats[bIdx];
+      const m = getMotion(beat);
+      const localT = Math.max(0, currentT - beat.start);
+      const accent = beat.accent || '#F5B82E';
+      setAccent(accent);
+
+      // Progress bar
+      document.getElementById('progressFill').style.width = `${(currentT / Math.max(0.1, totalDuration)) * 100}%`;
+
+      // Subtle 2.5D foreground parallax mist drift
+      const mist = document.getElementById('parallaxMist');
+      mist.style.opacity = String(clamp01(Number(m.mist_opacity ?? 0.22)));
+      mist.style.transform = `translate3d(${Math.sin(currentT * 0.45) * 28}px, ${Math.cos(currentT * 0.32) * 14}px, 0)`;
+
+      // Map camera + highlights + pins
+      const cam = evalCameraAt(bIdx, localT);
+      if (map) map.jumpTo(cam);
+      updateMapHighlights(beat.highlight_districts || [], accent, beat.show_river || '');
+      updatePins(beat.pins || [], accent);
+
+      // Kinetic UI cards
+      const heroEl = document.getElementById('heroCard');
+      const nickEl = document.getElementById('nickCard');
+      const animStyle = m.card_anim_style || 'pop';
+
+      if (beat.kind === 'hook' || beat.kind === 'outro') {
+        nickEl.style.opacity = '0';
+        applyCardAnim(heroEl, localT, animStyle, true);
+        document.getElementById('heroBadge').textContent = beat.badge || '';
+        document.getElementById('heroTitle').textContent = beat.headline || '';
+        document.getElementById('heroSub').textContent = beat.subline || '';
+      } else {
+        heroEl.style.opacity = '0';
+        applyCardAnim(nickEl, localT, animStyle, false);
+        const ansU = clamp01((localT - 0.32) / 0.32);
+        const ansSc = ansU > 0 ? easeOutBack(ansU) : 0.7;
+        document.getElementById('nickCounter').textContent = `#${toNep(beat.index || bIdx)} / ${toNep(totalNickBeats)}`;
+        const tagEl = document.getElementById('nickTag');
+        if (tagEl) tagEl.textContent = beat.tag || 'भौगोलिक उपनाम';
+        document.getElementById('nickTitle').textContent = beat.nickname || '';
+        const ansEl = document.getElementById('nickAnswer');
+        ansEl.textContent = `📍 ${beat.target || ''}`;
+        ansEl.style.opacity = String(ansU);
+        ansEl.style.transform = `scale(${ansSc})`;
+        const factEl = document.getElementById('nickFact');
+        const showFact = (!story || story.show_fact_chip !== false) && String(beat.fact_chip || '').trim().length > 0;
+        factEl.style.display = showFact ? '' : 'none';
+        factEl.textContent = showFact ? beat.fact_chip : '';
+      }
+
+      renderCaptions(beat, currentT);
+
+      // Update editor HUD
+      if (!isRenderMode) {
+        const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(1).padStart(4,'0')}`;
+        document.getElementById('curTimeTxt').textContent = fmt(currentT);
+        document.getElementById('scrubber').value = String(currentT);
+        document.querySelectorAll('.beat-btn').forEach((btn, i) => btn.classList.toggle('active', i === bIdx));
+        if (bIdx !== activeBeatIdx) {
+          populateBeatEditor(bIdx);
+        }
+      }
+    }
+
+    // Deterministic frame-accurate seek API used by GPU Playwright exporter!
+    window.seekTo = async function(tSec) {
+      applyStateAt(tSec);
+      await new Promise(resolve => {
+        if (!map) return resolve();
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        map.once('render', () => requestAnimationFrame(finish));
+        setTimeout(finish, 180);
+      });
+    };
+
+    window.getStudioMeta = () => ({ totalDuration, fps: story?.fps || 24, beatCount: timelineBeats.length });
+
+    function tickPlay(now) {
+      if (!isPlaying) return;
+      const dt = Math.min(0.1, (now - lastPerf) / 1000);
+      lastPerf = now;
+      const audioEl = document.getElementById('voiceAudio');
+      const nextT = (audioEl && audioEl.src && !audioEl.paused) ? audioEl.currentTime : (currentT + dt);
+      if (nextT >= totalDuration) {
+        applyStateAt(totalDuration);
+        isPlaying = false;
+        document.getElementById('btnPlay').textContent = '▶ Play Preview';
+        return;
+      }
+      applyStateAt(nextT);
+      rafId = requestAnimationFrame(tickPlay);
+    }
+
+    async function refreshEpisodeList() {
+      if (isRenderMode) return;
+      const sel = document.getElementById('episodeSelect');
+      if (!sel) return;
+      try {
+        const res = await fetch('/api/nepal-map-studio/episodes', { cache: 'no-store' });
+        const data = await res.json();
+        if (res.ok && data.ok && Array.isArray(data.episodes)) {
+          sel.innerHTML = '';
+          for (const ep of data.episodes) {
+            const opt = document.createElement('option');
+            opt.value = ep.storyFile;
+            const epTag = ep.episode < 900 ? `Ep ${ep.episode}` : 'Ep';
+            opt.textContent = `${epTag}: ${ep.title_ne}`;
+            if (ep.storyFile === storyFile) opt.selected = true;
+            sel.appendChild(opt);
+          }
+          const epNumInp = document.getElementById('newEpNum');
+          if (epNumInp && data.nextEpisode) epNumInp.value = String(data.nextEpisode);
+          return;
+        }
+      } catch {}
+      // Fallback if opened without episode API
+      sel.innerHTML = `<option value="${storyFile}">Ep ${story?.episode || 1}: ${story?.title_ne || storyFile}</option>`;
+    }
+
+    async function loadStoryData(targetStoryFile, targetTimelineFile = '') {
+      isPlaying = false;
+      const playBtn = document.getElementById('btnPlay');
+      if (playBtn) playBtn.textContent = '▶ Play Preview';
+      const audioEl = document.getElementById('voiceAudio');
+      if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); }
+
+      storyFile = targetStoryFile;
+      timelineFile = targetTimelineFile;
+      activeBeatIdx = -1;
+      lastHighlightKey = '';
+      lastPinKey = '';
+      lastRiverKey = '';
+      markDirty(false);
+
+      const stRes = await fetch(storyFile, { cache: 'no-store' }).then(r => r.json());
+      story = stRes;
+      if (story.show_fact_chip === undefined) story.show_fact_chip = true;
+      if (story.show_captions === undefined) story.show_captions = true;
+      ensureStoryMotion();
+      totalNickBeats = Math.max(1, (story.beats || []).filter(b => b.kind === 'nickname').length);
+      document.getElementById('brandText').textContent = story.brand_pill || 'नेपाल चिनौं • भूगोल';
+
+      if (timelineFile) {
+        const tl = await fetch(timelineFile, { cache: 'no-store' }).then(r => r.json());
+        timelineBeats = tl.beats;
+        totalDuration = tl.total_duration;
+        if (tl.audio_url && audioEl) {
+          audioEl.src = tl.audio_url;
+        }
+      } else {
+        const est = buildEstimatedTimeline(story);
+        timelineBeats = est.beats;
+        totalDuration = est.total_duration;
+      }
+
+      if (!isRenderMode) {
+        const chkFact = document.getElementById('optShowFactChip');
+        const chkCap = document.getElementById('optShowCaptions');
+        const chkHop = document.getElementById('optZoomOutHop');
+        if (chkFact) {
+          chkFact.checked = story.show_fact_chip !== false;
+          chkFact.onchange = () => {
+            story.show_fact_chip = chkFact.checked;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        if (chkCap) {
+          chkCap.checked = story.show_captions !== false;
+          chkCap.onchange = () => {
+            story.show_captions = chkCap.checked;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        if (chkHop) {
+          chkHop.checked = story.motion.zoom_out_hop !== false;
+          chkHop.onchange = () => {
+            story.motion.zoom_out_hop = chkHop.checked;
+            story.zoom_out_between_beats = chkHop.checked;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        populateGlobalMotionEditor();
+
+        const scrubber = document.getElementById('scrubber');
+        scrubber.max = String(totalDuration.toFixed(2));
+        const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(1).padStart(4,'0')}`;
+        document.getElementById('totTimeTxt').textContent = fmt(totalDuration);
+        const grid = document.getElementById('beatGrid');
+        grid.innerHTML = '';
+        timelineBeats.forEach((b) => {
+          const btn = document.createElement('button');
+          btn.className = 'beat-btn';
+          btn.textContent = b.kind === 'nickname' ? `${b.index}. ${b.nickname}` : (b.kind === 'hook' ? '🔥 Hook' : '💬 Outro');
+          btn.onclick = () => {
+            isPlaying = false;
+            document.getElementById('btnPlay').textContent = '▶ Play Preview';
+            if (audioEl && audioEl.src) { audioEl.pause(); audioEl.currentTime = b.start + 0.05; }
+            applyStateAt(b.start + 0.55);
+          };
+          grid.appendChild(btn);
+        });
+
+        const url = new URL(location.href);
+        url.searchParams.set('story', storyFile);
+        if (!timelineFile) url.searchParams.delete('timeline');
+        history.replaceState({}, '', url.toString());
+        await refreshEpisodeList();
+      }
+
+      applyVisualStyleFromMotion();
+      applyStateAt(0);
+    }
+
+    async function initStudio() {
+      const [distRes, borderRes, placesRes] = await Promise.all([
+        fetch('nepal_data/nepal_districts_enriched.geojson').then(r => r.json()),
+        fetch('nepal_data/nepal_border.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('nepal_data/nepal_places.json').then(r => r.json()),
+      ]);
+      districtsGeo = distRes;
+      borderGeo = borderRes || { type: 'FeatureCollection', features: [] };
+      placesData = placesRes;
+
+      await loadStoryData(storyFile, timelineFile);
+
+      const koshiGeo = {
+        type: 'FeatureCollection',
+        features: [{
+          type: 'Feature',
+          properties: { name: 'Koshi River' },
+          geometry: { type: 'LineString', coordinates: placesData.rivers.koshi.coordinates }
+        }]
+      };
+
+      const m = getMotion(null);
+      map = new maplibregl.Map({
+        container: 'map',
+        interactive: !isRenderMode,
+        preserveDrawingBuffer: true,
+        antialias: true,
+        style: {
+          version: 8,
+          sources: {
+            satellite: {
+              type: 'raster',
+              tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+              tileSize: 256,
+              maxzoom: 16
+            },
+            terrainDem: {
+              type: 'raster-dem',
+              tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+              encoding: 'terrarium',
+              tileSize: 256,
+              maxzoom: 14
+            },
+            districts: { type: 'geojson', data: districtsGeo },
+            nepalBorder: { type: 'geojson', data: borderGeo },
+            koshiRiver: { type: 'geojson', data: koshiGeo }
+          },
+          terrain: { source: 'terrainDem', exaggeration: Number(m.terrain_exaggeration ?? 2.0) },
+          layers: [
+            { id: 'sat-bg', type: 'raster', source: 'satellite', paint: { 'raster-brightness-max': 0.86, 'raster-contrast': 0.16, 'raster-saturation': 0.12 } },
+            { id: 'district-base-fill', type: 'fill', source: 'districts', paint: { 'fill-color': '#0A1412', 'fill-opacity': 0.28 } },
+            { id: 'district-base-line', type: 'line', source: 'districts', paint: { 'line-color': 'rgba(255,255,255,0.42)', 'line-width': 1.1 } },
+            { id: 'district-hl-fill', type: 'fill', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'fill-color': '#F5B82E', 'fill-opacity': 0.56 } },
+            { id: 'nepal-border-glow', type: 'line', source: 'nepalBorder', layout: { visibility: m.show_nepal_border !== false ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': m.border_glow_color || '#FACC15', 'line-width': 9, 'line-blur': 6, 'line-opacity': 0.65 } },
+            { id: 'nepal-border-line', type: 'line', source: 'nepalBorder', layout: { visibility: m.show_nepal_border !== false ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': m.border_color || '#FDE047', 'line-width': Number(m.border_width ?? 3.2), 'line-opacity': 0.98 } },
+            { id: 'district-hl-glow', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#F5B82E', 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.82 } },
+            { id: 'district-hl-line', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#FFFDF0', 'line-width': 2.6 } },
+            { id: 'koshi-river-glow', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#38BDF8', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.85 } },
+            { id: 'koshi-river-core', type: 'line', source: 'koshiRiver', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#E0F2FE', 'line-width': 4.5 } }
+          ]
+        },
+        center: [84.15, 28.32],
+        zoom: 5.85,
+        pitch: 46,
+        bearing: -8
+      });
+
+      map.on('load', () => {
+        applyVisualStyleFromMotion();
+        applyStateAt(0);
+        window.__STUDIO_READY__ = true;
+      });
+    }
+
+    document.getElementById('episodeSelect').onchange = async e => {
+      const nextFile = e.target.value;
+      if (!nextFile || nextFile === storyFile) return;
+      if (hasUnsavedChanges && !confirm('You have unsaved edits in this episode. Switch anyway?')) {
+        e.target.value = storyFile;
+        return;
+      }
+      await loadStoryData(nextFile, '');
+      setSaveStatus(`Loaded ${nextFile}.`, 'ok');
+    };
+
+    document.getElementById('btnToggleNewEp').onclick = () => {
+      const card = document.getElementById('newEpCard');
+      card.hidden = !card.hidden;
+    };
+    document.getElementById('btnCloseNewEp').onclick = () => {
+      document.getElementById('newEpCard').hidden = true;
+    };
+
+    document.getElementById('btnCopyPrompt').onclick = async () => {
+      const btn = document.getElementById('btnCopyPrompt');
+      btn.disabled = true;
+      setNewEpStatus('Building Director Prompt with all 77 district keys...', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/preview-prompt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            episodeNumber: Number(document.getElementById('newEpNum').value) || undefined,
+            beatCount: Number(document.getElementById('newEpBeats').value) || 0,
+            topic: document.getElementById('newEpTopic').value.trim(),
+            rawData: document.getElementById('newEpData').value.trim(),
+            styleHint: document.getElementById('newEpStyle').value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        await navigator.clipboard.writeText(data.prompt);
+        setNewEpStatus('✅ Copied full Director Prompt (camera motions, colors, kinetics & 77 districts) to clipboard!', 'ok');
+      } catch (err) {
+        setNewEpStatus(`⚠️ ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnGenEpisode').onclick = async () => {
+      const topic = document.getElementById('newEpTopic').value.trim();
+      const rawData = document.getElementById('newEpData').value.trim();
+      if (!topic && !rawData) {
+        setNewEpStatus('Please enter a Topic or paste Data first.', 'err');
+        return;
+      }
+      const provider = document.getElementById('newEpProvider').value;
+      const btn = document.getElementById('btnGenEpisode');
+      btn.disabled = true;
+      setNewEpStatus(`⏳ Generating Episode via ${provider}... (browser providers may take 30–90s)`, '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/generate-episode', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider,
+            episodeNumber: Number(document.getElementById('newEpNum').value) || undefined,
+            beatCount: Number(document.getElementById('newEpBeats').value) || 0,
+            topic,
+            rawData,
+            styleHint: document.getElementById('newEpStyle').value.trim(),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        document.getElementById('newEpCard').hidden = true;
+        document.getElementById('newEpTopic').value = '';
+        document.getElementById('newEpData').value = '';
+        document.getElementById('newEpStyle').value = '';
+        await loadStoryData(data.storyFile, '');
+        setSaveStatus(`🎉 Created & opened Episode ${data.episode} (${data.storyFile}) via ${data.provider}!`, 'ok');
+      } catch (err) {
+        setNewEpStatus(`⚠️ Generation failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnPlay').onclick = () => {
+      const a = document.getElementById('voiceAudio');
+      if (isPlaying) {
+        isPlaying = false;
+        if (a && a.src) a.pause();
+        document.getElementById('btnPlay').textContent = '▶ Play Preview';
+      } else {
+        if (currentT >= totalDuration - 0.1) currentT = 0;
+        isPlaying = true;
+        lastPerf = performance.now();
+        if (a && a.src) { a.currentTime = currentT; a.play().catch(() => {}); }
+        document.getElementById('btnPlay').textContent = '⏸ Pause';
+        rafId = requestAnimationFrame(tickPlay);
+      }
+    };
+    document.getElementById('btnRestart').onclick = () => {
+      isPlaying = false;
+      const a = document.getElementById('voiceAudio');
+      if (a && a.src) { a.pause(); a.currentTime = 0; }
+      document.getElementById('btnPlay').textContent = '▶ Play Preview';
+      applyStateAt(0);
+    };
+    document.getElementById('scrubber').oninput = e => {
+      isPlaying = false;
+      document.getElementById('btnPlay').textContent = '▶ Play Preview';
+      applyStateAt(parseFloat(e.target.value) || 0);
+    };
+
+    document.getElementById('btnSaveStory').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnSaveStory');
+      btn.disabled = true;
+      setSaveStatus('Saving to story file...', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/save-story', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        markDirty(false);
+        await refreshEpisodeList();
+        setSaveStatus(`✅ Saved to ${data.saved}! If you edited narration, run render_video.py --regen-tts to rebuild voice & MP4.`, 'ok');
+      } catch (err) {
+        setSaveStatus(`⚠️ Could not auto-save (${err.message}). Restart Story Studio server or click "⬇ Download JSON" to save manually.`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnDownloadStory').onclick = () => {
+      if (!story) return;
+      const blob = new Blob([JSON.stringify(story, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = storyFile.split('/').pop() || 'story.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setSaveStatus(`⬇ Downloaded ${a.download}. Replace projects/nepal-map-studio/${storyFile} with it.`, 'ok');
+    };
+
+    window.addEventListener('beforeunload', e => {
+      if (hasUnsavedChanges && !isRenderMode) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    initStudio();
+  </script>
+</body>
+</html>

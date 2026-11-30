@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topic Generator &amp; Planner — Multi-Channel AI Content Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="back-link" href="../../index.html">← All Projects</a>
+      <span class="brand-mark" aria-hidden="true">🧭</span>
+      <div>
+        <h1>Topic Generator &amp; Planner</h1>
+        <p class="subtitle">Multi-Channel YouTube &amp; Facebook Hub · Gemini API · Gemini / Claude / ChatGPT Debug Chrome</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnOpenChrome" class="btn btn-ghost" title="Open ChatGPT, Claude &amp; Gemini tabs in your persistent debug Chrome profile so logins stay saved">🌐 Open AI Chrome Tabs</button>
+      <div class="dropdown">
+        <button id="btnExportMenu" class="btn btn-secondary">⬇ Export / Backup</button>
+        <div id="exportMenu" class="dropdown-menu" hidden>
+          <button type="button" data-export="csv">📊 Export CSV (Excel / Sheets)</button>
+          <button type="button" data-export="md">📝 Export Markdown Brief</button>
+          <button type="button" data-export="json">💾 Download JSON Backup</button>
+          <hr />
+          <label class="import-label">
+            📂 Restore JSON Backup
+            <input type="file" id="inImportJson" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+      <button id="btnAddChannelTop" class="btn btn-secondary">+ Add Channel / Page</button>
+      <button id="btnNewTopicTop" class="btn btn-primary">+ New Topic</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR: CHANNELS & PAGES -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Channels &amp; Pages</h2>
+        <span id="channelCountBadge" class="badge">0</span>
+      </div>
+
+      <div class="platform-pills" role="tablist" aria-label="Filter by platform">
+        <button type="button" class="pill active" data-platform="all">All</button>
+        <button type="button" class="pill pill-yt" data-platform="youtube">▶ YouTube</button>
+        <button type="button" class="pill pill-fb" data-platform="facebook">f Facebook</button>
+      </div>
+
+      <button type="button" id="btnSelectAllChannels" class="channel-item all-channels active">
+        <span class="ch-dot" style="background: var(--gold)"></span>
+        <div class="ch-meta">
+          <strong>All Channels &amp; Pages</strong>
+          <small id="allChannelsSub">View combined pipeline</small>
+        </div>
+        <span id="allTopicsCount" class="count-pill">0</span>
+      </button>
+
+      <div id="channelList" class="channel-list"></div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="btnAddChannelSide" class="btn btn-secondary full">+ Add YouTube / Facebook</button>
+        <button type="button" id="btnImportVault" class="btn btn-ghost full" title="Import any YouTube Channels &amp; Facebook Pages already saved in Notebook Videos Vault">🔐 Import from Notebook Vault</button>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <h3>Activity Log</h3>
+          <button type="button" id="btnClearLog" class="text-btn">Clear</button>
+        </div>
+        <pre id="activityLog" class="log-box">Ready. Add a YouTube Channel or Facebook Page to begin planning.</pre>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- KPI STRIP -->
+      <section class="kpi-strip" aria-label="Planner overview">
+        <div class="kpi-card">
+          <span class="kpi-label">Channels &amp; Pages</span>
+          <strong id="kpiChannels">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Ideas Bank</span>
+          <strong id="kpiIdeas">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Scheduled</span>
+          <strong id="kpiScheduled">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">In Production</span>
+          <strong id="kpiProduction">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Published</span>
+          <strong id="kpiPublished">0</strong>
+        </div>
+      </section>
+
+      <!-- ACTIVE CHANNEL BANNER (shown when a specific channel is selected) -->
+      <section id="channelBanner" class="channel-banner" hidden>
+        <div class="cb-left">
+          <span id="cbPlatform" class="platform-tag">YOUTUBE</span>
+          <div>
+            <h2 id="cbName">Channel Name</h2>
+            <p id="cbMeta" class="muted"></p>
+          </div>
+        </div>
+        <div class="cb-right">
+          <div id="cbPillars" class="pillar-chips"></div>
+          <a id="cbWorkspaceLink" class="btn btn-ghost btn-sm" href="#" hidden>Open Studio →</a>
+          <button type="button" id="btnEditActiveChannel" class="btn btn-secondary btn-sm">✎ Edit Profile</button>
+        </div>
+      </section>
+
+      <!-- MAIN NAVIGATION TABS -->
+      <nav class="step-tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="generator">✨ 1. AI Topic Generator</button>
+        <button type="button" class="tab" data-tab="board">📋 2. Pipeline Board</button>
+        <button type="button" class="tab" data-tab="calendar">🗓️ 3. Content Calendar</button>
+        <button type="button" class="tab" data-tab="table">📊 4. All Topics List</button>
+      </nav>
+
+      <!-- TAB 1: AI TOPIC GENERATOR -->
+      <section id="tab-generator" class="panel active">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>AI Topic &amp; Calendar Generator</h2>
+              <p class="muted">Automatically avoids duplicating your existing topics and adapts to the selected channel's niche, language, tone &amp; pillars.</p>
+            </div>
+            <div class="inline-row">
+              <button type="button" class="btn btn-ghost btn-sm" data-open-tab="chatgpt">Open ChatGPT</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-tab="claude">Open Claude</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-tab="gemini">Open Gemini</button>
+            </div>
+          </div>
+
+          <div class="provider-grid" id="providerGrid" role="radiogroup" aria-label="AI Engine">
+            <label class="provider-card active">
+              <input type="radio" name="aiProvider" value="gemini-api" checked />
+              <span class="prov-icon">⚡</span>
+              <div>
+                <strong>Gemini API</strong>
+                <small>Fast cloud generation · no browser needed</small>
+              </div>
+            </label>
+            <label class="provider-card">
+              <input type="radio" name="aiProvider" value="gemini-browser" />
+              <span class="prov-icon">🌐</span>
+              <div>
+                <strong>Gemini Browser</strong>
+                <small>Uses your logged-in debug Chrome profile</small>
+              </div>
+            </label>
+            <label class="provider-card">
+              <input type="radio" name="aiProvider" value="claude-browser" />
+              <span class="prov-icon">🧠</span>
+              <div>
+                <strong>Claude Browser</strong>
+                <small>Deep strategy · debug Chrome + auto rotation</small>
+              </div>
+            </label>
+            <label class="provider-card">
+              <input type="radio" name="aiProvider" value="chatgpt-browser" />
+              <span class="prov-icon">💬</span>
+              <div>
+                <strong>ChatGPT Browser</strong>
+                <small>Viral hooks &amp; titles · debug Chrome profile</small>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Target Channel / Page</span>
+              <select id="genChannel"></select>
+            </label>
+            <label>
+              <span>Planning Mode</span>
+              <select id="genMode">
+                <option value="batch">💡 Batch Topic Ideas (Ideas Bank)</option>
+                <option value="calendar">🗓️ Auto-Dated Content Calendar</option>
+                <option value="series">🎬 Multi-Part Connected Series Arc</option>
+              </select>
+            </label>
+            <label>
+              <span>Number of Topics</span>
+              <div class="inline-row">
+                <input id="genCount" type="number" min="1" max="30" value="8" />
+                <div class="quick-chips">
+                  <button type="button" class="chip" data-count="5">5</button>
+                  <button type="button" class="chip" data-count="7">7</button>
+                  <button type="button" class="chip" data-count="10">10</button>
+                  <button type="button" class="chip" data-count="15">15</button>
+                </div>
+              </div>
+            </label>
+            <label>
+              <span>Calendar Start Date</span>
+              <input id="genStartDate" type="date" />
+            </label>
+            <label>
+              <span>Content Pillar Focus (optional)</span>
+              <input id="genPillar" type="text" list="pillarDatalist" placeholder="Leave blank for balanced mix" />
+              <datalist id="pillarDatalist"></datalist>
+            </label>
+            <label>
+              <span>Format Override (optional)</span>
+              <input id="genFormat" type="text" list="formatDatalist" placeholder="Uses channel default format" />
+              <datalist id="formatDatalist"></datalist>
+            </label>
+            <label class="span-2">
+              <span>Trend, Angle, Season, or Special Direction (optional)</span>
+              <textarea id="genFocus" rows="3" placeholder="e.g. Focus on viral myth-busting hooks for Nepali youth, or upcoming festival week, or high-retention 60-second Reels about money habits..."></textarea>
+            </label>
+          </div>
+
+          <div class="gen-footer">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="genAutoSave" />
+              <span>Auto-save all generated topics directly into Planner (skip preview)</span>
+            </label>
+            <button type="button" id="btnRunGenerate" class="btn btn-primary btn-lg">✨ Generate Topics with AI</button>
+          </div>
+        </div>
+
+        <!-- GENERATED PREVIEW STAGING AREA -->
+        <div id="previewCard" class="card" hidden>
+          <div class="card-head">
+            <div>
+              <h2>Generated Topic Candidates <span id="previewCount" class="badge">0</span></h2>
+              <p id="previewStrategyNote" class="muted"></p>
+            </div>
+            <div class="inline-row">
+              <button type="button" id="btnSelectAllPreview" class="btn btn-ghost btn-sm">Select All</button>
+              <button type="button" id="btnSaveSelectedPreview" class="btn btn-primary">💾 Save Selected to Planner</button>
+            </div>
+          </div>
+          <div id="previewList" class="preview-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PIPELINE BOARD (KANBAN) -->
+      <section id="tab-board" class="panel">
+        <div class="filter-bar">
+          <input id="filterSearch" type="search" placeholder="Search titles, hooks, pillars, tags…" />
+          <select id="filterPriority">
+            <option value="">All Priorities</option>
+            <option value="high">🔥 High Priority</option>
+            <option value="medium">⚡ Medium Priority</option>
+            <option value="low">🌿 Low Priority</option>
+          </select>
+          <select id="filterPillar">
+            <option value="">All Pillars</option>
+          </select>
+          <select id="filterProvider">
+            <option value="">All AI Sources</option>
+            <option value="gemini-api">Gemini API</option>
+            <option value="gemini-browser">Gemini Browser</option>
+            <option value="claude-browser">Claude Browser</option>
+            <option value="chatgpt-browser">ChatGPT Browser</option>
+            <option value="manual">Manual</option>
+          </select>
+          <button type="button" id="btnResetFilters" class="btn btn-ghost btn-sm">Reset</button>
+        </div>
+        <div id="kanbanBoard" class="kanban-board"></div>
+      </section>
+
+      <!-- TAB 3: CONTENT CALENDAR -->
+      <section id="tab-calendar" class="panel">
+        <div class="calendar-layout">
+          <div class="card calendar-main">
+            <div class="card-head">
+              <div class="inline-row">
+                <button type="button" id="btnPrevMonth" class="btn btn-secondary btn-sm">← Prev</button>
+                <h2 id="calMonthLabel">Month Year</h2>
+                <button type="button" id="btnNextMonth" class="btn btn-secondary btn-sm">Next →</button>
+              </div>
+              <button type="button" id="btnTodayMonth" class="btn btn-ghost btn-sm">Today</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+          <aside class="card unscheduled-box">
+            <div class="card-head">
+              <h3>Unscheduled <span id="unscheduledCount" class="badge">0</span></h3>
+            </div>
+            <p class="muted small">Assign a date to drop any idea straight onto the calendar.</p>
+            <div id="unscheduledList" class="unscheduled-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 4: ALL TOPICS TABLE -->
+      <section id="tab-table" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h2>All Planned Topics <span id="tableCount" class="badge">0</span></h2>
+            <div class="inline-row">
+              <input id="tableSearch" type="search" placeholder="Filter table…" />
+              <select id="tableStatusFilter">
+                <option value="">All Statuses</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="topics-table">
+              <thead>
+                <tr>
+                  <th>Channel / Page</th>
+                  <th>Topic &amp; Hook</th>
+                  <th>Pillar / Format</th>
+                  <th>Status</th>
+                  <th>Schedule</th>
+                  <th>Score</th>
+                  <th>AI</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="topicsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CHANNEL OR FACEBOOK PAGE -->
+  <div id="channelModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="channelModalTitle">Add YouTube Channel or Facebook Page</h2>
+        <button type="button" class="icon-btn" data-close-modal="channelModal" aria-label="Close">✕</button>
+      </div>
+      <form id="channelForm" class="modal-body">
+        <input type="hidden" id="chId" />
+        <div class="form-grid">
+          <label>
+            <span>Platform</span>
+            <select id="chPlatform" required>
+              <option value="youtube">▶ YouTube Channel</option>
+              <option value="facebook">f Facebook Page</option>
+            </select>
+          </label>
+          <label>
+            <span>Accent Color</span>
+            <input type="color" id="chColor" value="#ef4444" />
+          </label>
+          <label>
+            <span>Channel / Page Name *</span>
+            <input type="text" id="chName" required placeholder="e.g. Daily Nepali Motivations" />
+          </label>
+          <label>
+            <span>Handle / @Username</span>
+            <input type="text" id="chHandle" placeholder="e.g. @dailymotivationsnp" />
+          </label>
+          <label class="span-2">
+            <span>Channel / Page URL (optional)</span>
+            <input type="url" id="chUrl" placeholder="https://youtube.com/@... or https://facebook.com/..." />
+          </label>
+          <label>
+            <span>Niche &amp; Topic Domain</span>
+            <input type="text" id="chNiche" placeholder="e.g. History documentaries, Nepali GK, Motivation Reels" />
+          </label>
+          <label>
+            <span>Target Audience</span>
+            <input type="text" id="chAudience" placeholder="e.g. Youth 18-35 in Nepal &amp; diaspora, curious learners" />
+          </label>
+          <label>
+            <span>Primary Language</span>
+            <input type="text" id="chLanguage" placeholder="e.g. Nepali, English, Hinglish" value="English" />
+          </label>
+          <label>
+            <span>Tone &amp; Voice</span>
+            <input type="text" id="chTone" placeholder="e.g. Dramatic, curiosity-driven, warm, witty" />
+          </label>
+          <label class="span-2">
+            <span>Content Pillars (comma-separated)</span>
+            <input type="text" id="chPillars" placeholder="e.g. Hidden History, Science Myths, Psychology, Biography, Quick Facts" />
+          </label>
+          <label class="span-2">
+            <span>Content Formats (comma-separated)</span>
+            <input type="text" id="chFormats" placeholder="e.g. YouTube Long-Form (16:9), YouTube Shorts (9:16)" />
+          </label>
+          <label>
+            <span>Posting Cadence</span>
+            <input type="text" id="chCadence" placeholder="e.g. 3x per week / Daily" value="3x per week" />
+          </label>
+          <label>
+            <span>Default Post Time</span>
+            <input type="time" id="chDefaultTime" value="18:00" />
+          </label>
+          <label class="span-2">
+            <span>Preferred Posting Days</span>
+            <div class="day-checks" id="chDays">
+              <label><input type="checkbox" value="Mon" checked /> Mon</label>
+              <label><input type="checkbox" value="Tue" /> Tue</label>
+              <label><input type="checkbox" value="Wed" checked /> Wed</label>
+              <label><input type="checkbox" value="Thu" /> Thu</label>
+              <label><input type="checkbox" value="Fri" checked /> Fri</label>
+              <label><input type="checkbox" value="Sat" /> Sat</label>
+              <label><input type="checkbox" value="Sun" /> Sun</label>
+            </div>
+          </label>
+          <label class="span-2">
+            <span>Linked Story Studio Workspace (optional)</span>
+            <select id="chLinkedWorkspace">
+              <option value="">— None —</option>
+              <option value="notebook-videos">📓 Notebook Videos (4K Colab)</option>
+              <option value="video-studio">🎬 Video Studio (All-in-One)</option>
+              <option value="daily-motivations">🔥 Daily Motivations</option>
+              <option value="gk-questions">🇳🇵 GK Questions</option>
+              <option value="ink-explainer">🖋️ Ink Explainer</option>
+              <option value="purplestick">🟣 PurpleStick</option>
+              <option value="loksewa-sheet">📝 Loksewa Sheet Studio</option>
+              <option value="teenage-love-vibes">💔 Teenage Love Vibes</option>
+              <option value="maya-photos">🥀 माया</option>
+              <option value="jindagi-kitaab">📖 जिन्दगीको किताब</option>
+              <option value="kam-nalagne">🏔️ काम नलाग्ने कोही हुँदैन</option>
+              <option value="tarkari-katha">🥔 तरकारीको कथा</option>
+              <option value="stickman-lantern">🏮 The Last Lantern</option>
+              <option value="cringy-clips">💃 Cringy Clips</option>
+              <option value="quiz-app-live4-questions">📡 Quiz App Live 4 Questions</option>
+            </select>
+          </label>
+          <label class="span-2">
+            <span>Brand Rules / Do's &amp; Don'ts (fed to AI)</span>
+            <textarea id="chBrandRules" rows="3" placeholder="e.g. Avoid politics, always open with a visual question in first 3 seconds, keep titles under 60 chars..."></textarea>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="btnDeleteChannel" class="btn btn-danger" hidden>🗑 Delete Channel</button>
+          <div class="inline-row">
+            <button type="button" class="btn btn-ghost" data-close-modal="channelModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">💾 Save Channel / Page</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: TOPIC EDITOR + AI EXPAND & CRITIQUE -->
+  <div id="topicDrawerBackdrop" class="drawer-backdrop" hidden>
+    <div class="drawer">
+      <div class="modal-head">
+        <div>
+          <h2 id="topicDrawerTitle">Topic Brief &amp; Planner</h2>
+          <p id="topicDrawerSub" class="muted small"></p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- IN-TOPIC AI ASSISTANT BAR -->
+        <div id="topicAiBar" class="ai-assist-bar">
+          <div class="ai-assist-head">
+            <strong>🤖 AI Co-Pilot for This Topic</strong>
+            <select id="drawerAiProvider">
+              <option value="gemini-api">⚡ Gemini API</option>
+              <option value="gemini-browser">🌐 Gemini Browser</option>
+              <option value="claude-browser">🧠 Claude Browser</option>
+              <option value="chatgpt-browser">💬 ChatGPT Browser</option>
+            </select>
+          </div>
+          <div class="ai-assist-actions">
+            <button type="button" id="btnAiExpandTopic" class="btn btn-secondary btn-sm">✨ Expand Full Production Brief</button>
+            <button type="button" id="btnAiCritiqueTopic" class="btn btn-secondary btn-sm">🎯 Critique &amp; Upgrade Hook/Title</button>
+            <label class="checkbox-inline small">
+              <input type="checkbox" id="chkApplyCritique" checked />
+              <span>Auto-apply upgrades</span>
+            </label>
+          </div>
+          <div id="drawerCritiqueBox" class="critique-box" hidden></div>
+        </div>
+
+        <form id="topicForm">
+          <input type="hidden" id="tpId" />
+          <div class="form-grid">
+            <label>
+              <span>Channel / Page *</span>
+              <select id="tpChannel" required></select>
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="tpStatus"></select>
+            </label>
+            <label class="span-2">
+              <span>Main Title *</span>
+              <input type="text" id="tpTitle" required placeholder="Scroll-stopping video or post title" />
+            </label>
+            <label class="span-2">
+              <span>Alternate / A-B Test Titles (one per line)</span>
+              <textarea id="tpAltTitles" rows="2" placeholder="Option 1&#10;Option 2"></textarea>
+            </label>
+            <label>
+              <span>Priority</span>
+              <select id="tpPriority">
+                <option value="high">🔥 High</option>
+                <option value="medium">⚡ Medium</option>
+                <option value="low">🌿 Low</option>
+              </select>
+            </label>
+            <label>
+              <span>Viral Potential Score (0–100)</span>
+              <input type="number" id="tpViralScore" min="0" max="100" value="75" />
+            </label>
+            <label>
+              <span>Scheduled Date</span>
+              <input type="date" id="tpDate" />
+            </label>
+            <label>
+              <span>Scheduled Time</span>
+              <input type="time" id="tpTime" />
+            </label>
+            <label>
+              <span>Content Pillar</span>
+              <input type="text" id="tpPillar" placeholder="e.g. Mystery / History" />
+            </label>
+            <label>
+              <span>Format</span>
+              <input type="text" id="tpFormat" placeholder="e.g. YouTube Shorts / Facebook Reel" />
+            </label>
+            <label class="span-2">
+              <span>0–3s Opening Hook</span>
+              <textarea id="tpHook" rows="2" placeholder="Exact opening line or visual pattern interrupt"></textarea>
+            </label>
+            <label class="span-2">
+              <span>Unique Angle &amp; Why It Works</span>
+              <textarea id="tpAngle" rows="2" placeholder="What makes this topic impossible to scroll past?"></textarea>
+            </label>
+            <label class="span-2">
+              <span>Thumbnail / Cover Visual Concept</span>
+              <textarea id="tpThumbnail" rows="2" placeholder="Visual composition + bold 2-4 word overlay text"></textarea>
+            </label>
+            <label class="span-2">
+              <span>Script Outline / Scene Beats</span>
+              <textarea id="tpOutline" rows="5" placeholder="Hook → Setup → Tension → Payoff → CTA"></textarea>
+            </label>
+            <label class="span-2">
+              <span>Caption / Video Description</span>
+              <textarea id="tpCaption" rows="3" placeholder="Ready-to-paste caption or description"></textarea>
+            </label>
+            <label>
+              <span>Hashtags (comma or space separated)</span>
+              <input type="text" id="tpHashtags" placeholder="#history, #facts, #shorts" />
+            </label>
+            <label>
+              <span>SEO Keywords (comma separated)</span>
+              <input type="text" id="tpKeywords" placeholder="ancient history, mystery, explainer" />
+            </label>
+            <label class="span-2">
+              <span>Call to Action (CTA)</span>
+              <input type="text" id="tpCta" placeholder="e.g. Comment which part shocked you most!" />
+            </label>
+            <label class="span-2">
+              <span>Reference URLs (one per line)</span>
+              <textarea id="tpRefs" rows="2" placeholder="https://..."></textarea>
+            </label>
+            <label class="span-2">
+              <span>Production Notes</span>
+              <textarea id="tpNotes" rows="2" placeholder="Music vibe, B-roll reminders, sponsor notes..."></textarea>
+            </label>
+          </div>
+
+          <!-- PRODUCTION CHECKLIST -->
+          <div class="checklist-box">
+            <strong>✅ Production Readiness Checklist</strong>
+            <div class="checklist-grid">
+              <label><input type="checkbox" id="chkHook" /> Hook Locked</label>
+              <label><input type="checkbox" id="chkScript" /> Script / Outline Done</label>
+              <label><input type="checkbox" id="chkVisuals" /> Visuals / Flow Ready</label>
+              <label><input type="checkbox" id="chkThumb" /> Thumbnail / Cover Ready</label>
+              <label><input type="checkbox" id="chkCaption" /> Caption &amp; Tags Ready</label>
+              <label><input type="checkbox" id="chkUploaded" /> Uploaded / Scheduled</label>
+            </div>
+          </div>
+
+          <!-- CROSS-POST DUPLICATE -->
+          <div id="crossPostBox" class="crosspost-box" hidden>
+            <span>🔁 Repurpose / Adapt to another Channel or Page:</span>
+            <div class="inline-row">
+              <select id="tpDuplicateTarget"></select>
+              <button type="button" id="btnDuplicateTopic" class="btn btn-secondary btn-sm">Duplicate Copy</button>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" id="btnDeleteTopic" class="btn btn-danger" hidden>🗑 Delete Topic</button>
+            <div class="inline-row">
+              <button type="button" id="btnCancelDrawer" class="btn btn-ghost">Cancel</button>
+              <button type="submit" class="btn btn-primary">💾 Save Topic</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

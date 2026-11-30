@@ -1,0 +1,1212 @@
+{
+  "duration": 85.771,
+  "sampleRate": 24000,
+  "words": [
+    {
+      "word": "[clear,",
+      "start": 0,
+      "end": 0.024,
+      "status": "estimated"
+    },
+    {
+      "word": "analytical",
+      "start": 0.024,
+      "end": 0.071,
+      "status": "estimated"
+    },
+    {
+      "word": "documentary",
+      "start": 0.071,
+      "end": 0.124,
+      "status": "estimated"
+    },
+    {
+      "word": "narrator",
+      "start": 0.124,
+      "end": 0.162,
+      "status": "estimated"
+    },
+    {
+      "word": "at",
+      "start": 0.162,
+      "end": 0.171,
+      "status": "estimated"
+    },
+    {
+      "word": "a",
+      "start": 0.171,
+      "end": 0.176,
+      "status": "estimated"
+    },
+    {
+      "word": "steady",
+      "start": 0.176,
+      "end": 0.205,
+      "status": "estimated"
+    },
+    {
+      "word": "natural",
+      "start": 0.205,
+      "end": 0.238,
+      "status": "estimated"
+    },
+    {
+      "word": "pace,",
+      "start": 0.238,
+      "end": 0.257,
+      "status": "estimated"
+    },
+    {
+      "word": "full",
+      "start": 0.257,
+      "end": 0.276,
+      "status": "estimated"
+    },
+    {
+      "word": "voice]",
+      "start": 0.276,
+      "end": 0.3,
+      "status": "estimated"
+    },
+    {
+      "word": "Step",
+      "start": 0.3,
+      "end": 0.7,
+      "status": "exact"
+    },
+    {
+      "word": "back",
+      "start": 0.7,
+      "end": 1.3,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.3,
+      "end": 1.5,
+      "status": "exact"
+    },
+    {
+      "word": "lay",
+      "start": 1.5,
+      "end": 1.7,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 1.7,
+      "end": 2.406,
+      "status": "estimated"
+    },
+    {
+      "word": "fourteen,",
+      "start": 2.406,
+      "end": 3.112,
+      "status": "estimated"
+    },
+    {
+      "word": "nineteen",
+      "start": 3.112,
+      "end": 3.818,
+      "status": "estimated"
+    },
+    {
+      "word": "thirty-nine,",
+      "start": 3.818,
+      "end": 4.7,
+      "status": "estimated"
+    },
+    {
+      "word": "and",
+      "start": 4.7,
+      "end": 4.8,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 4.8,
+      "end": 5.432,
+      "status": "estimated"
+    },
+    {
+      "word": "eighty-three",
+      "start": 5.432,
+      "end": 6.3,
+      "status": "estimated"
+    },
+    {
+      "word": "side",
+      "start": 6.3,
+      "end": 6.6,
+      "status": "exact"
+    },
+    {
+      "word": "by",
+      "start": 6.6,
+      "end": 6.7,
+      "status": "exact"
+    },
+    {
+      "word": "side.",
+      "start": 6.7,
+      "end": 7.2,
+      "status": "exact"
+    },
+    {
+      "word": "When",
+      "start": 8,
+      "end": 8.2,
+      "status": "exact"
+    },
+    {
+      "word": "you",
+      "start": 8.2,
+      "end": 8.3,
+      "status": "exact"
+    },
+    {
+      "word": "strip",
+      "start": 8.3,
+      "end": 8.6,
+      "status": "exact"
+    },
+    {
+      "word": "away",
+      "start": 8.6,
+      "end": 9,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9,
+      "end": 9.1,
+      "status": "exact"
+    },
+    {
+      "word": "uniforms,",
+      "start": 9.1,
+      "end": 10,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10,
+      "end": 10.2,
+      "status": "exact"
+    },
+    {
+      "word": "flags,",
+      "start": 10.2,
+      "end": 10.8,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.9,
+      "end": 11,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11,
+      "end": 11.2,
+      "status": "exact"
+    },
+    {
+      "word": "ideologies,",
+      "start": 11.2,
+      "end": 12,
+      "status": "exact"
+    },
+    {
+      "word": "three",
+      "start": 12.5,
+      "end": 13,
+      "status": "exact"
+    },
+    {
+      "word": "iron",
+      "start": 13,
+      "end": 13.4,
+      "status": "exact"
+    },
+    {
+      "word": "patterns",
+      "start": 13.4,
+      "end": 13.9,
+      "status": "exact"
+    },
+    {
+      "word": "emerge",
+      "start": 13.9,
+      "end": 14.4,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 14.4,
+      "end": 14.6,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.6,
+      "end": 14.7,
+      "status": "exact"
+    },
+    {
+      "word": "wreckage",
+      "start": 14.7,
+      "end": 15.2,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.2,
+      "end": 15.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.3,
+      "end": 15.4,
+      "status": "exact"
+    },
+    {
+      "word": "twentieth",
+      "start": 15.4,
+      "end": 15.9,
+      "status": "weak+stretched"
+    },
+    {
+      "word": "century.",
+      "start": 15.9,
+      "end": 16.3,
+      "status": "exact"
+    },
+    {
+      "word": "First:",
+      "start": 17.3,
+      "end": 17.7,
+      "status": "exact"
+    },
+    {
+      "word": "deep",
+      "start": 18.1,
+      "end": 18.5,
+      "status": "exact"
+    },
+    {
+      "word": "economic",
+      "start": 18.5,
+      "end": 19.1,
+      "status": "exact"
+    },
+    {
+      "word": "trade",
+      "start": 19.1,
+      "end": 19.7,
+      "status": "exact"
+    },
+    {
+      "word": "does",
+      "start": 19.7,
+      "end": 19.9,
+      "status": "exact"
+    },
+    {
+      "word": "not",
+      "start": 19.9,
+      "end": 20.2,
+      "status": "exact"
+    },
+    {
+      "word": "make",
+      "start": 20.2,
+      "end": 20.6,
+      "status": "exact"
+    },
+    {
+      "word": "major",
+      "start": 20.6,
+      "end": 21,
+      "status": "exact"
+    },
+    {
+      "word": "war",
+      "start": 21,
+      "end": 21.3,
+      "status": "exact"
+    },
+    {
+      "word": "impossible.",
+      "start": 21.3,
+      "end": 22,
+      "status": "exact"
+    },
+    {
+      "word": "Nations",
+      "start": 22.8,
+      "end": 23.3,
+      "status": "exact"
+    },
+    {
+      "word": "in",
+      "start": 23.3,
+      "end": 23.4,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 23.4,
+      "end": 23.9,
+      "status": "estimated"
+    },
+    {
+      "word": "fourteen",
+      "start": 23.9,
+      "end": 24.4,
+      "status": "estimated"
+    },
+    {
+      "word": "were",
+      "start": 24.4,
+      "end": 24.6,
+      "status": "exact"
+    },
+    {
+      "word": "bound",
+      "start": 24.6,
+      "end": 25,
+      "status": "exact"
+    },
+    {
+      "word": "by",
+      "start": 25,
+      "end": 25.2,
+      "status": "exact"
+    },
+    {
+      "word": "global",
+      "start": 25.2,
+      "end": 25.6,
+      "status": "exact"
+    },
+    {
+      "word": "shipping",
+      "start": 25.6,
+      "end": 26.1,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 26.1,
+      "end": 26.2,
+      "status": "exact"
+    },
+    {
+      "word": "finance,",
+      "start": 26.2,
+      "end": 26.8,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 27.2,
+      "end": 27.3,
+      "status": "exact"
+    },
+    {
+      "word": "they",
+      "start": 27.3,
+      "end": 27.4,
+      "status": "exact"
+    },
+    {
+      "word": "still",
+      "start": 27.4,
+      "end": 27.8,
+      "status": "exact"
+    },
+    {
+      "word": "walked",
+      "start": 27.8,
+      "end": 28.2,
+      "status": "exact"
+    },
+    {
+      "word": "into",
+      "start": 28.2,
+      "end": 28.5,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 28.5,
+      "end": 28.6,
+      "status": "exact"
+    },
+    {
+      "word": "trenches.",
+      "start": 28.6,
+      "end": 29,
+      "status": "exact"
+    },
+    {
+      "word": "When",
+      "start": 29.8,
+      "end": 30,
+      "status": "exact"
+    },
+    {
+      "word": "fear,",
+      "start": 30,
+      "end": 30.6,
+      "status": "exact"
+    },
+    {
+      "word": "pride,",
+      "start": 30.8,
+      "end": 31.2,
+      "status": "partial"
+    },
+    {
+      "word": "or",
+      "start": 31.2,
+      "end": 31.4,
+      "status": "exact"
+    },
+    {
+      "word": "perceived",
+      "start": 31.4,
+      "end": 31.9,
+      "status": "exact"
+    },
+    {
+      "word": "survival",
+      "start": 31.9,
+      "end": 32.4,
+      "status": "exact"
+    },
+    {
+      "word": "collide",
+      "start": 32.4,
+      "end": 32.9,
+      "status": "exact"
+    },
+    {
+      "word": "with",
+      "start": 32.9,
+      "end": 33,
+      "status": "exact"
+    },
+    {
+      "word": "profit,",
+      "start": 33,
+      "end": 33.6,
+      "status": "exact"
+    },
+    {
+      "word": "fear",
+      "start": 34,
+      "end": 34.4,
+      "status": "exact"
+    },
+    {
+      "word": "wins.",
+      "start": 34.4,
+      "end": 34.9,
+      "status": "exact"
+    },
+    {
+      "word": "Second:",
+      "start": 35.9,
+      "end": 36.4,
+      "status": "exact"
+    },
+    {
+      "word": "world",
+      "start": 36.8,
+      "end": 37.1,
+      "status": "exact"
+    },
+    {
+      "word": "wars",
+      "start": 37.1,
+      "end": 37.6,
+      "status": "exact"
+    },
+    {
+      "word": "almost",
+      "start": 37.6,
+      "end": 38.1,
+      "status": "exact"
+    },
+    {
+      "word": "never",
+      "start": 38.1,
+      "end": 38.4,
+      "status": "exact"
+    },
+    {
+      "word": "start",
+      "start": 38.4,
+      "end": 38.8,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 38.8,
+      "end": 39.1,
+      "status": "exact"
+    },
+    {
+      "word": "one",
+      "start": 39.1,
+      "end": 39.4,
+      "status": "exact"
+    },
+    {
+      "word": "grand",
+      "start": 39.4,
+      "end": 39.7,
+      "status": "exact"
+    },
+    {
+      "word": "blueprint.",
+      "start": 39.7,
+      "end": 40.2,
+      "status": "exact"
+    },
+    {
+      "word": "They",
+      "start": 40.8,
+      "end": 41,
+      "status": "exact"
+    },
+    {
+      "word": "start",
+      "start": 41,
+      "end": 41.4,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 41.4,
+      "end": 41.6,
+      "status": "exact"
+    },
+    {
+      "word": "regional",
+      "start": 41.6,
+      "end": 42,
+      "status": "exact"
+    },
+    {
+      "word": "flashpoints",
+      "start": 42,
+      "end": 42.7,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 43,
+      "end": 43.1,
+      "status": "exact"
+    },
+    {
+      "word": "Balkan",
+      "start": 43.1,
+      "end": 43.5,
+      "status": "exact"
+    },
+    {
+      "word": "assassination,",
+      "start": 43.5,
+      "end": 44.3,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 44.6,
+      "end": 44.7,
+      "status": "exact"
+    },
+    {
+      "word": "border",
+      "start": 44.7,
+      "end": 45,
+      "status": "exact"
+    },
+    {
+      "word": "crisis,",
+      "start": 45,
+      "end": 45.6,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 45.8,
+      "end": 45.9,
+      "status": "exact"
+    },
+    {
+      "word": "naval",
+      "start": 45.9,
+      "end": 46.2,
+      "status": "exact"
+    },
+    {
+      "word": "blockade",
+      "start": 46.2,
+      "end": 46.8,
+      "status": "exact"
+    },
+    {
+      "word": "that",
+      "start": 47.2,
+      "end": 47.4,
+      "status": "exact"
+    },
+    {
+      "word": "pull",
+      "start": 47.4,
+      "end": 47.8,
+      "status": "exact"
+    },
+    {
+      "word": "larger",
+      "start": 47.8,
+      "end": 48.1,
+      "status": "exact"
+    },
+    {
+      "word": "powers",
+      "start": 48.1,
+      "end": 48.6,
+      "status": "exact"
+    },
+    {
+      "word": "into",
+      "start": 48.6,
+      "end": 48.9,
+      "status": "exact"
+    },
+    {
+      "word": "commitments",
+      "start": 48.9,
+      "end": 49.5,
+      "status": "exact"
+    },
+    {
+      "word": "they",
+      "start": 49.5,
+      "end": 49.7,
+      "status": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 49.7,
+      "end": 50.1,
+      "status": "exact"
+    },
+    {
+      "word": "back",
+      "start": 50.1,
+      "end": 50.3,
+      "status": "exact"
+    },
+    {
+      "word": "down",
+      "start": 50.3,
+      "end": 50.6,
+      "status": "exact"
+    },
+    {
+      "word": "from",
+      "start": 50.6,
+      "end": 50.9,
+      "status": "exact"
+    },
+    {
+      "word": "without",
+      "start": 51,
+      "end": 51.4,
+      "status": "exact"
+    },
+    {
+      "word": "losing",
+      "start": 51.4,
+      "end": 51.7,
+      "status": "exact"
+    },
+    {
+      "word": "credibility.",
+      "start": 51.7,
+      "end": 52.3,
+      "status": "exact"
+    },
+    {
+      "word": "Third,",
+      "start": 53.2,
+      "end": 53.7,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 54,
+      "end": 54.2,
+      "status": "exact"
+    },
+    {
+      "word": "most",
+      "start": 54.2,
+      "end": 54.5,
+      "status": "exact"
+    },
+    {
+      "word": "dangerously",
+      "start": 54.5,
+      "end": 55,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 55,
+      "end": 55.1,
+      "status": "exact"
+    },
+    {
+      "word": "all:",
+      "start": 55.1,
+      "end": 55.4,
+      "status": "exact"
+    },
+    {
+      "word": "across",
+      "start": 55.9,
+      "end": 56.4,
+      "status": "exact"
+    },
+    {
+      "word": "every",
+      "start": 56.4,
+      "end": 56.7,
+      "status": "exact"
+    },
+    {
+      "word": "single",
+      "start": 56.7,
+      "end": 57.1,
+      "status": "exact"
+    },
+    {
+      "word": "century,",
+      "start": 57.1,
+      "end": 57.6,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 57.9,
+      "end": 58,
+      "status": "exact"
+    },
+    {
+      "word": "time",
+      "start": 58,
+      "end": 58.4,
+      "status": "exact"
+    },
+    {
+      "word": "leaders",
+      "start": 58.4,
+      "end": 58.8,
+      "status": "exact"
+    },
+    {
+      "word": "have",
+      "start": 58.8,
+      "end": 59.1,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 59.1,
+      "end": 59.3,
+      "status": "exact"
+    },
+    {
+      "word": "think",
+      "start": 59.3,
+      "end": 59.7,
+      "status": "exact"
+    },
+    {
+      "word": "during",
+      "start": 59.7,
+      "end": 60,
+      "status": "exact"
+    },
+    {
+      "word": "a",
+      "start": 60,
+      "end": 60,
+      "status": "exact"
+    },
+    {
+      "word": "crisis",
+      "start": 60,
+      "end": 60.6,
+      "status": "exact"
+    },
+    {
+      "word": "has",
+      "start": 60.7,
+      "end": 60.9,
+      "status": "exact"
+    },
+    {
+      "word": "collapsed.",
+      "start": 60.9,
+      "end": 61.4,
+      "status": "exact"
+    },
+    {
+      "word": "In",
+      "start": 62.2,
+      "end": 62.3,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 62.3,
+      "end": 62.95,
+      "status": "estimated"
+    },
+    {
+      "word": "fourteen,",
+      "start": 62.95,
+      "end": 63.6,
+      "status": "estimated"
+    },
+    {
+      "word": "diplomats",
+      "start": 63.6,
+      "end": 64.1,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 64.1,
+      "end": 64.3,
+      "status": "exact"
+    },
+    {
+      "word": "thirty-seven",
+      "start": 64.3,
+      "end": 65,
+      "status": "estimated"
+    },
+    {
+      "word": "days",
+      "start": 65,
+      "end": 65.4,
+      "status": "exact"
+    },
+    {
+      "word": "to",
+      "start": 65.4,
+      "end": 65.5,
+      "status": "exact"
+    },
+    {
+      "word": "miscalculate.",
+      "start": 65.5,
+      "end": 66.2,
+      "status": "exact"
+    },
+    {
+      "word": "In",
+      "start": 66.8,
+      "end": 67,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 67,
+      "end": 67.6,
+      "status": "estimated"
+    },
+    {
+      "word": "sixty-two,",
+      "start": 67.6,
+      "end": 68.2,
+      "status": "estimated"
+    },
+    {
+      "word": "Kennedy",
+      "start": 68.2,
+      "end": 68.6,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 68.6,
+      "end": 68.7,
+      "status": "exact"
+    },
+    {
+      "word": "Khrushchev",
+      "start": 68.7,
+      "end": 69.2,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 69.2,
+      "end": 69.5,
+      "status": "exact"
+    },
+    {
+      "word": "thirteen",
+      "start": 69.5,
+      "end": 70,
+      "status": "estimated"
+    },
+    {
+      "word": "days.",
+      "start": 70,
+      "end": 70.3,
+      "status": "exact"
+    },
+    {
+      "word": "In",
+      "start": 70.9,
+      "end": 71,
+      "status": "exact"
+    },
+    {
+      "word": "nineteen",
+      "start": 71,
+      "end": 71.547,
+      "status": "estimated"
+    },
+    {
+      "word": "eighty-three,",
+      "start": 71.547,
+      "end": 72.3,
+      "status": "estimated"
+    },
+    {
+      "word": "Stanislav",
+      "start": 72.3,
+      "end": 72.9,
+      "status": "exact"
+    },
+    {
+      "word": "Petrov",
+      "start": 72.9,
+      "end": 73.4,
+      "status": "exact"
+    },
+    {
+      "word": "had",
+      "start": 73.4,
+      "end": 73.6,
+      "status": "exact"
+    },
+    {
+      "word": "less",
+      "start": 73.6,
+      "end": 73.9,
+      "status": "exact"
+    },
+    {
+      "word": "than",
+      "start": 73.9,
+      "end": 74,
+      "status": "exact"
+    },
+    {
+      "word": "five",
+      "start": 74,
+      "end": 74.4,
+      "status": "estimated"
+    },
+    {
+      "word": "minutes.",
+      "start": 74.4,
+      "end": 74.8,
+      "status": "exact"
+    },
+    {
+      "word": "Every",
+      "start": 75.6,
+      "end": 75.9,
+      "status": "exact"
+    },
+    {
+      "word": "generation",
+      "start": 75.9,
+      "end": 76.6,
+      "status": "exact"
+    },
+    {
+      "word": "builds",
+      "start": 76.6,
+      "end": 77,
+      "status": "exact"
+    },
+    {
+      "word": "faster",
+      "start": 77,
+      "end": 77.4,
+      "status": "exact"
+    },
+    {
+      "word": "weapons",
+      "start": 77.4,
+      "end": 77.9,
+      "status": "exact"
+    },
+    {
+      "word": "and",
+      "start": 77.9,
+      "end": 78.1,
+      "status": "exact"
+    },
+    {
+      "word": "tighter",
+      "start": 78.1,
+      "end": 78.4,
+      "status": "exact"
+    },
+    {
+      "word": "warning",
+      "start": 78.4,
+      "end": 78.7,
+      "status": "exact"
+    },
+    {
+      "word": "systems,",
+      "start": 78.7,
+      "end": 79.2,
+      "status": "exact"
+    },
+    {
+      "word": "shrinking",
+      "start": 79.5,
+      "end": 80,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 80,
+      "end": 80.1,
+      "status": "exact"
+    },
+    {
+      "word": "margin",
+      "start": 80.1,
+      "end": 80.5,
+      "status": "exact"
+    },
+    {
+      "word": "for",
+      "start": 80.5,
+      "end": 80.6,
+      "status": "exact"
+    },
+    {
+      "word": "human",
+      "start": 80.6,
+      "end": 81,
+      "status": "exact"
+    },
+    {
+      "word": "wisdom",
+      "start": 81,
+      "end": 81.4,
+      "status": "exact"
+    },
+    {
+      "word": "while",
+      "start": 81.7,
+      "end": 81.9,
+      "status": "exact"
+    },
+    {
+      "word": "keeping",
+      "start": 81.9,
+      "end": 82.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 82.3,
+      "end": 82.4,
+      "status": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 82.4,
+      "end": 83,
+      "status": "exact"
+    },
+    {
+      "word": "same",
+      "start": 83,
+      "end": 83.3,
+      "status": "exact"
+    },
+    {
+      "word": "human",
+      "start": 83.3,
+      "end": 83.7,
+      "status": "exact"
+    },
+    {
+      "word": "brain",
+      "start": 83.7,
+      "end": 84.1,
+      "status": "exact"
+    },
+    {
+      "word": "at",
+      "start": 84.2,
+      "end": 84.3,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 84.3,
+      "end": 84.4,
+      "status": "exact"
+    },
+    {
+      "word": "center",
+      "start": 84.4,
+      "end": 84.8,
+      "status": "exact"
+    },
+    {
+      "word": "of",
+      "start": 84.8,
+      "end": 85,
+      "status": "exact"
+    },
+    {
+      "word": "the",
+      "start": 85,
+      "end": 85,
+      "status": "exact"
+    },
+    {
+      "word": "storm.",
+      "start": 85,
+      "end": 85.5,
+      "status": "exact"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ const ROOT = path.resolve(HERE, '..', '..');
 export const SETTINGS_FILE = path.join(HERE, 'settings.json');
 export const PROJECT_ID = /^[a-z0-9-]+$/;
 
-export const VIDEO_MODELS = ['Omni 1.1 Flash', 'Omni 1.2 Flash', 'Veo 3.1 - Lite', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality'];
+export const VIDEO_MODELS = ['Omni 1.1 Flash', 'Omni 1.2 Flash', 'Veo 3.1 - Lite', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality', 'Gemini Pro (Browser Veo)'];
 export const DURATIONS = ['3s', '4s', '5s', '6s', '7s', '8s', '9s', '10s'];
 export const ASPECTS = ['9:16', '16:9'];
 export const RESOLUTIONS = ['360p', '720p'];
