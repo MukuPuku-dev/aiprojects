@@ -1,5 +1,38 @@
 const PROJECTS = [
   {
+    name: "Agent Router Daily Check-In",
+    type: "Auto GitHub Login · $25/Day UTC Credit Tracker",
+    description: "Tracks locally when you last logged into Agent Router (agentrouter.org) by UTC day. Whenever you start the server on a new UTC day, it automatically clicks 'Continue with GitHub' in debug Chrome to claim your $25 daily credit.",
+    href: "projects/agent-router-checkin/index.html",
+    id: "agent-router-checkin",
+    totalClips: 0,
+    mark: "🔑",
+    accent: "gold",
+    flowNext: false,
+  },
+  {
+    name: "BeatSync 3D Music Studio",
+    type: "Audio-Reactive 3D Reels · Same Music, 5 Different Three.js Animations & Local GPU MP4",
+    description: "Upload any music track or import extracted Facebook Reel audio, auto-analyze exact BPM & beat hits with Python FFT, preview 5 distinct beat-synced Three.js 3D animations live, and render crisp 1080x1920 MP4 Reels on your local GPU.",
+    href: "projects/music-visualizer-studio/index.html",
+    id: "music-visualizer-studio",
+    totalClips: 0,
+    mark: "🎵",
+    accent: "gold",
+    flowNext: false,
+  },
+  {
+    name: "Schedule Posts",
+    type: "Automated 24h Auto-Publisher · Catch-Up Scheduler & Windows Startup",
+    description: "Automatically generate and publish scheduled posts from Loksewa English Studio and other workspaces every 24h (catches up automatically on next PC boot if your computer was off) with silent Windows Startup auto-launch.",
+    href: "projects/schedule-posts/index.html",
+    id: "schedule-posts",
+    totalClips: 0,
+    mark: "⏰",
+    accent: "gold",
+    flowNext: false,
+  },
+  {
     name: "Topic Generator And Planner",
     type: "Multi-Channel YouTube & Facebook Hub · Gemini API + Gemini/Claude/ChatGPT Debug Chrome",
     description: "Manage all your YouTube Channels and Facebook Pages in one place, generate duplicate-free topic ideas & auto-dated calendars using Gemini API, Gemini Browser, Claude Browser, or ChatGPT Browser (persistent debug Chrome profile), expand briefs, run cross-AI critiques, and track Kanban & Calendar pipelines.",
@@ -228,6 +261,17 @@ const PROJECTS = [
     totalClips: 12,
     mark: "💃",
     accent: "coral",
+    flowNext: true
+  },
+  {
+    name: "Human Evolution 3D Factory",
+    type: "Google Flow (Veo) Cinema Videos + Animated HUD Stitcher",
+    description: "Generate real moving photorealistic Human Evolution video clips in Google Flow (5 episodes × 6 eras = 30 Veo prompts) and 1-click FFmpeg stitch them with animated Year, Era, Tech & Efficiency Bar HUD + crossfades.",
+    href: "projects/human-evolution-3d-factory/index.html",
+    id: "human-evolution-3d-factory",
+    totalClips: 30,
+    mark: "🌍",
+    accent: "teal",
     flowNext: true
   }
 ];

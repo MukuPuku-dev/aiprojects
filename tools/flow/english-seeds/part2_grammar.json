@@ -1,0 +1,1442 @@
+[
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Many a diligent student _______ failed to notice the subtle trap in this question.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "The expression 'many a + singular noun' always takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Not only the junior officers but also the commander _______ inspecting the border post.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "With 'not only...but also', the verb agrees with the subject nearest to it ('the commander')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Not only the commander but also his deputies _______ attending the emergency briefing.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "In a 'not only...but also' construction, the verb agrees with the closer plural subject ('his deputies')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Two-thirds of the freshly baked apple pie _______ already been eaten.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "Fractions take a singular verb when referring to a singular or uncountable noun ('apple pie')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Two-thirds of the graduating cadets _______ assigned to mountain patrol units.",
+    "options": ["is", "was", "were", "has been"],
+    "answer": "were",
+    "explanation": "Fractions take a plural verb when the noun in the 'of' phrase is plural ('cadets')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "More than one witness _______ changed the original statement before the magistrate.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "Although plural in meaning, 'more than one + singular noun' strictly takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "None of the confidential information _______ leaked to the press yet.",
+    "options": ["has been", "have been", "are", "were"],
+    "answer": "has been",
+    "explanation": "When 'none of' refers to an uncountable noun ('information'), it always takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Statistics _______ a mandatory subject for candidates applying to the revenue service.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "Academic disciplines ending in '-ics' take a singular verb when referring to the field of study."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The latest crime statistics _______ a sharp decline in urban burglary rates.",
+    "options": ["shows", "is showing", "show", "has shown"],
+    "answer": "show",
+    "explanation": "When 'statistics' refers to numerical data rather than the academic discipline, it takes a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Politics _______ often described as the art of the possible.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "'Politics' as a general field or activity takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Economics _______ how scarce resources are allocated across competing social needs.",
+    "options": ["study", "studies", "are studying", "have studied"],
+    "answer": "studies",
+    "explanation": "'Economics' denotes a single academic discipline here and therefore takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The jury _______ reached its unanimous verdict after six hours of deliberation.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "A collective noun acting as a single unified body (signaled by 'its unanimous') takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The jury _______ divided in their opinions regarding the defendant's motive.",
+    "options": ["is", "was", "were", "has been"],
+    "answer": "were",
+    "explanation": "When members of a collective noun act individually (signaled by 'their opinions'), a plural verb is required."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The police _______ investigating the warehouse break-in since early morning.",
+    "options": ["has been", "is", "was", "have been"],
+    "answer": "have been",
+    "explanation": "'Police' is an inherently plural collective noun and always takes a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The cattle _______ grazing peacefully beside the terraced hillside.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "'Cattle' is a plural noun without an '-s' ending and always requires a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "All the antique furniture in the auction hall _______ sold within minutes.",
+    "options": ["was", "were", "have been", "are"],
+    "answer": "was",
+    "explanation": "'Furniture' is an uncountable noun and always takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The passengers' heavy luggage _______ still missing after the connecting flight.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "'Luggage' is always uncountable in English and requires a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Neither of the two applicants _______ qualified for the senior analyst post.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "In formal standard English, 'neither of + plural noun' takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "A pair of sharp tailor's scissors _______ lying on the cutting table.",
+    "options": ["was", "were", "are", "have been"],
+    "answer": "was",
+    "explanation": "When preceded by 'a pair of', nouns like 'scissors' take a singular verb to agree with 'pair'."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "These stainless steel scissors _______ too dull to trim thick cardboard.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "Without 'a pair of', paired-item nouns like 'scissors' take a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Five hundred dollars _______ an unreasonable fee for a single passport renewal.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "Sums of money considered as a single total amount take a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Ten years _______ a long time to wait for a civil court appeal.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "Periods of time viewed as a single unit take a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The poet and philosopher _______ honored with a posthumous national medal.",
+    "options": ["was", "were", "are", "have been"],
+    "answer": "was",
+    "explanation": "A single article before two titles ('The poet and philosopher') refers to one person and takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The poet and the philosopher _______ scheduled to debate ethics tonight.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "Repeating the article ('The poet and the philosopher') indicates two distinct individuals, requiring a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "There _______ several compelling reasons to revise the municipal zoning code.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "In inverted 'there' sentences, the verb agrees with the true subject following it ('several compelling reasons')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Here _______ the chief inspector and the forensic photographer with the evidence.",
+    "options": ["comes", "is coming", "come", "has come"],
+    "answer": "come",
+    "explanation": "In an inverted 'here' clause with a compound subject, the verb must be plural ('come')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Along the foggy ridge _______ two ancient watchtowers built during the monarchy.",
+    "options": ["stands", "stand", "is standing", "has stood"],
+    "answer": "stand",
+    "explanation": "In locative inversion, the verb agrees with the post-verbal subject ('two ancient watchtowers')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The battalion commander, along with twelve scouts, _______ crossing the suspension bridge.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "Parenthetical phrases introduced by 'along with' do not change the number of the singular main subject."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "A large number of rare manuscripts _______ preserved in the national archives.",
+    "options": ["is", "was", "are", "has been"],
+    "answer": "are",
+    "explanation": "'A number of + plural noun' means 'many' and always takes a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The number of cybercrime complaints _______ risen sharply over the past quarter.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "'The number of + plural noun' refers to a single numerical count and takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "She is one of those rare diplomats who _______ three regional dialects fluently.",
+    "options": ["speaks", "speak", "is speaking", "has spoken"],
+    "answer": "speak",
+    "explanation": "In 'one of the [plural noun] who...', the relative pronoun 'who' refers to the plural noun ('diplomats'), taking a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "He is the only one of the cadets who _______ completed the obstacle course.",
+    "options": ["has", "have", "are", "were"],
+    "answer": "has",
+    "explanation": "When 'the only one' precedes 'of the [plural noun] who...', the relative clause takes a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Every recruit and every sergeant _______ required to attend the dawn drill.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "Compound subjects modified by 'every' or 'each' always take a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Neither the witnesses nor the prime suspect _______ willing to testify without counsel.",
+    "options": ["was", "were", "are", "have been"],
+    "answer": "was",
+    "explanation": "With 'neither...nor', the verb agrees with the closer subject ('the prime suspect')."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Slow and steady _______ the race, as the classic fable reminds us.",
+    "options": ["win", "wins", "are winning", "have won"],
+    "answer": "wins",
+    "explanation": "Paired nouns expressing a single unified concept take a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The news from the northern border checkpoints _______ surprisingly reassuring today.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "'News' is plural in form but uncountable and singular in meaning, taking a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Nothing but charred timber and ash _______ left after the warehouse fire.",
+    "options": ["was", "were", "are", "have been"],
+    "answer": "was",
+    "explanation": "In 'nothing but + plural noun', the grammatical subject is singular 'nothing', requiring a singular verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The wealthy _______ not always understand the daily struggles of rural farmers.",
+    "options": ["does", "do", "is", "has"],
+    "answer": "do",
+    "explanation": "'The + adjective' referring to a whole class of people ('the wealthy') is plural and takes a plural verb."
+  },
+  {
+    "topicId": "subject-verb",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "What the agency urgently requires _______ better coordination among district offices.",
+    "options": ["is", "are", "were", "have been"],
+    "answer": "is",
+    "explanation": "A nominal 'what'-clause acting as subject takes a singular verb when its complement ('coordination') is singular."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "At this time tomorrow, the delegation _______ over the Arabian Sea.",
+    "options": ["will fly", "will be flying", "flies", "has flown"],
+    "answer": "will be flying",
+    "explanation": "Use the future continuous ('will be + V-ing') for an action in progress at a specific future moment."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The rescuers _______ for six hours before they finally located the stranded hikers.",
+    "options": ["searched", "have been searching", "had been searching", "were searching"],
+    "answer": "had been searching",
+    "explanation": "Use the past perfect continuous for an ongoing action with a stated duration completed before another past event."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Inspector Sharma _______ in the cybercrime division since 2019.",
+    "options": ["works", "is working", "has been working", "worked"],
+    "answer": "has been working",
+    "explanation": "With 'since + starting point', use the present perfect or present perfect continuous for an action continuing into the present."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Scarcely _______ the courtroom when the defense attorney requested a recess.",
+    "options": ["the judge entered", "had the judge entered", "did the judge entered", "the judge had entered"],
+    "answer": "had the judge entered",
+    "explanation": "'Scarcely' at the start of a sentence requires past perfect inversion ('had + subject + V3') paired with 'when'."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "No sooner had the sirens sounded _______ the guards sealed the main gate.",
+    "options": ["when", "then", "than", "before"],
+    "answer": "than",
+    "explanation": "The correlative past-perfect expression 'no sooner had...' must always be followed by 'than'."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "By the end of this fiscal year, the ministry _______ three regional highways.",
+    "options": ["will complete", "will have completed", "completes", "has completed"],
+    "answer": "will have completed",
+    "explanation": "'By the end of + future time' calls for the future perfect ('will have + V3') to mark completion before a deadline."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "I wish I _______ the exact statute number during yesterday's oral exam.",
+    "options": ["knew", "know", "had known", "would know"],
+    "answer": "had known",
+    "explanation": "Use 'wish + past perfect' to express regret about something that did not happen in the past."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She wishes she _______ fluent in Mandarin so she could lead the Beijing desk.",
+    "options": ["is", "were", "has been", "will be"],
+    "answer": "were",
+    "explanation": "Use 'wish + past subjunctive (were)' for a present unreal or contrary-to-fact desire."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "It is high time the municipality _______ the crumbling drainage pipes.",
+    "options": ["replaces", "replaced", "will replace", "has replaced"],
+    "answer": "replaced",
+    "explanation": "The expressions 'it is time / it is high time + subject' take the simple past (V2) to express urgent present need."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "That vintage briefcase _______ to my grandfather during his judicial career.",
+    "options": ["was belonging", "belonged", "is belonging", "has been belonging"],
+    "answer": "belonged",
+    "explanation": "'Belong' is a stative verb of possession and is not used in continuous tenses."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "This herbal soup _______ surprisingly bitter compared to last week's batch.",
+    "options": ["is tasting", "tastes", "has been tasting", "was tasting"],
+    "answer": "tastes",
+    "explanation": "When 'taste' describes a state or quality of food rather than a deliberate action, it stays in the simple tense."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "I would rather you _______ the confidential file before Friday's audit.",
+    "options": ["submit", "submitted", "will submit", "have submitted"],
+    "answer": "submitted",
+    "explanation": "'Would rather + different subject' takes the simple past (V2) to express a preference about the present or future."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "We would rather he _______ not disclosed the informant's alias yesterday.",
+    "options": ["did", "has", "had", "would"],
+    "answer": "had",
+    "explanation": "'Would rather + subject + past perfect' expresses a preference about a past event that already occurred."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Notify the duty officer immediately when the courier _______ at the gate.",
+    "options": ["will arrive", "arrives", "arrived", "would arrive"],
+    "answer": "arrives",
+    "explanation": "In adverbial time clauses introduced by 'when', use the simple present rather than 'will' for future meaning."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Do not release the press statement until the spokesperson _______ the final draft.",
+    "options": ["will approve", "approves", "approved", "had approved"],
+    "answer": "approves",
+    "explanation": "Future time clauses starting with 'until' require the simple present instead of the future tense."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The express train to Janakpur _______ strictly at 6:15 a.m. every morning.",
+    "options": ["is departing", "departs", "will be departing", "has departed"],
+    "answer": "departs",
+    "explanation": "Fixed timetables and scheduled departures use the simple present tense."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "In the opening chapter of the novel, the exiled prince _______ home in disguise.",
+    "options": ["returns", "returned", "will return", "had returned"],
+    "answer": "returns",
+    "explanation": "Literary summaries and plot narrations conventionally use the historic (literary) present tense."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The professor reminded us that water _______ at 100 degrees Celsius at sea level.",
+    "options": ["boiled", "boils", "is boiling", "had boiled"],
+    "answer": "boils",
+    "explanation": "Universal scientific truths remain in the simple present even when reported after a past verb."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "While the patrol _______ the eastern ridge, a sudden landslide blocked the trail.",
+    "options": ["crossed", "was crossing", "has crossed", "had crossed"],
+    "answer": "was crossing",
+    "explanation": "Use the past continuous for a longer background action interrupted by a shorter simple past event."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "This is the first time I _______ such a well-structured parliamentary debate.",
+    "options": ["witness", "witnessed", "have witnessed", "am witnessing"],
+    "answer": "have witnessed",
+    "explanation": "The structure 'This is the first/second time...' is followed by the present perfect tense."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Five years have passed since the bilateral trade treaty _______ signed.",
+    "options": ["was", "has been", "had been", "is"],
+    "answer": "was",
+    "explanation": "When 'since' introduces a specific past point in time, the 'since'-clause takes the simple past."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "By next November, Dr. Adhikari _______ at the teaching hospital for twenty years.",
+    "options": ["will work", "will have been working", "has been working", "works"],
+    "answer": "will have been working",
+    "explanation": "Use the future perfect continuous for an ongoing duration measured up to a future reference point."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Had the technician checked the pressure valve, the boiler _______ exploded.",
+    "options": ["would not", "will not have", "would not have", "had not"],
+    "answer": "would not have",
+    "explanation": "Inverted third conditionals ('Had + subject + V3') pair with 'would (not) have + V3' in the main clause."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "If the audit team _______ the discrepancy earlier, they would have frozen the account.",
+    "options": ["noticed", "had noticed", "notices", "would notice"],
+    "answer": "had noticed",
+    "explanation": "Third conditional 'if'-clauses require the past perfect ('had + V3') for unreal past conditions."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "If she had accepted the fellowship in 2020, she _______ a senior diplomat today.",
+    "options": ["would have been", "would be", "will be", "was"],
+    "answer": "would be",
+    "explanation": "A mixed conditional pairs a past perfect condition ('had accepted') with 'would + V1' for a present result ('today')."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The arrogant newcomer talks as though he _______ the entire ministry himself.",
+    "options": ["owns", "owned", "has owned", "will own"],
+    "answer": "owned",
+    "explanation": "After 'as if / as though', use the simple past to describe an unreal or exaggerated present situation."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "By the time the ambulance arrived, the bystanders _______ first aid.",
+    "options": ["administered", "have administered", "had administered", "were administering"],
+    "answer": "had administered",
+    "explanation": "Use the past perfect for an action completed prior to a specified past moment ('by the time...arrived')."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Hardly had the convoy cleared the tunnel _______ rockfall sealed the entrance.",
+    "options": ["than", "when", "then", "while"],
+    "answer": "when",
+    "explanation": "'Hardly had...' pairs with 'when' (not 'than') to show one past action immediately followed another."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The seasoned mountaineers are used to _______ in sub-zero winds.",
+    "options": ["camp", "camping", "camped", "be camping"],
+    "answer": "camping",
+    "explanation": "'Be used to' means 'be accustomed to' and is followed by a gerund (V-ing), not a bare infinitive."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Before retiring last June, Colonel Rai _______ five miles every dawn.",
+    "options": ["used to run", "is used to run", "was used to run", "uses to run"],
+    "answer": "used to run",
+    "explanation": "'Used to + base verb' expresses a discontinued past habit."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "You had better _______ the original receipts before the auditor asks for them.",
+    "options": ["to keep", "keeping", "keep", "kept"],
+    "answer": "keep",
+    "explanation": "The modal idiom 'had better' is always followed directly by the bare infinitive (V1)."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The committee _______ that the proposed amendment violates municipal bylaws.",
+    "options": ["is believing", "believes", "has been believing", "was believing"],
+    "answer": "believes",
+    "explanation": "'Believe' is a stative verb of cognition and is not normally used in continuous forms."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Look at those dense black clouds; it _______ heavily any minute now.",
+    "options": ["rains", "is going to rain", "rained", "has rained"],
+    "answer": "is going to rain",
+    "explanation": "Use 'be going to' for predictions grounded in immediate present visual evidence."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She told the panel that she _______ the manuscript two days earlier.",
+    "options": ["submits", "submitted", "had submitted", "has submitted"],
+    "answer": "had submitted",
+    "explanation": "In reported speech after a past reporting verb, an earlier past action shifts to the past perfect."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The archive clerk _______ the same dusty ledger for the past three hours.",
+    "options": ["examines", "examined", "has been examining", "is examining"],
+    "answer": "has been examining",
+    "explanation": "Use the present perfect continuous with 'for + duration' when the activity started in the past and continues now."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "As soon as the radar _______ an unidentified vessel, sound the perimeter alarm.",
+    "options": ["will detect", "detects", "detected", "would detect"],
+    "answer": "detects",
+    "explanation": "After 'as soon as' referring to the future, use the simple present rather than 'will'."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "I wish my neighbor _______ stop playing loud percussion after midnight.",
+    "options": ["will", "would", "had", "has"],
+    "answer": "would",
+    "explanation": "Use 'wish + subject + would + V1' to express annoyance or desire for someone else to change their behavior."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The detective noticed that someone _______ the padlock with a bolt cutter.",
+    "options": ["breaks", "has broken", "had broken", "is breaking"],
+    "answer": "had broken",
+    "explanation": "The past perfect shows that breaking the padlock happened prior to the detective's discovery."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "If I _______ in your position, I would demand a written contract immediately.",
+    "options": ["am", "was", "were", "had been"],
+    "answer": "were",
+    "explanation": "Formal second conditionals use the past subjunctive 'were' for all subjects in counterfactual 'if'-clauses."
+  },
+  {
+    "topicId": "tense-aspect",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The envoy _______ back from Geneva last Thursday after signing the accord.",
+    "options": ["has flown", "flew", "had flown", "flies"],
+    "answer": "flew",
+    "explanation": "A finished past time adverbial like 'last Thursday' requires the simple past, never the present perfect."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Every licensed contractor must strictly abide _______ the national building code.",
+    "options": ["with", "by", "to", "in"],
+    "answer": "by",
+    "explanation": "The verb 'abide' meaning 'obey or follow' always collocates with the preposition 'by'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Officers on active duty must abstain _______ alcohol and unauthorized stimulants.",
+    "options": ["of", "by", "from", "with"],
+    "answer": "from",
+    "explanation": "'Abstain' is always followed by the preposition 'from'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "All commercial banks are required to comply _______ the central bank's liquidity rules.",
+    "options": ["to", "by", "with", "for"],
+    "answer": "with",
+    "explanation": "The verb 'comply' takes the preposition 'with' (unlike 'conform to')."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The ambassador warmly congratulated the cadets _______ their distinguished service.",
+    "options": ["for", "on", "at", "with"],
+    "answer": "on",
+    "explanation": "Standard English requires 'congratulate someone on something', not 'for'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Hundreds of villagers died _______ cholera before clean wells were drilled.",
+    "options": ["from", "of", "by", "with"],
+    "answer": "of",
+    "explanation": "Use 'die of' when the direct cause of death is a disease, hunger, or thirst."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The injured scout nearly died _______ a deep shrapnel wound before evacuation.",
+    "options": ["of", "from", "by", "in"],
+    "answer": "from",
+    "explanation": "Use 'die from' for indirect or external causes such as wounds, overwork, or accidents."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The revised treaty differs substantially _______ the draft circulated in April.",
+    "options": ["with", "from", "to", "against"],
+    "answer": "from",
+    "explanation": "Use 'differ from' to state that two things are unlike each other."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "I respectfully differ _______ the chairperson regarding the proposed tax hike.",
+    "options": ["from", "with", "to", "against"],
+    "answer": "with",
+    "explanation": "Use 'differ with' when expressing disagreement in opinion with a person."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Despite his youth, the analyst is remarkably good _______ interpreting satellite imagery.",
+    "options": ["in", "on", "at", "with"],
+    "answer": "at",
+    "explanation": "Use 'good at' (never 'good in') to express skill or proficiency in an activity."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Synthetic leather is generally considered inferior _______ full-grain hides in durability.",
+    "options": ["than", "from", "to", "over"],
+    "answer": "to",
+    "explanation": "Latinate comparatives ('inferior', 'superior', 'senior', 'junior', 'prior') always take 'to', never 'than'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Her elder sister has been happily married _______ a naval architect since 2018.",
+    "options": ["with", "to", "by", "for"],
+    "answer": "to",
+    "explanation": "The adjective 'married' takes 'to' (never 'with') when naming a spouse."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Heavy fog prevented the rescue helicopter _______ landing on the ridge.",
+    "options": ["to", "of", "from", "against"],
+    "answer": "from",
+    "explanation": "'Prevent' follows the fixed pattern 'prevent + object + from + V-ing'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Emergency dispatchers rely heavily _______ uninterrupted radio communication.",
+    "options": ["in", "at", "on", "to"],
+    "answer": "on",
+    "explanation": "The verb 'rely' always pairs with 'on' (or 'upon')."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Major Thapa is three years senior _______ Captain Gurung in commissioned rank.",
+    "options": ["than", "to", "from", "over"],
+    "answer": "to",
+    "explanation": "'Senior' is a Latin comparative adjective that must be followed by 'to', not 'than'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Many high-altitude trekkers suffer _______ acute mountain sickness if they ascend too quickly.",
+    "options": ["of", "with", "from", "by"],
+    "answer": "from",
+    "explanation": "'Suffer from' is the required collocation for illnesses, pain, or disadvantages."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Voters have grown thoroughly tired _______ empty campaign promises.",
+    "options": ["with", "from", "of", "by"],
+    "answer": "of",
+    "explanation": "Use 'tired of' to mean annoyed or bored with something."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ the torrential monsoon rain, the parade proceeded on schedule.",
+    "options": ["Despite of", "In spite of", "Although", "Even though"],
+    "answer": "In spite of",
+    "explanation": "'In spite of' precedes a noun phrase ('the torrential monsoon rain'), whereas 'despite' never takes 'of' and 'although' requires a clause."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Walk briskly along the narrow ledge lest you _______ lose your footing.",
+    "options": ["will", "might", "should", "would"],
+    "answer": "should",
+    "explanation": "The conjunction 'lest' (meaning 'for fear that') is traditionally followed by 'should' (or the bare subjunctive), never 'will'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The new patrol boat is not only fuel-efficient _______ remarkably quiet.",
+    "options": ["and also", "but also", "as well as", "yet also"],
+    "answer": "but also",
+    "explanation": "The correlative conjunction 'not only' must be paired with 'but also'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The grant covers laboratory reagents _______ annual equipment calibration.",
+    "options": ["as well as", "but also", "whereas", "lest"],
+    "answer": "as well as",
+    "explanation": "'As well as' joins two parallel noun phrases to add information ('in addition to')."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Solar tariffs dropped sharply this year, _______ diesel import costs climbed.",
+    "options": ["whereas", "despite", "unless", "lest"],
+    "answer": "whereas",
+    "explanation": "'Whereas' is a subordinating conjunction used to highlight a direct contrast between two clauses."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The diplomats finalized the annex _______ the interpreters reviewed the terminology.",
+    "options": ["during", "while", "despite", "between"],
+    "answer": "while",
+    "explanation": "Use the conjunction 'while' (not the preposition 'during') to introduce a full subject-verb clause."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The inheritance was divided evenly _______ the two surviving sisters.",
+    "options": ["among", "between", "within", "amidst"],
+    "answer": "between",
+    "explanation": "Use 'between' when dividing or relating something specifically involving two entities."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Emergency rations were distributed fairly _______ all forty displaced families.",
+    "options": ["between", "among", "beside", "against"],
+    "answer": "among",
+    "explanation": "Use 'among' when distributing items across a group of three or more people."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The ceremonial guard stood motionless _______ the marble monument.",
+    "options": ["besides", "beside", "among", "except"],
+    "answer": "beside",
+    "explanation": "'Beside' (without '-s') means 'next to' or 'at the side of'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ fluent Nepali and English, the attaché speaks conversational Japanese.",
+    "options": ["Beside", "Besides", "Between", "Despite"],
+    "answer": "Besides",
+    "explanation": "'Besides' (with '-s') means 'in addition to'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The joint parliamentary session will convene _______ Monday morning at ten.",
+    "options": ["in", "at", "on", "by"],
+    "answer": "on",
+    "explanation": "Use 'on' before specific days and parts of specific days ('on Monday morning')."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The mountain expedition set out _______ dawn to avoid afternoon storms.",
+    "options": ["in", "on", "at", "to"],
+    "answer": "at",
+    "explanation": "Use 'at' for exact points of time such as 'at dawn', 'at noon', and 'at midnight'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The former treasurer was acquitted _______ all embezzlement charges due to insufficient evidence.",
+    "options": ["from", "of", "with", "by"],
+    "answer": "of",
+    "explanation": "'Acquit' (like 'accuse' and 'convict') always takes the preposition 'of'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The council unanimously agreed _______ the architect's revised renovation proposal.",
+    "options": ["with", "to", "in", "by"],
+    "answer": "to",
+    "explanation": "Use 'agree to' for a proposal or plan, and 'agree with' for a person."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The investigative panel consists _______ three retired judges and two forensic accountants.",
+    "options": ["in", "with", "of", "from"],
+    "answer": "of",
+    "explanation": "'Consist of' means 'be composed of' (whereas 'comprise' takes no preposition in the active voice)."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The defense counsel insisted _______ examining every chain-of-custody log.",
+    "options": ["to", "in", "on", "for"],
+    "answer": "on",
+    "explanation": "The verb 'insist' always collocates with 'on' (followed by a noun or gerund)."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The merchant has dealt _______ Himalayan pashmina shawls for over two decades.",
+    "options": ["with", "in", "on", "at"],
+    "answer": "in",
+    "explanation": "Use 'deal in' for buying and selling commodities, and 'deal with' for handling problems or people."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The suspect severed the alarm cable _______ a pair of insulated pliers.",
+    "options": ["by", "with", "from", "through"],
+    "answer": "with",
+    "explanation": "Use 'with' to specify the tool or instrument used to perform an action, and 'by' for the human agent."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Although the bridge looked fragile, _______ it withstood the floodwaters.",
+    "options": ["but", "yet", "however", "so"],
+    "answer": "yet",
+    "explanation": "'Although' may be paired with a comma or 'yet', but never with 'but' in standard English."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "You cannot enter the restricted vault _______ you carry dual biometric clearance.",
+    "options": ["until", "unless", "lest", "despite"],
+    "answer": "unless",
+    "explanation": "Use 'unless' (meaning 'if not') for a negative condition, and 'until' strictly for time."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Most seasoned historians prefer archival primary sources _______ modern textbook summaries.",
+    "options": ["than", "over", "to", "from"],
+    "answer": "to",
+    "explanation": "The verb 'prefer' takes 'to' (never 'than') when comparing two nouns or gerunds."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The trainees are eagerly looking forward _______ their graduation ceremony next week.",
+    "options": ["to", "for", "at", "towards"],
+    "answer": "to",
+    "explanation": "The phrasal verb 'look forward to' always ends with the preposition 'to'."
+  },
+  {
+    "topicId": "prepositions-conj",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Official examination answer sheets must be written _______ blue or black ink.",
+    "options": ["with", "by", "in", "from"],
+    "answer": "in",
+    "explanation": "Use 'in' for the medium of writing ('in ink', 'in pencil') and 'with' for the writing tool ('with a pen')."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The elderly philanthropist named his niece as _______ sole heir to the estate.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Use 'the' before 'sole' because it specifies a unique individual ('the sole heir')."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Every dynasty fears leaving the throne without _______ heir.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "'Heir' starts with a silent 'h' and a vowel sound (/eər/), so it takes 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "It is truly _______ honor to address this distinguished assembly of officers.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "'Honor' begins with a silent 'h' and a vowel sound, requiring 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Citizens expect _______ honest administrator to reject every form of bribery.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "'Honest' begins with a silent 'h' and an open vowel sound, so it requires 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The factory workers voted to form _______ union to negotiate safer shifts.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'Union' begins with a consonant 'y' sound (/juː/), so it takes 'a' rather than 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "A pocket compass remains _______ useful instrument during dense mountain fog.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'Useful' starts with the consonant /j/ glide ('yoo'), so it requires 'a'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Every traffic constable must wear _______ uniform while directing intersection flow.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'Uniform' begins with the consonant sound /juː/, requiring 'a'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The fellowship offers _______ unique opportunity to study glaciology in Antarctica.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'Unique' starts with a consonant /j/ sound ('yoo-neek'), so it always takes 'a'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "She earned her doctorate from _______ university renowned for public policy.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'University' begins with the consonant sound /juː/, taking 'a'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The consortium hired _______ European consultant to audit the hydropower dam.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'European' starts with the consonant sound /jʊə/ ('yoo-'), so it takes 'a', not 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The antique collector paid fifty dollars for _______ one-rupee coin from 1955.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "a",
+    "explanation": "'One' begins with the consonant sound /w/ ('wun'), so it takes 'a'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The radiologist ordered _______ X-ray to check for hairline rib fractures.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "The letter 'X' is pronounced 'ex' (starting with a vowel sound /ɛ/), so it requires 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The embassy security briefing was led by _______ FBI agent from Washington.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "The acronym 'FBI' starts with the vowel sound 'eff' (/ɛf/), so it takes 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The stranded freighter broadcast _______ SOS distress signal before losing power.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "The initialism 'SOS' begins with the vowel sound 'ess' (/ɛs/), requiring 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Her cousin was elected as _______ MP from the eastern constituency.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "The letter 'M' is pronounced 'em' (starting with a vowel sound /ɛm/), so 'MP' takes 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Applicants for the judicial clerkship must hold _______ LLB degree.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "'LLB' starts with the vowel sound 'el' (/ɛl/), requiring 'an'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The convicted embezzler was sentenced to five years in _______ prison.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "Institutional nouns like 'prison' take zero article when used for their primary institutional purpose (incarceration)."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The defense lawyer drove to _______ prison to interview her client.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Use 'the' before institutional nouns like 'prison' when visiting the building rather than serving a sentence."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Her parents went to _______ school yesterday to speak with the principal.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Visiting a school as a parent rather than attending classes as a student requires 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "My younger brother walks to _______ school every morning at eight o'clock.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "'Go to school' takes zero article when referring to attending as a student."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She rushed to _______ hospital to bring warm blankets to her injured colleague.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Use 'the hospital' when going there as a visitor rather than as a patient."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "_______ Nile flows northward through eleven African nations into the Mediterranean.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "The",
+    "explanation": "Names of rivers always take the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Commercial cargo vessels cross _______ Pacific Ocean in roughly two weeks.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Names of oceans and seas always take the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Nomadic caravans have crossed _______ Sahara Desert for centuries.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Names of deserts take the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "He reads _______ Washington Post every morning before his briefing.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Names of newspapers conventionally take the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Mount Everest is _______ highest peak above sea level on Earth.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Superlative adjectives ('highest') are preceded by the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Climbers from around the world dream of scaling _______ Mount Everest.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "While mountain ranges take 'the' ('the Himalayas'), individual mountain peaks take zero article."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Neil Armstrong was _______ first human to set foot on the lunar surface.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Ordinal numbers ('first', 'second', 'third') take the definite article 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The retired colonel still plays _______ violin every Sunday evening.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Use 'the' before musical instruments when talking about playing them in general."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The cadets usually have _______ breakfast right after their morning run.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "Names of routine meals ('breakfast', 'lunch', 'dinner') take zero article unless modified or made specific."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ dinner hosted by the foreign ministry featured traditional Newari cuisine.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "The",
+    "explanation": "When a meal is specified by a defining phrase ('hosted by the foreign ministry'), it takes 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The consular officer speaks _______ French and Arabic with native fluency.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "Names of languages take zero article unless followed by the word 'language'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Our barracks team plays _______ volleyball every Saturday afternoon.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "Names of sports and games never take an article."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Public health clinics distributed bed nets to curb _______ malaria.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "no article",
+    "explanation": "Most named diseases ('malaria', 'diabetes', 'cholera') take zero article."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "_______ sun appears noticeably brighter at high Himalayan elevations.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "The",
+    "explanation": "Unique celestial bodies like 'the sun', 'the moon', and 'the equator' take 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ higher the patrol climbs, the thinner the breathable air becomes.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "The",
+    "explanation": "Parallel double comparatives ('The more..., the more...') require 'the' before both comparative adjectives."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Of the two tactical proposals, the second is clearly _______ better option.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "When comparing exactly two items with 'of the two', use 'the' before the comparative adjective."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The diplomat spent four years posted in _______ Netherlands.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "Country names that are plural in form ('the Netherlands', 'the Philippines') take 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Literary critics often call Kalidasa _______ Shakespeare of classical Sanskrit drama.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "the",
+    "explanation": "When a famous proper noun is used metaphorically as a standard of comparison, it takes 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ honesty is the cornerstone of public trust in civil administration.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "No article",
+    "explanation": "Abstract nouns used in a general sense take zero article."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "_______ honesty displayed by the young clerk earned her a commendation.",
+    "options": ["A", "An", "The", "No article"],
+    "answer": "The",
+    "explanation": "When an abstract noun is narrowed to a specific instance ('displayed by the young clerk'), it takes 'the'."
+  },
+  {
+    "topicId": "articles",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The patrolling cruiser maintained a steady speed of sixty kilometers _______ hour.",
+    "options": ["a", "an", "the", "no article"],
+    "answer": "an",
+    "explanation": "Use 'a/an' to mean 'per' in expressions of rate, and 'an' specifically because 'hour' has a silent 'h'."
+  }
+]

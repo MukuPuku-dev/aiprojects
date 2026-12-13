@@ -12,7 +12,7 @@
       "aspect": "9:16"
     },
     "tiktok": {
-      "autoPost": false
+      "autoPost": true
     },
     "facebook": {
       "autoPost": false

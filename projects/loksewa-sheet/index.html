@@ -727,9 +727,21 @@
         <strong>📰 Get Gorkhapatra Questions Online</strong>
         <small>Download Wednesday QA JSON datewise, pick custom questions across dates &amp; send to video studio</small>
       </button>
+      <button id="tabModeEnglish" class="mode-btn" type="button">
+        <strong>🇬🇧 English Question Studio (US/Global)</strong>
+        <small>160+ zero-passage English MCQs &amp; Fill-in-the-Blanks · Sent tracker · 1-click send to Main Studio</small>
+      </button>
+      <button id="tabModeTopicBanks" class="mode-btn" type="button">
+        <strong>🧠 Topic Question Generator &amp; Studios</strong>
+        <small>Gemini Browser Research (2000+ MCQs on Biology, Physics, Chemistry, English…) · Separate Studio per Topic</small>
+      </button>
       <button id="tabModeKinetic" class="mode-btn" type="button">
         <strong>⚡ Viral Kinetic Text Videos</strong>
         <small>Hook-driven narrated kinetic typography reels ("5 Beautiful Things About Nepal") + optional photos</small>
+      </button>
+      <button id="tabModeFbPdf" class="mode-btn" type="button">
+        <strong>📘 FB Images → PDF &amp; AI Extractor</strong>
+        <small>Combine Facebook post images into PDF (gallery-dl) &amp; extract GK MCQs, Subjective Q&amp;A, or Notes via Gemini API / Browser</small>
       </button>
     </nav>
 
@@ -745,6 +757,7 @@
         <div class="row">
           <button id="btnGkSavedTables" class="ghost sm" type="button" title="Open your saved handwritten study tables for editing or PNG export">📊 Saved Tables (0)</button>
           <button id="btnOpenGorkhapatra" class="primary sm" type="button">📰 Get Gorkhapatra Questions Online</button>
+          <button id="btnOpenEnglish" class="gold sm" type="button">🇬🇧 English Question Studio</button>
           <button id="btnNewCustomSet" class="gold sm" type="button">+ New Custom Set</button>
           <button id="btnResetSet" class="ghost sm" type="button" title="Restore original built-in questions for this set">↺ Reset Preset</button>
         </div>
@@ -889,6 +902,7 @@
           Video Endpoint / Style
           <div class="token-wrap">
             <select id="vidEndpoint" style="flex:1;">
+              <option value="studio_quiz">✨ English &amp; World GK Studio Deck (/texttovideo-studio-quiz)</option>
               <option value="loksewa_sheet" selected>📝 Loksewa Sheet QA (/texttovideo-loksewa)</option>
               <option value="gk_knowledge">🧠 GK Knowledge Quiz + Extra Info (/texttovideo-gk-knowledge)</option>
               <option value="marker_quiz">🖍️ Marker Underline Quiz Shorts (/texttovideo-marker-quiz)</option>
@@ -1232,6 +1246,522 @@
       </section>
     </div> <!-- /#modeGorkhapatra -->
 
+    <!-- ===================== MODE 4: ENGLISH QUESTION STUDIO (US/GLOBAL & OFFICER MCQs) ===================== -->
+    <div id="modeEnglish" class="mode-section">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🇬🇧 English Question Studio — Zero-Passage MCQs &amp; Fill-in-the-Blanks</h2>
+            <p class="panel-sub">Built for high-RPM US/global Facebook engagement &amp; Nepal PSC Officer / Police / Army exams. Every sent question is permanently recorded so you never repeat a post.</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button id="btnEnRefresh" class="ghost sm" type="button">🔄 Refresh Bank</button>
+            <button id="btnEnResetSentAll" class="ghost sm" type="button" title="Reset all sent records back to Unsent">↺ Reset Sent Records</button>
+          </div>
+        </div>
+
+        <!-- LIVE STATS BAR -->
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">
+          <div style="background:rgba(15,23,42,.7);border:1px solid var(--line);border-radius:10px;padding:10px 14px;">
+            <div style="font-size:11.5px;color:var(--muted)">Total English Bank</div>
+            <div id="enStatTotal" style="font-size:22px;font-weight:800;color:#f8fafc">0</div>
+          </div>
+          <div style="background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:10px 14px;">
+            <div style="font-size:11.5px;color:#7dd3fc">Unsent · Ready to Post</div>
+            <div id="enStatUnsent" style="font-size:22px;font-weight:800;color:#38bdf8">0</div>
+          </div>
+          <div style="background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.35);border-radius:10px;padding:10px 14px;">
+            <div style="font-size:11.5px;color:#86efac">Already Sent</div>
+            <div id="enStatSent" style="font-size:22px;font-weight:800;color:#4ade80">0</div>
+          </div>
+          <div style="background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:10px 14px;">
+            <div style="font-size:11.5px;color:#fcd34d">Selected Now</div>
+            <div id="enStatSelected" style="font-size:22px;font-weight:800;color:#fbbf24">0</div>
+          </div>
+        </div>
+
+        <!-- SUPER-SIMPLE 1-CLICK RANDOM PICK & SEND BOX -->
+        <div style="background:linear-gradient(135deg, rgba(2,132,199,.16), rgba(168,85,247,.12));border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:15px;color:#f8fafc;">🎲 Quick Random Send (No Manual Picking Needed!)</strong>
+            <span style="font-size:12px;color:#7dd3fc;">Always picks ONLY <strong>unsent</strong> questions, shuffles randomly, and marks them Sent automatically.</span>
+          </div>
+
+          <!-- ROW 1: HOW MANY + WHICH TOPIC + DIFFICULTY -->
+          <div style="display:grid;grid-template-columns:1.35fr 1.6fr 0.85fr;gap:12px;align-items:end;">
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:5px;">1. How many questions do you want to send?</div>
+              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+                <input id="enQuickCount" type="number" min="1" max="100" value="15" style="width:74px;font-weight:800;font-size:15px;text-align:center;" />
+                <button type="button" class="ghost sm en-count-chip" data-n="5">5</button>
+                <button type="button" class="ghost sm en-count-chip" data-n="10">10</button>
+                <button type="button" class="primary sm en-count-chip" data-n="15">15</button>
+                <button type="button" class="ghost sm en-count-chip" data-n="20">20</button>
+                <button type="button" class="ghost sm en-count-chip" data-n="25">25</button>
+                <button type="button" class="ghost sm en-count-chip" data-n="30">30</button>
+              </div>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)">
+              <span>2. Pick from which subject?</span>
+              <select id="enQuickTopic">
+                <option value="all-balanced" selected>🎲 All 13 Topics — Balanced Random Mix (Recommended)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)">
+              <span>3. Difficulty</span>
+              <select id="enQuickDiff">
+                <option value="all" selected>Any Mix</option>
+                <option value="easy">Easy Only</option>
+                <option value="medium">Medium Only</option>
+                <option value="hard">Hard Only</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- ROW 2: SET TITLE + PART + VOICE -->
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)">
+              <span>Main Studio Set / Banner Title</span>
+              <input id="enSetTitle" type="text" value="English GK" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)">
+              <span>Part Label (Auto-increments)</span>
+              <input id="enPartLabel" type="text" value="Part 1" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)">
+              <span>English TTS Voice</span>
+              <select id="enVoice">
+                <option value="Charon" selected>Charon (Deep Documentary)</option>
+                <option value="Kore">Kore (Clear Warm)</option>
+                <option value="Puck">Puck (Energetic Quiz)</option>
+                <option value="Fenrir">Fenrir (Bold Authority)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- ROW 3: BIG CLEAR ACTION BUTTONS -->
+          <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px solid rgba(255,255,255,.08);">
+            <div class="row" style="gap:8px;flex-wrap:wrap;">
+              <button id="btnEnAutoSendNow" class="magenta" type="button" style="padding:11px 18px;font-size:14.5px;font-weight:800;">🚀 Pick 15 Random &amp; Send Straight to Main Studio</button>
+              <button id="btnEnPreviewRandom" class="primary sm" type="button" title="Randomly select N unsent questions below so you can inspect them before sending">🎲 Preview 15 Random First</button>
+              <button id="btnEnAutoCopyFb" class="gold sm" type="button" title="Pick N random unsent questions and copy formatted for a viral US Facebook text post">📋 Random 15 → Copy FB Text Post</button>
+            </div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;">
+              <button id="btnEnSendNew" class="ok sm" type="button" disabled title="Send your manually checked/previewed questions as a new Main Studio set">Send Selected (0)</button>
+              <button id="btnEnSendAppend" class="ghost sm" type="button" disabled>➕ Append</button>
+              <button id="btnEnCopyFb" class="ghost sm" type="button" disabled>📋 Copy Sel</button>
+              <button id="btnEnMarkSentOnly" class="ghost sm" type="button" disabled>✓ Mark Sent</button>
+              <button id="btnEnClearSel" class="ghost sm" type="button">✕ Clear</button>
+            </div>
+          </div>
+          <div id="enStatus" style="font-size:12.5px;color:#7dd3fc;">Ready! Choose how many questions (e.g. 15) and click the big purple button to send straight to Loksewa Main Studio.</div>
+        </div>
+
+        <!-- FILTERS -->
+        <div style="display:grid;grid-template-columns:160px 1.6fr 150px 1.4fr;gap:10px;margin-bottom:10px;">
+          <select id="enFilterStatus">
+            <option value="unsent" selected>Unsent Only</option>
+            <option value="all">All Questions</option>
+            <option value="sent">Already Sent</option>
+          </select>
+          <select id="enFilterTopic">
+            <option value="all">All 13 Topics</option>
+          </select>
+          <select id="enFilterDiff">
+            <option value="all">All Difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <input id="enSearch" type="text" placeholder="Search grammar rule, word, idiom..." />
+        </div>
+        <div id="enFilterCount" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+
+        <!-- QUESTIONS LIST -->
+        <div id="enQuestionsGrid" style="display:flex;flex-direction:column;gap:10px;max-height:560px;overflow-y:auto;padding-right:4px;"></div>
+      </section>
+
+      <!-- AI EXPAND ENGLISH BANK -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">✨ AI Expand English MCQ Bank (Zero Passages · Auto-Deduplicated)</h2>
+            <p class="panel-sub">Generate unlimited fresh standalone 4-option English MCQs &amp; Fill-in-the-Blanks following your Officer/US viral quiz blueprint and save directly to <code>projects/loksewa-sheet/english/bank.json</code>.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.6fr 120px 140px 1.2fr auto;gap:10px;align-items:center;">
+          <select id="enAiTopic">
+            <option value="mixed">Balanced Mix (35% Vocab · 40% Grammar · 25% Usage)</option>
+          </select>
+          <select id="enAiCount">
+            <option value="10">10 Qs</option>
+            <option value="15" selected>15 Qs</option>
+            <option value="20">20 Qs</option>
+            <option value="30">30 Qs</option>
+          </select>
+          <select id="enAiDiff">
+            <option value="mixed" selected>Mixed Diff</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <select id="enAiProvider">
+            <option value="gemini-api">Gemini API (Fast)</option>
+            <option value="claude-browser">Claude Browser</option>
+            <option value="gemini-browser">Gemini Browser (mukesh.inaruwa@gmail.com)</option>
+          </select>
+          <button id="btnEnAiGenerate" class="primary" type="button">✨ Generate &amp; Save to Bank</button>
+        </div>
+      </section>
+
+      <!-- SENT RECORDS LOG -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📜 Sent English Batches History</h2>
+            <p class="panel-sub">Permanent record stored in <code>projects/loksewa-sheet/english/sent.json</code> so already-posted questions are never repeated.</p>
+          </div>
+        </div>
+        <div id="enSentHistory" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+    </div> <!-- /#modeEnglish -->
+
+    <!-- ===================== MODE 5: TOPIC QUESTION GENERATOR & SEPARATE TOPIC STUDIOS ===================== -->
+    <div id="modeTopicBanks" class="mode-section">
+      <!-- 1. GEMINI BROWSER QUESTION GENERATOR -->
+      <section class="panel" id="tbGenCard">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h2 class="panel-title">🧠 Topic Question Generator (Gemini Browser Only)</h2>
+            <p class="panel-sub">Research &amp; generate up to <strong>2,000+ high-yield MCQs</strong> on any subject (Biology, Physics, Chemistry, English…) with optional <strong>Deep Research</strong> &amp; auto-discovered or custom syllabus. Every batch is auto-deduplicated &amp; saved permanently into its own Topic Studio!</p>
+          </div>
+          <span class="pill" style="color:var(--gold)">🌐 Runs exclusively in Gemini Browser</span>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="tbPresetRow"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px">
+          <label class="field">
+            <span>Topic / Studio Name</span>
+            <input id="tbName" type="text" placeholder="e.g. Biology, Physics, Chemistry" value="Biology" />
+          </label>
+          <label class="field">
+            <span>Icon</span>
+            <input id="tbIcon" type="text" value="🧬" />
+          </label>
+          <label class="field">
+            <span>Exam Context</span>
+            <input id="tbExamContext" type="text" value="Competitive Medical &amp; Science Entrance Exams (CEE / NEET / MBBS)" />
+          </label>
+          <label class="field">
+            <span>Language</span>
+            <select id="tbLanguage">
+              <option value="English" selected>English</option>
+              <option value="Nepali">Nepali</option>
+              <option value="Bilingual">Bilingual (Nepali + English)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target MCQ Count</span>
+            <input id="tbTargetCount" type="number" min="10" max="5000" step="10" value="2000" />
+          </label>
+          <label class="field">
+            <span>Batch Size / Browser Turn</span>
+            <select id="tbBatchSize">
+              <option value="25">25 MCQs / turn (Ultra-light)</option>
+              <option value="50">50 MCQs / turn (Balanced)</option>
+              <option value="100" selected>100 MCQs / turn (Recommended)</option>
+              <option value="150">150 MCQs / turn (Turbo)</option>
+              <option value="200">200 MCQs / turn (Max)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Gemini Model</span>
+            <select id="tbModel">
+              <option value="hydrogen" selected>⚡ Hydrogen (Fast — Great for MCQs)</option>
+              <option value="neon">🧠 Neon (Deeper Analysis / Slower)</option>
+              <option value="auto">✨ Auto (Prefer Neon if unlocked)</option>
+              <option value="keep">📌 Keep Current Chrome Model</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Syllabus Mode</span>
+            <select id="tbSyllabusMode">
+              <option value="auto" selected>🔍 Auto-Find / Research Syllabus First</option>
+              <option value="manual">📋 I Will Provide the Syllabus</option>
+            </select>
+          </label>
+          <label class="field" style="justify-content:center">
+            <span>Gemini Research Mode</span>
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(15,23,42,0.5)">
+              <input id="tbDeepResearch" type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px" />
+              <span style="font-size:12.5px;font-weight:700">🔬 Enable Deep Research</span>
+            </div>
+          </label>
+        </div>
+
+        <label class="field" style="margin-bottom:10px">
+          <span>Your Research &amp; Generation Prompt (customize freely)</span>
+          <textarea id="tbUserPrompt" rows="2" placeholder="e.g. Do a research and generate me 2000 MCQs that are likely to be asked in competitive entrance exams from Biology..."></textarea>
+        </label>
+
+        <div id="tbManualSyllabusWrap" style="display:none;margin-bottom:10px">
+          <label class="field">
+            <span>Paste Your Syllabus / Chapters (one per line or comma-separated)</span>
+            <textarea id="tbManualSyllabus" rows="4" placeholder="Cell Biology&#10;Genetics &amp; Evolution&#10;Human Physiology&#10;Plant Physiology&#10;Ecology &amp; Environment"></textarea>
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button id="btnTbStartGen" type="button" class="primary">🚀 Start Generating in Gemini Browser</button>
+          <button id="btnTbRelook" type="button" class="gold" title="Read the response already visible in your open Gemini Chrome tab (if a turn timed out or you interacted manually) and import its Syllabus or MCQs right now!">👁️ Relook Gemini Tab &amp; Import</button>
+          <button id="btnTbStopGen" type="button" class="danger" style="display:none">⏹ Stop (Keep Saved MCQs)</button>
+          <span id="tbGenStatus" style="font-size:12.5px;color:var(--muted)">Ready. Choose a preset above or type your own topic!</span>
+        </div>
+
+        <!-- Live Multi-Batch Progress -->
+        <div id="tbJobPanel" style="display:none;margin-top:12px;padding:12px;border-radius:11px;background:rgba(15,23,42,0.65);border:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <strong id="tbJobTitle" style="font-size:13.5px">Generating…</strong>
+            <span id="tbJobCounts" class="pill" style="color:#5ee39a">0 / 0</span>
+          </div>
+          <div style="height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:6px">
+            <div id="tbJobBar" style="height:100%;width:0%;background:linear-gradient(90deg,#f5c36c,#5ee39a);transition:width 0.3s"></div>
+          </div>
+          <div id="tbJobChapter" style="font-size:12px;color:var(--gold);margin-bottom:6px"></div>
+          <pre id="tbJobLogs" style="margin:0;max-height:150px;overflow:auto;font-size:11.5px;line-height:1.45;color:#cbd5e1;background:rgba(0,0,0,0.3);padding:8px;border-radius:8px;white-space:pre-wrap"></pre>
+        </div>
+      </section>
+
+      <!-- 2. YOUR GENERATED TOPIC STUDIOS (SEPARATE STUDIO FOR EACH TOPIC) -->
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h2 class="panel-title">📚 Your Topic Question Studios</h2>
+            <p class="panel-sub">Every generated topic lives in its own folder (<code>projects/loksewa-sheet/banks/&lt;topic&gt;/</code>) with independent sent tracking and 1-click export to Main Video Studio.</p>
+          </div>
+        </div>
+        <div id="tbBanksGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px"></div>
+      </section>
+
+      <!-- 3. ACTIVE TOPIC STUDIO (IDENTICAL WORKFLOW TO ENGLISH STUDIO) -->
+      <section class="panel" id="tbActiveStudioWrap" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button id="btnTbCloseStudio" type="button" class="ghost sm">← All Topic Studios</button>
+            <h2 class="panel-title" id="tbStudioHeading" style="margin:0">Topic Studio</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px">
+            <span class="pill">Total: <strong id="tbStatTotal">0</strong></span>
+            <span class="pill" style="color:#5ee39a">Unsent: <strong id="tbStatUnsent">0</strong></span>
+            <span class="pill">Sent: <strong id="tbStatSent">0</strong></span>
+            <span class="pill" style="color:var(--gold)">Selected: <strong id="tbStatSelected">0</strong></span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px">
+          <label class="field">
+            <span>Video Banner Title</span>
+            <input id="tbSetTitle" type="text" value="Biology GK" />
+          </label>
+          <label class="field">
+            <span>Part Label</span>
+            <input id="tbPartLabel" type="text" value="Part 1" />
+          </label>
+          <label class="field">
+            <span>TTS Voice</span>
+            <select id="tbVoice">
+              <option value="Charon" selected>Charon (Deep Male)</option>
+              <option value="Kore">Kore (Clear)</option>
+              <option value="Puck">Puck (Energetic)</option>
+              <option value="Fenrir">Fenrir (Dramatic)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Quick Pick Count</span>
+            <input id="tbQuickCount" type="number" min="1" max="100" value="15" />
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button id="btnTbQuickSend" type="button" class="primary">🚀 Pick 15 Random Unsent → Main Studio</button>
+          <button id="btnTbSendSelected" type="button" class="gold" disabled>Send Selected (0)</button>
+          <button id="btnTbCopyFb" type="button" class="ghost">📋 Copy FB Text Post</button>
+          <button id="btnTbMarkSentOnly" type="button" class="ghost" disabled>✓ Mark Selected Sent</button>
+          <button id="btnTbResetSent" type="button" class="danger sm">↺ Reset Sent</button>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-left:auto">
+            <input id="tbAutoMarkSent" type="checkbox" checked style="accent-color:var(--gold)" /> Auto-mark sent
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <select id="tbFilterStatus" style="max-width:150px">
+            <option value="unsent" selected>Unsent Only</option>
+            <option value="sent">Sent Only</option>
+            <option value="all">All Questions</option>
+          </select>
+          <select id="tbFilterTopic" style="max-width:260px">
+            <option value="all">All Chapters</option>
+          </select>
+          <select id="tbFilterDiff" style="max-width:140px">
+            <option value="all">All Difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <input id="tbSearch" type="search" placeholder="Search questions, answers, chapters…" style="flex:1;min-width:180px" />
+          <span id="tbFilterCount" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+
+        <div id="tbStudioStatus" style="font-size:12.5px;color:var(--gold);margin-bottom:8px"></div>
+        <div id="tbQuestionsGrid" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+    </div> <!-- /#modeTopicBanks -->
+
+    <!-- ===================== MODE 6: FB IMAGES TO PDF & AI EXTRACTOR ===================== -->
+    <div id="modeFbPdf" class="mode-section">
+      <!-- 1. FACEBOOK URL -> PDF OR UPLOAD EXISTING PDF -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📘 Facebook Images → PDF Compiler (gallery-dl)</h2>
+            <p class="panel-sub">Paste any Facebook post/album URL to download all images and combine them into one clean PDF, or upload an existing PDF to extract GK MCQs, Subjective Q&amp;As, or Study Notes.</p>
+          </div>
+          <span id="fbPdfKeyBadge" class="pill warn">Gemini API Key: Checking…</span>
+        </div>
+
+        <div class="form-grid">
+          <label class="field" style="grid-column: span 2;">
+            Facebook Post / Photo Album URL
+            <input id="fbPdfUrl" type="url" placeholder="https://www.facebook.com/... (supports set=pcb.xxx, permalink, photo albums)">
+          </label>
+          <label class="field">
+            PDF Title (optional)
+            <input id="fbPdfTitle" type="text" placeholder="e.g. Bijay Luitel GK Part 4">
+          </label>
+          <label class="field">
+            Browser Cookies (optional, for private posts)
+            <select id="fbPdfCookies">
+              <option value="" selected>None (Public posts)</option>
+              <option value="chrome">Chrome cookies</option>
+              <option value="edge">Edge cookies</option>
+              <option value="firefox">Firefox cookies</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row between" style="margin-top:12px;">
+          <div class="row">
+            <button id="btnFbDownloadPdf" class="primary" type="button">📥 Download Images &amp; Build PDF</button>
+            <label class="check-inline" title="Adds clickable per-image Facebook source URL footer on every page (requires ReportLab, otherwise uses Pillow)">
+              <input id="fbPdfAddLinks" type="checkbox">
+              <span>Add clickable source links</span>
+            </label>
+          </div>
+          <div class="row">
+            <input id="fbPdfUploadInput" type="file" accept="application/pdf,.pdf" style="display:none;">
+            <button id="btnFbUploadPdf" class="gold sm" type="button">📄 Upload Existing PDF</button>
+          </div>
+        </div>
+        <div id="fbPdfDownloadStatus" class="status-line" style="margin-top:8px;"></div>
+      </section>
+
+      <!-- 2. GEMINI ENGINE SETTINGS (GEMINI API DEFAULT + GEMINI BROWSER) -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🤖 Gemini AI Extraction Engine</h2>
+            <p class="panel-sub"><strong>Gemini API</strong> is the default (fast, direct multimodal PDF reading). Switch to <strong>Gemini Browser</strong> anytime to attach the PDF directly in <code>gemini.google.com</code> (debug Chrome) with zero API key.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            AI Engine
+            <select id="fbPdfEngine">
+              <option value="gemini-api" selected>⚡ Gemini API (Default · Fast)</option>
+              <option value="gemini-browser">🌐 Gemini Browser (Debug Chrome · No API key)</option>
+            </select>
+          </label>
+          <label class="field">
+            Gemini API Model
+            <select id="fbPdfModel">
+              <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite (Default · Recommended)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash (Best for dense Nepali scans)</option>
+              <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+            </select>
+          </label>
+          <label class="field">
+            Extraction Mode
+            <select id="fbPdfContentType">
+              <option value="auto" selected>✨ Auto-Detect (GK / Subjective / Notes)</option>
+              <option value="gk">📝 GK / MCQ Questions (Ready for Video Studio)</option>
+              <option value="subjective">📖 Subjective Q&amp;A (लिखित प्रश्नोत्तर)</option>
+              <option value="info">📚 General Info / Study Notes / Tables</option>
+            </select>
+          </label>
+          <label class="field">
+            Output Language
+            <select id="fbPdfLang">
+              <option value="auto" selected>Auto (Same as PDF)</option>
+              <option value="Nepali">Nepali (नेपाली)</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid" style="margin-top:10px;">
+          <label class="field" style="grid-column: span 4;">
+            Custom Extraction Instruction (optional)
+            <input id="fbPdfCustomNote" type="text" placeholder="e.g. Focus only on Constitution articles, or extract 20 best questions">
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. SAVED PDF LIBRARY & EXTRACTED CONTENT -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📂 PDF Library &amp; Extracted Study Material</h2>
+            <p class="panel-sub">Select any PDF below to open/download it, run Gemini extraction, send GK questions straight into Loksewa Video Studio, or export Subjective Q&amp;As / Study Notes.</p>
+          </div>
+          <button id="btnFbRefreshLib" class="ghost sm" type="button">↻ Refresh Library</button>
+        </div>
+
+        <div id="fbPdfLibraryList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="panel-sub">No PDFs yet. Paste a Facebook post URL or upload an existing PDF above.</div>
+        </div>
+      </section>
+
+      <!-- 4. ACTIVE EXTRACTION VIEWER & EXPORT ACTIONS -->
+      <section id="fbPdfResultPanel" class="panel" style="display:none;">
+        <div class="panel-head">
+          <div>
+            <h2 id="fbPdfResultTitle" class="panel-title">✨ Extracted Content</h2>
+            <p id="fbPdfResultMeta" class="panel-sub"></p>
+          </div>
+          <div class="row">
+            <label id="fbPdfChunkWrap" class="row" style="display:none; gap:6px; align-items:center; font-size:12.5px; color:var(--mut);">
+              <span>Qs/Part:</span>
+              <input id="fbPdfChunkSize" type="number" min="1" max="100" value="10" style="width:64px; padding:4px 7px;">
+            </label>
+            <button id="btnFbSendPartsToGk" class="magenta sm" type="button" style="display:none;">🚀 Send as 3 Parts (10 each)</button>
+            <button id="btnFbSendToGk" class="primary sm" type="button" style="display:none;">📦 Send All as 1 Set</button>
+            <button id="btnFbAppendToGk" class="ghost sm" type="button" style="display:none;">+ Append to Current GK Set</button>
+            <button id="btnFbConvertToGk" class="gold sm" type="button" style="display:none;">🔁 Convert Notes → GK MCQs</button>
+            <button id="btnFbCopyMd" class="ok sm" type="button">📋 Copy Markdown</button>
+            <button id="btnFbDownloadMd" class="ghost sm" type="button">💾 Download .md</button>
+            <button id="btnFbCopyJson" class="ghost sm" type="button">{ } Copy JSON</button>
+          </div>
+        </div>
+        <div id="fbPdfExtractStatus" class="status-line" style="margin-bottom:8px;"></div>
+        <div id="fbPdfResultBody" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </section>
+    </div> <!-- /#modeFbPdf -->
+
     <!-- 5. GENERATED VIDEO PREVIEW & HISTORY -->
     <section class="panel">
       <div class="panel-head">
@@ -1263,6 +1793,20 @@
             </div>
             <textarea id="videoCaptionInput" style="width:100%; min-height:110px; font-size:12.5px; line-height:1.45; background:#0d0d12;" placeholder="Play or render a video to auto-fill its ready-to-post TikTok & Facebook Reels caption..."></textarea>
             <div id="tgStatus" class="status-line" style="margin-top:5px; font-size:12.5px;"></div>
+          </div>
+          <!-- PUBLISH LAST RENDERED VIDEO ON HF SERVER (FORGOT TO CHECK FB / YT!) -->
+          <div id="hfPublishBox" style="margin-bottom:14px; background:rgba(2,132,199,.10); border:1px solid rgba(56,189,248,.35); border-radius:11px; padding:10px 12px;">
+            <div class="row between" style="margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:12.5px; color:#7dd3fc;">📤 Forgot FB/YT? Publish Last Video on HF Server (No Re-Render)</strong>
+              <button id="btnHfCheckLast" type="button" class="ghost sm">🔍 Verify HF Video</button>
+            </div>
+            <div id="hfLastVideoInfo" style="font-size:12px; color:var(--muted); margin-bottom:8px;">Click <strong>🔍 Verify HF Video</strong> to confirm the exact video currently ready on <code>explanation-demo</code> before publishing.</div>
+            <div class="row" style="gap:6px; flex-wrap:wrap;">
+              <button id="btnHfPublishFb" type="button" class="primary sm">📘 Publish to Facebook</button>
+              <button id="btnHfPublishYt" type="button" class="gold sm">📺 Publish to YouTube</button>
+              <button id="btnHfPublishBoth" type="button" class="magenta sm">🚀 Publish to Both (FB + YT)</button>
+            </div>
+            <div id="hfPublishStatus" class="status-line" style="margin-top:6px; font-size:12px;"></div>
           </div>
           <div class="row between" style="margin-bottom:8px;">
             <strong style="font-size:13px; color:var(--gold);">Saved Videos</strong>
@@ -1419,14 +1963,120 @@
   <script src="kinetic-ui.js"></script>
   <script src="tabular-ui.js"></script>
   <script src="gorkhapatra-ui.js"></script>
+  <script src="english-ui.js"></script>
+  <script src="topic-banks-ui.js"></script>
+  <script src="fb-pdf-ui.js"></script>
   <script>
     (() => {
       const STORAGE_SETS_KEY = 'loksewa_sheet_sets_v3';
       const STORAGE_CFG_KEY = 'loksewa_sheet_cfg_v1';
-      const STORAGE_MANIFEST_KEY = 'loksewa_server_manifest_v3';
+      const STORAGE_MANIFEST_KEY = 'loksewa_server_manifest_v4';
       const LETTERS = ['A', 'B', 'C', 'D'];
 
       const DEFAULT_ENDPOINTS = [
+        {
+          id: 'studio_quiz',
+          label: 'English & World GK Studio Deck (4 Unique Layouts)',
+          short_label: 'Studio Deck',
+          description: 'Unique randomized editorial & broadcast quiz presentations (Chalkboard Grammar w/ live fill-in-the-blank, World GK Atlas Passport, Broadcast Quiz-Show Stage, Swiss Editorial Magazine) — works for English, World GK, or any MCQ.',
+          path: '/texttovideo-studio-quiz',
+          include_options: true,
+          include_images: false,
+          images_required: false,
+          output_prefix: 'studio_quiz',
+          default_params: {
+            layout: 'random',
+            palette: 'random',
+            aspect_ratio: '9:16',
+            timer_style: 'random',
+            countdown_seconds: 3.0,
+            show_explanation: true,
+            show_lower_images: false,
+            bgm_enabled: true
+          },
+          params: [
+            {
+              key: 'layout',
+              label: 'Design Presentation Layout',
+              type: 'select',
+              default: 'random',
+              options: [
+                { value: 'random', label: '🎲 Random Unique Layout Each Video (Recommended)' },
+                { value: 'auto_mix', label: '✨ Auto-Mix All 4 Layouts Across Questions' },
+                { value: 'chalkboard_grammar', label: '📝 Editorial Chalkboard & Grammar Studio (English Grammar)' },
+                { value: 'atlas_passport', label: '🌍 World GK Atlas & Passport Dispatch (World GK)' },
+                { value: 'neon_quizshow', label: '🎬 Broadcast Quiz-Show Spotlight Stage (High-Energy Viral)' },
+                { value: 'magazine_minimal', label: '📰 Swiss Editorial Magazine Deck (Modern Clean)' }
+              ]
+            },
+            {
+              key: 'palette',
+              label: 'Color Palette Variation',
+              type: 'select',
+              default: 'random',
+              options: [
+                { value: 'random', label: '🎲 Random Curated Palette Each Video (Recommended)' },
+                { value: 'oxford_slate', label: 'Chalkboard · Oxford Slate' },
+                { value: 'classic_forest', label: 'Chalkboard · Classic Schoolhouse Green' },
+                { value: 'espresso_chalk', label: 'Chalkboard · Warm Espresso Studio' },
+                { value: 'midnight_indigo', label: 'Chalkboard · Midnight Academy Indigo' },
+                { value: 'vintage_parchment', label: 'Atlas · Vintage Cartographer Parchment' },
+                { value: 'deep_ocean_atlas', label: 'Atlas · Deep Ocean Explorer' },
+                { value: 'terracotta_expedition', label: 'Atlas · Terracotta Expedition' },
+                { value: 'arctic_survey', label: 'Atlas · Arctic Survey Blue' },
+                { value: 'electric_cyan', label: 'Quiz-Show · Electric Cyan Broadcast' },
+                { value: 'royal_violet', label: 'Quiz-Show · Royal Violet Prime' },
+                { value: 'crimson_gold', label: 'Quiz-Show · Crimson & Gold Arena' },
+                { value: 'emerald_pulse', label: 'Quiz-Show · Emerald Pulse Arena' },
+                { value: 'editorial_cream', label: 'Magazine · Editorial Warm Alabaster' },
+                { value: 'sage_mist', label: 'Magazine · Sage Mist Studio' },
+                { value: 'sand_cobalt', label: 'Magazine · Sand & Cobalt Print' },
+                { value: 'blush_ink', label: 'Magazine · Blush Paper & Ink' }
+              ]
+            },
+            {
+              key: 'aspect_ratio',
+              label: 'Aspect Ratio',
+              type: 'select',
+              default: '9:16',
+              options: [
+                { value: '9:16', label: '9:16 Reels / Shorts (720x1280)' },
+                { value: '4:5', label: '4:5 Portrait Feed (720x900)' },
+                { value: '16:9', label: '16:9 Landscape (1280x720)' }
+              ]
+            },
+            {
+              key: 'timer_style',
+              label: 'Countdown Timer Visual',
+              type: 'select',
+              default: 'random',
+              options: [
+                { value: 'random', label: '🎲 Random Timer Look Each Video' },
+                { value: 'classic_arc', label: '⏱️ Precision Circular Arc' },
+                { value: 'tension_bar', label: '📊 Sleek Tension Progress Bar' },
+                { value: 'led_segments', label: '🟩 Broadcast LED Segments' }
+              ]
+            },
+            {
+              key: 'show_explanation',
+              label: '💡 Show Grammar Rule / Quick Fact Banner on Reveal',
+              type: 'bool',
+              default: true
+            },
+            {
+              key: 'show_lower_images',
+              label: '🖼️ Lower-Half Public Domain World Photos (1-Shot Gemini)',
+              type: 'bool',
+              default: false
+            },
+            {
+              key: 'bgm_enabled',
+              label: 'Background Music (BGM)',
+              type: 'bool',
+              default: true
+            }
+          ]
+        },
         {
           id: 'loksewa_sheet',
           label: 'Loksewa Sheet QA',
@@ -1457,7 +2107,8 @@
               default: 'classic',
               options: [
                 { value: 'classic', label: '⏱️ Classic Circle Timer' },
-                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' },
+                { value: 'chicken_egg', label: '🐔🥚 Chicken Egg Hatch' }
               ]
             }
           ]
@@ -1526,7 +2177,8 @@
               default: 'classic',
               options: [
                 { value: 'classic', label: '⏱️ Classic Circle Timer' },
-                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' },
+                { value: 'chicken_egg', label: '🐔🥚 Chicken Egg Hatch' }
               ]
             },
             {
@@ -1561,7 +2213,8 @@
           output_prefix: 'marker_quiz',
           default_params: {
             timer_style: 'classic',
-            use_cloudflare_if_needed: true
+            use_cloudflare_if_needed: true,
+            show_lower_images: false
           },
           params: [
             {
@@ -1571,7 +2224,8 @@
               default: 'classic',
               options: [
                 { value: 'classic', label: '⏱️ Classic Circle Timer' },
-                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' }
+                { value: 'brain_hammer', label: '🧠🔨 3D Brain Hammer Shatter' },
+                { value: 'chicken_egg', label: '🐔🥚 Chicken Egg Hatch' }
               ]
             },
             {
@@ -1579,6 +2233,12 @@
               label: 'Generate Cloudflare AI Illustrations',
               type: 'bool',
               default: true
+            },
+            {
+              key: 'show_lower_images',
+              label: '🖼️ Lower-Half Public Domain Images (1-Shot Gemini Director)',
+              type: 'bool',
+              default: false
             }
           ]
         },
@@ -1746,9 +2406,11 @@
         for (const ep of eps) {
           const opt = document.createElement('option');
           opt.value = ep.id;
-          const prefix = (ep.id === 'gk_knowledge' || ep.path?.includes('gk-knowledge'))
-            ? '🧠'
-            : (ep.path?.includes('kinetic') ? '⚡' : (ep.path?.includes('viral') ? '🔥' : '📝'));
+          const prefix = (ep.id === 'studio_quiz' || ep.path?.includes('studio-quiz'))
+            ? '✨'
+            : ((ep.id === 'gk_knowledge' || ep.path?.includes('gk-knowledge'))
+              ? '🧠'
+              : (ep.path?.includes('marker') ? '🖍️' : (ep.path?.includes('kinetic') ? '⚡' : (ep.path?.includes('viral') ? '🔥' : '📝'))));
           opt.textContent = `${prefix} ${ep.label || ep.id} (${ep.path})`;
           sel.appendChild(opt);
         }
@@ -3052,6 +3714,104 @@
       $('btnSendToServer').addEventListener('click', sendToServer);
       $('btnDeleteAllVideos').addEventListener('click', deleteAllSavedVideos);
       $('btnSendLoadedTelegram').addEventListener('click', () => sendVideoToTelegram(loadedVideoName, $('videoCaptionInput').value));
+
+      // Publish already-rendered last video on HF explanation-demo without regenerating!
+      let lastHfVideoMeta = null;
+      async function checkHfLastVideo(silent = false) {
+        const infoEl = $('hfLastVideoInfo');
+        const stEl = $('hfPublishStatus');
+        if (!silent && infoEl) infoEl.textContent = 'Checking latest video on Hugging Face explanation-demo...';
+        try {
+          const r = await fetch('/api/loksewa/hf-last-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              spaceUrl: $('hfSpaceUrl').value.trim(),
+              bearerToken: ($('hfToken')?.value || '').trim(),
+            }),
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+          const info = j.info || {};
+          lastHfVideoMeta = info.available ? info : null;
+          if (!info.available) {
+            if (infoEl) infoEl.innerHTML = '⚠️ No generated video currently cached on the HF server (Space may have restarted).';
+            return null;
+          }
+          const mb = ((info.size_bytes || 0) / 1e6).toFixed(2);
+          const fbTag = info.published_facebook ? '✅ FB Sent' : '⏳ FB Not Sent';
+          const ytTag = info.published_youtube ? '✅ YT Sent' : '⏳ YT Not Sent';
+          const _esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+          if (infoEl) {
+            infoEl.innerHTML = `<strong>Ready on HF:</strong> <code>${_esc(info.file)}</code> (${mb} MB) · ${fbTag} · ${ytTag}<br/>` +
+              `<strong>Title:</strong> ${_esc(info.title || '')}` +
+              (info.first_question ? `<br/><strong>Q1:</strong> ${_esc(info.first_question)}` : '');
+          }
+          return info;
+        } catch (err) {
+          if (stEl) stEl.textContent = `❌ Verify error: ${err.message}`;
+          return null;
+        }
+      }
+
+      async function publishHfLastVideo({ uploadToFacebook, uploadToYoutube }) {
+        const stEl = $('hfPublishStatus');
+        const btns = [$('btnHfPublishFb'), $('btnHfPublishYt'), $('btnHfPublishBoth')];
+        btns.forEach(b => { if (b) b.disabled = true; });
+        try {
+          const info = await checkHfLastVideo(true);
+          if (!info || !info.available) {
+            throw new Error('No rendered video is currently stored on the HF server.');
+          }
+          const targetLabel = uploadToFacebook && uploadToYoutube ? 'Facebook + YouTube' : (uploadToFacebook ? 'Facebook' : 'YouTube');
+          const pageId = getSelectedFbPageId('vidFbPage', 'vidFbPageCustom') || '';
+          const schedule = Boolean($('vidSchedule')?.checked);
+          const confirmMsg =
+            `Publish this ALREADY-RENDERED video from HF server to ${targetLabel}?\n\n` +
+            `• File: ${info.file} (${((info.size_bytes || 0) / 1e6).toFixed(2)} MB)\n` +
+            `• Title: ${info.title || '(auto)'}\n` +
+            (info.first_question ? `• Q1: ${info.first_question}\n` : '') +
+            (uploadToFacebook ? `• Facebook Page: ${pageId || 'Default (Page 1)'}${schedule ? ' (Scheduled)' : ' (Live)'}\n` : '') +
+            `\nClick OK to publish immediately (no regeneration).`;
+          if (!window.confirm(confirmMsg)) {
+            if (stEl) stEl.textContent = 'Publish cancelled.';
+            return;
+          }
+          if (stEl) stEl.textContent = `⏳ Publishing ${info.file} to ${targetLabel}...`;
+          const set = getActiveSet();
+          const caption = ($('videoCaptionInput')?.value || '').trim();
+          const r = await fetch('/api/loksewa/publish-last-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              spaceUrl: $('hfSpaceUrl').value.trim(),
+              bearerToken: ($('hfToken')?.value || '').trim(),
+              uploadToFacebook,
+              uploadToYoutube,
+              schedule,
+              pageId: pageId || undefined,
+              title: info.title || set?.bannerTitle || set?.name || undefined,
+              description: caption || info.description || undefined,
+              expectedFile: info.file,
+              expectedSizeBytes: info.size_bytes,
+            }),
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+          const res = j.result || {};
+          if (stEl) stEl.textContent = `✅ Done! Facebook: ${res.facebook} | YouTube: ${res.youtube}`;
+          await checkHfLastVideo(true);
+        } catch (err) {
+          if (stEl) stEl.textContent = `❌ Publish failed: ${err.message}`;
+        } finally {
+          btns.forEach(b => { if (b) b.disabled = false; });
+        }
+      }
+
+      $('btnHfCheckLast')?.addEventListener('click', () => checkHfLastVideo(false));
+      $('btnHfPublishFb')?.addEventListener('click', () => publishHfLastVideo({ uploadToFacebook: true, uploadToYoutube: false }));
+      $('btnHfPublishYt')?.addEventListener('click', () => publishHfLastVideo({ uploadToFacebook: false, uploadToYoutube: true }));
+      $('btnHfPublishBoth')?.addEventListener('click', () => publishHfLastVideo({ uploadToFacebook: true, uploadToYoutube: true }));
       $('btnSendCaptionTelegram').addEventListener('click', () => sendVideoToTelegram(loadedVideoName, $('videoCaptionInput').value));
       $('btnCopyCaption').addEventListener('click', async () => {
         const txt = $('videoCaptionInput').value.trim();
@@ -3095,39 +3855,63 @@
         if (file) handleManualUpload(file);
       });
 
-      // Mode switcher (GK List Videos Setup vs Gorkhapatra Online vs Viral Kinetic Text Videos)
+      // Mode switcher (GK List Videos Setup vs Gorkhapatra Online vs English Question Studio vs Topic Banks vs Kinetic vs FB PDF)
       function switchStudioMode(mode) {
         const isKin = mode === 'kinetic';
         const isGp = mode === 'gorkhapatra';
-        const isGk = !isKin && !isGp;
+        const isEn = mode === 'english';
+        const isTb = mode === 'topic-banks';
+        const isFbPdf = mode === 'fb-pdf';
+        const isGk = !isKin && !isGp && !isEn && !isTb && !isFbPdf;
         $('modeGk').classList.toggle('active', isGk);
         $('modeGorkhapatra').classList.toggle('active', isGp);
+        $('modeEnglish')?.classList.toggle('active', isEn);
+        $('modeTopicBanks')?.classList.toggle('active', isTb);
         $('modeKinetic').classList.toggle('active', isKin);
+        $('modeFbPdf')?.classList.toggle('active', isFbPdf);
         $('tabModeGk').classList.toggle('active', isGk);
         $('tabModeGorkhapatra').classList.toggle('active', isGp);
+        $('tabModeEnglish')?.classList.toggle('active', isEn);
+        $('tabModeTopicBanks')?.classList.toggle('active', isTb);
         $('tabModeKinetic').classList.toggle('active', isKin);
+        $('tabModeFbPdf')?.classList.toggle('active', isFbPdf);
         if (isGp && typeof window.__gorkhapatraOnTabOpen === 'function') {
           window.__gorkhapatraOnTabOpen();
+        }
+        if (isEn && typeof window.__englishStudioOnTabOpen === 'function') {
+          window.__englishStudioOnTabOpen();
+        }
+        if (isTb && typeof window.__topicBanksOnTabOpen === 'function') {
+          window.__topicBanksOnTabOpen();
+        }
+        if (isFbPdf && typeof window.__fbPdfOnTabOpen === 'function') {
+          window.__fbPdfOnTabOpen();
         }
       }
       $('tabModeGk').addEventListener('click', () => switchStudioMode('gk'));
       $('tabModeGorkhapatra').addEventListener('click', () => switchStudioMode('gorkhapatra'));
+      $('tabModeEnglish')?.addEventListener('click', () => switchStudioMode('english'));
+      $('tabModeTopicBanks')?.addEventListener('click', () => switchStudioMode('topic-banks'));
       $('tabModeKinetic').addEventListener('click', () => switchStudioMode('kinetic'));
+      $('tabModeFbPdf')?.addEventListener('click', () => switchStudioMode('fb-pdf'));
       $('btnOpenGorkhapatra')?.addEventListener('click', () => switchStudioMode('gorkhapatra'));
+      $('btnOpenEnglish')?.addEventListener('click', () => switchStudioMode('english'));
 
       window.__loksewaSwitchMode = switchStudioMode;
-      window.__loksewaImportQuestions = async ({ name, bannerTitle, lang = 'Nepali', partLabel = 'भाग-१', voice = 'Kore', questions = [], appendToActive = false }) => {
-        if (!Array.isArray(questions) || !questions.length) return;
+      window.__loksewaImportQuestions = async ({ name, bannerTitle, lang = 'Nepali', partLabel = 'भाग-१', voice = 'Kore', questions = [], appendToActive = false, silent = false }) => {
+        if (!Array.isArray(questions) || !questions.length) return null;
         if (appendToActive) {
           const cur = getActiveSet();
           if (cur) {
             cur.questions.push(...questions);
             persistSets();
-            switchStudioMode('gk');
-            renderSetTabs();
-            renderQuestions();
-            $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
+            if (!silent) {
+              switchStudioMode('gk');
+              renderSetTabs();
+              renderQuestions();
+              $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return cur.id;
           }
         }
         const slug = String(name || 'gorkhapatra')
@@ -3135,7 +3919,7 @@
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '')
           .slice(0, 28) || 'gorkhapatra';
-        const newId = `gp-${slug}-${Date.now().toString(36).slice(-4)}`;
+        const newId = `gp-${slug}-${Date.now().toString(36).slice(-4)}-${Math.random().toString(36).slice(2, 5)}`;
         const newSet = {
           id: newId,
           name: name || '📰 Gorkhapatra Selection',
@@ -3147,9 +3931,12 @@
         };
         sets.unshift(newSet);
         persistSets();
-        switchStudioMode('gk');
-        await selectSet(newId);
-        $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!silent) {
+          switchStudioMode('gk');
+          await selectSet(newId);
+          $('qList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return newId;
       };
 
       window.__loksewaOnVideoRendered = async (url, filename, size, caption) => {
@@ -3209,6 +3996,9 @@
       }
       if (typeof window.initGorkhapatraManager === 'function') {
         window.initGorkhapatraManager();
+      }
+      if (typeof window.initEnglishQuestionStudio === 'function') {
+        window.initEnglishQuestionStudio();
       }
     })();
   </script>

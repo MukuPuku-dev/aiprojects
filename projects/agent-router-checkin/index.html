@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Router Daily Check-In · $25 UTC Credit</title>
+  <style>
+    :root {
+      --bg: #0d0d10;
+      --card: #16161d;
+      --card-2: #1d1d27;
+      --ink: #f3f2f5;
+      --mut: #a6a3b0;
+      --gold: #f5c36c;
+      --ok: #5ee39a;
+      --blue: #7ab8ff;
+      --coral: #ff5b57;
+      --warn: #ffb84d;
+      --line: #2d2c38;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); min-height: 100vh; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 13, 16, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 12px 18px;
+    }
+    .head-row { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--gold); }
+    .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 18px 18px 56px; display: flex; flex-direction: column; gap: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .eyebrow { margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    p.sub { margin: 0 0 12px; color: var(--mut); font-size: 13px; }
+
+    button, input {
+      background: #22212c; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 8px 12px; font: inherit;
+    }
+    button { cursor: pointer; transition: 0.15s; font-weight: 600; }
+    button:hover:not(:disabled) { border-color: #4b495c; background: #2a2936; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button.primary { background: var(--gold); border-color: var(--gold); color: #161108; font-weight: 700; }
+    button.primary:hover:not(:disabled) { background: #ffd285; border-color: #ffd285; }
+    button.ok-btn { background: rgba(94, 227, 154, 0.15); border-color: rgba(94, 227, 154, 0.45); color: var(--ok); }
+    button.blue-btn { background: rgba(122, 184, 255, 0.14); border-color: rgba(122, 184, 255, 0.45); color: var(--blue); }
+    button.danger { color: #ff8e8b; border-color: rgba(255, 91, 87, 0.35); background: transparent; }
+    button.danger:hover:not(:disabled) { background: rgba(255, 91, 87, 0.14); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .stat-card { background: #121219; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--gold); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-val.err { color: #ff8e8b; }
+    .stat-sub { font-size: 12px; color: var(--mut); margin-top: 4px; }
+
+    .banner {
+      padding: 11px 14px; border-radius: 10px; font-size: 13px;
+      background: rgba(122, 184, 255, 0.1); border: 1px solid rgba(122, 184, 255, 0.35); color: #d8e8ff;
+    }
+    .banner.ok { background: rgba(94, 227, 154, 0.12); border-color: rgba(94, 227, 154, 0.4); color: var(--ok); }
+    .banner.warn { background: rgba(255, 184, 77, 0.12); border-color: rgba(255, 184, 77, 0.45); color: var(--warn); }
+    .banner.err { background: rgba(255, 91, 87, 0.12); border-color: rgba(255, 91, 87, 0.45); color: #ff9c99; }
+    .banner[hidden] { display: none; }
+
+    .btn-row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 10px; }
+    .toggle-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      background: #121219; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--gold); cursor: pointer; }
+    .toggle-title { font-weight: 700; font-size: 13.5px; }
+    .toggle-desc { font-size: 12px; color: var(--mut); margin-top: 2px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px;
+      background: #1b1b26; border: 1px solid var(--line); font-size: 11.5px; font-family: var(--mono);
+    }
+    .pill.ok { border-color: rgba(94, 227, 154, 0.45); color: var(--ok); }
+    .pill.warn { border-color: rgba(255, 184, 77, 0.45); color: var(--warn); }
+    .pill.err { border-color: rgba(255, 91, 87, 0.45); color: #ff8e8b; }
+    .pill.blue { border-color: rgba(122, 184, 255, 0.45); color: var(--blue); }
+
+    .log-box {
+      background: #0b0b0f; border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px; font-family: var(--mono); font-size: 12px; color: #c8c6d4;
+      max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .hist-list { display: flex; flex-direction: column; gap: 8px; }
+    .hist-row {
+      background: #121219; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .hist-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hist-msg { color: var(--mut); }
+    .mono { font-family: var(--mono); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="../../index.html">← Story Studio</a>
+      <h1>🔑 Agent Router <span>Daily UTC Check-In</span></h1>
+      <div class="head-actions">
+        <span class="pill blue" id="utc-clock-pill">UTC: --:--:--</span>
+        <button type="button" class="primary" id="btn-login-now">⚡ Login Now (GitHub)</button>
+        <button type="button" id="btn-refresh">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-banner" class="banner" hidden></div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="eyebrow">Today's UTC Status</div>
+        <div class="stat-val" id="stat-today">Checking…</div>
+        <div class="stat-sub" id="stat-today-sub">UTC Date: —</div>
+      </div>
+      <div class="stat-card">
+        <div class="eyebrow">Last Logged In</div>
+        <div class="stat-val" id="stat-last">—</div>
+        <div class="stat-sub" id="stat-account">Account: —</div>
+      </div>
+      <div class="stat-card">
+        <div class="eyebrow">Next UTC Day Reset</div>
+        <div class="stat-val mono" id="stat-countdown">--:--:--</div>
+        <div class="stat-sub">Resets daily at 00:00:00 UTC</div>
+      </div>
+      <div class="stat-card">
+        <div class="eyebrow">Daily Credits Tracked</div>
+        <div class="stat-val ok" id="stat-credits">$0</div>
+        <div class="stat-sub" id="stat-streak">0 days · 0 day streak</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">ACTIONS</p>
+      <h2>GitHub Auto-Login Controls</h2>
+      <p class="sub">
+        Whenever the Story Studio server starts (or crosses <code>00:00 UTC</code> while running), it checks your local
+        <code>state.json</code>. If today's UTC date hasn't been logged in yet, it opens
+        <a href="https://agentrouter.org/console" target="_blank" rel="noopener" style="color:var(--blue)">agentrouter.org</a>
+        in your persistent debug Chrome profile and clicks <strong>Continue with GitHub</strong> automatically to claim your daily <strong>$25 credit</strong>.
+      </p>
+      <div class="btn-row">
+        <button type="button" class="primary" id="btn-force-login">⚡ Force Login Now (Continue with GitHub)</button>
+        <button type="button" class="ok-btn" id="btn-check-if-due">✓ Check &amp; Login if New UTC Day</button>
+        <button type="button" class="blue-btn" id="btn-open-console">🌐 Open Console in Debug Chrome</button>
+        <button type="button" class="blue-btn" id="btn-open-github">🐙 Sign into GitHub (One-Time Setup)</button>
+        <button type="button" id="btn-mark-today">Mark Today Done</button>
+        <button type="button" class="danger" id="btn-reset-today">Reset Today</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">AUTOMATION SETTINGS</p>
+      <h2>How Daily Login Runs</h2>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-auto-start">
+          <div>
+            <div class="toggle-title">Auto-login on server start &amp; new UTC day</div>
+            <div class="toggle-desc">Automatically runs when you start Story Studio (and every 5 minutes in case the server stays open past 00:00 UTC) if today's UTC day isn't logged in yet.</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-force-fresh">
+          <div>
+            <div class="toggle-title">Logout first if already signed in, then re-login via GitHub (Required for $25 credit)</div>
+            <div class="toggle-desc">If already logged in on <code>agentrouter.org/console</code>, opens the top-right account menu and clicks <strong>Quit</strong> (<code>退出</code>), clears only <code>agentrouter.org</code> session data (never touches <code>github.com</code>), then clicks <strong>Continue with GitHub</strong> so the daily $25 credit is always triggered.</div>
+          </div>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-close-tab">
+          <div>
+            <div class="toggle-title">Close Agent Router tab automatically after login succeeds</div>
+            <div class="toggle-desc">Keeps your debug Chrome tidy by closing the tab once the console confirms you are signed in.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">LIVE LOG</p>
+      <h2>Recent Automation Activity</h2>
+      <div class="log-box" id="log-box">Waiting for server…</div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">LOCAL CHECK-IN LOG</p>
+      <h2>Daily Login History</h2>
+      <div class="hist-list" id="history-list">
+        <div class="hist-row"><span class="hist-msg">No check-ins recorded yet.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API = '/api/agent-router';
+    let currentState = null;
+    let pollTimer = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showBanner(msg, type = '') {
+      const el = $('status-banner');
+      if (!msg) { el.hidden = true; return; }
+      el.className = `banner ${type}`.trim();
+      el.textContent = msg;
+      el.hidden = false;
+    }
+
+    function fmtLocal(iso) {
+      if (!iso) return 'Never';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function setButtonsDisabled(disabled) {
+      ['btn-login-now', 'btn-force-login', 'btn-check-if-due', 'btn-open-console', 'btn-open-github', 'btn-mark-today', 'btn-reset-today']
+        .forEach(id => { const el = $(id); if (el) el.disabled = disabled; });
+    }
+
+    function renderState(st) {
+      currentState = st;
+      const loggedInToday = Boolean(st.loggedInToday);
+      const running = Boolean(st.running);
+
+      const todayEl = $('stat-today');
+      if (running) {
+        todayEl.textContent = 'Logging in…';
+        todayEl.className = 'stat-val warn';
+      } else if (loggedInToday) {
+        todayEl.textContent = '✓ Logged In Today';
+        todayEl.className = 'stat-val ok';
+      } else if (st.lastStatus === 'needs-github-auth') {
+        todayEl.textContent = 'GitHub Sign-In Needed';
+        todayEl.className = 'stat-val warn';
+      } else if (st.lastStatus === 'error') {
+        todayEl.textContent = 'Retry Needed';
+        todayEl.className = 'stat-val err';
+      } else {
+        todayEl.textContent = 'Not Logged In Yet';
+        todayEl.className = 'stat-val warn';
+      }
+
+      $('stat-today-sub').textContent = `Current UTC Day: ${st.todayUtc}`;
+      $('stat-last').textContent = st.lastLoginUtcDate || 'Never';
+      $('stat-account').textContent = `${st.lastAccount ? `${st.lastAccount} · ` : ''}${st.lastLoginAt ? fmtLocal(st.lastLoginAt) : 'No login recorded'}${st.lastBalanceText ? ` · ${st.lastBalanceText}` : ''}`;
+
+      const stats = st.stats || { totalDays: 0, totalEstimatedUsd: 0, streak: 0 };
+      $('stat-credits').textContent = `$${stats.totalEstimatedUsd.toLocaleString()}`;
+      $('stat-streak').textContent = `${stats.totalDays} UTC day${stats.totalDays === 1 ? '' : 's'} · ${stats.streak}-day streak ($${st.settings?.dailyCreditUsd ?? 25}/day)`;
+
+      $('opt-auto-start').checked = Boolean(st.settings?.autoCheckOnStart);
+      $('opt-force-fresh').checked = Boolean(st.settings?.forceFreshLogin);
+      $('opt-close-tab').checked = Boolean(st.settings?.closeTabAfterLogin);
+
+      setButtonsDisabled(running);
+
+      if (running) {
+        showBanner('Running Agent Router GitHub login in debug Chrome…', 'warn');
+      } else if (st.lastStatus === 'needs-github-auth') {
+        showBanner(st.lastMessage || 'Please sign into GitHub once in the debug Chrome window, then click Login Now.', 'warn');
+      } else if (st.lastStatus === 'error') {
+        showBanner(`Last attempt failed: ${st.lastMessage}`, 'err');
+      } else if (loggedInToday) {
+        showBanner(`Today's UTC day (${st.todayUtc}) is checked in! ${st.lastMessage || ''}`, 'ok');
+      } else {
+        showBanner(`New UTC day (${st.todayUtc}) — click "Login Now" or wait for auto-check.`, '');
+      }
+
+      const logs = Array.isArray(st.logs) ? st.logs : [];
+      $('log-box').textContent = logs.length ? logs.join('\n') : 'No logs yet for this server session.';
+
+      const hist = Array.isArray(st.history) ? st.history : [];
+      const histEl = $('history-list');
+      if (!hist.length) {
+        histEl.innerHTML = '<div class="hist-row"><span class="hist-msg">No check-ins recorded yet.</span></div>';
+      } else {
+        histEl.innerHTML = hist.slice(0, 30).map(item => {
+          const pillCls = item.status === 'ok' ? 'ok' : item.status === 'needs-github-auth' ? 'warn' : 'err';
+          const acct = item.account ? `<span class="pill blue">${escapeHtml(item.account)}</span>` : '';
+          return `
+            <div class="hist-row">
+              <div class="hist-left">
+                <span class="pill ${pillCls}">${escapeHtml(item.status || 'unknown')}</span>
+                <strong class="mono">${escapeHtml(item.utcDate || '—')}</strong>
+                <span class="pill">${escapeHtml(item.trigger || 'manual')}</span>
+                ${acct}
+                <span class="hist-msg">${escapeHtml(item.message || '')}</span>
+              </div>
+              <span class="hist-msg">${escapeHtml(fmtLocal(item.at))}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function apiCall(subPath, opts = {}) {
+      const res = await fetch(`${API}${subPath}`, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok && !data.state) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    async function refreshState() {
+      try {
+        const data = await apiCall('/state');
+        if (data.state) renderState(data.state);
+      } catch (err) {
+        showBanner(`Cannot reach local server: ${err.message}. Start Story Studio first.`, 'err');
+      }
+    }
+
+    async function triggerLogin(force) {
+      setButtonsDisabled(true);
+      showBanner('Launching debug Chrome & signing into Agent Router with GitHub…', 'warn');
+      try {
+        const data = await apiCall('/check-now', {
+          method: 'POST',
+          body: JSON.stringify({ force }),
+        });
+        if (data.state) renderState(data.state);
+      } catch (err) {
+        showBanner(`Login error: ${err.message}`, 'err');
+        await refreshState();
+      }
+    }
+
+    async function saveSettings() {
+      try {
+        const data = await apiCall('/settings', {
+          method: 'POST',
+          body: JSON.stringify({
+            autoCheckOnStart: $('opt-auto-start').checked,
+            forceFreshLogin: $('opt-force-fresh').checked,
+            closeTabAfterLogin: $('opt-close-tab').checked,
+          }),
+        });
+        if (data.state) renderState(data.state);
+      } catch (err) {
+        showBanner(`Could not save settings: ${err.message}`, 'err');
+      }
+    }
+
+    async function openBrowser(target) {
+      try {
+        await apiCall('/open-browser', {
+          method: 'POST',
+          body: JSON.stringify({ target }),
+        });
+        showBanner(`Opened ${target} in debug Chrome.`, 'ok');
+      } catch (err) {
+        showBanner(`Could not open Chrome: ${err.message}`, 'err');
+      }
+    }
+
+    function updateUtcClock() {
+      const now = new Date();
+      const iso = now.toISOString();
+      $('utc-clock-pill').textContent = `UTC: ${iso.slice(0, 10)} ${iso.slice(11, 19)}`;
+
+      const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((nextMidnight - now.getTime()) / 1000));
+      const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const s = String(diffSec % 60).padStart(2, '0');
+      $('stat-countdown').textContent = `${h}:${m}:${s}`;
+    }
+
+    $('btn-login-now').addEventListener('click', () => triggerLogin(true));
+    $('btn-force-login').addEventListener('click', () => triggerLogin(true));
+    $('btn-check-if-due').addEventListener('click', () => triggerLogin(false));
+    $('btn-refresh').addEventListener('click', refreshState);
+    $('btn-open-console').addEventListener('click', () => openBrowser('console'));
+    $('btn-open-github').addEventListener('click', () => openBrowser('github'));
+    $('btn-mark-today').addEventListener('click', async () => {
+      const data = await apiCall('/mark-today', { method: 'POST', body: JSON.stringify({}) });
+      if (data.state) renderState(data.state);
+    });
+    $('btn-reset-today').addEventListener('click', async () => {
+      const data = await apiCall('/reset-today', { method: 'POST', body: JSON.stringify({}) });
+      if (data.state) renderState(data.state);
+    });
+
+    ['opt-auto-start', 'opt-force-fresh', 'opt-close-tab'].forEach(id => {
+      $(id).addEventListener('change', saveSettings);
+    });
+
+    updateUtcClock();
+    setInterval(updateUtcClock, 1000);
+    refreshState();
+    pollTimer = setInterval(refreshState, 4000);
+  </script>
+</body>
+</html>

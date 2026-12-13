@@ -11,7 +11,7 @@ async function headingMatches(page, name) {
   if (!name) return false;
   return page.evaluate(
     n => location.pathname.includes('/project/')
-      && Boolean(document.querySelector('flow-prompt-box'))
+      && Boolean(document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page'))
       && document.querySelector('.header-title-heading')?.textContent.trim() === n,
     name
   ).catch(() => false);
@@ -62,7 +62,7 @@ export async function ensureFlowProject(page, name, { log = console.log } = {}) 
 
     const opened = await page.waitForFunction(
       n => location.pathname.includes('/project/')
-        && Boolean(document.querySelector('flow-prompt-box'))
+        && Boolean(document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page'))
         && document.querySelector('.header-title-heading')?.textContent.trim() === n,
       expectedHeading,
       { timeout: 30000 }

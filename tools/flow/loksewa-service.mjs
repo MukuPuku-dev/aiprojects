@@ -503,6 +503,7 @@ export async function sendLoksewaToServer(root, payload) {
       question: String(q.question || '').trim(),
       answer: String(q.answer || '').trim(),
       options: Array.isArray(q.options) ? q.options.map(o => String(o || '').trim()).filter(Boolean) : undefined,
+      ...(q.explanation ? { explanation: String(q.explanation).trim() } : {}),
       ...(imageBase64 ? { image_base64: imageBase64 } : {}),
       ...(q.image_url ? { image_url: String(q.image_url).trim() } : {}),
       ...(Array.isArray(q.related_info) && q.related_info.length ? { related_info: q.related_info } : {}),

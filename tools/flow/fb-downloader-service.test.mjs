@@ -5,9 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   buildAutoMergeFormatSelector,
+  clearDownloadedTelegramLinks,
+  deleteTelegramLink,
+  extractLinksFromTelegramMessage,
+  getTelegramLinksState,
+  markTelegramLinkDownloaded,
   normalizeQualityMode,
   resolveVideoFile,
   sanitizeVideoBaseName,
+  syncTelegramLinks,
   uniqueFilePath
 } from './fb-downloader-service.mjs';
 
@@ -78,4 +84,114 @@ test('normalizeQualityMode and buildAutoMergeFormatSelector support 360p, 720p, 
     buildAutoMergeFormatSelector('720p'),
     'bv*[height<=720]+ba/bv*[width<=720]+ba/b[height<=720]/b[width<=720]/bv*+ba/b'
   );
+});
+
+test('extractLinksFromTelegramMessage extracts URLs from text, captions, and text_link entities', () => {
+  const msg = {
+    message_id: 42,
+    date: 1733920000,
+    chat: { id: 7223190114 },
+    text: 'Check this reel https://www.facebook.com/reel/123456789/! And watch here',
+    entities: [
+      { type: 'url', offset: 16, length: 40 },
+      { type: 'text_link', offset: 67, length: 4, url: 'https://fb.watch/abcDEF/' }
+    ]
+  };
+  const links = extractLinksFromTelegramMessage(msg);
+  assert.equal(links.length, 2);
+  assert.equal(links[0].url, 'https://www.facebook.com/reel/123456789/');
+  assert.equal(links[1].url, 'https://fb.watch/abcDEF/');
+  assert.equal(links[0].label, 'Check this reel ! And watch here');
+  assert.equal(links[0].chatId, '7223190114');
+});
+
+test('syncTelegramLinks fetches, filters by chatId, deduplicates, marks downloaded, and clears', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fb-tg-test-'));
+  const storePath = path.join(tmpDir, 'telegram-fb-links.json');
+  try {
+    const calls = [];
+    const mockFetch = async (url) => {
+      calls.push(url);
+      if (url.includes('/getMe')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ ok: true, result: { id: 999, username: 'MyTestReelBot', first_name: 'Reel Bot' } })
+        };
+      }
+      if (url.includes('/getUpdates')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            result: [
+              {
+                update_id: 100,
+                message: {
+                  message_id: 1,
+                  date: 1733920100,
+                  chat: { id: 7223190114 },
+                  text: 'Funny clip https://www.facebook.com/reel/111111/'
+                }
+              },
+              {
+                update_id: 101,
+                message: {
+                  message_id: 2,
+                  date: 1733920200,
+                  chat: { id: 999999999 }, // different chat -> should be ignored
+                  text: 'https://www.facebook.com/reel/222222/'
+                }
+              },
+              {
+                update_id: 102,
+                message: {
+                  message_id: 3,
+                  date: 1733920300,
+                  chat: { id: 7223190114 },
+                  caption: 'Forwarded reel https://fb.watch/xyz123/'
+                }
+              }
+            ]
+          })
+        };
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    };
+
+    const synced = await syncTelegramLinks({
+      storePath,
+      fetchImpl: mockFetch,
+      botToken: '123:TESTTOKEN',
+      chatId: '7223190114'
+    });
+
+    assert.equal(synced.addedCount, 2);
+    assert.equal(synced.botInfo.username, 'MyTestReelBot');
+    assert.equal(synced.links.length, 2);
+    assert.equal(synced.links[0].url, 'https://fb.watch/xyz123/');
+    assert.equal(synced.links[1].url, 'https://www.facebook.com/reel/111111/');
+
+    // Mark first link downloaded
+    const marked = markTelegramLinkDownloaded({
+      id: synced.links[0].id,
+      filename: 'Funny_Reel.mp4',
+      storePath
+    });
+    assert.equal(marked.updated, true);
+    assert.equal(marked.link.downloadedFile, 'Funny_Reel.mp4');
+
+    // Clear downloaded should leave 1 link
+    const cleared = clearDownloadedTelegramLinks({ storePath });
+    assert.equal(cleared.removed, 1);
+    assert.equal(cleared.links.length, 1);
+
+    // Delete remaining link
+    const del = deleteTelegramLink(cleared.links[0].id, { storePath });
+    assert.equal(del.deleted, true);
+    assert.equal(getTelegramLinksState({ storePath, botToken: '123:TESTTOKEN', chatId: '7223190114' }).links.length, 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

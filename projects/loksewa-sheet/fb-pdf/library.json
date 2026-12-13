@@ -1,0 +1,436 @@
+[
+  {
+    "id": "ca804596-57e5-4047-922e-9f366db656f0",
+    "title": "कर्णाली पाँचौ २०८३",
+    "sourceType": "facebook-url",
+    "sourceUrl": "https://www.facebook.com/photo/?fbid=1155236884052783&set=pcb.1155236944052777",
+    "pdfFile": "fb-post-2026-12-13T04-32-21.pdf",
+    "pdfUrl": "/projects/loksewa-sheet/fb-pdf/pdfs/fb-post-2026-12-13T04-32-21.pdf",
+    "imageCount": 5,
+    "sizeBytes": 2436207,
+    "usedLinks": false,
+    "createdAt": "2026-12-13T04:32:33.205Z",
+    "extraction": {
+      "detectedType": "gk",
+      "title": "Karnali Fifth & General Knowledge Questions",
+      "language": "Nepali",
+      "summary": "This document contains 30 objective multiple-choice GK questions covering geography, history, economy, science, and current affairs relevant to Nepal Lok Sewa Aayog examinations.",
+      "gkQuestions": [
+        {
+          "question": "कुन विन्दुमा पृथ्वीको गति शून्य (ZERO) हुन्छ?",
+          "options": [
+            "भू-मध्यरेखीय विन्दु",
+            "ध्रुवीय विन्दु",
+            "देशान्तरिय विन्दु",
+            "अक्षांशिय विन्दु"
+          ],
+          "correctIndex": 1,
+          "answerText": "ध्रुवीय विन्दु",
+          "extraInfo": "पृथ्वीको गति ध्रुवमा शून्य हुन्छ।",
+          "imagePrompt": "Earth's rotation illustration highlighting the poles where speed is zero."
+        },
+        {
+          "question": "तलकामध्य कुन महादेशलाई मरुभूमिहीन महादेश भनेर चिनिन्छ?",
+          "options": [
+            "एशिया",
+            "द. अमेरिका",
+            "युरोप",
+            "अन्भर्कटिका"
+          ],
+          "correctIndex": 2,
+          "answerText": "युरोप",
+          "extraInfo": "युरोप महादेशमा कुनै पनि मरुभूमि छैन।",
+          "imagePrompt": "Map of Europe highlighting no desert regions."
+        },
+        {
+          "question": "पृथ्वीको भूगोलसम्बन्धी कुन कथन गलत छ?",
+          "options": [
+            "कर्कट रेखा उत्तरी गोलार्द्धमा पर्छ",
+            "मकर रेखा दक्षिणी गोलार्द्धमा पर्छ",
+            "भू-मध्य रेखाले पृथ्वीलाई उत्तरी र दक्षिणी गोलार्द्धमा बाँडछ",
+            "ग्रिनविच रेखा पश्चिमी गोलार्द्धमा पर्छ"
+          ],
+          "correctIndex": 3,
+          "answerText": "ग्रिनविच रेखा पश्चिमी गोलार्द्धमा पर्छ",
+          "extraInfo": "ग्रिनविच रेखा (Prime Meridian) ले पृथ्वीलाई पूर्व र पश्चिमी गोलाद्र्धमा छुटाउँछ तर मुख्यतया यो प्रधान मध्याह्न रेखा हो।",
+          "imagePrompt": "Globe showing Equator, Tropic of Cancer, Tropic of Capricorn, and Prime Meridian."
+        },
+        {
+          "question": "नेपालको सिमानाबाट मित्रराष्ट्र भुटानको सबैभन्दा छोटो दुरी कति रहेको छ?",
+          "options": [
+            "२७ कि.मि.",
+            "३२ कि.मि.",
+            "२७ माइल",
+            "३२ माइल"
+          ],
+          "correctIndex": 1,
+          "answerText": "३२ कि.मि.",
+          "extraInfo": "नेपाल र भुटान बीचको न्यूनतम दूरी ३२ किलोमिटर (सिक्किमको भूभाग भएर) रहेको छ।",
+          "imagePrompt": "Map showing the distance between Nepal and Bhutan."
+        },
+        {
+          "question": "नेपालमा पाइने पाँच प्रकारका हावापानीमध्ये समुद्र सतहबाट ३,३५० मिटरदेखि (५,००० मिटरसम्मको) उच्च हिमाली भू-भागमा पाइने हावापानी कुन हो?",
+          "options": [
+            "ठण्डा समशीतोष्ण हावापानी",
+            "लेकाली हावापानी",
+            "हिमाली/टुन्ड्रा हावापानी",
+            "उष्ण मनसुनी हावापानी"
+          ],
+          "correctIndex": 2,
+          "answerText": "हिमाली/टुन्ड्रा हावापानी",
+          "extraInfo": "३,३५० देखि ५,००० मिटर उचाइमा हिमाली वा टुन्ड्रा हावापानी पाइन्छ।",
+          "imagePrompt": "Himalayan zone showing alpine tundra climate."
+        },
+        {
+          "question": "कर्णाली प्रदेशको भूगोलसम्बन्धी कुन कथन गलत छ?",
+          "options": [
+            "क्षेत्रफलको आधारमा कर्णाली प्रदेशको सबैभन्दा ठूलो जिल्ला डोल्पा हो",
+            "कर्णाली प्रदेशको सिमाना भारत र चीन दुवैसँग जोडिएको छ",
+            "दैलेख जिल्ला समुद्र सतहबाट ५४१ मिटरदेखि ४,१६६ मिटरको उचाइमा अवस्थित छ",
+            "यस प्रदेशमा हाल १० वटा जिल्लाहरू रहेका छन्"
+          ],
+          "correctIndex": 1,
+          "answerText": "कर्णाली प्रदेशको सिमाना भारत र चीन दुवैसँग जोडिएको छ",
+          "extraInfo": "कर्णाली प्रदेशको सिमाना चीनसँग मात्र जोडिएको छ, भारतसँग जोडिएको छैन।",
+          "imagePrompt": "Map of Karnali province highlighting its borders."
+        },
+        {
+          "question": "प्रथम विश्वयुद्धको शुरुआत कहिले भएको थियो?",
+          "options": [
+            "सन् १९१३",
+            "सन् १९१४",
+            "सन् १९१८",
+            "सन् १९३९"
+          ],
+          "correctIndex": 1,
+          "answerText": "सन् १९१४",
+          "extraInfo": "पहिलो विश्वयुद्ध सन् १९१४ जुलाई २८ मा सुरु भएको थियो।",
+          "imagePrompt": "Historical image representing World War I start."
+        },
+        {
+          "question": "बौद्धनाथ स्तूपको स्थापना कसले गराएका थिए?",
+          "options": [
+            "शिवदेव प्रथम",
+            "शिवदेव दितीय",
+            "नरेन्द्रदेव",
+            "भाष्करदेव"
+          ],
+          "correctIndex": 1,
+          "answerText": "शिवदेव दितीय",
+          "extraInfo": "बौद्धनाथ स्तूपको निर्माण/स्थापना लिच्छविकालका राजा शिवदेव द्वितीयले गराएका थिए।",
+          "imagePrompt": "Boudhanath stupa illustration."
+        },
+        {
+          "question": "लिच्छविकालमा नेपालको प्रसिद्ध शासक को थिए, जसले चीनसँग कूटनीतिक सम्बन्ध स्थापना गरे?",
+          "options": [
+            "मानदेव",
+            "अंशुवर्मा",
+            "नरेन्द्रदेव",
+            "श्रुङचङगम्पो"
+          ],
+          "correctIndex": 2,
+          "answerText": "नरेन्द्रदेव",
+          "extraInfo": "नरेन्द्रदेवले चीनसँग राम्रो कूटनीतिक सम्बन्ध राखेका थिए।",
+          "imagePrompt": "Statue or depiction of King Narendra Dev."
+        },
+        {
+          "question": "नेपालमा राणा शासनको अन्त्य भई प्रजातन्त्र स्थापनाको घोषणा राजा त्रिभुवनबाट कहिले गरिएको थियो?",
+          "options": [
+            "वि.सं. २००३ कार्तिक २१",
+            "वि.सं. २००७ फागुन १",
+            "वि.सं. २००७ फागुन ७",
+            "वि.सं. २०११ फागुन ७"
+          ],
+          "correctIndex": 2,
+          "answerText": "वि.सं. २००७ फागुन ७",
+          "extraInfo": "वि.सं. २००७ साल फागुन ७ गते प्रजातन्त्रको घोषणा भयो।",
+          "imagePrompt": "King Tribhuvan portrait with 2007 Falgun 7 milestone."
+        },
+        {
+          "question": "नेपालको वर्तमान आर्थिक स्थिति पत्र, २०८३ अनुसार कुल ग्राहस्थ उत्पादन (GDP) मा कृषि क्षेत्रको योगदान कति प्रतिशत रहेको छ?",
+          "options": [
+            "२२.३%",
+            "२३.३%",
+            "२४.२%",
+            "२५.२%"
+          ],
+          "correctIndex": 3,
+          "answerText": "२५.२%",
+          "extraInfo": "आर्थिक सर्वेक्षण अनुसार नेपालको कुल गार्हस्थ उत्पादनमा कृषिको योगदान २५.२ प्रतिशत रहेको छ।",
+          "imagePrompt": "Pie chart showing GDP contribution of agriculture in Nepal."
+        },
+        {
+          "question": "भौतिक पूर्वाधारमा तलकामध्य कुन पर्दैन?",
+          "options": [
+            "सञ्चार",
+            "स्वास्थ्य",
+            "सडक",
+            "विद्युत"
+          ],
+          "correctIndex": 1,
+          "answerText": "स्वास्थ्य",
+          "extraInfo": "स्वास्थ्य सामाजिक पूर्वाधार अन्तर्गत पर्दछ भने सञ्चार, सडक र विद्युत भौतिक पूर्वाधार हुन्।",
+          "imagePrompt": "Icons representing infrastructure sectors."
+        },
+        {
+          "question": "तलकामध्य अर्थतन्त्रसम्बन्धी कुन कथन गलत छ?",
+          "options": [
+            "नेपालको अर्थतन्त्र मुख्यतया कृषिमा आधारित छ",
+            "नेपालमा रोजगारी बढिरहेको छ",
+            "ऋण लिए देश टाट पल्टिने हुँदा लिनु हुन्न",
+            "कर्णाली प्रदेशमा साना तथा घरेलु उद्योगको ठूलो भूमिका छ"
+          ],
+          "correctIndex": 2,
+          "answerText": "ऋण लिए देश टाट पल्टिने हुँदा लिनु हुन्न",
+          "extraInfo": "विकास निर्माणका लागि वैदेशिक वा आन्तरिक ऋण लिनु आवश्यक हुन्छ, त्यसैले 'ऋण लिनु हुँदैन' भन्ने कथन गलत हो।",
+          "imagePrompt": "Economy and financial stability concept illustration."
+        },
+        {
+          "question": "अन्तर-सरकारी वित्त व्यवस्थापन ऐन, २०७४ बमोजिम मूल्य अभिवृद्धि कर (VAT) र आन्तरिक उत्पादनबाट उठेको अन्तःशुल्क रकम तीन तहका सरकारबीच बाँडफाँट गर्दा प्रदेश र स्थानीय तहले क्रमशः कति प्रतिशत प्राप्त गर्छन्?",
+          "options": [
+            "१५% र १५%",
+            "२०% र १०%",
+            "२५% र १५%",
+            "३०% र १०%"
+          ],
+          "correctIndex": 0,
+          "answerText": "१५% र १५%",
+          "extraInfo": "नेपालको कानुन बमोजिम मूल्य अभिवृद्धि कर र अन्तःशुल्क राजस्व बाँडफाँटमा प्रदेश र स्थानीय तहले १५-१५ प्रतिशत पाउँछन्।",
+          "imagePrompt": "Fiscal federalism revenue sharing chart."
+        },
+        {
+          "question": "रोग र तिनका कारक जोडा मिलाउनुहोस्: समूह क (रोग) र समूह ख (कारक): क. हैजा (४. विभ्रियो कोलेरी), ख. हेपाटाइटिस बी (१. हेपाटाइटिस बी भाइरस), ग. रुघा (२. राइनो भाइरस), घ. पेटको अल्सर (३. हेलिकोब्याक्टर पाइलोरी)",
+          "options": [
+            "क-१, ख-४, ग-२, घ-३",
+            "क-४, क-१, ग-२, घ-३",
+            "क-४, ख-१, ग-२, घ-३",
+            "क-३, ख-१, ग-२, घ-४"
+          ],
+          "correctIndex": 2,
+          "answerText": "क-४, ख-१, ग-२, घ-३",
+          "extraInfo": "हैजाको कारक विभ्रियो कोलेरी, हेपाटाइटिस बीको भाइरस, रुघाको राइनो भाइरस र पेटको अल्सरको हेलिकोब्याक्टर पाइलोरी हो।",
+          "imagePrompt": "Matching table of diseases and their pathogens."
+        },
+        {
+          "question": "तलकामध्य कुन सरुवा रोग होइन?",
+          "options": [
+            "हैजा",
+            "मधुमेह",
+            "लहरे खोकी",
+            "हेपाटाइटिस बी"
+          ],
+          "correctIndex": 1,
+          "answerText": "मधुमेह",
+          "extraInfo": "मधुमेह (Diabetes) असारुवा (non-communicable) रोग हो।",
+          "imagePrompt": "Health icon depicting non-communicable diseases like diabetes."
+        },
+        {
+          "question": "Lyssa Virus ले कुन रोग लाग्छ?",
+          "options": [
+            "रेबिज",
+            "हेपाटाइटिस ए",
+            "कोलेरा",
+            "दादुरा"
+          ],
+          "correctIndex": 0,
+          "answerText": "रेबिज",
+          "extraInfo": "रेबिज रोग लाग्ने भाइरसको नाम Lyssa virus हो।",
+          "imagePrompt": "Rabies virus illustration."
+        },
+        {
+          "question": "नेपालको राष्ट्रिय खोप तालिका अनुसार बालबालिकाहरूलाई जन्मनासाथ क्षयरोग विरुद्ध दिइने 'बीसीजी' (BCG) खोप कुन मार्गबाट लगाइन्छ?",
+          "options": [
+            "छालाभित्र (Intradermal)",
+            "मांसपेशीभित्र (Intramuscular)",
+            "मुखबाट (Oral)",
+            "छालामुनि (Subcutaneous)"
+          ],
+          "correctIndex": 0,
+          "answerText": "छालाभित्र (Intradermal)",
+          "extraInfo": "बीसीजी खोप छालाभित्र (ID) लगाइन्छ।",
+          "imagePrompt": "Vaccination administration route diagram."
+        },
+        {
+          "question": "MMR Vaccine कुन सरुवा रोगबाट बचावट गर्नका लागि दिइन्छ?",
+          "options": [
+            "दादुरा",
+            "हाँडे",
+            "रुबेला",
+            "माथिका सबै"
+          ],
+          "correctIndex": 3,
+          "answerText": "माथिका सबै",
+          "extraInfo": "MMR (Measles, Mumps, Rubella) ले दादुरा, हाँडे र रुबेला तीनटै रोगबाट बचाउँछ।",
+          "imagePrompt": "MMR vaccine vial and target diseases."
+        },
+        {
+          "question": "संयुक्त राष्ट्र संघद्वारा जैविक विविधता वर्ष कहिले मनाइएको थियो?",
+          "options": [
+            "सन् २००८",
+            "सन् २००९",
+            "सन् २०१०",
+            "सन् २०११"
+          ],
+          "correctIndex": 2,
+          "answerText": "सन् २०१०",
+          "extraInfo": "सन् २०१० लाई जैविक विविधता वर्षको रूपमा मनाइएको थियो।",
+          "imagePrompt": "Biodiversity year logo or concept."
+        },
+        {
+          "question": "तलकामध्य नवीकरणीय ऊर्जाको स्रोत कुन हो?",
+          "options": [
+            "कोइला",
+            "दैलेखको पेट्रोलियम",
+            "गोबर ग्याँस",
+            "प्राकृतिक ग्याँस"
+          ],
+          "correctIndex": 2,
+          "answerText": "गोबर ग्याँस",
+          "extraInfo": "गोबर ग्याँस (Biogas) नवीकरणीय ऊर्जाको स्रोत हो।",
+          "imagePrompt": "Biogas plant illustration."
+        },
+        {
+          "question": "जलवायु परिवर्तनसँग सम्बन्धित \"सगरमाथा संवाद\" नेपालमा कहिले सम्पन्न भएको थियो?",
+          "options": [
+            "२०७२ वैशाख २ देखि ४ गतेसम्म",
+            "२०७२ जेठ २ देखि ४ गतेसम्म",
+            "२०७२ वैशाख ४ देखि ६ गतेसम्म",
+            "२०७२ जेठ ४ देखि ६ गतेसम्म"
+          ],
+          "correctIndex": 1,
+          "answerText": "२०७२ जेठ २ देखि ४ गतेसम्म",
+          "extraInfo": "सगरमाथा संवाद २०७२ साल जेठमा तय गरिएको थियो।",
+          "imagePrompt": "Sagarmatha Dialogue climate change conference banner."
+        },
+        {
+          "question": "पारिस्थितिक प्रणालीमा एक पोषण तह (Trophic Level) बाट अर्को पोषण तहमा सरदर कति प्रतिशत मात्र ऊर्जा स्थानान्तरण हुन्छ भनी 'लिन्डम्यानको नियम' ले स्पष्ट गर्दछ?",
+          "options": [
+            "५ प्रतिशत",
+            "१० प्रतिशत",
+            "१५ प्रतिशत",
+            "२० प्रतिशत"
+          ],
+          "correctIndex": 1,
+          "answerText": "१० प्रतिशत",
+          "extraInfo": "लिन्डम्यानको १० प्रतिशतको नियम अनुसार एक पोषण तहबाट अर्कोमा १०% ऊर्जा मात्र जान्छ।",
+          "imagePrompt": "Ecological pyramid showing 10 percent energy transfer law."
+        },
+        {
+          "question": "क्षेत्रफलको हिसाबले नेपाल सार्कको कतिऔँ ठूलो राष्ट्र हो?",
+          "options": [
+            "तेस्रो",
+            "चौथो",
+            "पाँचौँ",
+            "दोस्रो"
+          ],
+          "correctIndex": 2,
+          "answerText": "पाँचौँ",
+          "extraInfo": "क्षेत्रफलका आधारमा सार्कमा नेपाल पाँचौँ ठूलो राष्ट्र हो (पाकिस्तान, अफगानिस्तान, भारत, बंगलादेश पछि)।",
+          "imagePrompt": "SAARC map highlighting Nepal's position by area."
+        },
+        {
+          "question": "बिम्स्टेक (BIMSTEC) को सदस्य राष्ट्रमा तलकामध्य कुन पर्दैन?",
+          "options": [
+            "नेपाल",
+            "भुटान",
+            "बंगलादेश",
+            "पाकिस्तान"
+          ],
+          "correctIndex": 3,
+          "answerText": "पाकिस्तान",
+          "extraInfo": "पाकिस्तान बिम्स्टेकको सदस्य होइन (यो सार्कको सदस्य हो)।",
+          "imagePrompt": "BIMSTEC member countries map."
+        },
+        {
+          "question": "बिम्स्टेक (BIMSTEC) सम्बन्धी कुन कथन गलत छ?",
+          "options": [
+            "बिम्स्टेकको स्थायी सचिवालय दिल्लीमा रहेको छ",
+            "बिम्स्टेकका सदस्य राष्ट्रहरू दक्षिण एसिया र दक्षिणपूर्वी एसियामा छन्",
+            "नेपाल बिम्स्टेकको सदस्य राष्ट्र हो",
+            "बिम्स्टेकको स्थापना सन् १९९७ मा भएको थियो"
+          ],
+          "correctIndex": 0,
+          "answerText": "बिम्स्टेकको स्थायी सचिवालय दिल्लीमा रहेको छ",
+          "extraInfo": "बिम्स्टेकको सचिवालय बंगलादेशको ढाकामा रहेको छ, दिल्लीमा होइन।",
+          "imagePrompt": "BIMSTEC Secretariat building in Dhaka."
+        },
+        {
+          "question": "Corruption Perception Index (CPI), 2025 मा नेपाल कुन स्थानमा रहेको थियो?",
+          "options": [
+            "१०५औँ",
+            "१०९औँ",
+            "११५औँ",
+            "११७औँ"
+          ],
+          "correctIndex": 3,
+          "answerText": "११७औँ",
+          "extraInfo": "ट्रान्सपरेन्सी इन्टरनेसनलको सीपीआई प्रतिवेदन अनुसार नेपाल ११७औँ स्थानमा रहेको थियो।",
+          "imagePrompt": "CPI corruption perception index graph."
+        },
+        {
+          "question": "आई.एस.ओ. (ISO) गुणस्तर चिन्ह प्राप्त गर्ने नेपालको पहिलो नगरपालिका कुन हो?",
+          "options": [
+            "तिलोत्तमा नगरपालिका (रूपन्देही)",
+            "इनरुवा नगरपालिका (सुनसरी)",
+            "खाँदबारी नगरपालिका (संखुवासभा)",
+            "कोहलपुर नगरपालिका (बाँके)"
+          ],
+          "correctIndex": 0,
+          "answerText": "तिलोत्तमा नगरपालिका (रूपन्देही)",
+          "extraInfo": "ISO प्रमाणपत्र पाउने पहिलो नगरपालिका तिलोत्तमा नगरपालिका हो।",
+          "imagePrompt": "Tilottama municipality office building."
+        },
+        {
+          "question": "सन् २०२३ मा सम्पन्न जी-२० (G-20) शिखर सम्मेलन कुन देशमा भएको थियो?",
+          "options": [
+            "चीन",
+            "भारत",
+            "इन्डोनेसिया",
+            "ब्रजिल"
+          ],
+          "correctIndex": 1,
+          "answerText": "भारत",
+          "extraInfo": "सन् २०२३ को G-20 शिखर सम्मेलन नयाँ दिल्ली, भारतमा भएको थियो।",
+          "imagePrompt": "G20 India 2023 logo."
+        },
+        {
+          "question": "२०८२ सालको मदन पुरस्कार पाउने पुस्तक \"नेवार समुदायका परम्परागत मुकुन्दोनाच\" का सर्क्षक को हुन्?",
+          "options": [
+            "विवेक ओझा",
+            "छूदेन काविमो",
+            "वीणा जोशी (राजभण्डारी)",
+            "मोहन मैनाली"
+          ],
+          "correctIndex": 2,
+          "answerText": "वीणा जोशी (राजभण्डारी)",
+          "extraInfo": "वीणा जोशी राजभण्डारीद्वारा लिखित कृतिले मदन पुरस्कार प्राप्त गरेको थियो।",
+          "imagePrompt": "Madan Purser winning book cover image."
+        }
+      ],
+      "subjectiveQas": [],
+      "keyFacts": [
+        "पृथ्वीको गति ध्रुवीय बिन्दुमा शून्य हुन्छ।",
+        "युरोप महादेशमा कुनै मरुभूमि छैन।",
+        "सार्कमा क्षेत्रफलको हिसाबले नेपाल पाँचौँ ठूलो राष्ट्र हो।",
+        "बिम्स्टेकको स्थायी सचिवालय ढाका, बंगलादेशमा अवस्थित छ।",
+        "आईएसओ प्रमाणपत्र पाउने पहिलो नगरपालिका तिलोत्तमा नगरपालिका हो।"
+      ],
+      "sections": [
+        {
+          "heading": "परीक्षा उपयोगी मुख्य तथ्यहरू",
+          "bullets": [
+            "कर्णाली प्रदेशको क्षेत्रफलको आधारमा सबैभन्दा ठूलो जिल्ला डोल्पा हो।",
+            "रेबिज रोग Lyssa भाइरसका कारण लाग्छ।",
+            "बीसीजी खोप छालाभित्र (Intradermal) लगाइन्छ।"
+          ]
+        }
+      ],
+      "tables": [],
+      "rawFallback": false,
+      "engine": "gemini-api",
+      "model": "gemini-3.5-flash-lite",
+      "contentTypeRequested": "auto",
+      "extractedAt": "2026-12-13T05:28:05.815Z"
+    }
+  }
+]

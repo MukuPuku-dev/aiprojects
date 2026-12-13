@@ -1,0 +1,2384 @@
+{
+  "id": "ep06_kun_tal_kun_jilla",
+  "total_duration": 146.993,
+  "audio_url": "renders/ep06_kun_tal_kun_jilla/master_voice.wav",
+  "beats": [
+    {
+      "id": "00_hook",
+      "kind": "hook",
+      "badge": "नक्सा कथा • एपिसोड 6",
+      "headline": "नेपालका ताल कुन जिल्लामा छन्?",
+      "subline": "नक्सामै हेरौँ!",
+      "narration": "हिमालको काखदेखि तराईको फाँटसम्म, नेपालमा सयौँ ताल छन्। तर कुन ताल कुन जिल्लामा पर्छ, तपाईंलाई थाहा छ?",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.32,
+        "zoom": 5.85,
+        "pitch": 46,
+        "bearing": -8
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "duration_est": 5.2,
+      "start": 0.0,
+      "end": 6.0,
+      "duration": 6.0,
+      "words": [
+        {
+          "word": "हिमालको",
+          "start": 0.0,
+          "end": 0.476
+        },
+        {
+          "word": "काखदेखि",
+          "start": 0.476,
+          "end": 0.952
+        },
+        {
+          "word": "तराईको",
+          "start": 0.952,
+          "end": 1.333
+        },
+        {
+          "word": "फाँटसम्म,",
+          "start": 1.333,
+          "end": 1.905
+        },
+        {
+          "word": "नेपालमा",
+          "start": 2.0,
+          "end": 2.381
+        },
+        {
+          "word": "सयौँ",
+          "start": 2.381,
+          "end": 2.667
+        },
+        {
+          "word": "ताल",
+          "start": 2.667,
+          "end": 2.857
+        },
+        {
+          "word": "छन्।",
+          "start": 2.857,
+          "end": 3.238
+        },
+        {
+          "word": "तर",
+          "start": 3.429,
+          "end": 3.524
+        },
+        {
+          "word": "कुन",
+          "start": 3.524,
+          "end": 3.81
+        },
+        {
+          "word": "ताल",
+          "start": 3.81,
+          "end": 4.0
+        },
+        {
+          "word": "कुन",
+          "start": 4.0,
+          "end": 4.286
+        },
+        {
+          "word": "जिल्लामा",
+          "start": 4.286,
+          "end": 4.571
+        },
+        {
+          "word": "पर्छ,",
+          "start": 4.571,
+          "end": 4.952
+        },
+        {
+          "word": "तपाईंलाई",
+          "start": 4.952,
+          "end": 5.333
+        },
+        {
+          "word": "थाहा",
+          "start": 5.333,
+          "end": 5.524
+        },
+        {
+          "word": "छ?",
+          "start": 5.524,
+          "end": 5.714
+        }
+      ]
+    },
+    {
+      "id": "01_rara",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "सबैभन्दा ठूलो ताल",
+      "nickname": "रारा ताल (महेन्द्र ताल)",
+      "target": "मुगु",
+      "fact_chip": "समुद्री सतहबाट २,९९० मिटरको उचाइमा",
+      "narration": "पहिलो, रारा ताल, जसलाई महेन्द्र ताल पनि भनिन्छ। यो मुगु जिल्लामा पर्छ र नेपालको सबैभन्दा ठूलो ताल हो।",
+      "camera": {
+        "lon": 82.08,
+        "lat": 29.52,
+        "zoom": 9,
+        "pitch": 52,
+        "bearing": -12
+      },
+      "highlight_districts": [
+        "mugu"
+      ],
+      "pins": [
+        {
+          "ne": "रारा ताल",
+          "lon": 82.08,
+          "lat": 29.52
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.6,
+      "photo_query": "Rara Lake Mugu Nepal",
+      "photos": [
+        {
+          "url": "photos/01_rara_rara_lake_mugu_nepal_831e2b4b6a.jpg",
+          "caption": "रारा ताल, मुगु",
+          "credit": "Prabeshsdev with additional fixes by Cart (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 6.0,
+      "end": 12.745,
+      "duration": 6.745,
+      "words": [
+        {
+          "word": "पहिलो,",
+          "start": 6.286,
+          "end": 6.667
+        },
+        {
+          "word": "रारा",
+          "start": 6.857,
+          "end": 7.143
+        },
+        {
+          "word": "ताल,",
+          "start": 7.143,
+          "end": 7.429
+        },
+        {
+          "word": "जसलाई",
+          "start": 7.619,
+          "end": 8.0
+        },
+        {
+          "word": "महेन्द्र",
+          "start": 8.0,
+          "end": 8.381
+        },
+        {
+          "word": "ताल",
+          "start": 8.381,
+          "end": 8.476
+        },
+        {
+          "word": "पनि",
+          "start": 8.476,
+          "end": 8.667
+        },
+        {
+          "word": "भनिन्छ।",
+          "start": 8.667,
+          "end": 9.048
+        },
+        {
+          "word": "यो",
+          "start": 9.524,
+          "end": 9.714
+        },
+        {
+          "word": "मुगु",
+          "start": 9.714,
+          "end": 10.0
+        },
+        {
+          "word": "जिल्लामा",
+          "start": 10.0,
+          "end": 10.381
+        },
+        {
+          "word": "पर्छ",
+          "start": 10.381,
+          "end": 10.667
+        },
+        {
+          "word": "र",
+          "start": 10.952,
+          "end": 11.048
+        },
+        {
+          "word": "नेपालको",
+          "start": 11.048,
+          "end": 11.333
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 11.333,
+          "end": 11.81
+        },
+        {
+          "word": "ठूलो",
+          "start": 11.81,
+          "end": 12.19
+        },
+        {
+          "word": "ताल",
+          "start": 12.19,
+          "end": 12.381
+        },
+        {
+          "word": "हो।",
+          "start": 12.381,
+          "end": 12.441
+        }
+      ]
+    },
+    {
+      "id": "02_shey_phoksundo",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "सबैभन्दा गहिरो ताल",
+      "nickname": "शे-फोक्सुण्डो ताल",
+      "target": "डोल्पा",
+      "fact_chip": "अंग्रेजी अक्षर ‘Y’ आकारको, निर्जीव ताल",
+      "narration": "दोस्रो, शे-फोक्सुण्डो ताल, डोल्पा जिल्लामा। यो नेपालको सबैभन्दा गहिरो ताल हो, अंग्रेजी अक्षर वाई आकारको र निर्जीव ताल।",
+      "camera": {
+        "lon": 82.95,
+        "lat": 29.2,
+        "zoom": 8.9,
+        "pitch": 54,
+        "bearing": 10
+      },
+      "highlight_districts": [
+        "dolpa"
+      ],
+      "pins": [
+        {
+          "ne": "शे-फोक्सुण्डो",
+          "lon": 82.95,
+          "lat": 29.2
+        }
+      ],
+      "accent": "#06B6D4",
+      "duration_est": 5,
+      "photo_query": "Shey Phoksundo Lake Dolpa",
+      "photos": [
+        {
+          "url": "photos/02_shey_phoksundo_shey_phoksundo_lake_do_d343f85479.jpg",
+          "caption": "शे-फोक्सुण्डो ताल, डोल्पा",
+          "credit": "Sunuwargr (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 12.745,
+      "end": 20.428,
+      "duration": 7.684,
+      "words": [
+        {
+          "word": "दोस्रो,",
+          "start": 13.048,
+          "end": 13.429
+        },
+        {
+          "word": "शे-फोक्सुण्डो",
+          "start": 13.81,
+          "end": 14.286
+        },
+        {
+          "word": "ताल,",
+          "start": 14.286,
+          "end": 14.571
+        },
+        {
+          "word": "डोल्पा",
+          "start": 14.762,
+          "end": 15.048
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 15.048,
+          "end": 15.429
+        },
+        {
+          "word": "यो",
+          "start": 15.81,
+          "end": 15.905
+        },
+        {
+          "word": "नेपालको",
+          "start": 15.905,
+          "end": 16.381
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 16.381,
+          "end": 16.857
+        },
+        {
+          "word": "गहिरो",
+          "start": 16.857,
+          "end": 17.238
+        },
+        {
+          "word": "ताल",
+          "start": 17.238,
+          "end": 17.429
+        },
+        {
+          "word": "हो,",
+          "start": 17.429,
+          "end": 17.524
+        },
+        {
+          "word": "अंग्रेजी",
+          "start": 17.81,
+          "end": 18.19
+        },
+        {
+          "word": "अक्षर",
+          "start": 18.19,
+          "end": 18.476
+        },
+        {
+          "word": "वाई",
+          "start": 18.476,
+          "end": 18.857
+        },
+        {
+          "word": "आकारको",
+          "start": 18.857,
+          "end": 19.333
+        },
+        {
+          "word": "र",
+          "start": 19.429,
+          "end": 19.524
+        },
+        {
+          "word": "निर्जीव",
+          "start": 19.524,
+          "end": 20.0
+        },
+        {
+          "word": "ताल।",
+          "start": 20.0,
+          "end": 20.19
+        }
+      ]
+    },
+    {
+      "id": "03_tilicho",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "विश्वको अग्लो ताल",
+      "nickname": "तिलिचो ताल",
+      "target": "मनाङ",
+      "fact_chip": "४,९१९ मिटरको उचाइमा",
+      "narration": "तेस्रो, तिलिचो ताल, मनाङ जिल्लामा। चार हजार नौ सय उन्नाइस मिटरको उचाइमा रहेको यो ताल विश्वकै सबैभन्दा अग्लो स्थानको ताल मानिन्छ।",
+      "camera": {
+        "lon": 83.85,
+        "lat": 28.68,
+        "zoom": 9.2,
+        "pitch": 56,
+        "bearing": -14
+      },
+      "highlight_districts": [
+        "manang"
+      ],
+      "pins": [
+        {
+          "ne": "तिलिचो ताल",
+          "lon": 83.85,
+          "lat": 28.68
+        }
+      ],
+      "accent": "#A855F7",
+      "duration_est": 5,
+      "photo_query": "Tilicho Lake Manang Nepal",
+      "photos": [
+        {
+          "url": "photos/03_tilicho_tilicho_lake_manang_nepal_50087d7ec6.jpg",
+          "caption": "तिलिचो ताल, मनाङ",
+          "credit": "Prabeshsdev (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 20.428,
+      "end": 28.381,
+      "duration": 7.953,
+      "words": [
+        {
+          "word": "तेस्रो,",
+          "start": 20.667,
+          "end": 21.048
+        },
+        {
+          "word": "तिलिचो",
+          "start": 21.238,
+          "end": 21.619
+        },
+        {
+          "word": "ताल,",
+          "start": 21.619,
+          "end": 21.905
+        },
+        {
+          "word": "मनाङ",
+          "start": 22.095,
+          "end": 22.381
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 22.381,
+          "end": 22.762
+        },
+        {
+          "word": "चार",
+          "start": 22.762,
+          "end": 23.064
+        },
+        {
+          "word": "हजार",
+          "start": 23.064,
+          "end": 23.466
+        },
+        {
+          "word": "नौ",
+          "start": 23.466,
+          "end": 23.667
+        },
+        {
+          "word": "सय",
+          "start": 23.667,
+          "end": 23.868
+        },
+        {
+          "word": "उन्नाइस",
+          "start": 23.868,
+          "end": 24.571
+        },
+        {
+          "word": "मिटरको",
+          "start": 24.571,
+          "end": 24.857
+        },
+        {
+          "word": "उचाइमा",
+          "start": 24.857,
+          "end": 25.238
+        },
+        {
+          "word": "रहेको",
+          "start": 25.238,
+          "end": 25.429
+        },
+        {
+          "word": "यो",
+          "start": 25.429,
+          "end": 25.619
+        },
+        {
+          "word": "ताल",
+          "start": 25.619,
+          "end": 25.905
+        },
+        {
+          "word": "विश्वकै",
+          "start": 26.095,
+          "end": 26.476
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 26.476,
+          "end": 27.048
+        },
+        {
+          "word": "अग्लो",
+          "start": 27.048,
+          "end": 27.333
+        },
+        {
+          "word": "स्थानको",
+          "start": 27.333,
+          "end": 27.619
+        },
+        {
+          "word": "ताल",
+          "start": 27.619,
+          "end": 27.81
+        },
+        {
+          "word": "मानिन्छ।",
+          "start": 27.81,
+          "end": 28.19
+        }
+      ]
+    },
+    {
+      "id": "04_phewa",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "माछापुच्छ्रेको छायाँ",
+      "nickname": "फेवा ताल",
+      "target": "कास्की",
+      "fact_chip": "बीचमा तालबाराही मन्दिर",
+      "narration": "चौथो, फेवा ताल, कास्की जिल्लामा। यहाँ माछापुच्छ्रे हिमालको छायाँ देखिन्छ, र बीचमा तालबाराही मन्दिर छ।",
+      "camera": {
+        "lon": 83.95,
+        "lat": 28.21,
+        "zoom": 9.2,
+        "pitch": 50,
+        "bearing": 8
+      },
+      "highlight_districts": [
+        "kaski"
+      ],
+      "pins": [
+        {
+          "ne": "फेवा ताल",
+          "lon": 83.95,
+          "lat": 28.21
+        }
+      ],
+      "accent": "#10B981",
+      "duration_est": 4.4,
+      "photo_query": "Phewa Lake Pokhara Nepal",
+      "photos": [
+        {
+          "url": "photos/04_phewa_phewa_lake_pokhara_nepal_178d5cbb16.jpg",
+          "caption": "फेवा ताल, कास्की",
+          "credit": "Iamavinashk (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 28.381,
+      "end": 34.714,
+      "duration": 6.333,
+      "words": [
+        {
+          "word": "चौथो,",
+          "start": 28.571,
+          "end": 28.876
+        },
+        {
+          "word": "फेवा",
+          "start": 29.143,
+          "end": 29.429
+        },
+        {
+          "word": "ताल,",
+          "start": 29.429,
+          "end": 29.714
+        },
+        {
+          "word": "कास्की",
+          "start": 29.81,
+          "end": 30.19
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 30.19,
+          "end": 30.476
+        },
+        {
+          "word": "यहाँ",
+          "start": 30.952,
+          "end": 31.143
+        },
+        {
+          "word": "माछापुच्छ्रे",
+          "start": 31.143,
+          "end": 31.714
+        },
+        {
+          "word": "हिमालको",
+          "start": 31.714,
+          "end": 32.095
+        },
+        {
+          "word": "छायाँ",
+          "start": 32.095,
+          "end": 32.286
+        },
+        {
+          "word": "देखिन्छ,",
+          "start": 32.286,
+          "end": 32.762
+        },
+        {
+          "word": "र",
+          "start": 32.952,
+          "end": 33.048
+        },
+        {
+          "word": "बीचमा",
+          "start": 33.048,
+          "end": 33.333
+        },
+        {
+          "word": "तालबाराही",
+          "start": 33.333,
+          "end": 34.0
+        },
+        {
+          "word": "मन्दिर",
+          "start": 34.0,
+          "end": 34.286
+        },
+        {
+          "word": "छ।",
+          "start": 34.286,
+          "end": 34.476
+        }
+      ]
+    },
+    {
+      "id": "05_begnas_rupa",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "पोखरा उपत्यकाका ताल",
+      "nickname": "बेगनास र रुपा ताल",
+      "target": "कास्की",
+      "fact_chip": "बेगनास दोस्रो र रुपा तेस्रो ठूलो ताल",
+      "narration": "पाँचौँ, बेगनास र रुपा ताल पनि कास्कीमै पर्छन्। बेगनास पोखरा उपत्यकाको दोस्रो ठूलो ताल हो भने रुपा तेस्रो।",
+      "camera": {
+        "lon": 84.11,
+        "lat": 28.16,
+        "zoom": 9.4,
+        "pitch": 52,
+        "bearing": -6
+      },
+      "highlight_districts": [
+        "kaski"
+      ],
+      "pins": [
+        {
+          "ne": "बेगनास ताल",
+          "lon": 84.09,
+          "lat": 28.17
+        },
+        {
+          "ne": "रुपा ताल",
+          "lon": 84.13,
+          "lat": 28.15
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 4.8,
+      "photo_query": "Begnas Lake Pokhara Nepal",
+      "photos": [
+        {
+          "url": "photos/05_begnas_rupa_begnas_lake_pokhara_nepal_c51c136453.jpg",
+          "caption": "बेगनास र रुपा ताल",
+          "credit": "Shadow Ayush (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 34.714,
+      "end": 41.334,
+      "duration": 6.62,
+      "words": [
+        {
+          "word": "पाँचौँ,",
+          "start": 34.952,
+          "end": 35.333
+        },
+        {
+          "word": "बेगनास",
+          "start": 35.524,
+          "end": 36.0
+        },
+        {
+          "word": "र",
+          "start": 36.0,
+          "end": 36.06
+        },
+        {
+          "word": "रुपा",
+          "start": 36.0,
+          "end": 36.286
+        },
+        {
+          "word": "ताल",
+          "start": 36.286,
+          "end": 36.476
+        },
+        {
+          "word": "पनि",
+          "start": 36.476,
+          "end": 36.667
+        },
+        {
+          "word": "कास्कीमै",
+          "start": 36.667,
+          "end": 37.048
+        },
+        {
+          "word": "पर्छन्।",
+          "start": 37.048,
+          "end": 37.429
+        },
+        {
+          "word": "बेगनास",
+          "start": 37.81,
+          "end": 38.286
+        },
+        {
+          "word": "पोखरा",
+          "start": 38.286,
+          "end": 38.571
+        },
+        {
+          "word": "उपत्यकाको",
+          "start": 38.571,
+          "end": 39.143
+        },
+        {
+          "word": "दोस्रो",
+          "start": 39.143,
+          "end": 39.524
+        },
+        {
+          "word": "ठूलो",
+          "start": 39.524,
+          "end": 39.714
+        },
+        {
+          "word": "ताल",
+          "start": 39.714,
+          "end": 39.905
+        },
+        {
+          "word": "हो",
+          "start": 39.905,
+          "end": 40.0
+        },
+        {
+          "word": "भने",
+          "start": 40.0,
+          "end": 40.19
+        },
+        {
+          "word": "रुपा",
+          "start": 40.381,
+          "end": 40.667
+        },
+        {
+          "word": "तेस्रो।",
+          "start": 40.667,
+          "end": 41.143
+        }
+      ]
+    },
+    {
+      "id": "06_ghodaghodi",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "तराईको ठूलो ताल",
+      "nickname": "घोडाघोडी ताल",
+      "target": "कैलाली",
+      "fact_chip": "रामसार सूचीमा सूचीकृत",
+      "narration": "छैटौँ, घोडाघोडी ताल, कैलाली जिल्लामा। हत्केला आकारको यो ताल तराईको सबैभन्दा ठूलो प्राकृतिक ताल हो र रामसार सूचीमा सूचीकृत छ।",
+      "camera": {
+        "lon": 81.03,
+        "lat": 28.69,
+        "zoom": 8.8,
+        "pitch": 48,
+        "bearing": 12
+      },
+      "highlight_districts": [
+        "kailali"
+      ],
+      "pins": [
+        {
+          "ne": "घोडाघोडी ताल",
+          "lon": 81.03,
+          "lat": 28.69
+        }
+      ],
+      "accent": "#22C55E",
+      "duration_est": 5,
+      "photo_query": "Ghodaghodi Lake Kailali Nepal",
+      "photos": [
+        {
+          "url": "photos/06_ghodaghodi_ghodaghodi_lake_kailali_ne_b565c660e2.jpg",
+          "caption": "घोडाघोडी ताल, कैलाली",
+          "credit": "Abhinav Joshi (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 41.334,
+      "end": 50.0,
+      "duration": 8.666,
+      "words": [
+        {
+          "word": "छैटौँ,",
+          "start": 41.524,
+          "end": 42.0
+        },
+        {
+          "word": "घोडाघोडी",
+          "start": 42.095,
+          "end": 42.571
+        },
+        {
+          "word": "ताल,",
+          "start": 42.571,
+          "end": 42.762
+        },
+        {
+          "word": "कैलाली",
+          "start": 42.952,
+          "end": 43.333
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 43.333,
+          "end": 43.714
+        },
+        {
+          "word": "हत्केला",
+          "start": 44.286,
+          "end": 44.762
+        },
+        {
+          "word": "आकारको",
+          "start": 44.762,
+          "end": 45.143
+        },
+        {
+          "word": "यो",
+          "start": 45.143,
+          "end": 45.333
+        },
+        {
+          "word": "ताल",
+          "start": 45.333,
+          "end": 45.524
+        },
+        {
+          "word": "तराईको",
+          "start": 45.524,
+          "end": 45.905
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 45.905,
+          "end": 46.571
+        },
+        {
+          "word": "ठूलो",
+          "start": 46.571,
+          "end": 46.857
+        },
+        {
+          "word": "प्राकृतिक",
+          "start": 46.857,
+          "end": 47.429
+        },
+        {
+          "word": "ताल",
+          "start": 47.429,
+          "end": 47.619
+        },
+        {
+          "word": "हो",
+          "start": 47.619,
+          "end": 47.81
+        },
+        {
+          "word": "र",
+          "start": 48.0,
+          "end": 48.095
+        },
+        {
+          "word": "रामसार",
+          "start": 48.095,
+          "end": 48.476
+        },
+        {
+          "word": "सूचीमा",
+          "start": 48.476,
+          "end": 48.857
+        },
+        {
+          "word": "सूचीकृत",
+          "start": 48.857,
+          "end": 49.333
+        },
+        {
+          "word": "छ।",
+          "start": 49.333,
+          "end": 49.524
+        }
+      ]
+    },
+    {
+      "id": "07_beeshazari",
+      "kind": "nickname",
+      "index": 7,
+      "tag": "वन्यजन्तुको बासस्थान",
+      "nickname": "बीसहजारी ताल",
+      "target": "चितवन",
+      "fact_chip": "रामसार सूचीमा सूचीकृत",
+      "narration": "सातौँ, बीसहजारी ताल, चितवन जिल्लामा। रामसार सूचीमा सूचीकृत यो ताल वन्यजन्तु अवलोकनका लागि प्रसिद्ध छ।",
+      "camera": {
+        "lon": 84.43,
+        "lat": 27.6,
+        "zoom": 9,
+        "pitch": 48,
+        "bearing": -10
+      },
+      "highlight_districts": [
+        "chitwan"
+      ],
+      "pins": [
+        {
+          "ne": "बीसहजारी ताल",
+          "lon": 84.43,
+          "lat": 27.6
+        }
+      ],
+      "accent": "#F97316",
+      "duration_est": 4.4,
+      "photo_query": "Bishazari Tal Chitwan Nepal",
+      "photos": [
+        {
+          "url": "photos/07_beeshazari_bishazari_tal_chitwan_nepa_271756566c.jpg",
+          "caption": "बीसहजारी ताल, चितवन",
+          "credit": "Kandelvijaya (CC BY-SA 3.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 50.0,
+      "end": 57.666,
+      "duration": 7.666,
+      "words": [
+        {
+          "word": "सातौँ,",
+          "start": 50.476,
+          "end": 50.857
+        },
+        {
+          "word": "बीसहजारी",
+          "start": 51.143,
+          "end": 51.714
+        },
+        {
+          "word": "ताल,",
+          "start": 51.714,
+          "end": 52.0
+        },
+        {
+          "word": "चितवन",
+          "start": 52.095,
+          "end": 52.476
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 52.476,
+          "end": 52.857
+        },
+        {
+          "word": "रामसार",
+          "start": 53.619,
+          "end": 54.0
+        },
+        {
+          "word": "सूचीमा",
+          "start": 54.0,
+          "end": 54.476
+        },
+        {
+          "word": "सूचीकृत",
+          "start": 54.476,
+          "end": 54.952
+        },
+        {
+          "word": "यो",
+          "start": 54.952,
+          "end": 55.143
+        },
+        {
+          "word": "ताल",
+          "start": 55.143,
+          "end": 55.333
+        },
+        {
+          "word": "वन्यजन्तु",
+          "start": 55.333,
+          "end": 55.905
+        },
+        {
+          "word": "अवलोकनका",
+          "start": 55.905,
+          "end": 56.381
+        },
+        {
+          "word": "लागि",
+          "start": 56.381,
+          "end": 56.667
+        },
+        {
+          "word": "प्रसिद्ध",
+          "start": 56.667,
+          "end": 57.048
+        },
+        {
+          "word": "छ।",
+          "start": 57.048,
+          "end": 57.143
+        }
+      ]
+    },
+    {
+      "id": "08_gosaikunda",
+      "kind": "nickname",
+      "index": 8,
+      "tag": "पवित्र हिमाली कुण्ड",
+      "nickname": "गोसाइँकुण्ड",
+      "target": "रसुवा",
+      "fact_chip": "त्रिशूली नदीको उद्गमस्थल",
+      "narration": "आठौँ, गोसाइँकुण्ड, रसुवा जिल्लामा। जनैपूर्णिमामा यहाँ ठूलो मेला लाग्छ, र यो त्रिशूली नदीको उद्गमस्थल पनि हो।",
+      "camera": {
+        "lon": 85.41,
+        "lat": 28.08,
+        "zoom": 9.2,
+        "pitch": 55,
+        "bearing": 14
+      },
+      "highlight_districts": [
+        "rasuwa"
+      ],
+      "pins": [
+        {
+          "ne": "गोसाइँकुण्ड",
+          "lon": 85.41,
+          "lat": 28.08
+        }
+      ],
+      "accent": "#EC4899",
+      "duration_est": 4.8,
+      "photo_query": "Gosaikunda Lake Rasuwa Nepal",
+      "photos": [
+        {
+          "url": "photos/08_gosaikunda_gosaikunda_lake_rasuwa_nep_6c51734eca.jpg",
+          "caption": "गोसाइँकुण्ड, रसुवा",
+          "credit": "Susmitasatyal (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 57.666,
+      "end": 65.809,
+      "duration": 8.144,
+      "words": [
+        {
+          "word": "आठौँ,",
+          "start": 58.19,
+          "end": 58.571
+        },
+        {
+          "word": "गोसाइँकुण्ड,",
+          "start": 58.857,
+          "end": 59.524
+        },
+        {
+          "word": "रसुवा",
+          "start": 59.81,
+          "end": 60.095
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 60.095,
+          "end": 60.476
+        },
+        {
+          "word": "जनैपूर्णिमामा",
+          "start": 61.429,
+          "end": 62.19
+        },
+        {
+          "word": "यहाँ",
+          "start": 62.19,
+          "end": 62.476
+        },
+        {
+          "word": "ठूलो",
+          "start": 62.476,
+          "end": 62.762
+        },
+        {
+          "word": "मेला",
+          "start": 62.762,
+          "end": 63.048
+        },
+        {
+          "word": "लाग्छ,",
+          "start": 63.048,
+          "end": 63.429
+        },
+        {
+          "word": "र",
+          "start": 63.619,
+          "end": 63.714
+        },
+        {
+          "word": "यो",
+          "start": 63.714,
+          "end": 63.81
+        },
+        {
+          "word": "त्रिशूली",
+          "start": 63.81,
+          "end": 64.19
+        },
+        {
+          "word": "नदीको",
+          "start": 64.19,
+          "end": 64.571
+        },
+        {
+          "word": "उद्गमस्थल",
+          "start": 64.571,
+          "end": 65.048
+        },
+        {
+          "word": "पनि",
+          "start": 65.048,
+          "end": 65.238
+        },
+        {
+          "word": "हो।",
+          "start": 65.238,
+          "end": 65.333
+        }
+      ]
+    },
+    {
+      "id": "09_maipokhari",
+      "kind": "nickname",
+      "index": 9,
+      "tag": "नौ कुनाको पोखरी",
+      "nickname": "माइपोखरी",
+      "target": "इलाम",
+      "fact_chip": "रामसार सूचीमा सूचीकृत",
+      "narration": "नवौँ, माइपोखरी, इलाम जिल्लामा। नौ कुना भएको यो पोखरी रामसार सूचीमा सूचीकृत छ।",
+      "camera": {
+        "lon": 87.9,
+        "lat": 26.93,
+        "zoom": 9,
+        "pitch": 48,
+        "bearing": -8
+      },
+      "highlight_districts": [
+        "ilam"
+      ],
+      "pins": [
+        {
+          "ne": "माइपोखरी",
+          "lon": 87.9,
+          "lat": 26.93
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4,
+      "photo_query": "Mai Pokhari Ilam Nepal",
+      "photos": [
+        {
+          "url": "photos/09_maipokhari_mai_pokhari_ilam_nepal_cdaf4c0c2b.jpg",
+          "caption": "माइपोखरी, इलाम",
+          "credit": "Hari gurung77 (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 65.809,
+      "end": 72.143,
+      "duration": 6.334,
+      "words": [
+        {
+          "word": "नवौँ,",
+          "start": 66.286,
+          "end": 66.571
+        },
+        {
+          "word": "माइपोखरी,",
+          "start": 66.762,
+          "end": 67.429
+        },
+        {
+          "word": "इलाम",
+          "start": 67.619,
+          "end": 67.81
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 67.81,
+          "end": 68.095
+        },
+        {
+          "word": "नौ",
+          "start": 69.048,
+          "end": 69.238
+        },
+        {
+          "word": "कुना",
+          "start": 69.238,
+          "end": 69.524
+        },
+        {
+          "word": "भएको",
+          "start": 69.524,
+          "end": 69.81
+        },
+        {
+          "word": "यो",
+          "start": 69.81,
+          "end": 70.0
+        },
+        {
+          "word": "पोखरी",
+          "start": 70.0,
+          "end": 70.381
+        },
+        {
+          "word": "रामसार",
+          "start": 70.381,
+          "end": 70.762
+        },
+        {
+          "word": "सूचीमा",
+          "start": 70.762,
+          "end": 71.143
+        },
+        {
+          "word": "सूचीकृत",
+          "start": 71.143,
+          "end": 71.524
+        },
+        {
+          "word": "छ।",
+          "start": 71.524,
+          "end": 71.619
+        }
+      ]
+    },
+    {
+      "id": "10_jagadishpur",
+      "kind": "nickname",
+      "index": 10,
+      "tag": "सबैभन्दा ठूलो मानव निर्मित ताल",
+      "nickname": "जगदीशपुर ताल",
+      "target": "कपिलवस्तु",
+      "fact_chip": "पक्षी आरक्षका रूपमा प्रसिद्ध",
+      "narration": "दसौँ, जगदीशपुर ताल, कपिलवस्तु जिल्लामा। यो नेपालको सबैभन्दा ठूलो मानव निर्मित ताल हो र पक्षी आरक्षका रूपमा प्रसिद्ध छ।",
+      "camera": {
+        "lon": 83.07,
+        "lat": 27.6,
+        "zoom": 9,
+        "pitch": 46,
+        "bearing": 10
+      },
+      "highlight_districts": [
+        "kapilvastu"
+      ],
+      "pins": [
+        {
+          "ne": "जगदीशपुर ताल",
+          "lon": 83.07,
+          "lat": 27.6
+        }
+      ],
+      "accent": "#10B981",
+      "duration_est": 5,
+      "photo_query": "Jagadishpur Reservoir Kapilvastu",
+      "photos": [
+        {
+          "url": "photos/10_jagadishpur_jagadishpur_reservoir_kap_c52ff6a632.jpg",
+          "caption": "जगदीशपुर ताल, कपिलवस्तु",
+          "credit": "Rajesh Dhungana (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 72.143,
+      "end": 81.0,
+      "duration": 8.857,
+      "words": [
+        {
+          "word": "दसौँ,",
+          "start": 72.667,
+          "end": 73.048
+        },
+        {
+          "word": "जगदीशपुर",
+          "start": 73.333,
+          "end": 73.905
+        },
+        {
+          "word": "ताल,",
+          "start": 73.905,
+          "end": 74.095
+        },
+        {
+          "word": "कपिलवस्तु",
+          "start": 74.381,
+          "end": 74.857
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 74.857,
+          "end": 75.143
+        },
+        {
+          "word": "यो",
+          "start": 76.0,
+          "end": 76.095
+        },
+        {
+          "word": "नेपालको",
+          "start": 76.095,
+          "end": 76.571
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 76.571,
+          "end": 77.143
+        },
+        {
+          "word": "ठूलो",
+          "start": 77.143,
+          "end": 77.524
+        },
+        {
+          "word": "मानव",
+          "start": 77.524,
+          "end": 77.81
+        },
+        {
+          "word": "निर्मित",
+          "start": 77.81,
+          "end": 78.19
+        },
+        {
+          "word": "ताल",
+          "start": 78.19,
+          "end": 78.381
+        },
+        {
+          "word": "हो",
+          "start": 78.381,
+          "end": 78.571
+        },
+        {
+          "word": "र",
+          "start": 78.857,
+          "end": 78.952
+        },
+        {
+          "word": "पक्षी",
+          "start": 78.952,
+          "end": 79.333
+        },
+        {
+          "word": "आरक्षका",
+          "start": 79.333,
+          "end": 79.714
+        },
+        {
+          "word": "रूपमा",
+          "start": 79.714,
+          "end": 80.0
+        },
+        {
+          "word": "प्रसिद्ध",
+          "start": 80.0,
+          "end": 80.381
+        },
+        {
+          "word": "छ।",
+          "start": 80.381,
+          "end": 80.476
+        }
+      ]
+    },
+    {
+      "id": "11_indrasarovar",
+      "kind": "nickname",
+      "index": 11,
+      "tag": "जलविद्युत्का लागि बनेको ताल",
+      "nickname": "इन्द्रसरोवर",
+      "target": "मकवानपुर",
+      "fact_chip": "कुलेखानी जलविद्युत् आयोजनाले बनाएको",
+      "narration": "एघारौँ, इन्द्रसरोवर, मकवानपुर जिल्लामा। कुलेखानी जलविद्युत् आयोजनाका लागि बनाइएको यो पनि एउटा मानव निर्मित ताल हो।",
+      "camera": {
+        "lon": 85.15,
+        "lat": 27.6,
+        "zoom": 9.2,
+        "pitch": 50,
+        "bearing": -12
+      },
+      "highlight_districts": [
+        "makwanpur"
+      ],
+      "pins": [
+        {
+          "ne": "इन्द्रसरोवर",
+          "lon": 85.15,
+          "lat": 27.6
+        }
+      ],
+      "accent": "#06B6D4",
+      "duration_est": 4.6,
+      "photo_query": "Indra Sarovar Kulekhani Makwanpur",
+      "photos": [
+        {
+          "url": "photos/11_indrasarovar_indra_sarovar_kulekhani__ae82476228.jpg",
+          "caption": "इन्द्रसरोवर, मकवानपुर",
+          "credit": "Saddam Hussain Ansari (CC BY 4.0)",
+          "source": "wikimedia-ai-fallback"
+        }
+      ],
+      "start": 81.0,
+      "end": 88.809,
+      "duration": 7.809,
+      "words": [
+        {
+          "word": "एघारौँ,",
+          "start": 81.524,
+          "end": 81.81
+        },
+        {
+          "word": "इन्द्रसरोवर,",
+          "start": 82.095,
+          "end": 82.762
+        },
+        {
+          "word": "मकवानपुर",
+          "start": 83.048,
+          "end": 83.524
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 83.524,
+          "end": 83.81
+        },
+        {
+          "word": "कुलेखानी",
+          "start": 84.571,
+          "end": 85.143
+        },
+        {
+          "word": "जलविद्युत्",
+          "start": 85.143,
+          "end": 85.524
+        },
+        {
+          "word": "आयोजनाका",
+          "start": 85.524,
+          "end": 86.095
+        },
+        {
+          "word": "लागि",
+          "start": 86.095,
+          "end": 86.286
+        },
+        {
+          "word": "बनाइएको",
+          "start": 86.286,
+          "end": 86.857
+        },
+        {
+          "word": "यो",
+          "start": 86.857,
+          "end": 87.048
+        },
+        {
+          "word": "पनि",
+          "start": 87.048,
+          "end": 87.238
+        },
+        {
+          "word": "एउटा",
+          "start": 87.238,
+          "end": 87.429
+        },
+        {
+          "word": "मानव",
+          "start": 87.429,
+          "end": 87.714
+        },
+        {
+          "word": "निर्मित",
+          "start": 87.714,
+          "end": 88.0
+        },
+        {
+          "word": "ताल",
+          "start": 88.0,
+          "end": 88.286
+        },
+        {
+          "word": "हो।",
+          "start": 88.286,
+          "end": 88.381
+        }
+      ]
+    },
+    {
+      "id": "12_tsho_rolpa",
+      "kind": "nickname",
+      "index": 12,
+      "tag": "सबैभन्दा ठूलो हिमताल",
+      "nickname": "छो रोल्पा ताल",
+      "target": "दोलखा",
+      "fact_chip": "विस्फोटको जोखिममा रहेको चर्चित हिमताल",
+      "narration": "बाह्रौँ, छो रोल्पा ताल, दोलखा जिल्लामा। यो नेपालको सबैभन्दा ठूलो हिमताल हो, र विस्फोटको जोखिमका कारण निकै चर्चित छ।",
+      "camera": {
+        "lon": 86.47,
+        "lat": 27.86,
+        "zoom": 9.2,
+        "pitch": 56,
+        "bearing": 12
+      },
+      "highlight_districts": [
+        "dolakha"
+      ],
+      "pins": [
+        {
+          "ne": "छो रोल्पा",
+          "lon": 86.47,
+          "lat": 27.86
+        }
+      ],
+      "accent": "#F43F5E",
+      "duration_est": 5,
+      "photo_query": "Tsho Rolpa Glacier Lake Dolakha",
+      "photos": [
+        {
+          "url": "photos/12_tsho_rolpa_tsho_rolpa_glacier_lake_do_021bea85b4.jpg",
+          "caption": "छो रोल्पा ताल, दोलखा",
+          "credit": "Hrishav398 (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 88.809,
+      "end": 96.857,
+      "duration": 8.048,
+      "words": [
+        {
+          "word": "बाह्रौँ,",
+          "start": 89.238,
+          "end": 89.619
+        },
+        {
+          "word": "छो",
+          "start": 89.81,
+          "end": 89.976
+        },
+        {
+          "word": "रोल्पा",
+          "start": 89.976,
+          "end": 90.476
+        },
+        {
+          "word": "ताल,",
+          "start": 90.476,
+          "end": 90.667
+        },
+        {
+          "word": "दोलखा",
+          "start": 91.048,
+          "end": 91.333
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 91.333,
+          "end": 91.619
+        },
+        {
+          "word": "यो",
+          "start": 92.571,
+          "end": 92.667
+        },
+        {
+          "word": "नेपालको",
+          "start": 92.667,
+          "end": 93.048
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 93.048,
+          "end": 93.524
+        },
+        {
+          "word": "ठूलो",
+          "start": 93.524,
+          "end": 93.81
+        },
+        {
+          "word": "हिमताल",
+          "start": 93.81,
+          "end": 94.19
+        },
+        {
+          "word": "हो,",
+          "start": 94.19,
+          "end": 94.381
+        },
+        {
+          "word": "र",
+          "start": 94.571,
+          "end": 94.667
+        },
+        {
+          "word": "विस्फोटको",
+          "start": 94.667,
+          "end": 95.143
+        },
+        {
+          "word": "जोखिमका",
+          "start": 95.143,
+          "end": 95.524
+        },
+        {
+          "word": "कारण",
+          "start": 95.524,
+          "end": 95.81
+        },
+        {
+          "word": "निकै",
+          "start": 95.81,
+          "end": 96.095
+        },
+        {
+          "word": "चर्चित",
+          "start": 96.095,
+          "end": 96.476
+        },
+        {
+          "word": "छ।",
+          "start": 96.476,
+          "end": 96.571
+        }
+      ]
+    },
+    {
+      "id": "13_imja",
+      "kind": "nickname",
+      "index": 13,
+      "tag": "सगरमाथा क्षेत्रको हिमताल",
+      "nickname": "इम्जा ताल",
+      "target": "सोलुखुम्बु",
+      "fact_chip": "सगरमाथा क्षेत्रमा अवस्थित चर्चित हिमताल",
+      "narration": "तेह्रौँ, इम्जा ताल, सोलुखुम्बु जिल्लामा। सगरमाथा क्षेत्रमा रहेको यो चर्चित हिमताल हो।",
+      "camera": {
+        "lon": 86.93,
+        "lat": 27.9,
+        "zoom": 9.3,
+        "pitch": 57,
+        "bearing": -10
+      },
+      "highlight_districts": [
+        "solukhumbu"
+      ],
+      "pins": [
+        {
+          "ne": "इम्जा ताल",
+          "lon": 86.93,
+          "lat": 27.9
+        }
+      ],
+      "accent": "#A855F7",
+      "duration_est": 4.2,
+      "photo_query": "Imja Tsho Solukhumbu Nepal",
+      "photos": [
+        {
+          "url": "photos/13_imja_imja_tsho_solukhumbu_nepal_d9d4d388d2.jpg",
+          "caption": "इम्जा ताल, सोलुखुम्बु",
+          "credit": "Sergey Pashko (CC BY 3.0)",
+          "source": "wikimedia-ai-fallback"
+        }
+      ],
+      "start": 96.857,
+      "end": 103.285,
+      "duration": 6.428,
+      "words": [
+        {
+          "word": "तेह्रौँ,",
+          "start": 97.143,
+          "end": 97.524
+        },
+        {
+          "word": "इम्जा",
+          "start": 97.905,
+          "end": 98.286
+        },
+        {
+          "word": "ताल,",
+          "start": 98.286,
+          "end": 98.476
+        },
+        {
+          "word": "सोलुखुम्बु",
+          "start": 98.762,
+          "end": 99.333
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 99.333,
+          "end": 99.714
+        },
+        {
+          "word": "सगरमाथा",
+          "start": 100.381,
+          "end": 100.952
+        },
+        {
+          "word": "क्षेत्रमा",
+          "start": 100.952,
+          "end": 101.333
+        },
+        {
+          "word": "रहेको",
+          "start": 101.333,
+          "end": 101.714
+        },
+        {
+          "word": "यो",
+          "start": 101.714,
+          "end": 102.0
+        },
+        {
+          "word": "चर्चित",
+          "start": 102.0,
+          "end": 102.476
+        },
+        {
+          "word": "हिमताल",
+          "start": 102.476,
+          "end": 102.857
+        },
+        {
+          "word": "हो।",
+          "start": 102.857,
+          "end": 102.952
+        }
+      ]
+    },
+    {
+      "id": "14_janakpur_ponds",
+      "kind": "nickname",
+      "index": 14,
+      "tag": "धार्मिक पोखरीहरू",
+      "nickname": "गंगासागर र धनुषसागर",
+      "target": "धनुषा",
+      "fact_chip": "जनकपुरधामका ऐतिहासिक र धार्मिक पोखरी",
+      "narration": "चौधौँ, गंगासागर र धनुषसागर, धनुषा जिल्लाको जनकपुरधाममा। यी ऐतिहासिक र धार्मिक पोखरीहरू हुन्।",
+      "camera": {
+        "lon": 85.93,
+        "lat": 26.71,
+        "zoom": 9.2,
+        "pitch": 46,
+        "bearing": 8
+      },
+      "highlight_districts": [
+        "dhanusha"
+      ],
+      "pins": [
+        {
+          "ne": "जनकपुरधाम",
+          "lon": 85.93,
+          "lat": 26.71
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 4.4,
+      "photo_query": "Janaki Mandir Janakpur Nepal",
+      "photos": [
+        {
+          "url": "photos/14_janakpur_ponds_janaki_mandir_janakpur_a4d4e8b435.jpg",
+          "caption": "गंगासागर र धनुषसागर",
+          "credit": "Bijay chaurasia (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 103.285,
+      "end": 111.238,
+      "duration": 7.953,
+      "words": [
+        {
+          "word": "चौधौँ,",
+          "start": 103.619,
+          "end": 104.0
+        },
+        {
+          "word": "गंगासागर",
+          "start": 104.667,
+          "end": 105.429
+        },
+        {
+          "word": "र",
+          "start": 105.524,
+          "end": 105.714
+        },
+        {
+          "word": "धनुषसागर,",
+          "start": 105.714,
+          "end": 106.381
+        },
+        {
+          "word": "धनुषा",
+          "start": 106.857,
+          "end": 107.238
+        },
+        {
+          "word": "जिल्लाको",
+          "start": 107.238,
+          "end": 107.714
+        },
+        {
+          "word": "जनकपुरधाममा।",
+          "start": 107.714,
+          "end": 108.571
+        },
+        {
+          "word": "यी",
+          "start": 108.857,
+          "end": 109.048
+        },
+        {
+          "word": "ऐतिहासिक",
+          "start": 109.048,
+          "end": 109.619
+        },
+        {
+          "word": "र",
+          "start": 109.619,
+          "end": 109.81
+        },
+        {
+          "word": "धार्मिक",
+          "start": 109.81,
+          "end": 110.095
+        },
+        {
+          "word": "पोखरीहरू",
+          "start": 110.095,
+          "end": 110.571
+        },
+        {
+          "word": "हुन्।",
+          "start": 110.571,
+          "end": 110.762
+        }
+      ]
+    },
+    {
+      "id": "15_ranipokhari",
+      "kind": "nickname",
+      "index": 15,
+      "tag": "शोकमा बनेको पोखरी",
+      "nickname": "रानीपोखरी",
+      "target": "काठमाडौँ",
+      "fact_chip": "वि.सं. १७२७ मा प्रताप मल्लले बनाएको",
+      "narration": "पन्ध्रौँ, रानीपोखरी, काठमाडौँ जिल्लामा। राजा प्रताप मल्लले छोरा चक्रवर्तेन्द्र मल्लको शोकमा विक्रम सम्वत् सत्र सय सत्ताइसमा यो बनाएका थिए।",
+      "camera": {
+        "lon": 85.315,
+        "lat": 27.705,
+        "zoom": 9.4,
+        "pitch": 50,
+        "bearing": -8
+      },
+      "highlight_districts": [
+        "kathmandu"
+      ],
+      "pins": [
+        {
+          "ne": "रानीपोखरी",
+          "lon": 85.315,
+          "lat": 27.705
+        }
+      ],
+      "accent": "#EC4899",
+      "duration_est": 5.2,
+      "photo_query": "Rani Pokhari Kathmandu Nepal",
+      "photos": [
+        {
+          "url": "photos/15_ranipokhari_rani_pokhari_kathmandu_ne_e117c3ad00.jpg",
+          "caption": "रानीपोखरी, काठमाडौँ",
+          "credit": "Rajesh Dhungana (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 111.238,
+      "end": 121.0,
+      "duration": 9.762,
+      "words": [
+        {
+          "word": "पन्ध्रौँ,",
+          "start": 111.714,
+          "end": 112.095
+        },
+        {
+          "word": "रानीपोखरी,",
+          "start": 112.381,
+          "end": 113.048
+        },
+        {
+          "word": "काठमाडौँ",
+          "start": 113.238,
+          "end": 113.714
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 113.714,
+          "end": 114.095
+        },
+        {
+          "word": "राजा",
+          "start": 115.048,
+          "end": 115.333
+        },
+        {
+          "word": "प्रताप",
+          "start": 115.333,
+          "end": 115.714
+        },
+        {
+          "word": "मल्लले",
+          "start": 115.714,
+          "end": 116.19
+        },
+        {
+          "word": "छोरा",
+          "start": 116.19,
+          "end": 116.571
+        },
+        {
+          "word": "चक्रवर्तेन्द्र",
+          "start": 116.571,
+          "end": 117.238
+        },
+        {
+          "word": "मल्लको",
+          "start": 117.238,
+          "end": 117.619
+        },
+        {
+          "word": "शोकमा",
+          "start": 117.619,
+          "end": 118.095
+        },
+        {
+          "word": "विक्रम",
+          "start": 118.19,
+          "end": 118.476
+        },
+        {
+          "word": "सम्वत्",
+          "start": 118.476,
+          "end": 118.857
+        },
+        {
+          "word": "सत्र",
+          "start": 118.857,
+          "end": 119.429
+        },
+        {
+          "word": "सय",
+          "start": 119.429,
+          "end": 119.714
+        },
+        {
+          "word": "सत्ताइसमा",
+          "start": 119.714,
+          "end": 119.905
+        },
+        {
+          "word": "यो",
+          "start": 120.0,
+          "end": 120.095
+        },
+        {
+          "word": "बनाएका",
+          "start": 120.095,
+          "end": 120.476
+        },
+        {
+          "word": "थिए।",
+          "start": 120.476,
+          "end": 120.667
+        }
+      ]
+    },
+    {
+      "id": "16_taudaha",
+      "kind": "nickname",
+      "index": 16,
+      "tag": "नागराजाको बासस्थान",
+      "nickname": "टौदह",
+      "target": "काठमाडौँ",
+      "fact_chip": "उपत्यकाको सबैभन्दा ठूलो प्राकृतिक पोखरी",
+      "narration": "सोह्रौँ, टौदह, पनि काठमाडौँ जिल्लामै पर्छ। यो नागराजा कर्कोटकको बासस्थान मानिन्छ र उपत्यकाको सबैभन्दा ठूलो प्राकृतिक पोखरी हो।",
+      "camera": {
+        "lon": 85.28,
+        "lat": 27.65,
+        "zoom": 9.4,
+        "pitch": 52,
+        "bearing": 10
+      },
+      "highlight_districts": [
+        "kathmandu"
+      ],
+      "pins": [
+        {
+          "ne": "टौदह",
+          "lon": 85.28,
+          "lat": 27.65
+        }
+      ],
+      "accent": "#22C55E",
+      "duration_est": 4.8,
+      "photo_query": "Taudaha Lake Kathmandu Nepal",
+      "photos": [
+        {
+          "url": "photos/16_taudaha_taudaha_lake_kathmandu_nepal_2c0b884392.jpg",
+          "caption": "टौदह, काठमाडौँ",
+          "credit": "Prasan Shrestha (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 121.0,
+      "end": 130.238,
+      "duration": 9.238,
+      "words": [
+        {
+          "word": "सोह्रौँ,",
+          "start": 121.333,
+          "end": 121.81
+        },
+        {
+          "word": "टौदह,",
+          "start": 122.19,
+          "end": 122.571
+        },
+        {
+          "word": "पनि",
+          "start": 122.952,
+          "end": 123.143
+        },
+        {
+          "word": "काठमाडौँ",
+          "start": 123.143,
+          "end": 123.524
+        },
+        {
+          "word": "जिल्लामै",
+          "start": 123.524,
+          "end": 123.905
+        },
+        {
+          "word": "पर्छ।",
+          "start": 123.905,
+          "end": 124.19
+        },
+        {
+          "word": "यो",
+          "start": 124.762,
+          "end": 124.952
+        },
+        {
+          "word": "नागराजा",
+          "start": 124.952,
+          "end": 125.524
+        },
+        {
+          "word": "कर्कोटकको",
+          "start": 125.524,
+          "end": 126.19
+        },
+        {
+          "word": "बासस्थान",
+          "start": 126.19,
+          "end": 126.667
+        },
+        {
+          "word": "मानिन्छ",
+          "start": 126.667,
+          "end": 127.143
+        },
+        {
+          "word": "र",
+          "start": 127.333,
+          "end": 127.429
+        },
+        {
+          "word": "उपत्यकाको",
+          "start": 127.429,
+          "end": 128.095
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 128.095,
+          "end": 128.667
+        },
+        {
+          "word": "ठूलो",
+          "start": 128.667,
+          "end": 129.048
+        },
+        {
+          "word": "प्राकृतिक",
+          "start": 129.048,
+          "end": 129.524
+        },
+        {
+          "word": "पोखरी",
+          "start": 129.524,
+          "end": 129.81
+        },
+        {
+          "word": "हो।",
+          "start": 129.81,
+          "end": 129.905
+        }
+      ]
+    },
+    {
+      "id": "17_siddhapokhari",
+      "kind": "nickname",
+      "index": 17,
+      "tag": "ऐतिहासिक पोखरी",
+      "nickname": "सिद्धपोखरी",
+      "target": "भक्तपुर",
+      "fact_chip": "भक्तपुरको सबैभन्दा ठूलो ऐतिहासिक पोखरी",
+      "narration": "र सत्रौँ, सिद्धपोखरी, भक्तपुर जिल्लामा। यो भक्तपुरको सबैभन्दा ठूलो ऐतिहासिक पोखरी हो।",
+      "camera": {
+        "lon": 85.43,
+        "lat": 27.67,
+        "zoom": 9.4,
+        "pitch": 48,
+        "bearing": -6
+      },
+      "highlight_districts": [
+        "bhaktapur"
+      ],
+      "pins": [
+        {
+          "ne": "सिद्धपोखरी",
+          "lon": 85.43,
+          "lat": 27.67
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 4,
+      "photo_query": "Siddha Pokhari Bhaktapur Nepal",
+      "photos": [
+        {
+          "url": "photos/17_siddhapokhari_siddha_pokhari_bhaktapu_e8cd4d8d58.jpg",
+          "caption": "सिद्धपोखरी, भक्तपुर",
+          "credit": "Bijay Chaurasia (CC BY-SA 4.0)",
+          "source": "wikimedia-ai"
+        }
+      ],
+      "start": 130.238,
+      "end": 136.572,
+      "duration": 6.334,
+      "words": [
+        {
+          "word": "र",
+          "start": 130.571,
+          "end": 130.667
+        },
+        {
+          "word": "सत्रौँ,",
+          "start": 130.667,
+          "end": 131.143
+        },
+        {
+          "word": "सिद्धपोखरी,",
+          "start": 131.429,
+          "end": 132.095
+        },
+        {
+          "word": "भक्तपुर",
+          "start": 132.381,
+          "end": 132.857
+        },
+        {
+          "word": "जिल्लामा।",
+          "start": 132.857,
+          "end": 133.238
+        },
+        {
+          "word": "यो",
+          "start": 133.81,
+          "end": 134.0
+        },
+        {
+          "word": "भक्तपुरको",
+          "start": 134.0,
+          "end": 134.571
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 134.571,
+          "end": 135.143
+        },
+        {
+          "word": "ठूलो",
+          "start": 135.143,
+          "end": 135.429
+        },
+        {
+          "word": "ऐतिहासिक",
+          "start": 135.429,
+          "end": 135.905
+        },
+        {
+          "word": "पोखरी",
+          "start": 135.905,
+          "end": 136.19
+        },
+        {
+          "word": "हो।",
+          "start": 136.19,
+          "end": 136.286
+        }
+      ]
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "कमेन्टमा लेख्नुहोस्!",
+      "headline": "तपाईंको मनपर्ने ताल कुन हो?",
+      "subline": "फलो र सेभ गर्नुहोस् 🇳🇵",
+      "narration": "हिमालदेखि तराईसम्म, नेपालका ताल अचम्मका छन्। तपाईंको मनपर्ने ताल कुन हो? कमेन्टमा लेख्नुहोला र यस्तै नक्सा भिडियोका लागि फलो गर्नुहोस्!",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.32,
+        "zoom": 5.95,
+        "pitch": 42,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "duration_est": 5,
+      "start": 136.572,
+      "end": 146.993,
+      "duration": 10.421,
+      "words": [
+        {
+          "word": "हिमालदेखि",
+          "start": 136.857,
+          "end": 137.429
+        },
+        {
+          "word": "तराईसम्म,",
+          "start": 137.429,
+          "end": 138.095
+        },
+        {
+          "word": "नेपालका",
+          "start": 138.19,
+          "end": 138.667
+        },
+        {
+          "word": "ताल",
+          "start": 138.667,
+          "end": 138.952
+        },
+        {
+          "word": "अचम्मका",
+          "start": 139.048,
+          "end": 139.524
+        },
+        {
+          "word": "छन्।",
+          "start": 139.524,
+          "end": 139.714
+        },
+        {
+          "word": "तपाईंको",
+          "start": 140.286,
+          "end": 140.667
+        },
+        {
+          "word": "मनपर्ने",
+          "start": 140.667,
+          "end": 141.143
+        },
+        {
+          "word": "ताल",
+          "start": 141.143,
+          "end": 141.333
+        },
+        {
+          "word": "कुन",
+          "start": 141.333,
+          "end": 141.619
+        },
+        {
+          "word": "हो?",
+          "start": 141.619,
+          "end": 141.714
+        },
+        {
+          "word": "कमेन्टमा",
+          "start": 142.095,
+          "end": 142.476
+        },
+        {
+          "word": "लेख्नुहोला",
+          "start": 142.476,
+          "end": 142.952
+        },
+        {
+          "word": "र",
+          "start": 143.333,
+          "end": 143.429
+        },
+        {
+          "word": "यस्तै",
+          "start": 143.429,
+          "end": 143.714
+        },
+        {
+          "word": "नक्सा",
+          "start": 143.714,
+          "end": 144.095
+        },
+        {
+          "word": "भिडियोका",
+          "start": 144.095,
+          "end": 144.476
+        },
+        {
+          "word": "लागि",
+          "start": 144.476,
+          "end": 144.762
+        },
+        {
+          "word": "फलो",
+          "start": 145.238,
+          "end": 145.429
+        },
+        {
+          "word": "गर्नुहोस्!",
+          "start": 145.429,
+          "end": 145.905
+        }
+      ]
+    }
+  ]
+}

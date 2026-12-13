@@ -1,17 +1,21 @@
 export const FLOW_URL = 'https://labs.google/fx/tools/flow';
 
+const escapeRe = s => String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // All Google Flow UI selectors live here. If Flow changes its UI, update this file only.
 export const SELECTORS = {
   pageUrl: /flow\.google\.com|labs\.google\/fx\/tools\/flow/i,
   settingsTrigger: 'button[aria-label="Settings trigger"]',
   modelFamilyButton: 'button[aria-label="Select model family"]',
-  modelMenuItem: /* exact start of the menu label, e.g. "Omni 1.1 Flash" */ name => new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+  modelMenuItem: /* matches optional leading emoji + exact start of model name, e.g. "🍌 Nano Banana 3" or "Omni 1.1 Flash" */ name => new RegExp('^[^\\p{L}\\p{N}]*' + escapeRe(name), 'iu'),
   promptBox: '[aria-label="What do you want to create?"]',
   submitButton: 'button[aria-label="Start generation"]',
   videoModeRadio: /Video$/,
   imageModeRadio: /Image$/,
-  aspectRadio: aspect => new RegExp(aspect + '$'),
-  durationRadio: duration => new RegExp('^' + duration + '$'),
+  aspectRadio: aspect => new RegExp(escapeRe(aspect) + '$'),
+  aspectMenuTrigger: 'flow-aspect-ratio-menu button, button.aspect-ratio-menu-trigger, button[aria-label^="Aspect ratio:"]',
+  aspectMenuItem: aspect => new RegExp('^' + escapeRe(aspect) + '\\b'),
+  durationRadio: duration => new RegExp('^' + escapeRe(duration) + '$'),
   singleRadio: /^x1$/,
   framesRadio: /Frames$/,
   // Frames mode: the Start / End tiles at the left of the prompt box. Tune here if Flow changes.
@@ -27,7 +31,7 @@ export const SELECTORS = {
   downloadOriginalItem: /Original size/i,
   editorCanvas: 'flow-scene-editor-canvas canvas',
   videoPrompt: '.prompt-text',
-  accountButton: '[aria-label="Account details"]',
+  accountButton: '[aria-label="Account details"], flow-header-user-icon a[aria-label^="Google Account:"], a[aria-label^="Google Account:"]',
   menuPanel: '.cdk-overlay-container > *',
   switchAccountText: 'Switch account',
   closeAccountPanel: '[aria-label="Close account panel"]',

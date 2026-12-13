@@ -1,0 +1,773 @@
+{
+  "episode": 4,
+  "id": "ep04_china_india_borders",
+  "title_ne": "भारत र चीन छुने जिल्ला र प्रदेश (२५•१३•२•३७ | ४•२•१)",
+  "title_en": "Nepal Districts & Provinces Bordering India and China",
+  "brand_pill": "नेपाल चिनौं • सीमावर्ती भूगोल",
+  "voice": "Charon",
+  "playback_speed": 1.06,
+  "fps": 24,
+  "show_fact_chip": true,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "hop_zoom": 5.95,
+    "hop_pitch": 36,
+    "hop_center_pull": 0.65,
+    "fly_duration_sec": 1,
+    "fly_duration_direct_sec": 1,
+    "fly_ratio": 0.28,
+    "hold_zoom_delta": 0.1,
+    "hold_pitch_delta": 0,
+    "hold_bearing_delta": 0,
+    "hook_lon_drift": 0.08,
+    "hook_zoom_drift": 0.14,
+    "hook_pitch_drift": 0,
+    "hook_bearing_drift": 0,
+    "terrain_exaggeration": 0,
+    "show_nepal_border": true,
+    "border_color": "#FDE047",
+    "border_glow_color": "#FACC15",
+    "border_width": 3,
+    "card_anim_style": "slide",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.1,
+    "spoken_district_spotlight": false,
+    "spotlight_color": "#FF2D55",
+    "number_pop": false,
+    "top_hud_y": 78,
+    "card_top_y": 152,
+    "caption_bottom_y": 285,
+    "map_theme": "satellite_flat",
+    "safe_area_mode": true,
+    "sfx_enabled": true
+  },
+  "beats": [
+    {
+      "id": "00_hook",
+      "kind": "hook",
+      "badge": "लोकसेवा विशेष • सीमावर्ती भूगोल",
+      "headline": "भारत र चीन छुने कति जिल्ला र प्रदेश?",
+      "subline": "सिमाना सहित नक्सामै स्पष्ट हेरौँ 🇳🇵",
+      "narration": "नेपालका कति जिल्ला र प्रदेशले भारत र चीन छुन्छन्? नक्सामै स्पष्ट सिमाना सहित हेरौँ!",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "fx": {
+        "show_intl_borders": true,
+        "number_pop": false
+      },
+      "duration_est": 4.4
+    },
+    {
+      "id": "01_india_only_25",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "जिल्ला • भारत सिमाना",
+      "nickname": "भारतलाई मात्र छुने जिल्ला",
+      "target": "२५ वटा जिल्ला",
+      "fact_chip": "दक्षिण, पूर्व र पश्चिम भारतसँग सिमाना जोडिएका जिल्ला",
+      "narration": "नेपालमा भारतलाई मात्र छुने जिल्ला पच्चीस वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 27.95,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari"
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india",
+        "number_pop": true
+      },
+      "duration_est": 4.2
+    },
+    {
+      "id": "02_china_only_13",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "जिल्ला • चीन सिमाना",
+      "nickname": "चीनलाई मात्र छुने जिल्ला",
+      "target": "१३ वटा जिल्ला",
+      "fact_chip": "उत्तरतर्फ चीन (तिब्बत) सँग मात्र जोडिएका हिमाली जिल्ला",
+      "narration": "चीनलाई मात्र छुने जिल्ला तेह्र वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.75,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "bajhang",
+        "dhading",
+        "dolakha",
+        "dolpa",
+        "gorkha",
+        "humla",
+        "manang",
+        "mugu",
+        "mustang",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhupalchok",
+        "solukhumbu"
+      ],
+      "accent": "#EF4444",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "china",
+        "number_pop": true
+      },
+      "duration_est": 4
+    },
+    {
+      "id": "03_both_2",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "जिल्ला • दुवै देश छुने",
+      "nickname": "भारत र चीन दुवै छुने जिल्ला",
+      "target": "२ वटा — ताप्लेजुङ र दार्चुला",
+      "fact_chip": "पूर्वी र पश्चिमी त्रिदेशीय सिमानामा पर्ने २ जिल्ला",
+      "narration": "भारत र चीन दुवै छुने जिल्ला दुई वटा छन् — ताप्लेजुङ र दार्चुला।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.45,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "darchula",
+        "taplejung"
+      ],
+      "pins": [
+        {
+          "ne": "ताप्लेजुङ",
+          "lon": 87.9157,
+          "lat": 27.6937
+        },
+        {
+          "ne": "दार्चुला",
+          "lon": 80.8146,
+          "lat": 29.9274
+        }
+      ],
+      "accent": "#FACC15",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "number_pop": true
+      },
+      "duration_est": 5.2
+    },
+    {
+      "id": "04_totals_27_15",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "जम्मा सीमावर्ती जिल्ला",
+      "nickname": "जम्मा भारत र चीन छुने जिल्ला",
+      "target": "भारत २७ • चीन १५ जिल्ला",
+      "fact_chip": "भारत (२५+२ = २७) र चीन (१३+२ = १५)",
+      "narration": "यसरी जम्मा भारत छुने सत्ताइस र चीन छुने पन्ध्र जिल्ला हुन्छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari",
+        "bajhang",
+        "dhading",
+        "dolakha",
+        "dolpa",
+        "gorkha",
+        "humla",
+        "manang",
+        "mugu",
+        "mustang",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhupalchok",
+        "solukhumbu",
+        "darchula",
+        "taplejung"
+      ],
+      "accent": "#38BDF8",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "number_pop": true
+      },
+      "duration_est": 4.8
+    },
+    {
+      "id": "05_neither_37",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "भित्री जिल्ला",
+      "nickname": "कुनै पनि देश नछुने जिल्ला",
+      "target": "३७ वटा जिल्ला",
+      "fact_chip": "नेपालको भित्री भागमा पर्ने (अन्तर्राष्ट्रिय सिमाना नछुने)",
+      "narration": "र कुनै पनि देश नछुने जिल्ला सैँतीस वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "arghakhanchi",
+        "baglung",
+        "bajura",
+        "bhaktapur",
+        "bhojpur",
+        "dailekh",
+        "dhankuta",
+        "doti",
+        "gulmi",
+        "jajarkot",
+        "jumla",
+        "kabhrepalanchok",
+        "kalikot",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "makwanpur",
+        "myagdi",
+        "nuwakot",
+        "okhaldhunga",
+        "palpa",
+        "parbat",
+        "pyuthan",
+        "ramechhap",
+        "rolpa",
+        "rukum_east",
+        "rukum_west",
+        "salyan",
+        "sindhuli",
+        "surkhet",
+        "syangja",
+        "tanahun",
+        "terhathum",
+        "udayapur"
+      ],
+      "accent": "#10B981",
+      "fx": {
+        "show_intl_borders": true,
+        "number_pop": true
+      },
+      "duration_est": 4.2
+    },
+    {
+      "id": "06_prov_both_4",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "७ प्रदेश • दुवै देश छुने",
+      "nickname": "भारत र चीन दुवै छुने प्रदेश",
+      "target": "४ वटा — कोशी, बागमती, गण्डकी, सुदूरपश्चिम",
+      "fact_chip": "उत्तर चीन र दक्षिण भारत दुवै सिमाना जोडिएका ४ प्रदेश",
+      "narration": "अब सात प्रदेशको कुरा गरौँ। भारत र चीन दुवै छुने प्रदेश चार वटा छन् — कोशी, बागमती, गण्डकी र सुदूरपश्चिम।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "baglung",
+        "baitadi",
+        "bajhang",
+        "bajura",
+        "bhaktapur",
+        "bhojpur",
+        "chitwan",
+        "dadeldhura",
+        "darchula",
+        "dhading",
+        "dhankuta",
+        "dolakha",
+        "doti",
+        "gorkha",
+        "ilam",
+        "jhapa",
+        "kabhrepalanchok",
+        "kailali",
+        "kanchanpur",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "makwanpur",
+        "manang",
+        "morang",
+        "mustang",
+        "myagdi",
+        "nawalparasi_east",
+        "nuwakot",
+        "okhaldhunga",
+        "panchthar",
+        "parbat",
+        "ramechhap",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhuli",
+        "sindhupalchok",
+        "solukhumbu",
+        "sunsari",
+        "syangja",
+        "tanahun",
+        "taplejung",
+        "terhathum",
+        "udayapur"
+      ],
+      "pins": [
+        {
+          "ne": "कोशी",
+          "lon": 87.288,
+          "lat": 27.109
+        },
+        {
+          "ne": "बागमती",
+          "lon": 85.447,
+          "lat": 27.676
+        },
+        {
+          "ne": "गण्डकी",
+          "lon": 83.968,
+          "lat": 28.301
+        },
+        {
+          "ne": "सुदूरपश्चिम",
+          "lon": 80.889,
+          "lat": 29.331
+        }
+      ],
+      "accent": "#F59E0B",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "number_pop": true
+      },
+      "duration_est": 7.4
+    },
+    {
+      "id": "07_prov_india_2",
+      "kind": "nickname",
+      "index": 7,
+      "tag": "७ प्रदेश • भारत मात्र",
+      "nickname": "भारत मात्र छुने प्रदेश",
+      "target": "२ वटा — मधेश र लुम्बिनी",
+      "fact_chip": "दक्षिणी भारत सिमाना मात्र छुने २ प्रदेश",
+      "narration": "भारत मात्र छुने प्रदेश दुई वटा छन् — मधेश र लुम्बिनी।",
+      "camera": {
+        "lon": 84.5,
+        "lat": 27.65,
+        "zoom": 5.85,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "arghakhanchi",
+        "banke",
+        "bara",
+        "bardiya",
+        "dang",
+        "dhanusha",
+        "gulmi",
+        "kapilvastu",
+        "mahottari",
+        "nawalparasi_west",
+        "palpa",
+        "parsa",
+        "pyuthan",
+        "rautahat",
+        "rolpa",
+        "rukum_east",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha"
+      ],
+      "pins": [
+        {
+          "ne": "मधेश",
+          "lon": 85.695,
+          "lat": 26.906
+        },
+        {
+          "ne": "लुम्बिनी",
+          "lon": 82.849,
+          "lat": 28.022
+        }
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india",
+        "number_pop": true
+      },
+      "duration_est": 4.8
+    },
+    {
+      "id": "08_prov_china_1",
+      "kind": "nickname",
+      "index": 8,
+      "tag": "७ प्रदेश • चीन मात्र",
+      "nickname": "चीन मात्र छुने प्रदेश",
+      "target": "१ वटा मात्र — कर्णाली प्रदेश",
+      "fact_chip": "कुनै पनि देश नछुने प्रदेश शून्य (०) छ!",
+      "narration": "चीन मात्र छुने प्रदेश एक वटा मात्र छ — कर्णाली प्रदेश।",
+      "camera": {
+        "lon": 82.25,
+        "lat": 29.25,
+        "zoom": 6.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "dailekh",
+        "dolpa",
+        "humla",
+        "jajarkot",
+        "jumla",
+        "kalikot",
+        "mugu",
+        "rukum_west",
+        "salyan",
+        "surkhet"
+      ],
+      "pins": [
+        {
+          "ne": "कर्णाली प्रदेश",
+          "lon": 82.147,
+          "lat": 29.082
+        }
+      ],
+      "accent": "#EF4444",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "china",
+        "number_pop": true
+      },
+      "duration_est": 5.6
+    },
+    {
+      "id": "09_quiz_zero_prov",
+      "kind": "nickname",
+      "index": 9,
+      "tag": "लोकसेवा क्विज • ७ प्रदेश",
+      "nickname": "कुनै पनि देश नछुने प्रदेश कति छन्?",
+      "target": "शून्य (०) — सातै प्रदेशले सिमाना छुन्छन्!",
+      "fact_chip": "नेपालका सातै प्रदेशले भारत वा चीनमध्ये कम्तीमा १ देश छुन्छन्",
+      "narration": "अब एउटा सानो लोकसेवा प्रश्न! कुनै पनि देश नछुने प्रदेश कति वटा छन्? तीन सेकेन्ड सोच्नुहोस्... सही उत्तर हो शून्य! नेपालका सातै प्रदेशले कम्तीमा एक देश छुन्छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "arghakhanchi",
+        "baglung",
+        "baitadi",
+        "bajhang",
+        "bajura",
+        "banke",
+        "bara",
+        "bardiya",
+        "bhaktapur",
+        "bhojpur",
+        "chitwan",
+        "dadeldhura",
+        "dailekh",
+        "dang",
+        "darchula",
+        "dhading",
+        "dhankuta",
+        "dhanusha",
+        "dolakha",
+        "dolpa",
+        "doti",
+        "gorkha",
+        "gulmi",
+        "humla",
+        "ilam",
+        "jajarkot",
+        "jhapa",
+        "jumla",
+        "kabhrepalanchok",
+        "kailali",
+        "kalikot",
+        "kanchanpur",
+        "kapilvastu",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "mahottari",
+        "makwanpur",
+        "manang",
+        "morang",
+        "mugu",
+        "mustang",
+        "myagdi",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "nuwakot",
+        "okhaldhunga",
+        "palpa",
+        "panchthar",
+        "parbat",
+        "parsa",
+        "pyuthan",
+        "ramechhap",
+        "rasuwa",
+        "rautahat",
+        "rolpa",
+        "rukum_east",
+        "rukum_west",
+        "rupandehi",
+        "salyan",
+        "sankhuwasabha",
+        "saptari",
+        "sarlahi",
+        "sindhuli",
+        "sindhupalchok",
+        "siraha",
+        "solukhumbu",
+        "sunsari",
+        "surkhet",
+        "syangja",
+        "tanahun",
+        "taplejung",
+        "terhathum",
+        "udayapur"
+      ],
+      "accent": "#22D3EE",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "quiz_countdown_sec": 3.4,
+        "number_pop": true
+      },
+      "duration_est": 9.2
+    },
+    {
+      "id": "10_border_length_2926",
+      "kind": "nickname",
+      "index": 10,
+      "tag": "अन्तर्राष्ट्रिय सिमानाको लम्बाइ",
+      "nickname": "नेपालको कुल सिमाना कति छ?",
+      "target": "२,९२६ कि.मी. (भारत १,६९० • चीन १,२३६)",
+      "fact_chip": "भारततर्फ झन्डै ५८% र चीनतर्फ झन्डै ४२% सिमाना",
+      "narration": "अब सिमानाको लम्बाइ हेरौँ। नेपालको कुल अन्तर्राष्ट्रिय सिमाना दुई हजार नौ सय छब्बीस किलोमिटर छ — जसमा भारततर्फ एक हजार छ सय नब्बे र चीनतर्फ एक हजार दुई सय छत्तीस किलोमिटर पर्छ।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.55,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#FACC15",
+      "fx": {
+        "show_intl_borders": false,
+        "active_intl_side": "both",
+        "number_pop": false,
+        "highlight_border_length_yellow": true
+      },
+      "duration_est": 9.8
+    },
+    {
+      "id": "11_five_indian_states",
+      "kind": "nickname",
+      "index": 11,
+      "tag": "छिमेकी सिमाना • भारत र चीन",
+      "nickname": "भारतका कति राज्यले नेपाल छुन्छन्?",
+      "target": "५ राज्य + चीनको तिब्बत क्षेत्र",
+      "fact_chip": "सिक्किम, पश्चिम बङ्गाल, बिहार, उत्तर प्रदेश र उत्तराखण्ड",
+      "narration": "नेपाललाई भारतका पाँच राज्य — सिक्किम, पश्चिम बङ्गाल, बिहार, उत्तर प्रदेश र उत्तराखण्डले छुन्छन्, भने उत्तरतर्फ चीनको तिब्बत स्वशासित क्षेत्र जोडिएको छ।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 27.95,
+        "zoom": 4.85,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": false,
+        "active_intl_side": "india",
+        "number_pop": false,
+        "show_neighbor_regions": true
+      },
+      "duration_est": 8.6,
+      "pins": [
+        {
+          "ne": "तिब्बत (चीन)",
+          "lon": 85.0,
+          "lat": 30.65
+        },
+        {
+          "ne": "उत्तराखण्ड",
+          "lon": 79.35,
+          "lat": 30.05
+        },
+        {
+          "ne": "उत्तर प्रदेश",
+          "lon": 81.25,
+          "lat": 27.25
+        },
+        {
+          "ne": "बिहार",
+          "lon": 85.45,
+          "lat": 25.85
+        },
+        {
+          "ne": "पश्चिम बङ्गाल",
+          "lon": 88.35,
+          "lat": 26.25
+        },
+        {
+          "ne": "सिक्किम",
+          "lon": 88.52,
+          "lat": 27.55
+        }
+      ]
+    },
+    {
+      "id": "12_landlocked_sea_dist",
+      "kind": "nickname",
+      "index": 12,
+      "tag": "भूपरिवेष्ठित नेपाल",
+      "nickname": "नेपालबाट सबैभन्दा नजिकको समुद्र?",
+      "target": "बङ्गालको खाडी — १,१२७ कि.मी.",
+      "fact_chip": "भारत र चीनबीच अवस्थित सुन्दर भूपरिवेष्ठित राष्ट्र नेपाल",
+      "narration": "भारत र चीनको बीचमा रहेको भूपरिवेष्ठित नेपालबाट सबैभन्दा नजिकको समुद्र बङ्गालको खाडी हो, जुन झन्डै एक हजार एक सय सत्ताइस किलोमिटर टाढा पर्छ।",
+      "camera": {
+        "lon": 86.2,
+        "lat": 27.2,
+        "zoom": 5.9,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "jhapa"
+      ],
+      "pins": [
+        {
+          "ne": "झापा (नजिकको नाका)",
+          "lon": 87.9611,
+          "lat": 26.5632
+        }
+      ],
+      "accent": "#14B8A6",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india",
+        "number_pop": false
+      },
+      "duration_est": 8.2
+    },
+    {
+      "id": "99_outro_recap",
+      "kind": "outro",
+      "badge": "छोटकरीमा याद राख्नुहोस्! 🇳🇵",
+      "headline": "जिल्ला: २५, १३, २, ३७",
+      "subline": "प्रदेश: ४, २, १ • सेभ र शेयर गर्नुहोस् 🙏",
+      "narration": "छोटकरीमा याद राख्नुहोस् — जिल्लामा पच्चीस, तेह्र, दुई, सैँतीस अनि प्रदेशमा चार, दुई, एक! हेर्नु भएकोमा धन्यवाद।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.6,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "darchula",
+        "taplejung"
+      ],
+      "accent": "#F5B82E",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "fade_out_end": true,
+        "number_pop": true
+      },
+      "duration_est": 6.4
+    }
+  ]
+}

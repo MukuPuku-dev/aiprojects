@@ -1,10 +1,10 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { generateCharactersInFlow, generateFrameVideo, generateImage, generateImageBatch, generateVideo } from './flow-video.mjs';
+import { generateCharactersInFlow, generateFrameVideo, generateImage, generateImageBatch, generateVideo, generateVideoBatch } from './flow-video.mjs';
 import { loadWorkspaceCharacters, resolveRequiredCharacters, saveWorkspaceCharacter } from './flow-characters.mjs';
 import { createGenerationQueue } from './generation-queue.mjs';
 import { createTikTokService, uploadToTikTok } from './tiktok.mjs';
@@ -15,10 +15,49 @@ import { callGeminiText, deleteBeatImage, deleteBeatTransition, episodeFlowProje
 import { deleteVideoExtraction, extractAudioAndSrtFromVideo, extractionsRootDir, listVideoExtractions, reprocessSavedExtraction } from './audio-srt-extractor.mjs';
 import { compressImageToJpeg, csvImagesDir, deleteCsvImage, listCsvImages, mapAspectToFlow, sanitizeFileName, sanitizeFolderName } from './csv-images-service.mjs';
 import { searchAndSaveImageBatchInBrowser, searchAndSaveImageInBrowser } from './csv-web-search.mjs';
-import { callClaudeInBrowser } from './claude-browser.mjs';
-import { GEMINI_VIDEO_TEMPLATES, callGeminiInBrowser, generateVideoInGeminiBrowser } from './gemini-browser.mjs';
+import { callClaudeInBrowser, readLatestClaudeResponse } from './claude-browser.mjs';
+import { GEMINI_VIDEO_TEMPLATES, callGeminiInBrowser, generateVideoInGeminiBrowser, readLatestGeminiResponse } from './gemini-browser.mjs';
+import {
+  addEnglishQuestionsToBank,
+  buildEnglishMcqAiPrompt,
+  deleteEnglishQuestion,
+  extractEnglishQuestionsJson,
+  getEnglishStudioState,
+  loadEnglishBank,
+  markEnglishQuestionsSent,
+  unmarkEnglishQuestionsSent,
+} from './loksewa-english-service.mjs';
+import {
+  addQuestionsToTopicBank,
+  buildBatchMcqPrompt,
+  buildSyllabusDiscoveryPrompt,
+  createOrUpdateTopicBank,
+  deleteTopicBank,
+  deleteTopicQuestion,
+  extractJsonArrayFromText,
+  getTopicBankState,
+  listTopicBanks,
+  loadTopicMeta,
+  markTopicQuestionsSent,
+  parseManualSyllabus,
+  slugifyBankName,
+  unmarkTopicQuestionsSent,
+} from './loksewa-topic-banks-service.mjs';
+import {
+  CLOUD_SCHEDULER_BASE,
+  deleteCloudSchedule,
+  fetchCloudSchedulerState,
+  getLastCloudSync,
+  getWindowsStartupStatus,
+  runCloudScheduleNow,
+  setWindowsStartupEnabled,
+  startSchedulePostsTicker,
+  syncAllTopicBanksWithCloud,
+  syncEnglishWithCloud,
+  upsertCloudSchedule,
+} from './schedule-posts-service.mjs';
 import { callChatGptInBrowser, openAiTabsInDebugChrome } from './chatgpt-browser.mjs';
-import { buildAndSaveNepalColabNotebook, buildNepalMapStoryPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
+import { buildAndSaveNepalColabNotebook, buildNepalMapStoryPrompt, buildNepalSocialCaptionPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
 import {
   FORMAT_PRESETS as TP_FORMAT_PRESETS,
   STATUSES as TP_STATUSES,
@@ -44,17 +83,21 @@ import {
   VIDEO_TEMPLATES as NV_TEMPLATES,
   VOICE_OPTIONS as NV_VOICES,
   assembleProjectNotebooks,
+  autoFetchAllRealCinemaImages,
   buildClaudeAdvicePrompt,
   buildGeminiPlanPrompt,
   buildGeminiVisualCodePrompt,
   deleteFacebookPage,
   deleteNotebookProject,
   deleteYouTubeChannel,
+  downloadCinemaRealImage,
+  extractBespokeJsFromText,
   extractJsonFromText,
   generateProjectNarration,
   getNotebookJob,
   getPublicVault,
   listNotebookProjects,
+  listReferenceSources,
   loadNotebookProject,
   projectDir as nvProjectDir,
   saveNotebookProject,
@@ -62,6 +105,7 @@ import {
   startNotebookJob,
   upsertFacebookPage,
   upsertYouTubeChannel,
+  zipProjectCinemaImages,
 } from './notebook-videos-service.mjs';
 import {
   controlColabInDebugBrowser,
@@ -73,15 +117,92 @@ import { uploadToYouTube } from './youtube.mjs';
 import { appendPurpleStickOutro } from './purplestick-outro.mjs';
 import { buildPurpleStickConceptPrompt, parsePurpleStickConcepts } from './purplestick-concepts.mjs';
 import {
+  convertExtractionToGkMcqs,
+  deleteFbPdfItem,
+  downloadFacebookToPdf,
+  extractFromFbPdf,
+  getPublicFbPdfConfig,
+  readFbPdfLibrary,
+  saveFbPdfConfig,
+  saveUploadedPdfToLibrary,
+} from './loksewa-fb-pdf-service.mjs';
+import {
+  getAgentRouterPublicState,
+  markLoggedInTodayManually,
+  openAgentRouterInDebugChrome,
+  resetTodayCheckin,
+  runAgentRouterCheckin,
+  startAgentRouterAutoCheck,
+  updateAgentRouterSettings,
+} from './agent-router-service.mjs';
+import {
+  clearDownloadedTelegramLinks,
   deleteDownloadedVideo,
+  deleteTelegramLink,
   getDownloadJob,
+  getTelegramLinksState,
   getToolsStatus,
   listDownloadedVideos,
   openInDefaultPlayer,
   openInExplorer,
   resolveVideoFile,
-  startFacebookDownload
+  startFacebookDownload,
+  syncTelegramLinks
 } from './fb-downloader-service.mjs';
+import {
+  deleteHumanEvolutionClip,
+  listHumanEvolutionState,
+  stitchHumanEvolutionEpisode
+} from './human-evolution-service.mjs';
+import {
+  autoFillRemixFromClips,
+  buildReelStyleAnalysisPrompt,
+  buildStyleRemixPrompt,
+  deleteReelStyle,
+  deleteStyleRemix,
+  extractAudioTrack,
+  extractStyleJsonFromText,
+  getReelStyle,
+  getStyleJob,
+  getStyleRemix,
+  listAllSavedClips,
+  listReelStyles,
+  listStyleRemixes,
+  probeVideoMeta,
+  remixesRoot as styleRemixesRoot,
+  resolveRemixMediaPath,
+  resolveStyleAudioPath,
+  reuseClipForShot,
+  saveReelStyle,
+  saveRemixTemplateCode,
+  saveStyleRemix,
+  startStyleJob,
+  stitchRemixReel,
+  updateRemixOverlays,
+} from './reel-style-service.mjs';
+import { renderThreeJsTemplateToMp4 } from './render-threejs-reel.mjs';
+import {
+  COLOR_THEMES as MV_THEMES,
+  VISUALIZER_STYLES as MV_STYLES,
+  buildGeminiBeatMapPrompt,
+  buildMusicVisualizerHtml,
+  deleteMusicRender,
+  deleteMusicTrack,
+  extractGeminiJson,
+  getTrackAnalysis,
+  getTrackPaths,
+  getVizJob,
+  importMusicTrackFromBuffer,
+  importMusicTrackFromFbStyle,
+  listFbStyleAudios,
+  listMusicRenders,
+  listMusicTracks,
+  rendersDir as mvRendersDir,
+  saveTrackOnsets,
+  snapGeminiBeatMapToAcousticPeaks,
+  startVizJob,
+  writePreviewHtml,
+} from './music-visualizer-service.mjs';
 import {
   buildClaudeVerifyPrompt,
   buildKineticScriptPrompt,
@@ -208,7 +329,7 @@ function findFfmpegBinary() {
 
 function runFfmpegArgs(bin, args) {
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    const child = spawn(bin, args, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
     let errText = '';
     child.stderr.on('data', d => { errText += d.toString(); if (errText.length > 4000) errText = errText.slice(-4000); });
     child.on('error', reject);
@@ -416,7 +537,8 @@ async function handleSettings(req, res, url) {
 // Stops this server, and for "restart" starts a fresh copy (hidden, detached) that picks up code changes.
 async function handleServerControl(req, res) {
   if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
-  if (req.headers.origin !== `http://127.0.0.1:${PORT}` || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
+  const allowedOrigins = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+  if (!allowedOrigins.has(req.headers.origin) || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
   }
   let body;
@@ -800,7 +922,7 @@ async function handleExplainerRoute(req, res, url) {
       const wavBuf = Buffer.concat(chunks);
       if (wavBuf.length < 44) throw new Error('Empty WAV payload.');
       const mp3Buf = await new Promise((resolve, reject) => {
-        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', '192k', '-f', 'mp3', 'pipe:1'], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', '192k', '-f', 'mp3', 'pipe:1'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
         const out = [];
         let errTxt = '';
         ff.stdout.on('data', d => out.push(d));
@@ -901,7 +1023,8 @@ async function handleExplainerRoute(req, res, url) {
       return send(res, 400, { ok: false, error: err.message });
     }
   }
-  if (req.headers.origin !== `http://127.0.0.1:${PORT}` || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
+  const allowedOrigins = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+  if (!allowedOrigins.has(req.headers.origin) || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     return send(res, 403, { ok: false, error: 'Requests must originate from the local studio.' });
   }
   try {
@@ -1678,6 +1801,7 @@ async function handleExplainerRoute(req, res, url) {
   }
 }
 
+
 async function handleCsvImagesRoute(req, res, url) {
   try {
     if (url.pathname === '/api/csv-images/list') {
@@ -1982,6 +2106,7 @@ async function handleCsvImagesRoute(req, res, url) {
   }
 }
 
+
 async function handleLoksewaRoute(req, res, url) {
   try {
     if (url.pathname === '/api/loksewa/state') {
@@ -2039,9 +2164,65 @@ async function handleLoksewaRoute(req, res, url) {
       return send(res, 200, { ok: true, tables });
     }
 
+    // ---- English Question Studio (US/Global & Nepal Officer MCQs) ----
+    if (url.pathname === '/api/loksewa/english/state') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      return send(res, 200, { ok: true, ...getEnglishStudioState(ROOT) });
+    }
+
     if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
     const maxBytes = url.pathname === '/api/loksewa/upload-image' ? 15e6 : 2e6;
     const body = await readBody(req, maxBytes);
+
+    if (url.pathname === '/api/loksewa/english/mark-sent') {
+      const ids = Array.isArray(body.ids) ? body.ids : (body.id ? [body.id] : []);
+      const state = markEnglishQuestionsSent(ROOT, ids, { setName: body.setName || '', channel: body.channel || 'loksewa-main' });
+      return send(res, 200, { ok: true, ...state });
+    }
+
+    if (url.pathname === '/api/loksewa/english/unmark-sent') {
+      const ids = Array.isArray(body.ids) ? body.ids : (body.id ? [body.id] : []);
+      const state = unmarkEnglishQuestionsSent(ROOT, ids, body.resetAll === true);
+      return send(res, 200, { ok: true, ...state });
+    }
+
+    if (url.pathname === '/api/loksewa/english/add') {
+      const incoming = Array.isArray(body.questions) ? body.questions : (body.question ? [body] : []);
+      const out = addEnglishQuestionsToBank(ROOT, incoming);
+      return send(res, 200, { ok: true, addedCount: out.addedCount, ...out.state });
+    }
+
+    if (url.pathname === '/api/loksewa/english/delete') {
+      const state = deleteEnglishQuestion(ROOT, body.id);
+      return send(res, 200, { ok: true, ...state });
+    }
+
+    if (url.pathname === '/api/loksewa/english/generate') {
+      const provider = String(body.provider || 'gemini-api').toLowerCase();
+      const existing = loadEnglishBank(ROOT);
+      const prompt = buildEnglishMcqAiPrompt({
+        topicId: body.topicId || 'mixed',
+        count: body.count || 15,
+        difficulty: body.difficulty || 'mixed',
+        existingQuestions: existing,
+      });
+      let rawText = '';
+      if (provider === 'claude-browser' || provider === 'claude') {
+        const r = await queue.enqueue({ mode: 'claude', prompt, log: m => console.log(`[loksewa-en:claude] ${m}`) });
+        rawText = typeof r === 'string' ? r : String(r?.text || '');
+      } else if (provider === 'gemini-browser') {
+        const r = await queue.enqueue({ mode: 'gemini-browser', prompt, log: m => console.log(`[loksewa-en:gemini-browser] ${m}`) });
+        rawText = typeof r === 'string' ? r : String(r?.text || '');
+      } else {
+        rawText = await callGeminiText(prompt);
+      }
+      const parsed = extractEnglishQuestionsJson(rawText).map(item => ({
+        ...item,
+        provenance: provider === 'claude-browser' ? 'Claude AI Generated' : 'Gemini AI Generated',
+      }));
+      const out = addEnglishQuestionsToBank(ROOT, parsed);
+      return send(res, 200, { ok: true, addedCount: out.addedCount, provider, ...out.state });
+    }
 
     if (url.pathname === '/api/loksewa/gorkhapatra/download') {
       const dates = Array.isArray(body.dates) ? body.dates : (body.date ? [body.date] : []);
@@ -2366,6 +2547,48 @@ async function handleLoksewaRoute(req, res, url) {
       return send(res, 200, result);
     }
 
+    if (url.pathname === '/api/loksewa/hf-last-video') {
+      const endpoint = resolveLoksewaEndpoint(body.spaceUrl, '/last-video-info');
+      const headers = { Accept: 'application/json' };
+      const tok = String(body.bearerToken || '').trim();
+      if (tok) headers.Authorization = tok.toLowerCase().startsWith('bearer ') ? tok : `Bearer ${tok}`;
+      const r = await fetch(endpoint, { method: 'GET', headers, signal: AbortSignal.timeout(30000) });
+      const text = await r.text();
+      let info;
+      try { info = JSON.parse(text); } catch { throw new Error(`HF server returned non-JSON (HTTP ${r.status}): ${text.slice(0, 200)}`); }
+      if (!r.ok) throw new Error(info?.detail || `HTTP ${r.status}`);
+      return send(res, 200, { ok: true, endpoint, info });
+    }
+
+    if (url.pathname === '/api/loksewa/publish-last-video') {
+      const endpoint = resolveLoksewaEndpoint(body.spaceUrl, '/publish-last-video');
+      const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      const tok = String(body.bearerToken || '').trim();
+      if (tok) headers.Authorization = tok.toLowerCase().startsWith('bearer ') ? tok : `Bearer ${tok}`;
+      const payload = {
+        uploadToFacebook: body.uploadToFacebook !== undefined ? Boolean(body.uploadToFacebook) : true,
+        uploadToYoutube: Boolean(body.uploadToYoutube),
+        schedule: Boolean(body.schedule),
+        pageId: body.pageId || null,
+        title: body.title || null,
+        description: body.description || null,
+        tags: Array.isArray(body.tags) ? body.tags : null,
+        expectedFile: body.expectedFile || null,
+        expectedSizeBytes: body.expectedSizeBytes || null,
+      };
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(300000),
+      });
+      const text = await r.text();
+      let result;
+      try { result = JSON.parse(text); } catch { throw new Error(`HF server returned non-JSON (HTTP ${r.status}): ${text.slice(0, 200)}`); }
+      if (!r.ok) throw new Error(result?.detail || `HTTP ${r.status}`);
+      return send(res, 200, { ok: true, endpoint, result });
+    }
+
     if (url.pathname === '/api/loksewa/send-to-server') {
       const result = await sendLoksewaToServer(ROOT, body);
       return send(res, 200, result);
@@ -2564,6 +2787,7 @@ async function handleLoksewaRoute(req, res, url) {
   }
 }
 
+
 async function handlePurpleStickRoute(req, res, url) {
   try {
     if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
@@ -2612,6 +2836,7 @@ async function handlePurpleStickRoute(req, res, url) {
     return send(res, 400, { ok: false, error: err.message });
   }
 }
+
 
 function buildCringyClipsStoryboardPrompt({ country, count, theme, backdrop }) {
   const n = Math.max(1, Math.min(12, Number(count) || 5));
@@ -2887,17 +3112,463 @@ async function handleCringyClipsRoute(req, res, url) {
   }
 }
 
+
+async function handleHumanEvolutionRoute(req, res, url) {
+  try {
+    if (url.pathname === '/api/human-evolution/status' && req.method === 'GET') {
+      return send(res, 200, { ok: true, ...listHumanEvolutionState(ROOT) });
+    }
+    if (url.pathname === '/api/human-evolution/stitch' && req.method === 'POST') {
+      const body = await readBody(req);
+      const stitched = await stitchHumanEvolutionEpisode(ROOT, {
+        episodeId: body.episodeId,
+        aspect: body.aspect || '9:16',
+        includeHud: body.includeHud !== false
+      });
+      return send(res, 200, { ok: true, stitched, ...listHumanEvolutionState(ROOT) });
+    }
+    if (url.pathname.startsWith('/api/human-evolution/clip/') && req.method === 'DELETE') {
+      const day = Number(decodeURIComponent(url.pathname.slice('/api/human-evolution/clip/'.length)));
+      const out = deleteHumanEvolutionClip(ROOT, day);
+      return send(res, 200, { ok: true, ...out, ...listHumanEvolutionState(ROOT) });
+    }
+    return send(res, 404, { ok: false, error: 'Unknown human-evolution endpoint.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err?.message || String(err) });
+  }
+}
+
 async function handleFbDownloaderRoute(req, res, url) {
   try {
     if (url.pathname === '/api/fb-downloader/status' && req.method === 'GET') {
-      return send(res, 200, { ok: true, tools: getToolsStatus(), videos: listDownloadedVideos() });
+      return send(res, 200, {
+        ok: true,
+        tools: getToolsStatus(),
+        videos: listDownloadedVideos(),
+        styles: listReelStyles(ROOT),
+        remixes: listStyleRemixes(ROOT),
+      });
+    }
+    // ---- VIRAL REEL STYLE ANALYZER, LIBRARY & GOOGLE FLOW REMIX STUDIO ----
+    if (url.pathname === '/api/fb-downloader/styles' && req.method === 'GET') {
+      return send(res, 200, { ok: true, styles: listReelStyles(ROOT), remixes: listStyleRemixes(ROOT) });
+    }
+    if (url.pathname === '/api/fb-downloader/styles' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const parsed = typeof body.rawJson === 'string' ? extractStyleJsonFromText(body.rawJson) : body;
+      const sourceVideoName = String(body.sourceVideoName || parsed.sourceVideoName || '').trim();
+      let meta = parsed.sourceVideoMeta || null;
+      let videoPath = '';
+      if (sourceVideoName) {
+        try {
+          videoPath = resolveVideoFile(sourceVideoName);
+          if (fs.existsSync(videoPath)) meta = probeVideoMeta(videoPath);
+        } catch {}
+      }
+      // Auto-detect if user pasted a Remix JSON (has shots[] instead of beats[])
+      if (Array.isArray(parsed.shots) && !Array.isArray(parsed.beats)) {
+        const style = getReelStyle(ROOT, body.styleId || parsed.styleId || '');
+        const remix = saveStyleRemix(ROOT, {
+          ...parsed,
+          styleId: style?.id || body.styleId || parsed.styleId || '',
+          styleName: style?.styleName || parsed.styleName || 'Imported Style',
+          topic: String(body.topic || parsed.topic || parsed.remixTitle || 'Imported Remix').trim(),
+          aspectRatio: String(body.aspectRatio || parsed.aspectRatio || style?.aspectRatio || '9:16'),
+        });
+        return send(res, 200, { ok: true, kind: 'remix', remix, remixes: listStyleRemixes(ROOT), styles: listReelStyles(ROOT) });
+      }
+      let saved = saveReelStyle(ROOT, {
+        ...parsed,
+        aspectRatio: parsed.aspectRatio || meta?.aspectRatio || '9:16',
+        totalDurationSec: parsed.totalDurationSec || meta?.durationSec || 15,
+        sourceVideoName,
+        sourceVideoMeta: meta,
+      });
+      if (videoPath && meta?.hasAudio) {
+        try {
+          const aud = extractAudioTrack(ROOT, saved.id, videoPath);
+          saved = saveReelStyle(ROOT, { id: saved.id, audioFile: aud.file });
+        } catch {}
+      }
+      return send(res, 200, { ok: true, kind: 'style', style: saved, styles: listReelStyles(ROOT), remixes: listStyleRemixes(ROOT) });
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/styles/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(url.pathname.slice('/api/fb-downloader/styles/'.length));
+      deleteReelStyle(ROOT, id);
+      return send(res, 200, { ok: true, deleted: id, styles: listReelStyles(ROOT) });
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/style-jobs/') && req.method === 'GET') {
+      const id = decodeURIComponent(url.pathname.slice('/api/fb-downloader/style-jobs/'.length));
+      const job = getStyleJob(id);
+      if (!job) return send(res, 404, { ok: false, error: 'Style job not found.' });
+      return send(res, 200, { ok: true, job });
+    }
+    if (url.pathname === '/api/fb-downloader/styles/analyze' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const filename = String(body.filename || '').trim();
+      const preferredEngine = String(body.preferredEngine || 'auto').trim();
+      const videoPath = resolveVideoFile(filename);
+      if (!fs.existsSync(videoPath)) return send(res, 404, { ok: false, error: `Video not found: ${filename}` });
+      const job = startStyleJob('analyze-style', async (log) => {
+        log(`Probing video metadata for "${filename}"...`);
+        const meta = probeVideoMeta(videoPath);
+        log(`Detected: ${meta.durationSec}s · ${meta.width}x${meta.height} (${meta.aspectRatio}) · ${meta.fps}fps · ${meta.sizeMb} MB · audio=${meta.hasAudio} · engine=${preferredEngine}`);
+        const prompt = buildReelStyleAnalysisPrompt(meta, filename, { preferredEngine });
+        log(`Opening Gemini Browser (mukesh.inaruwa@gmail.com), attaching video, and extracting Style Blueprint (engine=${preferredEngine})...`);
+        const gRes = await callGeminiInBrowser({
+          prompt,
+          filePaths: [videoPath],
+          reuseSession: false,
+          timeoutMs: 90_000,
+          log,
+        });
+        const rawText = typeof gRes === 'string' ? gRes : String(gRes?.text || '');
+        const parsed = extractStyleJsonFromText(rawText);
+        let style = saveReelStyle(ROOT, {
+          ...parsed,
+          preferredEngine,
+          aspectRatio: parsed.aspectRatio || meta.aspectRatio,
+          totalDurationSec: parsed.totalDurationSec || meta.durationSec,
+          sourceVideoName: filename,
+          sourceVideoMeta: meta,
+          geminiSessionUrl: gRes?.url || '',
+        });
+        if (meta.hasAudio) {
+          try {
+            log(`Extracting reusable original audio track for style "${style.styleName}"...`);
+            const aud = extractAudioTrack(ROOT, style.id, videoPath);
+            style = saveReelStyle(ROOT, { id: style.id, audioFile: aud.file });
+            log(`Saved original audio -> ${aud.file} (${aud.sizeKb} KB) ✓`);
+          } catch (audErr) {
+            log(`Note: Could not extract audio track (${audErr.message})`);
+          }
+        }
+        log(`Saved Style Blueprint "${style.styleName}" (${style.beats.length} shots, ${style.totalDurationSec}s) ✓`);
+        return { style, styles: listReelStyles(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/styles/relook' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const filename = String(body.filename || '').trim();
+      const job = startStyleJob('relook-style', async (log) => {
+        log('Reading latest Gemini Browser response from open tab (no re-upload)...');
+        const gRes = await readLatestGeminiResponse({ preserveCodeBlocks: true, log });
+        const rawText = typeof gRes === 'string' ? gRes : String(gRes?.text || '');
+        const parsed = extractStyleJsonFromText(rawText);
+        // Auto-detect if the open Gemini tab contains a Remix Plan (shots[]) vs a Style Blueprint (beats[])
+        if (Array.isArray(parsed.shots) && !Array.isArray(parsed.beats)) {
+          const style = getReelStyle(ROOT, body.styleId || parsed.styleId || '');
+          const remix = saveStyleRemix(ROOT, {
+            ...parsed,
+            styleId: style?.id || body.styleId || parsed.styleId || '',
+            styleName: style?.styleName || parsed.styleName || 'Imported Style',
+            topic: String(body.topic || parsed.topic || parsed.remixTitle || 'Imported Remix').trim(),
+            aspectRatio: String(body.aspectRatio || parsed.aspectRatio || style?.aspectRatio || '9:16'),
+            reuseOriginalAudio: body.reuseOriginalAudio !== false,
+          });
+          log(`Imported Remix "${remix.remixTitle}" (${remix.shots.length} Flow shots) from open Gemini tab ✓`);
+          return { kind: 'remix', remix, remixes: listStyleRemixes(ROOT), styles: listReelStyles(ROOT) };
+        }
+        let meta = null;
+        let videoPath = '';
+        if (filename) {
+          try {
+            videoPath = resolveVideoFile(filename);
+            if (fs.existsSync(videoPath)) meta = probeVideoMeta(videoPath);
+          } catch {}
+        }
+        let style = saveReelStyle(ROOT, {
+          ...parsed,
+          aspectRatio: parsed.aspectRatio || meta?.aspectRatio || '9:16',
+          totalDurationSec: parsed.totalDurationSec || meta?.durationSec || 15,
+          sourceVideoName: filename,
+          sourceVideoMeta: meta,
+          geminiSessionUrl: gRes?.url || '',
+        });
+        if (videoPath && meta?.hasAudio) {
+          try {
+            const aud = extractAudioTrack(ROOT, style.id, videoPath);
+            style = saveReelStyle(ROOT, { id: style.id, audioFile: aud.file });
+          } catch {}
+        }
+        log(`Imported Style Blueprint "${style.styleName}" (${style.beats.length} shots) ✓`);
+        return { kind: 'style', style, styles: listReelStyles(ROOT), remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/styles/remix' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const style = getReelStyle(ROOT, body.styleId);
+      if (!style) return send(res, 404, { ok: false, error: 'Selected style not found.' });
+      const topic = String(body.topic || '').trim();
+      if (!topic) return send(res, 400, { ok: false, error: 'Please enter a new topic to remix in this style.' });
+      const aspectRatio = String(body.aspectRatio || style.aspectRatio || '9:16');
+      const reuseOriginalAudio = body.reuseOriginalAudio !== false;
+      const language = String(body.language || 'English').trim();
+      const extraNotes = String(body.extraNotes || '').trim();
+      const targetEngine = String(body.targetEngine || 'auto').trim();
+      const job = startStyleJob('remix-style', async (log) => {
+        const prompt = buildStyleRemixPrompt(style, { topic, aspectRatio, reuseOriginalAudio, language, extraNotes, targetEngine });
+        log(`Generating "${style.styleName}" production plan (engine=${targetEngine}) for "${topic}" in Gemini Browser (90s timeout)...`);
+        const gRes = await callGeminiInBrowser({ prompt, reuseSession: false, timeoutMs: 90_000, log });
+        const rawText = typeof gRes === 'string' ? gRes : String(gRes?.text || '');
+        const parsed = extractStyleJsonFromText(rawText);
+        const remix = saveStyleRemix(ROOT, {
+          ...parsed,
+          targetEngine,
+          styleId: style.id,
+          styleName: style.styleName,
+          topic,
+          aspectRatio,
+          reuseOriginalAudio,
+        });
+        log(`Created Remix "${remix.remixTitle}" (${remix.shots.length} exact-style Google Flow shots) ✓`);
+        return { remix, remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/generate-shot' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const remix = getStyleRemix(ROOT, body.remixId);
+      if (!remix) return send(res, 404, { ok: false, error: 'Remix plan not found.' });
+      const shot = (remix.shots || []).find(s => s.id === body.shotId);
+      if (!shot) return send(res, 404, { ok: false, error: `Shot not found: ${body.shotId}` });
+      const prompt = String(body.prompt || shot.flowPrompt || '').trim();
+      if (!prompt) return send(res, 400, { ok: false, error: 'Shot Flow prompt is empty.' });
+      const model = String(body.model || remix.recommendedFlowModel || 'Omni 1.2 Flash').trim();
+      const isOmni = /^omni/i.test(model);
+      const resolution = isOmni ? '360p' : '720p';
+      const upscale = isOmni ? 'on' : 'off';
+      const outDir = path.join(styleRemixesRoot(ROOT), remix.id);
+      fs.mkdirSync(outDir, { recursive: true });
+      const outFile = path.join(outDir, `${shot.id}.mp4`);
+      const job = startStyleJob('remix-flow-shot', async (log) => {
+        const flowProject = `ReelStyle - ${remix.remixTitle.slice(0, 32)}`;
+        log(`Generating ${shot.flowClipSec}s (${remix.aspectRatio}) ${shot.id} in Google Flow (${model})...`);
+        await generateVideo({
+          prompt,
+          outFile,
+          flowProject,
+          project: 'download-facebook-videos',
+          aspect: remix.aspectRatio === '16:9' ? '16:9' : '9:16',
+          duration: `${shot.flowClipSec}s`,
+          model,
+          resolution,
+          upscale,
+          reuseExisting: body.force !== true,
+          log,
+        });
+        log(`Saved ${shot.id}.mp4 ✓`);
+        return { remix: getStyleRemix(ROOT, remix.id), remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/generate-all-shots' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const remix = getStyleRemix(ROOT, body.remixId);
+      if (!remix) return send(res, 404, { ok: false, error: 'Remix plan not found.' });
+      const model = String(body.model || remix.recommendedFlowModel || 'Omni 1.2 Flash').trim();
+      const isOmni = /^omni/i.test(model);
+      const resolution = isOmni ? '360p' : '720p';
+      const upscale = isOmni ? 'on' : 'off';
+      const concurrency = Math.min(6, Math.max(1, Number(body.concurrency) || 5));
+      const outDir = path.join(styleRemixesRoot(ROOT), remix.id);
+      fs.mkdirSync(outDir, { recursive: true });
+      const job = startStyleJob('remix-flow-all', async (log) => {
+        const flowProject = `ReelStyle - ${remix.remixTitle.slice(0, 32)}`;
+        const pending = (remix.shots || []).filter(s => {
+          const fp = path.join(outDir, `${s.id}.mp4`);
+          return s.flowPrompt && !(fs.existsSync(fp) && fs.statSync(fp).size > 16384);
+        });
+        if (!pending.length) {
+          log('All shots for this remix already exist locally!');
+          return { remix: getStyleRemix(ROOT, remix.id), remixes: listStyleRemixes(ROOT) };
+        }
+        log(`Starting parallel Google Flow video batch: ${pending.length} shots (${concurrency} at once, ${model}, ${remix.aspectRatio})...`);
+        const items = pending.map(s => ({
+          id: s.id,
+          label: `${s.id} (Shot ${s.index})`,
+          prompt: String(s.flowPrompt).trim(),
+          duration: `${Math.min(10, Math.max(3, Number(s.flowClipSec) || 3))}s`,
+          outFile: path.join(outDir, `${s.id}.mp4`),
+        }));
+        const res = await generateVideoBatch({
+          items,
+          model,
+          aspect: remix.aspectRatio === '16:9' ? '16:9' : '9:16',
+          duration: items[0].duration,
+          resolution,
+          upscale,
+          flowProject,
+          concurrency,
+          log,
+        });
+        log(`Parallel video batch complete: ${res.saved?.length || 0}/${pending.length} shots saved ✓`);
+        return { remix: getStyleRemix(ROOT, remix.id), remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/clip-vault' && req.method === 'GET') {
+      return send(res, 200, { ok: true, clips: listAllSavedClips(ROOT) });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/reuse-clip' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const out = reuseClipForShot(ROOT, {
+        targetRemixId: body.targetRemixId,
+        targetShotId: body.targetShotId,
+        sourceRemixId: body.sourceRemixId,
+        sourceShotId: body.sourceShotId,
+      });
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/auto-fill-clips' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const out = autoFillRemixFromClips(ROOT, {
+        targetRemixId: body.targetRemixId,
+        sourceRemixId: body.sourceRemixId || '__all__',
+        mode: body.mode || 'smart',
+        onlyMissing: body.onlyMissing !== false,
+      });
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/save-overlays' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const updated = updateRemixOverlays(ROOT, body.remixId, {
+        textOverlays: body.textOverlays || null,
+        shotTexts: body.shotTexts || null,
+      });
+      return send(res, 200, { ok: true, remix: updated, remixes: listStyleRemixes(ROOT) });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/save-template-code' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const updated = saveRemixTemplateCode(ROOT, body.remixId, {
+        templateCode: body.templateCode,
+        templateCodeFilename: body.templateCodeFilename,
+        templateCodeLanguage: body.templateCodeLanguage,
+      });
+      return send(res, 200, { ok: true, remix: updated, remixes: listStyleRemixes(ROOT) });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/render-threejs' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const remixId = String(body.remixId || '').trim();
+      let remix = getStyleRemix(ROOT, remixId);
+      if (!remix) return send(res, 404, { ok: false, error: `Remix not found: ${remixId}` });
+      if (typeof body.templateCode === 'string' && body.templateCode.trim()) {
+        remix = saveRemixTemplateCode(ROOT, remix.id, {
+          templateCode: body.templateCode,
+          templateCodeLanguage: 'html',
+          templateCodeFilename: remix.templateCodeFilename || 'reel_template.html',
+        });
+      }
+      if (!String(remix.templateCode || '').trim()) {
+        return send(res, 400, { ok: false, error: 'No Three.js HTML template code saved for this episode.' });
+      }
+      const style = getReelStyle(ROOT, remix.styleId);
+      const fps = Number(body.fps) || 30;
+      const durationSec = Number(body.durationSec) || Number(style?.totalDurationSec) || Number(remix.shots?.at(-1)?.endSec) || 15;
+      const useOriginalAudio = body.useOriginalAudio !== false;
+      const audioPath = (useOriginalAudio && style?.audioFile)
+        ? resolveStyleAudioPath(ROOT, style.audioFile)
+        : '';
+      const ov = body.textOverlays || remix.textOverlays || {};
+      const globalOverlay = ov.globalEnabled && String(ov.globalText || '').trim()
+        ? {
+            enabled: true,
+            text: ov.globalText,
+            position: ov.globalPosition || 'top',
+            style: ov.globalStyle || 'white-box',
+            fontSize: ov.globalFontSize || 52,
+          }
+        : null;
+
+      const templateUrl = `http://127.0.0.1:${PORT}/api/fb-downloader/remix-media/${encodeURIComponent(remix.id)}/template.html`;
+      const outputPath = path.join(styleRemixesRoot(ROOT), remix.id, 'final_reel.mp4');
+
+      const job = startStyleJob('render-threejs', async (log) => {
+        await renderThreeJsTemplateToMp4({
+          templateUrl,
+          outputPath,
+          aspectRatio: remix.aspectRatio || style?.aspectRatio || '9:16',
+          durationSec,
+          fps,
+          audioPath,
+          globalOverlay,
+          log,
+        });
+        return { remix: getStyleRemix(ROOT, remix.id), remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname === '/api/fb-downloader/remixes/stitch' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const job = startStyleJob('remix-stitch', async (log) => {
+        const remix = stitchRemixReel(ROOT, body.remixId, {
+          useOriginalAudio: body.useOriginalAudio !== false,
+          textOverlays: body.textOverlays || null,
+          shotTexts: body.shotTexts || null,
+        }, log);
+        return { remix, remixes: listStyleRemixes(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/remixes/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(url.pathname.slice('/api/fb-downloader/remixes/'.length));
+      deleteStyleRemix(ROOT, id);
+      return send(res, 200, { ok: true, deleted: id, remixes: listStyleRemixes(ROOT) });
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/style-audio/') && req.method === 'GET') {
+      const fname = decodeURIComponent(url.pathname.slice('/api/fb-downloader/style-audio/'.length));
+      const full = resolveStyleAudioPath(ROOT, fname);
+      const stat = fs.statSync(full);
+      res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Content-Length': stat.size, 'Cache-Control': 'no-store' });
+      return fs.createReadStream(full).pipe(res);
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/remix-media/') && req.method === 'GET') {
+      const rest = url.pathname.slice('/api/fb-downloader/remix-media/'.length).split('/');
+      const remixId = decodeURIComponent(rest[0] || '');
+      const fname = decodeURIComponent(rest[1] || '');
+      const full = resolveRemixMediaPath(ROOT, remixId, fname);
+      const stat = fs.statSync(full);
+      const ext = path.extname(full).toLowerCase();
+      const ctype = ext === '.mp3' ? 'audio/mpeg'
+        : ext === '.html' ? 'text/html; charset=utf-8'
+        : ext === '.py' ? 'text/plain; charset=utf-8'
+        : 'video/mp4';
+      res.writeHead(200, {
+        'Content-Type': ctype,
+        'Content-Length': stat.size,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'no-store',
+      });
+      return fs.createReadStream(full).pipe(res);
+    }
+    if (url.pathname === '/api/fb-downloader/telegram-links' && req.method === 'GET') {
+      return send(res, 200, { ok: true, ...getTelegramLinksState() });
+    }
+    if (url.pathname === '/api/fb-downloader/telegram-links/sync' && req.method === 'POST') {
+      const out = await syncTelegramLinks();
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (url.pathname === '/api/fb-downloader/telegram-links/clear-downloaded' && req.method === 'POST') {
+      const out = clearDownloadedTelegramLinks();
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (url.pathname.startsWith('/api/fb-downloader/telegram-links/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(url.pathname.slice('/api/fb-downloader/telegram-links/'.length));
+      const out = deleteTelegramLink(id);
+      return send(res, 200, { ok: true, ...out });
     }
     if (url.pathname === '/api/fb-downloader/videos' && req.method === 'GET') {
       return send(res, 200, { ok: true, videos: listDownloadedVideos() });
     }
     if (url.pathname === '/api/fb-downloader/download' && req.method === 'POST') {
       const body = await readBody(req);
-      const job = startFacebookDownload({ url: body.url, quality: body.quality });
+      const job = startFacebookDownload({
+        url: body.url,
+        quality: body.quality,
+        telegramLinkId: body.telegramLinkId || ''
+      });
       return send(res, 202, { ok: true, job });
     }
     if (url.pathname.startsWith('/api/fb-downloader/jobs/') && req.method === 'GET') {
@@ -2969,6 +3640,7 @@ async function handleFbDownloaderRoute(req, res, url) {
     return send(res, 400, { ok: false, error: err.message });
   }
 }
+
 
 async function handleLiveHostRoute(req, res, url) {
   try {
@@ -3339,6 +4011,7 @@ async function handleLiveHostRoute(req, res, url) {
   }
 }
 
+
 async function handleLive4QuestionsRoute(req, res, url) {
   try {
     if (req.method === 'GET' && url.pathname === '/api/live4-questions/queue') {
@@ -3452,6 +4125,7 @@ async function handleLive4QuestionsRoute(req, res, url) {
     return send(res, 400, { ok: false, error: err.message });
   }
 }
+
 
 async function handleVideoStudioRoute(req, res, url) {
   try {
@@ -3818,28 +4492,39 @@ async function handleVideoStudioRoute(req, res, url) {
   }
 }
 
+
 async function handleNotebookVideosRoute(req, res, url) {
   const p = url.pathname.slice('/api/notebook-videos'.length);
   try {
     if (p === '/meta' && req.method === 'GET') {
-      return send(res, 200, { ok: true, templates: NV_TEMPLATES, voices: NV_VOICES, vault: getPublicVault(), projects: listNotebookProjects(ROOT) });
+      return send(res, 200, {
+        ok: true,
+        templates: NV_TEMPLATES,
+        voices: NV_VOICES,
+        vault: getPublicVault(),
+        projects: listNotebookProjects(ROOT),
+        references: listReferenceSources(ROOT),
+      });
+    }
+    if (p === '/references' && req.method === 'GET') {
+      return send(res, 200, { ok: true, references: listReferenceSources(ROOT) });
     }
     if (p === '/vault' && req.method === 'GET') {
       return send(res, 200, { ok: true, vault: getPublicVault() });
     }
     if (p === '/vault' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const body = (await readBody(req, 5e6)) || {};
       return send(res, 200, { ok: true, vault: saveVaultSettings(body) });
     }
     if (p === '/vault/youtube' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const body = (await readBody(req, 5e6)) || {};
       return send(res, 200, { ok: true, vault: upsertYouTubeChannel(body) });
     }
     if (p.startsWith('/vault/youtube/') && req.method === 'DELETE') {
       return send(res, 200, { ok: true, vault: deleteYouTubeChannel(decodeURIComponent(p.slice('/vault/youtube/'.length))) });
     }
     if (p === '/vault/facebook' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const body = (await readBody(req, 2e6)) || {};
       return send(res, 200, { ok: true, vault: upsertFacebookPage(body) });
     }
     if (p.startsWith('/vault/facebook/') && req.method === 'DELETE') {
@@ -3849,7 +4534,7 @@ async function handleNotebookVideosRoute(req, res, url) {
       return send(res, 200, { ok: true, projects: listNotebookProjects(ROOT) });
     }
     if (p === '/projects' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const body = (await readBody(req, 5e6)) || {};
       return send(res, 200, { ok: true, project: saveNotebookProject(ROOT, body) });
     }
     if (p.startsWith('/projects/') && req.method === 'GET') {
@@ -3867,49 +4552,70 @@ async function handleNotebookVideosRoute(req, res, url) {
       if (!job) return send(res, 404, { ok: false, error: 'Job not found.' });
       return send(res, 200, { ok: true, job });
     }
-    // 1. Claude Browser Strategic Path Advisor ONLY
+    const unwrapAiText = (r) => (typeof r === 'string' ? r : String(r?.text || ''));
+    // 1. Claude / Gemini Browser Strategic Path Advisor (reuses open session by default!)
     if (p === '/claude-advise' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const body = (await readBody(req, 2e6)) || {};
       const proj = saveNotebookProject(ROOT, body);
+      const provider = body.provider === 'gemini-browser' ? 'gemini-browser' : 'claude-browser';
+      const reuseSession = body.freshSession !== true;
       const job = startNotebookJob('claude-advise', async (log) => {
-        log('Opening Claude Browser to analyze best video generation path...');
-        const raw = await callClaudeInBrowser({ prompt: buildClaudeAdvicePrompt(proj), log });
+        const prompt = buildClaudeAdvicePrompt(proj, ROOT);
+        log(`Using ${provider === 'gemini-browser' ? 'Gemini Browser' : 'Claude Browser'} (${reuseSession ? 'continuing open session' : 'fresh chat'}) with ${proj.selectedReferences?.length || 0} selected reference(s)...`);
+        const rawRes = provider === 'gemini-browser'
+          ? await callGeminiInBrowser({ prompt, reuseSession, sessionUrl: proj.geminiSessionUrl || '', log })
+          : await callClaudeInBrowser({ prompt, reuseSession, sessionUrl: proj.claudeSessionUrl || '', log });
+        const raw = unwrapAiText(rawRes);
         const advice = extractJsonFromText(raw);
-        log(`Claude recommended: ${advice.recommendedTemplate} — "${advice.suggestedTitle}"`);
-        return saveNotebookProject(ROOT, { id: proj.id, claudeAdvice: advice });
+        log(`Recommended: ${advice.recommendedTemplate} — "${advice.suggestedTitle}" (${advice.suggestedFlowClips?.length || 0} Flow AI clips)`);
+        const sessionPatch = provider === 'gemini-browser'
+          ? { geminiSessionUrl: rawRes?.url || proj.geminiSessionUrl || '' }
+          : { claudeSessionUrl: rawRes?.url || proj.claudeSessionUrl || '' };
+        return saveNotebookProject(ROOT, { id: proj.id, claudeAdvice: advice, ...sessionPatch });
       });
       return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
     }
-    // 2. Gemini Browser ONLY: Script, Chapters & Flow Hero Clips Planner
+    // 2. Gemini / Claude Browser: Script, Chapters & 3-10s Google Flow AI Video Clips Planner
     if (p === '/gemini-plan' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const body = (await readBody(req, 2e6)) || {};
       const proj = saveNotebookProject(ROOT, body);
+      const provider = ['claude-browser', 'gemini-browser'].includes(body.provider) ? body.provider : (proj.scriptEngine || 'gemini-browser');
+      const reuseSession = body.freshSession !== true;
       const job = startNotebookJob('gemini-plan', async (log) => {
-        log('Opening Gemini Browser (exclusive main notebook engine) to research & write script...');
-        const raw = await callGeminiInBrowser({ prompt: buildGeminiPlanPrompt(proj), log });
+        const prompt = buildGeminiPlanPrompt(proj, ROOT);
+        log(`Using ${provider === 'claude-browser' ? 'Claude Browser' : 'Gemini Browser'} (${reuseSession ? 'continuing open session' : 'fresh chat'}) with ${proj.selectedReferences?.length || 0} reference(s)...`);
+        const rawRes = provider === 'claude-browser'
+          ? await callClaudeInBrowser({ prompt, reuseSession, sessionUrl: proj.claudeSessionUrl || '', log })
+          : await callGeminiInBrowser({ prompt, reuseSession, sessionUrl: proj.geminiSessionUrl || '', log });
+        const raw = unwrapAiText(rawRes);
         const plan = extractJsonFromText(raw);
-        log(`Gemini generated ${plan.chapters?.length || 0} chapters and ${plan.flowClips?.length || 0} Flow hero clips.`);
+        log(`Generated ${plan.chapters?.length || 0} chapters, ${plan.cinemaImages?.length || 0} documentary stills, and ${plan.flowClips?.length || 0} Google Flow AI clips.`);
+        const sessionPatch = provider === 'claude-browser'
+          ? { claudeSessionUrl: rawRes?.url || proj.claudeSessionUrl || '' }
+          : { geminiSessionUrl: rawRes?.url || proj.geminiSessionUrl || '' };
         return saveNotebookProject(ROOT, {
           id: proj.id,
           title: plan.title || proj.title,
           notes: plan.description || proj.notes,
           chapters: Array.isArray(plan.chapters) ? plan.chapters : proj.chapters,
           flowClips: Array.isArray(plan.flowClips) ? plan.flowClips : proj.flowClips,
+          cinemaImages: Array.isArray(plan.cinemaImages) ? plan.cinemaImages : proj.cinemaImages,
           archivalQueries: Array.isArray(plan.archivalQueries) ? plan.archivalQueries : proj.archivalQueries,
+          ...sessionPatch,
         });
       });
       return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
     }
     // 3. Gemini TTS Narration + Word-Level Timestamps
     if (p === '/generate-narration' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const body = (await readBody(req, 5e6)) || {};
       const proj = saveNotebookProject(ROOT, body);
       const job = startNotebookJob('narration', async (log) => generateProjectNarration(ROOT, proj.id, log));
       return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
     }
-    // 4. Generate Essential Short Flow Hero Clip (for Flow + Blender/Three.js Hybrid)
+    // 4. Generate Short 3-10s Google Flow AI Video Clip (Defaults to Omni 1.2 Flash, direct 720p save)
     if (p === '/generate-flow-clip' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const body = (await readBody(req, 2e6)) || {};
       const proj = loadNotebookProject(ROOT, body.projectId);
       if (!proj) return send(res, 404, { ok: false, error: 'Project not found.' });
       const clipId = String(body.clipId || 'clip_01').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -3918,51 +4624,323 @@ async function handleNotebookVideosRoute(req, res, url) {
       const outDir = path.join(nvProjectDir(ROOT, proj.id), 'flow_clips');
       fs.mkdirSync(outDir, { recursive: true });
       const outFile = path.join(outDir, `${clipId}.mp4`);
+      const durSec = Math.min(10, Math.max(3, Number(body.durationSec) || 6));
+      const model = String(body.model || 'Omni 1.2 Flash').trim();
+      const isOmni = /^omni/i.test(model);
+      const resolution = isOmni ? '360p' : '720p';
+      const upscale = isOmni ? 'on' : 'off';
       const job = startNotebookJob('flow-clip', async (log) => {
-        log(`Generating 16:9 Google Flow hero clip ${clipId}...`);
-        const eff = effectiveSettings(readSettings(), 'notebook-videos');
+        if (body.force !== true && fs.existsSync(outFile) && fs.statSync(outFile).size > 16384) {
+          log(`Clip flow_clips/${clipId}.mp4 already exists locally — skipping regeneration ✓`);
+          return loadNotebookProject(ROOT, proj.id);
+        }
+        const flowProject = `NotebookVideos - ${proj.title.slice(0, 32)}`;
+        log(`Generating ${durSec}s 16:9 Google Flow clip ${clipId} (${model}, ${resolution}${upscale === 'on' ? ' -> upscale 720p on download' : ''}) in "${flowProject}"...`);
         await generateVideo({
           prompt,
           outFile,
-          projectName: `NotebookVideos - ${proj.title.slice(0, 32)}`,
+          flowProject,
+          project: 'notebook-videos',
           aspect: '16:9',
-          duration: `${Math.min(10, Math.max(4, Number(body.durationSec) || 6))}s`,
-          model: eff.videoModel || 'Veo 3.1 - Fast',
+          duration: `${durSec}s`,
+          model,
+          resolution,
+          upscale,
+          reuseExisting: body.force !== true,
           log,
         });
-        log(`Saved Flow hero clip -> flow_clips/${clipId}.mp4`);
+        log(`Saved Flow AI clip -> flow_clips/${clipId}.mp4`);
         return loadNotebookProject(ROOT, proj.id);
       });
       return send(res, 202, { ok: true, jobId: job.id });
     }
-    // 5. Gemini Browser ONLY: Main 4K Colab Notebook + Pre-Configured YouTube & Facebook Uploaders
-    if (p === '/gemini-build-notebook' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+    // 4b. Batch Generate All Missing 3-10s Google Flow AI Video Clips (Resilient: 1 retry + continues on error)
+    if (p === '/generate-all-flow-clips' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
       const proj = saveNotebookProject(ROOT, body);
-      const useBrowser = body.skipGeminiVisualPass !== true;
-      const job = startNotebookJob('build-notebook', async (log) => {
-        let visualCode = proj.geminiVisualCode || '';
-        if (useBrowser) {
-          log('Opening Gemini Browser to author bespoke 3D / Blender / Manim visual specification...');
-          visualCode = await callGeminiInBrowser({ prompt: buildGeminiVisualCodePrompt(proj), log });
-          saveNotebookProject(ROOT, { id: proj.id, geminiVisualCode: visualCode });
+      const outDir = path.join(nvProjectDir(ROOT, proj.id), 'flow_clips');
+      fs.mkdirSync(outDir, { recursive: true });
+      const model = String(body.model || 'Omni 1.2 Flash').trim();
+      const isOmni = /^omni/i.test(model);
+      const resolution = isOmni ? '360p' : '720p';
+      const upscale = isOmni ? 'on' : 'off';
+      const pending = (proj.flowClips || []).filter(cl => {
+        const id = String(cl.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        const fp = path.join(outDir, `${id}.mp4`);
+        return id && String(cl.prompt || '').trim() && !(fs.existsSync(fp) && fs.statSync(fp).size > 16384);
+      });
+      const job = startNotebookJob('flow-clips-batch', async (log) => {
+        if (!pending.length) {
+          log('All planned Google Flow AI video clips already exist locally (or have empty prompts)!');
+          return loadNotebookProject(ROOT, proj.id);
         }
-        log('Assembling AST-validated 4K Colab notebook + YouTube & Facebook publisher notebooks...');
+        const flowProject = `NotebookVideos - ${proj.title.slice(0, 32)}`;
+        const concurrency = Math.min(6, Math.max(1, Number(body.concurrency) || 5));
+        log(`Starting parallel Google Flow video batch: ${pending.length} clip(s) (${concurrency} at once, ${model})...`);
+        const items = pending.map(cl => {
+          const clipId = String(cl.id).replace(/[^a-zA-Z0-9_-]/g, '');
+          const durSec = Math.min(10, Math.max(3, Number(cl.durationSec) || 6));
+          return {
+            id: clipId,
+            label: `${clipId} (Ch ${cl.chapter || 1})`,
+            prompt: String(cl.prompt).trim(),
+            duration: `${durSec}s`,
+            outFile: path.join(outDir, `${clipId}.mp4`),
+          };
+        });
+        const res = await generateVideoBatch({
+          items,
+          model,
+          aspect: '16:9',
+          duration: items[0].duration,
+          resolution,
+          upscale,
+          flowProject,
+          concurrency,
+          log,
+        });
+        log(`Parallel batch complete: ${res.saved?.length || 0}/${pending.length} clips saved ✓`);
+        return loadNotebookProject(ROOT, proj.id);
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 4c. Search Real Archival / Public Photos (Wikimedia Commons / Wikipedia / Openverse) for a Cinema Still
+    if (p === '/search-real-image' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const query = String(body.query || '').trim();
+      const fallbackQuery = String(body.fallbackQuery || '').trim();
+      if (!query && !fallbackQuery) return send(res, 400, { ok: false, error: 'Search query is required.' });
+      const result = await searchPublicArchiveImages(query || fallbackQuery, {
+        fallbackQuery,
+        limit: Math.min(20, Math.max(4, Number(body.limit) || 12)),
+      });
+      return send(res, 200, { ok: true, ...result });
+    }
+    // 4d. Download & Save a Chosen Real Photo for a Cinema Still (+ auto-zip <slug>_images.zip)
+    if (p === '/save-real-image' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const out = await downloadCinemaRealImage(ROOT, body.projectId, body.imgId, body.imageUrl, {
+        attribution: body.attribution || body.source || 'Public Archive',
+      });
+      return send(res, 200, { ok: true, ...out });
+    }
+    // 4e. Auto-Fetch Best Real Archival Photos for All source="real" Cinema Stills (+ zip)
+    if (p === '/fetch-all-real-images' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const proj = saveNotebookProject(ROOT, body);
+      const job = startNotebookJob('fetch-real-images', async (log) =>
+        autoFetchAllRealCinemaImages(ROOT, proj.id, log, { force: body.force === true })
+      );
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 4f. Generate a Single 16:9 Google Flow AI Documentary Still (+ auto-zip)
+    if (p === '/generate-flow-image' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const proj = loadNotebookProject(ROOT, body.projectId);
+      if (!proj) return send(res, 404, { ok: false, error: 'Project not found.' });
+      const imgId = String(body.imgId || 'img_01').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const prompt = String(body.prompt || '').trim();
+      if (!prompt) return send(res, 400, { ok: false, error: 'Flow image prompt is required.' });
+      const outDir = path.join(nvProjectDir(ROOT, proj.id), 'flow_images');
+      fs.mkdirSync(outDir, { recursive: true });
+      const outFile = path.join(outDir, `${imgId}.jpg`);
+      const job = startNotebookJob('flow-image', async (log) => {
+        const flowProject = `NotebookVideos - ${proj.title.slice(0, 32)}`;
+        const preferredAccount = typeof body.preferredAccount === 'string' && body.preferredAccount.trim()
+          ? body.preferredAccount.trim()
+          : 'mukesh.inaruwa@gmail.com';
+        const model = typeof body.model === 'string' && body.model.trim() ? body.model.trim() : 'Nano Banana 3';
+        log(`Generating 16:9 Google Flow still ${imgId} in "${flowProject}" (${model}, ${preferredAccount})...`);
+        await generateImage({
+          prompt,
+          outFile,
+          flowProject,
+          project: 'notebook-videos',
+          model,
+          aspect: '16:9',
+          preferredAccount,
+          log,
+        });
+        const zip = zipProjectCinemaImages(ROOT, proj.id);
+        log(`Saved flow_images/${imgId}.jpg & updated ${zip.zipFile} (${zip.count} images, ${zip.sizeMb} MB)`);
+        return loadNotebookProject(ROOT, proj.id);
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 4g. Batch Generate All Missing source="flow" 16:9 Google Flow AI Documentary Stills (+ auto-zip)
+    if (p === '/generate-all-flow-images' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const proj = saveNotebookProject(ROOT, body);
+      const outDir = path.join(nvProjectDir(ROOT, proj.id), 'flow_images');
+      fs.mkdirSync(outDir, { recursive: true });
+      const existingStems = new Set(fs.readdirSync(outDir).map(f => path.parse(f).name));
+      const pending = (proj.cinemaImages || []).filter(img => {
+        if (img.source !== 'flow') return false;
+        if (!String(img.prompt || '').trim()) return false;
+        return body.force === true || !existingStems.has(img.id);
+      });
+      const job = startNotebookJob('flow-images-batch', async (log) => {
+        if (!pending.length) {
+          const zip = zipProjectCinemaImages(ROOT, proj.id);
+          log(`All planned Google Flow AI stills already exist locally! Zip: ${zip.zipFile} (${zip.count} images, ${zip.sizeMb} MB)`);
+          return loadNotebookProject(ROOT, proj.id);
+        }
+        const flowProject = `NotebookVideos - ${proj.title.slice(0, 32)}`;
+        const preferredAccount = typeof body.preferredAccount === 'string' && body.preferredAccount.trim()
+          ? body.preferredAccount.trim()
+          : 'mukesh.inaruwa@gmail.com';
+        const model = typeof body.model === 'string' && body.model.trim() ? body.model.trim() : 'Nano Banana 3';
+        log(`Batch generating ${pending.length} 16:9 Google Flow stills in "${flowProject}" (${model}, ${preferredAccount})...`);
+        const items = pending.map(img => ({
+          day: img.id,
+          prompt: String(img.prompt).trim(),
+          outFile: path.join(outDir, `${img.id}.jpg`),
+        }));
+        await generateImageBatch({
+          items,
+          flowProject,
+          project: 'notebook-videos',
+          model,
+          aspect: '16:9',
+          preferredAccount,
+          log,
+        });
+        const zip = zipProjectCinemaImages(ROOT, proj.id);
+        log(`Flow stills batch complete! Updated ${zip.zipFile} (${zip.count} images, ${zip.sizeMb} MB)`);
+        return loadNotebookProject(ROOT, proj.id);
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
+    // 4h. Manually Zip All Saved Documentary Stills into <slug>_images.zip for 1-file Google Drive Sync
+    if (p === '/zip-images' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const zip = zipProjectCinemaImages(ROOT, body.projectId);
+      return send(res, 200, { ok: true, zip, project: loadNotebookProject(ROOT, body.projectId) });
+    }
+    // 5. Claude + Gemini Browser: Build Bespoke 4K Colab Notebook + Pre-Configured YouTube & Facebook Uploaders
+    if (p === '/gemini-build-notebook' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const proj = saveNotebookProject(ROOT, body);
+      const pastedVisualCode = typeof body.pastedVisualCode === 'string' ? body.pastedVisualCode.trim() : '';
+      const isCinemaKinetics = proj.templateId === 'cinema-kinetics-4k';
+      const useBrowser = !isCinemaKinetics && !pastedVisualCode && body.skipGeminiVisualPass !== true;
+      const reuseSession = body.freshSession !== true;
+      const engine = ['hybrid', 'claude-browser', 'gemini-browser'].includes(body.builderEngine) ? body.builderEngine : (proj.builderEngine || 'hybrid');
+      const job = startNotebookJob('build-notebook', async (log) => {
+        let visualCode = pastedVisualCode || proj.geminiVisualCode || '';
+        let bespokeJs = proj.bespokeSceneCode || '';
+        let claudeSessionUrl = proj.claudeSessionUrl || '';
+        let geminiSessionUrl = proj.geminiSessionUrl || '';
+        if (pastedVisualCode) {
+          log(`Importing pasted Claude/Gemini visual response (${pastedVisualCode.length} chars) — no browser AI re-run...`);
+          const parsedJs = extractBespokeJsFromText(pastedVisualCode);
+          if (parsedJs) {
+            bespokeJs = parsedJs;
+            log(`✓ Validated pasted bespoke Three.js scene module (${parsedJs.length} chars)`);
+          } else {
+            log('Parsed visual JSON spec from pasted response (no custom JS block or fallback used).');
+          }
+          saveNotebookProject(ROOT, { id: proj.id, geminiVisualCode: visualCode, bespokeSceneCode: bespokeJs });
+        } else if (useBrowser) {
+          const prompt = buildGeminiVisualCodePrompt(proj, ROOT);
+          if (engine === 'claude-browser') {
+            log(`Using Claude Browser (${reuseSession ? 'continuing open session' : 'fresh chat'}, ${proj.selectedReferences?.length || 0} ref(s)) to author bespoke 3D/GLSL scenes + visual spec...`);
+            const cRes = await callClaudeInBrowser({ prompt, reuseSession, sessionUrl: claudeSessionUrl, preserveCodeBlocks: true, log });
+            visualCode = unwrapAiText(cRes);
+            if (cRes?.url) claudeSessionUrl = cRes.url;
+          } else if (engine === 'gemini-browser') {
+            log(`Using Gemini Browser (${reuseSession ? 'continuing open session' : 'fresh chat'}, ${proj.selectedReferences?.length || 0} ref(s)) to author bespoke 3D/GLSL scenes + visual spec...`);
+            const gRes = await callGeminiInBrowser({ prompt, reuseSession, sessionUrl: geminiSessionUrl, log });
+            visualCode = unwrapAiText(gRes);
+            if (gRes?.url) geminiSessionUrl = gRes.url;
+          } else {
+            // Hybrid: Gemini Browser designs visual spec & chapter staging -> Claude Browser authors bespoke Three.js/GLSL code
+            log(`Hybrid Pass 1/2: Using Gemini Browser (${reuseSession ? 'continuing open session' : 'fresh chat'}) for visual direction & chapter spec...`);
+            const gRes = await callGeminiInBrowser({ prompt, reuseSession, sessionUrl: geminiSessionUrl, log });
+            const geminiRaw = unwrapAiText(gRes);
+            if (gRes?.url) geminiSessionUrl = gRes.url;
+            log(`Hybrid Pass 2/2: Using Claude Browser (${reuseSession ? 'continuing open session' : 'fresh chat'}) to refine & author bespoke Three.js/GLSL chapter scenes...`);
+            const claudeRefinePrompt = [
+              prompt,
+              '',
+              '=== GEMINI BROWSER VISUAL DRAFT TO ENHANCE & CODE ===',
+              geminiRaw.slice(0, 6000),
+              '=== END DRAFT ===',
+              'Preserve the best chapter palettes/bullets in the ```json``` block and write rich, bug-free bespoke 3D scene code in the ```javascript``` block.',
+            ].join('\n');
+            const cRes = await callClaudeInBrowser({ prompt: claudeRefinePrompt, reuseSession, sessionUrl: claudeSessionUrl, log });
+            visualCode = unwrapAiText(cRes);
+            if (cRes?.url) claudeSessionUrl = cRes.url;
+          }
+          const parsedJs = extractBespokeJsFromText(visualCode);
+          if (parsedJs) {
+            bespokeJs = parsedJs;
+            log(`✓ Validated bespoke Three.js scene module (${parsedJs.length} chars)`);
+          } else {
+            log('Using structured visual spec + procedural 3D motifs (no custom JS override returned or syntax skipped).');
+          }
+          saveNotebookProject(ROOT, { id: proj.id, geminiVisualCode: visualCode, bespokeSceneCode: bespokeJs, claudeSessionUrl, geminiSessionUrl });
+        }
+        log('Assembling AST-validated 4K Colab notebook (with 3-10s Flow AI clip compositor) + YouTube & Facebook publishers...');
         const updated = assembleProjectNotebooks(ROOT, proj.id, visualCode);
         log(`Built: ${updated.assets.mainNotebookFile}, ${updated.assets.youtubeUploaderFile}, ${updated.assets.facebookUploaderFile}`);
         return updated;
       });
       return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
     }
+    // 5b. Relook: read the latest finished response already standing on the open Claude/Gemini tab without re-sending!
+    if (p === '/relook' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const proj = saveNotebookProject(ROOT, body);
+      const mode = ['advise', 'plan', 'build'].includes(body.mode) ? body.mode : 'build';
+      const provider = body.provider === 'gemini-browser' ? 'gemini-browser' : 'claude-browser';
+      const job = startNotebookJob(`relook-${mode}`, async (log) => {
+        log(`👁️ Relooking open ${provider === 'gemini-browser' ? 'Gemini' : 'Claude'} Chrome tab for ${mode} response...`);
+        const res = provider === 'gemini-browser'
+          ? await readLatestGeminiResponse({ sessionUrl: proj.geminiSessionUrl || '', preserveCodeBlocks: mode === 'build', log })
+          : await readLatestClaudeResponse({ sessionUrl: proj.claudeSessionUrl || '', preserveCodeBlocks: mode === 'build', log });
+        const raw = unwrapAiText(res);
+        const sessionPatch = provider === 'gemini-browser'
+          ? { geminiSessionUrl: res?.url || proj.geminiSessionUrl || '' }
+          : { claudeSessionUrl: res?.url || proj.claudeSessionUrl || '' };
+        if (mode === 'advise') {
+          const advice = extractJsonFromText(raw);
+          log(`✓ Relook imported Path Advice: "${advice.suggestedTitle || advice.recommendedTemplate}"`);
+          return saveNotebookProject(ROOT, { id: proj.id, claudeAdvice: advice, ...sessionPatch });
+        }
+        if (mode === 'plan') {
+          const plan = extractJsonFromText(raw);
+          log(`✓ Relook imported ${plan.chapters?.length || 0} chapters, ${plan.cinemaImages?.length || 0} stills, and ${plan.flowClips?.length || 0} Flow AI clips.`);
+          return saveNotebookProject(ROOT, {
+            id: proj.id,
+            title: plan.title || proj.title,
+            notes: plan.description || proj.notes,
+            chapters: Array.isArray(plan.chapters) ? plan.chapters : proj.chapters,
+            flowClips: Array.isArray(plan.flowClips) ? plan.flowClips : proj.flowClips,
+            cinemaImages: Array.isArray(plan.cinemaImages) ? plan.cinemaImages : proj.cinemaImages,
+            archivalQueries: Array.isArray(plan.archivalQueries) ? plan.archivalQueries : proj.archivalQueries,
+            ...sessionPatch,
+          });
+        }
+        // mode === 'build'
+        const parsedJs = extractBespokeJsFromText(raw);
+        if (parsedJs) log(`✓ Validated bespoke Three.js scene module from open tab (${parsedJs.length} chars)`);
+        saveNotebookProject(ROOT, { id: proj.id, geminiVisualCode: raw, bespokeSceneCode: parsedJs || proj.bespokeSceneCode || '', ...sessionPatch });
+        const updated = assembleProjectNotebooks(ROOT, proj.id, raw);
+        log(`✓ Relook built: ${updated.assets.mainNotebookFile}, ${updated.assets.youtubeUploaderFile}, ${updated.assets.facebookUploaderFile}`);
+        return updated;
+      });
+      return send(res, 202, { ok: true, jobId: job.id, projectId: proj.id });
+    }
     if (p === '/open-folder' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 1e5) || '{}');
+      const body = (await readBody(req, 1e5)) || {};
       const dir = nvProjectDir(ROOT, body.id);
       openInExplorer(dir);
       return send(res, 200, { ok: true, dir });
     }
     // 6. Sync Project Folder (Notebooks + Audio + Captions + Flow Clips) to Google Drive
     if (p === '/sync-drive' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const projectId = String(body.id || body.projectId || '').trim();
       if (!projectId) return send(res, 400, { ok: false, error: 'Project id is required.' });
       const job = startNotebookJob('sync-drive', async (log) => syncProjectToDrive(ROOT, projectId, log));
@@ -3970,7 +4948,7 @@ async function handleNotebookVideosRoute(req, res, url) {
     }
     // 7. Open & Run Colab Notebook in Chrome Debug Browser (CDP)
     if (p === '/colab/run' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const colabUrl = String(body.colabUrl || '').trim();
       const runtime = String(body.runtime || 'T4').trim();
       const autoRun = body.autoRun !== false;
@@ -3980,7 +4958,7 @@ async function handleNotebookVideosRoute(req, res, url) {
     }
     // 8. Live Colab Debug Browser Controls (focus, run_all, interrupt, disconnect, change_runtime)
     if (p === '/colab/control' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const out = await controlColabInDebugBrowser({
         colabUrl: String(body.colabUrl || '').trim(),
         action: String(body.action || 'focus').trim(),
@@ -4011,6 +4989,7 @@ async function handleNotebookVideosRoute(req, res, url) {
     return send(res, 400, { ok: false, error: err.message });
   }
 }
+
 
 async function runTopicPlannerAi(provider, prompt, tag = 'topic-planner') {
   const p = String(provider || 'gemini-api').toLowerCase();
@@ -4057,7 +5036,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       });
     }
     if (p === '/channels' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const out = upsertPlannerChannel(body);
       return send(res, 200, { ok: true, ...out });
     }
@@ -4072,12 +5051,12 @@ async function handleTopicPlannerRoute(req, res, url) {
       return send(res, 200, { ok: true, ...out });
     }
     if (p === '/topics' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 1e6) || '{}');
+      const body = (await readBody(req, 1e6)) || {};
       const out = upsertPlannerTopic(body);
       return send(res, 200, { ok: true, ...out });
     }
     if (p === '/topics/bulk' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e6) || '{}');
+      const body = (await readBody(req, 2e6)) || {};
       const out = bulkAddTopics(body.channelId, body.topics, {
         aiProvider: body.aiProvider || 'manual',
         defaultStatus: body.defaultStatus || 'idea'
@@ -4086,7 +5065,7 @@ async function handleTopicPlannerRoute(req, res, url) {
     }
     if (p.startsWith('/topics/') && p.endsWith('/duplicate') && req.method === 'POST') {
       const id = decodeURIComponent(p.slice('/topics/'.length, -'/duplicate'.length));
-      const body = JSON.parse(await readBody(req, 2e5) || '{}');
+      const body = (await readBody(req, 2e5)) || {};
       const out = duplicateTopicToChannel(id, body.targetChannelId);
       return send(res, 200, { ok: true, ...out });
     }
@@ -4096,7 +5075,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       return send(res, 200, { ok: true, ...out });
     }
     if (p === '/browser/open' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 2e5) || '{}');
+      const body = (await readBody(req, 2e5)) || {};
       const targets = Array.isArray(body.targets) ? body.targets : ['chatgpt', 'claude', 'gemini'];
       const out = await queue.enqueue({
         mode: 'open-ai-tabs',
@@ -4106,7 +5085,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       return send(res, 200, { ok: true, ...out });
     }
     if (p === '/ai/generate' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const data = readPlannerData();
       const channel = data.channels.find(c => c.id === body.channelId);
       if (!channel) return send(res, 400, { ok: false, error: 'Please select a channel or page first.' });
@@ -4131,7 +5110,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       });
     }
     if (p === '/ai/expand' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const data = readPlannerData();
       const topic = data.topics.find(t => t.id === body.topicId);
       if (!topic) return send(res, 404, { ok: false, error: 'Topic not found.' });
@@ -4159,7 +5138,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       return send(res, 200, { ok: true, provider: aiRes.provider, account: aiRes.account, ...merged });
     }
     if (p === '/ai/critique' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e5) || '{}');
+      const body = (await readBody(req, 5e5)) || {};
       const data = readPlannerData();
       const topic = data.topics.find(t => t.id === body.topicId);
       if (!topic) return send(res, 404, { ok: false, error: 'Topic not found.' });
@@ -4208,7 +5187,7 @@ async function handleTopicPlannerRoute(req, res, url) {
       return res.end('\uFEFF' + csv);
     }
     if (p === '/import-json' && req.method === 'POST') {
-      const body = JSON.parse(await readBody(req, 5e6) || '{}');
+      const body = (await readBody(req, 5e6)) || {};
       if (!Array.isArray(body.channels) || !Array.isArray(body.topics)) {
         return send(res, 400, { ok: false, error: 'Backup JSON must contain channels and topics arrays.' });
       }
@@ -4220,6 +5199,7 @@ async function handleTopicPlannerRoute(req, res, url) {
     return send(res, 400, { ok: false, error: err.message });
   }
 }
+
 
 async function handleNepalMapStudioRoute(req, res, url) {
   try {
@@ -4304,6 +5284,329 @@ async function handleNepalMapStudioRoute(req, res, url) {
       fs.writeFileSync(targetPath, JSON.stringify(body.story, null, 2) + '\n', 'utf8');
       return send(res, 200, { ok: true, saved: path.relative(studioRoot, targetPath).replace(/\\/g, '/') });
     }
+    if (url.pathname === '/api/nepal-map-studio/search-photos') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 1e6);
+      const query = String(body.query || '').trim();
+      const lat = typeof body.lat === 'number' && Number.isFinite(body.lat) ? body.lat : null;
+      const lon = typeof body.lon === 'number' && Number.isFinite(body.lon) ? body.lon : null;
+      const mode = String(body.mode || 'auto').trim(); // 'auto' | 'text' | 'geo'
+      const limit = Math.max(1, Math.min(20, Number(body.limit || 12)));
+      const UA = 'NepalMapStudio/1.0 (https://github.com/nepal-map-studio; educational geography videos)';
+      const BAD_RE = /(map|flag|coat[ _]of[ _]arms|emblem|seal|logo|icon|locator|diagram|chart|graph|location|administrative|district[s]?[ _]of|outline|svg|pdf|djvu|ogg|webm|mp4|wav|tif|tiff|signature|stamp|coin|banknote|route|blank|political|relief|topo|dem|elevation)/i;
+      const stripHtml = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+      const formatPage = (p, sourceTag) => {
+        const title = String(p.title || '');
+        const info = (p.imageinfo || [])[0];
+        if (!info) return null;
+        const mime = String(info.mime || '').toLowerCase();
+        if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(mime)) return null;
+        const w = Number(info.width || 0), h = Number(info.height || 0);
+        if (w < 450 || h < 300) return null;
+        const aspect = w / Math.max(1, h);
+        if (aspect < 0.45 || aspect > 2.8) return null;
+        if (BAD_RE.test(title)) return null;
+        const meta = info.extmetadata || {};
+        let artist = stripHtml(meta.Artist?.value || '');
+        if (artist.length > 48) artist = artist.slice(0, 45).trim() + '...';
+        const lic = stripHtml(meta.LicenseShortName?.value || '') || 'CC / Wikimedia';
+        const credit = artist ? `${artist} (${lic})` : `Wikimedia Commons (${lic})`;
+        const cleanTitle = title.replace(/^File:/, '').replace(/\.[a-zA-Z0-9]{2,5}$/, '').replace(/_/g, ' ').trim();
+        const urlVal = info.thumburl || info.url;
+        return { title: cleanTitle, thumbUrl: urlVal, url: urlVal, origUrl: info.url || urlVal, width: w, height: h, credit, license: lic, source: sourceTag };
+      };
+
+      const fetchCommons = async (paramsObj, sourceTag) => {
+        try {
+          const qs = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1200', ...paramsObj });
+          const r = await fetch(`https://commons.wikimedia.org/w/api.php?${qs.toString()}`, { headers: { 'User-Agent': UA } });
+          if (!r.ok) return [];
+          const data = await r.json();
+          const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index ?? 999) - (b.index ?? 999));
+          return pages.map(p => formatPage(p, sourceTag)).filter(Boolean);
+        } catch { return []; }
+      };
+
+      const out = [];
+      const seen = new Set();
+      const pushUnique = arr => {
+        for (const it of arr) {
+          if (!it?.url || seen.has(it.url)) continue;
+          seen.add(it.url);
+          out.push(it);
+        }
+      };
+
+      if (mode !== 'geo' && query) {
+        const qNepal = /nepal/i.test(query) ? query : `${query} Nepal`;
+        pushUnique(await fetchCommons({ generator: 'search', gsrsearch: `filetype:bitmap ${qNepal}`, gsrnamespace: '6', gsrlimit: '24' }, 'wikimedia-search'));
+        if (out.length < limit && qNepal !== query) {
+          pushUnique(await fetchCommons({ generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: '6', gsrlimit: '18' }, 'wikimedia-search'));
+        }
+        // Optional Pexels / Unsplash if env keys are configured
+        const pexelsKey = (process.env.PEXELS_API_KEY || '').trim();
+        if (pexelsKey && out.length < limit) {
+          try {
+            const pr = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(qNepal)}&per_page=6`, { headers: { Authorization: pexelsKey, 'User-Agent': UA } });
+            if (pr.ok) {
+              const pd = await pr.json();
+              pushUnique((pd.photos || []).map(p => ({
+                title: p.alt || query,
+                thumbUrl: p.src?.medium || p.src?.large,
+                url: p.src?.large2x || p.src?.large || p.src?.original,
+                origUrl: p.src?.original || p.src?.large,
+                width: Number(p.width || 1200),
+                height: Number(p.height || 800),
+                credit: `${p.photographer || 'Pexels'} (Pexels Free)`,
+                license: 'Pexels License',
+                source: 'pexels',
+              })));
+            }
+          } catch {}
+        }
+        const unsplashKey = (process.env.UNSPLASH_ACCESS_KEY || '').trim();
+        if (unsplashKey && out.length < limit) {
+          try {
+            const ur = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(qNepal)}&per_page=6`, { headers: { Authorization: `Client-ID ${unsplashKey}`, 'User-Agent': UA } });
+            if (ur.ok) {
+              const ud = await ur.json();
+              pushUnique((ud.results || []).map(p => ({
+                title: p.alt_description || p.description || query,
+                thumbUrl: p.urls?.small || p.urls?.regular,
+                url: p.urls?.regular || p.urls?.full,
+                origUrl: p.urls?.full || p.urls?.regular,
+                width: Number(p.width || 1200),
+                height: Number(p.height || 800),
+                credit: `${p.user?.name || 'Unsplash'} (Unsplash Free)`,
+                license: 'Unsplash License',
+                source: 'unsplash',
+              })));
+            }
+          } catch {}
+        }
+      }
+
+      if (mode !== 'text' && lat !== null && lon !== null && (mode === 'geo' || out.length < limit)) {
+        pushUnique(await fetchCommons({ generator: 'geosearch', ggscoord: `${lat.toFixed(5)}|${lon.toFixed(5)}`, ggsradius: '10000', ggsnamespace: '6', ggslimit: '24' }, 'wikimedia-geo'));
+      }
+
+      return send(res, 200, { ok: true, photos: out.slice(0, limit) });
+    }
+    if (url.pathname === '/api/nepal-map-studio/save-photo') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 15e6);
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const photosDir = path.resolve(studioRoot, 'photos');
+      fs.mkdirSync(photosDir, { recursive: true });
+      const safeSlug = String(body.filenameHint || 'place').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase().slice(0, 40) || 'place';
+
+      if (typeof body.dataUrl === 'string' && body.dataUrl.startsWith('data:image/')) {
+        const m = body.dataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/i);
+        if (!m) return send(res, 400, { ok: false, error: 'Unsupported image format. Use PNG, JPG, or WebP.' });
+        const ext = m[1].toLowerCase() === 'jpeg' ? '.jpg' : `.${m[1].toLowerCase()}`;
+        const buf = Buffer.from(m[2], 'base64');
+        const hash = createHash('sha1').update(buf).digest('hex').slice(0, 10);
+        const fname = `${safeSlug}_${hash}${ext}`;
+        fs.writeFileSync(path.join(photosDir, fname), buf);
+        return send(res, 200, { ok: true, localUrl: `photos/${fname}` });
+      }
+
+      const remoteUrl = String(body.url || '').trim();
+      if (!/^https?:\/\//i.test(remoteUrl)) {
+        return send(res, 400, { ok: false, error: 'Provide a valid http(s) url or image dataUrl.' });
+      }
+      const UA = 'NepalMapStudio/1.0 (https://github.com/nepal-map-studio; educational geography videos)';
+      const r = await fetch(remoteUrl, { headers: { 'User-Agent': UA } });
+      if (!r.ok) return send(res, 502, { ok: false, error: `Failed to download image (${r.status}).` });
+      const ct = String(r.headers.get('content-type') || '').toLowerCase();
+      let ext = '.jpg';
+      if (ct.includes('png')) ext = '.png';
+      else if (ct.includes('webp')) ext = '.webp';
+      const buf = Buffer.from(await r.arrayBuffer());
+      const hash = createHash('sha1').update(remoteUrl).digest('hex').slice(0, 10);
+      const fname = `${safeSlug}_${hash}${ext}`;
+      fs.writeFileSync(path.join(photosDir, fname), buf);
+      return send(res, 200, { ok: true, localUrl: `photos/${fname}` });
+    }
+    if (url.pathname === '/api/nepal-map-studio/auto-fetch-photos') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const overwrite = Boolean(body.overwrite);
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const storiesRoot = path.resolve(studioRoot, 'stories');
+      const photosDir = path.resolve(studioRoot, 'photos');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+        return send(res, 400, { ok: false, error: 'Invalid story file path.' });
+      }
+      const storyObj = (body.story && typeof body.story === 'object' && Array.isArray(body.story.beats))
+        ? body.story
+        : (fs.existsSync(targetPath) ? JSON.parse(fs.readFileSync(targetPath, 'utf8')) : null);
+      if (!storyObj || !Array.isArray(storyObj.beats)) {
+        return send(res, 400, { ok: false, error: 'Valid story JSON with beats is required.' });
+      }
+
+      // Collect target beats (skip hook/outro, and skip beats that already have photos unless overwrite=true)
+      const targetBeats = [];
+      storyObj.beats.forEach((b, idx) => {
+        const kind = String(b.kind || '').toLowerCase();
+        if (kind === 'hook' || kind === 'outro') return;
+        if (!overwrite && Array.isArray(b.photos) && b.photos.length > 0) return;
+        targetBeats.push({
+          beatIndex: idx,
+          id: b.id || `beat_${idx}`,
+          nickname: b.nickname || b.headline || '',
+          target: b.target || '',
+          narration: String(b.narration || '').slice(0, 180),
+          districts: b.highlight_districts || [],
+          pins: (b.pins || []).slice(0, 2).map(p => ({ ne: p.ne, en: p.en, lat: p.lat, lon: p.lon })),
+        });
+      });
+
+      if (!targetBeats.length) {
+        return send(res, 200, { ok: true, story: storyObj, updatedCount: 0, skippedCount: storyObj.beats.length, aiUsed: false, message: 'All beats already have photos.' });
+      }
+
+      // 1 single Gemini API call to direct the best Wikimedia Commons photo query for every beat
+      let aiDirectives = [];
+      let aiUsed = false;
+      const aiPrompt = [
+        'You are the Visual Director for a Nepali geography map video ("Nepal Map Studio").',
+        'For each beat below, decide the single BEST photographic English search query for Wikimedia Commons to find a real, iconic, scenic landmark or place photo of that exact Nepali location.',
+        'Rules:',
+        '- Return ONLY a valid JSON array (no markdown fences, no commentary).',
+        '- Each item must have: {"beatIndex": number, "skip": boolean, "query": string, "fallbackQuery": string, "caption": string}',
+        '- "query" must be 2-5 concise English words that work great on Wikimedia Commons (e.g. "Mustang Valley Nepal", "Phewa Lake Pokhara Nepal", "Janaki Mandir Janakpur", "Jiri Dolakha Nepal", "Rara Lake Nepal", "Koshi Tappu Nepal").',
+        '- "fallbackQuery" must be a slightly broader English place name in Nepal in case the specific landmark has no photo (e.g. "Pokhara Nepal", "Dolakha Nepal").',
+        '- "caption" must be ONLY the specific lake/place/landmark name in Nepali (2-4 words) — NEVER include the district name! (e.g. "रारा ताल", "तिलिचो ताल", "फेवा ताल" — NOT "रारा ताल, मुगु").',
+        '- Set "skip": true ONLY if the beat is purely abstract numbers/stats with no real physical place to show.',
+        '',
+        `Episode Title: ${storyObj.title_ne || storyObj.title_en || storyObj.id || ''}`,
+        'Beats:',
+        JSON.stringify(targetBeats, null, 2),
+      ].join('\n');
+
+      try {
+        const rawAi = await callGeminiText(aiPrompt);
+        const cleaned = String(rawAi || '').replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+        const mArr = cleaned.match(/\[[\s\S]*\]/);
+        const parsed = JSON.parse(mArr ? mArr[0] : cleaned);
+        if (Array.isArray(parsed)) {
+          aiDirectives = parsed;
+          aiUsed = true;
+        }
+      } catch (e) {
+        console.warn('[nepal-map-auto-photos] Gemini direction fallback:', e?.message || e);
+      }
+
+      const dirByIdx = new Map();
+      for (const d of aiDirectives) {
+        if (d && typeof d.beatIndex === 'number') dirByIdx.set(d.beatIndex, d);
+      }
+
+      const UA = 'NepalMapStudio/1.0 (https://github.com/nepal-map-studio; educational geography videos)';
+      const BAD_RE = /(map|flag|coat[ _]of[ _]arms|emblem|seal|logo|icon|locator|diagram|chart|graph|location|administrative|district[s]?[ _]of|outline|svg|pdf|djvu|ogg|webm|mp4|wav|tif|tiff|signature|stamp|coin|banknote|route|blank|political|relief|topo|dem|elevation)/i;
+      const stripHtml = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+      const searchCommonsFirst = async (paramsObj, sourceTag) => {
+        try {
+          const qs = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1200', ...paramsObj });
+          const r = await fetch(`https://commons.wikimedia.org/w/api.php?${qs.toString()}`, { headers: { 'User-Agent': UA } });
+          if (!r.ok) return null;
+          const data = await r.json();
+          const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index ?? 999) - (b.index ?? 999));
+          for (const p of pages) {
+            const title = String(p.title || '');
+            const info = (p.imageinfo || [])[0];
+            if (!info) continue;
+            const mime = String(info.mime || '').toLowerCase();
+            if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(mime)) continue;
+            const w = Number(info.width || 0), h = Number(info.height || 0);
+            if (w < 450 || h < 300) continue;
+            const aspect = w / Math.max(1, h);
+            if (aspect < 0.45 || aspect > 2.8) continue;
+            if (BAD_RE.test(title)) continue;
+            const meta = info.extmetadata || {};
+            let artist = stripHtml(meta.Artist?.value || '');
+            if (artist.length > 48) artist = artist.slice(0, 45).trim() + '...';
+            const lic = stripHtml(meta.LicenseShortName?.value || '') || 'CC / Wikimedia';
+            const credit = artist ? `${artist} (${lic})` : `Wikimedia Commons (${lic})`;
+            const urlVal = info.thumburl || info.url;
+            if (urlVal) return { url: urlVal, credit, source: sourceTag };
+          }
+        } catch {}
+        return null;
+      };
+
+      fs.mkdirSync(photosDir, { recursive: true });
+      let updatedCount = 0;
+      let skippedCount = 0;
+      const results = [];
+
+      for (const tb of targetBeats) {
+        const beat = storyObj.beats[tb.beatIndex];
+        const dir = dirByIdx.get(tb.beatIndex) || {};
+        if (dir.skip) {
+          skippedCount++;
+          results.push({ beatIndex: tb.beatIndex, id: beat.id, status: 'skipped' });
+          continue;
+        }
+        const fallbackDist = (tb.districts || []).slice(0, 2).map(k => String(k).replace(/_/g, ' ')).join(' ');
+        const primaryQ = String(dir.query || (fallbackDist ? `${fallbackDist} Nepal` : `${tb.target || 'Nepal'} Nepal`)).trim();
+        const fallbackQ = String(dir.fallbackQuery || (fallbackDist ? `${fallbackDist} Nepal` : 'Nepal Himalayas')).trim();
+        const caption = String(dir.caption || (beat.pins?.[0]?.ne || '') || beat.nickname || '').split(',')[0].trim();
+        beat.photo_query = primaryQ;
+
+        // Try primary AI query -> fallback AI query -> GPS geosearch
+        let picked = await searchCommonsFirst({ generator: 'search', gsrsearch: `filetype:bitmap ${primaryQ}`, gsrnamespace: '6', gsrlimit: '15' }, 'wikimedia-ai');
+        if (!picked && fallbackQ && fallbackQ.toLowerCase() !== primaryQ.toLowerCase()) {
+          picked = await searchCommonsFirst({ generator: 'search', gsrsearch: `filetype:bitmap ${fallbackQ}`, gsrnamespace: '6', gsrlimit: '15' }, 'wikimedia-ai-fallback');
+        }
+        const p0 = (beat.pins || [])[0];
+        const lat = typeof p0?.lat === 'number' ? p0.lat : (typeof beat.camera?.lat === 'number' ? beat.camera.lat : null);
+        const lon = typeof p0?.lon === 'number' ? p0.lon : (typeof beat.camera?.lon === 'number' ? beat.camera.lon : null);
+        if (!picked && lat !== null && lon !== null) {
+          picked = await searchCommonsFirst({ generator: 'geosearch', ggscoord: `${lat.toFixed(5)}|${lon.toFixed(5)}`, ggsradius: '10000', ggsnamespace: '6', ggslimit: '15' }, 'wikimedia-geo');
+        }
+
+        if (!picked) {
+          skippedCount++;
+          results.push({ beatIndex: tb.beatIndex, id: beat.id, query: primaryQ, status: 'not_found' });
+          continue;
+        }
+
+        try {
+          const r = await fetch(picked.url, { headers: { 'User-Agent': UA } });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const ct = String(r.headers.get('content-type') || '').toLowerCase();
+          let ext = '.jpg';
+          if (ct.includes('png')) ext = '.png';
+          else if (ct.includes('webp')) ext = '.webp';
+          const buf = Buffer.from(await r.arrayBuffer());
+          const safeSlug = String(`${beat.id || tb.beatIndex}_${primaryQ}`).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase().slice(0, 40) || 'place';
+          const hash = createHash('sha1').update(picked.url).digest('hex').slice(0, 10);
+          const fname = `${safeSlug}_${hash}${ext}`;
+          fs.writeFileSync(path.join(photosDir, fname), buf);
+          const localUrl = `photos/${fname}`;
+          beat.photos = [{ url: localUrl, caption, credit: picked.credit, source: picked.source }];
+          updatedCount++;
+          results.push({ beatIndex: tb.beatIndex, id: beat.id, query: primaryQ, localUrl, status: 'ok' });
+        } catch (e) {
+          skippedCount++;
+          results.push({ beatIndex: tb.beatIndex, id: beat.id, query: primaryQ, status: 'download_failed', error: String(e?.message || e) });
+        }
+      }
+
+      if (updatedCount > 0) {
+        storyObj.show_photos = true;
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        fs.writeFileSync(targetPath, JSON.stringify(storyObj, null, 2) + '\n', 'utf8');
+      }
+
+      return send(res, 200, { ok: true, story: storyObj, updatedCount, skippedCount, aiUsed, results });
+    }
     if (url.pathname === '/api/nepal-map-studio/generate-tts') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
       const body = await readBody(req, 5e6);
@@ -4326,7 +5629,7 @@ async function handleNepalMapStudioRoute(req, res, url) {
       if (body.regen !== false) args.push('--regen-tts');
 
       const result = await new Promise((resolve, reject) => {
-        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, windowsHide: true });
         let out = '';
         let err = '';
         child.stdout.on('data', d => { out += d.toString(); });
@@ -4380,7 +5683,7 @@ async function handleNepalMapStudioRoute(req, res, url) {
       let pushNote = '';
       if (body.pushToGithub !== false) {
         const runGit = (gitArgs) => new Promise((resolve, reject) => {
-          const child = spawn('git', gitArgs, { cwd: ROOT });
+          const child = spawn('git', gitArgs, { cwd: ROOT, windowsHide: true });
           let out = '';
           let err = '';
           child.stdout.on('data', d => { out += d.toString(); });
@@ -4427,7 +5730,7 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const args = [path.join(studioRoot, 'render_video.py'), '--story', storyRel, '--out', outMp4Abs];
       if (body.regenTts) args.push('--regen-tts');
       await new Promise((resolve, reject) => {
-        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+        const child = spawn('python', args, { cwd: studioRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, windowsHide: true });
         let out = '';
         let err = '';
         child.stdout.on('data', d => { out += d.toString(); });
@@ -4446,6 +5749,9 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const epId = String(url.searchParams.get('episodeId') || '').trim();
       const rawExt = String(url.searchParams.get('ext') || 'webm').toLowerCase() === 'mp4' ? 'mp4' : 'webm';
       const useBgm = url.searchParams.get('bgm') !== '0';
+      const trimStart = Math.max(0, Number(url.searchParams.get('trimStart') || 0) || 0);
+      const trimEnd = Math.max(0, Number(url.searchParams.get('trimEnd') || 0) || 0);
+      const trimDur = trimEnd > trimStart + 0.1 ? (trimEnd - trimStart) : 0;
       if (!epId || !/^[a-z0-9._-]+$/i.test(epId)) {
         return send(res, 400, { ok: false, error: 'Invalid episodeId.' });
       }
@@ -4475,16 +5781,20 @@ async function handleNepalMapStudioRoute(req, res, url) {
         }
       }
 
+      const voiceTrimArgs = [];
+      if (trimStart > 0.01) voiceTrimArgs.push('-ss', trimStart.toFixed(3));
+      if (trimDur > 0.1) voiceTrimArgs.push('-t', trimDur.toFixed(3));
+
       const ffArgs = ['-y', '-hide_banner', '-loglevel', 'error', '-i', tmpIn];
       if (hasVoice && bgmPath) {
         ffArgs.push(
-          '-i', voiceWav,
+          ...voiceTrimArgs, '-i', voiceWav,
           '-stream_loop', '-1', '-i', bgmPath,
           '-filter_complex', '[2:a]volume=0.12,afade=t=in:st=0:d=1.2[b];[1:a][b]amix=inputs=2:duration=first[a]',
           '-map', '0:v:0', '-map', '[a]'
         );
       } else if (hasVoice) {
-        ffArgs.push('-i', voiceWav, '-map', '0:v:0', '-map', '1:a:0');
+        ffArgs.push(...voiceTrimArgs, '-i', voiceWav, '-map', '0:v:0', '-map', '1:a:0');
       } else if (bgmPath) {
         ffArgs.push('-stream_loop', '-1', '-i', bgmPath, '-map', '0:v:0', '-map', '1:a:0');
       } else {
@@ -4499,7 +5809,7 @@ async function handleNepalMapStudioRoute(req, res, url) {
 
       try {
         await new Promise((resolve, reject) => {
-          const child = spawn('ffmpeg', ffArgs, { cwd: studioRoot });
+          const child = spawn('ffmpeg', ffArgs, { cwd: studioRoot, windowsHide: true });
           let err = '';
           child.stderr.on('data', d => { err += d.toString(); });
           child.on('error', reject);
@@ -4511,6 +5821,42 @@ async function handleNepalMapStudioRoute(req, res, url) {
 
       const sizeMB = fs.existsSync(outMp4Abs) ? Number((fs.statSync(outMp4Abs).size / (1024 * 1024)).toFixed(2)) : 0;
       return send(res, 200, { ok: true, mp4Url: outMp4Rel, sizeMB });
+    }
+    if (url.pathname === '/api/nepal-map-studio/generate-caption') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 5e6);
+      const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
+      const storyObj = (body.story && typeof body.story === 'object')
+        ? body.story
+        : (fs.existsSync(targetPath) ? JSON.parse(fs.readFileSync(targetPath, 'utf8')) : null);
+      if (!storyObj || !Array.isArray(storyObj.beats)) {
+        return send(res, 400, { ok: false, error: 'Valid story data is required.' });
+      }
+      const prompt = buildNepalSocialCaptionPrompt(storyObj);
+      const provider = String(body.provider || 'gemini-api').trim().toLowerCase();
+      let captionText = '';
+      if (provider === 'claude' || provider === 'claude-browser') {
+        const claudeRes = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[nepal-map-caption-claude] ${m}`)
+        });
+        captionText = claudeRes?.text || '';
+      } else if (provider === 'gemini-browser') {
+        const gemRes = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[nepal-map-caption-gemini-browser] ${m}`)
+        });
+        captionText = gemRes?.text || '';
+      } else {
+        captionText = await callGeminiText(prompt);
+      }
+      captionText = String(captionText || '').replace(/^```[\w-]*\s*|\s*```$/g, '').trim();
+      if (!captionText) throw new Error('AI returned an empty caption.');
+      return send(res, 200, { ok: true, provider, caption: captionText });
     }
     if (url.pathname === '/api/nepal-map-studio/upload-youtube' || url.pathname === '/api/nepal-map-studio/upload-facebook') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
@@ -4555,10 +5901,941 @@ async function handleNepalMapStudioRoute(req, res, url) {
   }
 }
 
+
+function streamMediaWithRanges(req, res, filePath, contentType) {
+  const stat = fs.statSync(filePath);
+  const total = stat.size;
+  const range = req.headers.range;
+  if (range) {
+    const m = range.match(/bytes=(\d*)-(\d*)/);
+    if (m) {
+      const start = m[1] ? Number(m[1]) : 0;
+      const end = m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+      if (!Number.isNaN(start) && !Number.isNaN(end) && start <= end && start < total) {
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${total}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': end - start + 1,
+          'Content-Type': contentType,
+          'Cache-Control': 'no-store',
+        });
+        if (req.method === 'HEAD') return res.end();
+        return fs.createReadStream(filePath, { start, end }).pipe(res);
+      }
+    }
+    res.writeHead(416, { 'Content-Range': `bytes */${total}` });
+    return res.end();
+  }
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Content-Length': total,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-store',
+  });
+  if (req.method === 'HEAD') return res.end();
+  return fs.createReadStream(filePath).pipe(res);
+}
+
+async function handleMusicVisualizerRoute(req, res, url) {
+  const p = url.pathname.slice('/api/music-visualizer'.length);
+  try {
+    if (p === '/state' && req.method === 'GET') {
+      return send(res, 200, {
+        ok: true,
+        styles: MV_STYLES,
+        themes: MV_THEMES,
+        tracks: listMusicTracks(ROOT),
+        fbAudios: listFbStyleAudios(ROOT),
+        renders: listMusicRenders(ROOT),
+      });
+    }
+    if (p === '/upload-track' && req.method === 'POST') {
+      const body = (await readBody(req, 45e6)) || {};
+      const name = String(body.name || 'Track').trim();
+      const ext = String(body.ext || '.mp3').trim();
+      const b64 = String(body.base64 || '').replace(/^data:[^;]+;base64,/, '');
+      if (!b64) return send(res, 400, { ok: false, error: 'Audio file data is required.' });
+      const buffer = Buffer.from(b64, 'base64');
+      const created = importMusicTrackFromBuffer(ROOT, { name, buffer, ext, source: 'upload' });
+      return send(res, 200, { ok: true, track: created, tracks: listMusicTracks(ROOT) });
+    }
+    if (p === '/import-fb-audio' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const created = importMusicTrackFromFbStyle(ROOT, body.filename);
+      return send(res, 200, { ok: true, track: created, tracks: listMusicTracks(ROOT) });
+    }
+    if (p.startsWith('/tracks/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/tracks/'.length));
+      deleteMusicTrack(ROOT, id);
+      return send(res, 200, { ok: true, deleted: id, tracks: listMusicTracks(ROOT) });
+    }
+    if (p.startsWith('/track-audio/') && (req.method === 'GET' || req.method === 'HEAD')) {
+      const id = decodeURIComponent(p.slice('/track-audio/'.length));
+      const { mp3Path } = getTrackPaths(ROOT, id);
+      return streamMediaWithRanges(req, res, mp3Path, 'audio/mpeg');
+    }
+    if (p.startsWith('/track-analysis/') && req.method === 'GET') {
+      const id = decodeURIComponent(p.slice('/track-analysis/'.length));
+      const analysis = getTrackAnalysis(ROOT, id);
+      return send(res, 200, { ok: true, id, analysis });
+    }
+    if (p === '/save-onsets' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const analysis = saveTrackOnsets(ROOT, body.trackId, body.onsets);
+      return send(res, 200, { ok: true, analysis, tracks: listMusicTracks(ROOT) });
+    }
+    if (p === '/analyze-gemini' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const trackId = String(body.trackId || '').trim();
+      const { mp3Path, metaPath } = getTrackPaths(ROOT, trackId);
+      const analysis = getTrackAnalysis(ROOT, trackId);
+      let trackName = trackId;
+      try { if (fs.existsSync(metaPath)) trackName = JSON.parse(fs.readFileSync(metaPath, 'utf8')).name || trackId; } catch {}
+
+      const job = startVizJob('gemini-beat-map', async (log) => {
+        const prompt = buildGeminiBeatMapPrompt(trackName, analysis);
+        log(`Uploading "${trackName}.mp3" directly to Gemini Browser (listening to melody, fast runs & rail glides)...`);
+        const gRes = await callGeminiInBrowser({
+          prompt,
+          filePaths: [mp3Path],
+          reuseSession: false,
+          timeoutMs: 90_000,
+          log,
+        });
+        const rawText = typeof gRes === 'string' ? gRes : String(gRes?.text || '');
+        const parsed = extractGeminiJson(rawText);
+        const snapped = snapGeminiBeatMapToAcousticPeaks(parsed, analysis);
+        log(`Gemini mapped ${snapped.aiSections.length} sections -> snapped ${snapped.onsets.length} hits to exact 10ms audio spikes ✓`);
+        const updated = saveTrackOnsets(ROOT, trackId, snapped.onsets, {
+          aiSections: snapped.aiSections,
+          aiSummary: snapped.aiSummary,
+        });
+        return { analysis: updated, tracks: listMusicTracks(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (p === '/relook-gemini' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const trackId = String(body.trackId || '').trim();
+      const analysis = getTrackAnalysis(ROOT, trackId);
+      const job = startVizJob('gemini-beat-relook', async (log) => {
+        log('Reading latest Gemini Browser beat map from open tab...');
+        const gRes = await readLatestGeminiResponse({ preserveCodeBlocks: true, log });
+        const rawText = typeof gRes === 'string' ? gRes : String(gRes?.text || '');
+        const parsed = extractGeminiJson(rawText);
+        const snapped = snapGeminiBeatMapToAcousticPeaks(parsed, analysis);
+        log(`Imported Gemini map (${snapped.aiSections.length} sections -> ${snapped.onsets.length} snapped beats) ✓`);
+        const updated = saveTrackOnsets(ROOT, trackId, snapped.onsets, {
+          aiSections: snapped.aiSections,
+          aiSummary: snapped.aiSummary,
+        });
+        return { analysis: updated, tracks: listMusicTracks(ROOT) };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (p === '/preview' && req.method === 'GET') {
+      const trackId = url.searchParams.get('trackId') || '';
+      const styleId = url.searchParams.get('styleId') || 'studio-marble-wall';
+      const themeId = url.searchParams.get('themeId') || 'olive-studio';
+      const title = url.searchParams.get('title') || '';
+      const subtitle = url.searchParams.get('subtitle') || '';
+      const aspectRatio = url.searchParams.get('aspectRatio') || '9:16';
+      const interactive = url.searchParams.get('interactive') !== '0';
+      const showBeatNumbers = url.searchParams.get('beatNumbers') === '1';
+      const analysis = getTrackAnalysis(ROOT, trackId);
+      const html = buildMusicVisualizerHtml({
+        styleId,
+        themeId,
+        title,
+        subtitle,
+        aspectRatio,
+        analysis,
+        audioUrl: `/api/music-visualizer/track-audio/${encodeURIComponent(trackId)}`,
+        interactive,
+        showBeatNumbers,
+      });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(html);
+    }
+    if (p === '/render' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const trackId = String(body.trackId || '').trim();
+      const styleId = String(body.styleId || 'studio-marble-wall').trim();
+      const themeId = String(body.themeId || 'olive-studio').trim();
+      const aspectRatio = String(body.aspectRatio || '9:16').trim();
+      const title = String(body.title || '').trim();
+      const subtitle = String(body.subtitle || '').trim();
+      const fps = Number(body.fps) || 30;
+
+      const { mp3Path } = getTrackPaths(ROOT, trackId);
+      const analysis = getTrackAnalysis(ROOT, trackId);
+      const durationSec = Math.max(2, Math.min(Number(body.durationSec) || analysis.durationSec || 15, analysis.durationSec || 180));
+
+      const html = buildMusicVisualizerHtml({
+        styleId,
+        themeId,
+        title,
+        subtitle,
+        aspectRatio,
+        analysis,
+        audioUrl: '',
+        interactive: false,
+      });
+      writePreviewHtml(ROOT, html);
+
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const outName = `${trackId}_${styleId}_${stamp}.mp4`;
+      const outputPath = path.join(mvRendersDir(ROOT), outName);
+      const templateUrl = `http://127.0.0.1:${PORT}/projects/music-visualizer-studio/preview/live_preview.html`;
+
+      const job = startVizJob('render-music-video', async (log) => {
+        await renderThreeJsTemplateToMp4({
+          templateUrl,
+          outputPath,
+          aspectRatio,
+          durationSec,
+          fps,
+          audioPath: mp3Path,
+          log,
+        });
+        return {
+          filename: outName,
+          url: `/api/music-visualizer/render-media/${encodeURIComponent(outName)}`,
+          renders: listMusicRenders(ROOT),
+        };
+      });
+      return send(res, 202, { ok: true, jobId: job.id });
+    }
+    if (p.startsWith('/jobs/') && req.method === 'GET') {
+      const id = decodeURIComponent(p.slice('/jobs/'.length));
+      const job = getVizJob(id);
+      if (!job) return send(res, 404, { ok: false, error: 'Render job not found.' });
+      return send(res, 200, { ok: true, job });
+    }
+    if (p.startsWith('/render-media/') && (req.method === 'GET' || req.method === 'HEAD')) {
+      const fname = path.basename(decodeURIComponent(p.slice('/render-media/'.length)));
+      const full = path.join(mvRendersDir(ROOT), fname);
+      if (!fs.existsSync(full)) return send(res, 404, { ok: false, error: 'Rendered video not found.' });
+      return streamMediaWithRanges(req, res, full, 'video/mp4');
+    }
+    if (p.startsWith('/renders/') && req.method === 'DELETE') {
+      const fname = decodeURIComponent(p.slice('/renders/'.length));
+      deleteMusicRender(ROOT, fname);
+      return send(res, 200, { ok: true, deleted: fname, renders: listMusicRenders(ROOT) });
+    }
+    return send(res, 404, { ok: false, error: 'Music Visualizer route not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+
+async function handleSchedulePostsRoute(req, res, url) {
+  const p = url.pathname.slice('/api/schedule-posts'.length);
+  try {
+    if (p === '/state' && req.method === 'GET') {
+      const eng = getEnglishStudioState(ROOT);
+      const localEnglishStats = {
+        total: eng.stats?.total || 0,
+        sentCount: eng.stats?.sent || 0,
+        unsentCount: eng.stats?.unsent || 0,
+        subjects: eng.topics || [],
+      };
+      // Build expandable posted question batches (grouped by date + setName) from sent.json + bank.json
+      const englishPostedBatches = (() => {
+        try {
+          const engDir = path.join(ROOT, 'projects', 'loksewa-sheet', 'english');
+          const sentPath = path.join(engDir, 'sent.json');
+          const bankPath = path.join(engDir, 'bank.json');
+          if (!fs.existsSync(sentPath) || !fs.existsSync(bankPath)) return [];
+          const sentObj = JSON.parse(fs.readFileSync(sentPath, 'utf8'));
+          const bankObj = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
+          const byId = new Map();
+          for (const q of (bankObj.questions || [])) {
+            if (q?.id) byId.set(q.id, q);
+          }
+          const groups = new Map();
+          for (const [qid, rec] of Object.entries(sentObj.records || {})) {
+            const sentAt = String(rec?.sentAt || '');
+            const dateStr = sentAt ? sentAt.slice(0, 10) : 'Unknown Date';
+            const setName = String(rec?.setName || 'English MCQ Batch').trim();
+            const gKey = `${dateStr}|${setName}`;
+            if (!groups.has(gKey)) {
+              groups.set(gKey, {
+                key: gKey,
+                date: dateStr,
+                sentAt,
+                setName,
+                channel: rec?.channel || '',
+                questions: [],
+              });
+            }
+            const g = groups.get(gKey);
+            if (sentAt > g.sentAt) g.sentAt = sentAt;
+            const q = byId.get(qid);
+            g.questions.push({
+              id: qid,
+              question: q?.question || `(Question ${qid})`,
+              options: Array.isArray(q?.options) ? q.options : [],
+              answer: q?.answer || '',
+              topic: q?.topic || '',
+              explanation: q?.explanation || '',
+              sentAt,
+            });
+          }
+          return Array.from(groups.values())
+            .map(g => ({ ...g, count: g.questions.length }))
+            .sort((a, b) => String(b.sentAt || b.date).localeCompare(String(a.sentAt || a.date)));
+        } catch {
+          return [];
+        }
+      })();
+      const localTopicBankStats = {};
+      const topicPostedBatches = {};
+      try {
+        for (const b of listTopicBanks(ROOT)) {
+          const st = getTopicBankState(ROOT, b.slug);
+          localTopicBankStats[b.slug] = {
+            slug: b.slug,
+            name: b.name,
+            icon: b.icon,
+            total: st.stats?.total || 0,
+            sentCount: st.stats?.sent || 0,
+            unsentCount: st.stats?.unsent || 0,
+            subjects: st.topics || [],
+          };
+          const byId = new Map();
+          for (const q of (st.questions || [])) {
+            if (q?.id) byId.set(q.id, q);
+          }
+          const groups = new Map();
+          for (const [qid, rec] of Object.entries(st.sentRecords || {})) {
+            const sentAt = String(rec?.sentAt || '');
+            const dateStr = sentAt ? sentAt.slice(0, 10) : 'Unknown Date';
+            const setName = String(rec?.setName || `${b.name} GK Batch`).trim();
+            const gKey = `${dateStr}|${setName}`;
+            if (!groups.has(gKey)) {
+              groups.set(gKey, { key: gKey, date: dateStr, sentAt, setName, channel: rec?.channel || '', questions: [] });
+            }
+            const g = groups.get(gKey);
+            if (sentAt > g.sentAt) g.sentAt = sentAt;
+            const q = byId.get(qid);
+            g.questions.push({
+              id: qid,
+              question: q?.question || `(Question ${qid})`,
+              options: Array.isArray(q?.options) ? q.options : [],
+              answer: q?.answer || '',
+              topic: q?.topic || '',
+              explanation: q?.explanation || '',
+              sentAt,
+            });
+          }
+          topicPostedBatches[b.slug] = Array.from(groups.values())
+            .map(g => ({ ...g, count: g.questions.length }))
+            .sort((a, b2) => String(b2.sentAt || b2.date).localeCompare(String(a.sentAt || a.date)));
+        }
+      } catch {}
+      try {
+        const cloud = await fetchCloudSchedulerState();
+        return send(res, 200, {
+          ok: true,
+          cloudOnline: true,
+          cloudBase: CLOUD_SCHEDULER_BASE,
+          nepalNow: cloud.nepalNow || null,
+          storageDir: cloud.storageDir || '/data/schedule_posts',
+          schedules: cloud.schedules || [],
+          history: cloud.history || [],
+          englishStats: cloud.englishStats || localEnglishStats,
+          localEnglishStats,
+          englishPostedBatches,
+          topicBankStats: cloud.topicBankStats || localTopicBankStats,
+          localTopicBankStats,
+          topicPostedBatches,
+          startup: getWindowsStartupStatus(),
+          lastCloudSync: getLastCloudSync(),
+        });
+      } catch (cloudErr) {
+        return send(res, 200, {
+          ok: true,
+          cloudOnline: false,
+          cloudBase: CLOUD_SCHEDULER_BASE,
+          cloudError: String(cloudErr?.message || cloudErr),
+          nepalNow: null,
+          schedules: [],
+          history: [],
+          englishStats: localEnglishStats,
+          localEnglishStats,
+          englishPostedBatches,
+          topicBankStats: localTopicBankStats,
+          localTopicBankStats,
+          topicPostedBatches,
+          startup: getWindowsStartupStatus(),
+          lastCloudSync: getLastCloudSync(),
+        });
+      }
+    }
+    if (p === '/schedules' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const out = await upsertCloudSchedule(body);
+      return send(res, 200, { ok: true, schedules: out.schedules || [] });
+    }
+    if (p.startsWith('/schedules/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/schedules/'.length));
+      const out = await deleteCloudSchedule(id);
+      return send(res, 200, { ok: true, deleted: id, schedules: out.schedules || [] });
+    }
+    if (p === '/run-now' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const id = String(body.id || '').trim();
+      if (!id) return send(res, 400, { ok: false, error: 'Schedule id is required.' });
+      const out = await runCloudScheduleNow(id);
+      return send(res, 202, { ok: true, started: true, id, schedules: out.schedules || [] });
+    }
+    if (p === '/sync-cloud' && req.method === 'POST') {
+      const sync = await syncEnglishWithCloud(ROOT);
+      const topicSyncs = await syncAllTopicBanksWithCloud(ROOT);
+      return send(res, 200, { ok: Boolean(sync.ok), sync, topicSyncs });
+    }
+    if (p === '/startup' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const startup = setWindowsStartupEnabled(ROOT, Boolean(body.enabled));
+      return send(res, 200, { ok: true, startup });
+    }
+    return send(res, 404, { ok: false, error: 'Schedule Posts route not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+let topicBankGenJob = {
+  running: false,
+  stopRequested: false,
+  slug: '',
+  name: '',
+  useDeepResearch: false,
+  targetCount: 0,
+  startingCount: 0,
+  currentCount: 0,
+  addedInRun: 0,
+  phase: 'idle',
+  currentChapter: '',
+  batchIndex: 0,
+  totalBatches: 0,
+  startedAt: null,
+  finishedAt: null,
+  error: '',
+  logs: [],
+};
+
+function pushTopicGenLog(msg) {
+  const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  topicBankGenJob.logs.push(line);
+  if (topicBankGenJob.logs.length > 80) topicBankGenJob.logs = topicBankGenJob.logs.slice(-80);
+  console.log(`[topic-bank-gen] ${msg}`);
+}
+
+async function runTopicBankGenerationLoop(opts) {
+  const {
+    slug,
+    name,
+    icon,
+    userPrompt,
+    examContext,
+    language,
+    targetCount,
+    batchSize,
+    useDeepResearch,
+    geminiModel = 'hydrogen',
+    syllabusMode,
+    manualSyllabus,
+  } = opts;
+
+  let meta = createOrUpdateTopicBank(ROOT, {
+    slug,
+    name,
+    icon,
+    userPrompt,
+    examContext,
+    language,
+    targetCount,
+    useDeepResearch,
+    geminiModel,
+  });
+
+  const initState = getTopicBankState(ROOT, meta.slug);
+  topicBankGenJob = {
+    running: true,
+    stopRequested: false,
+    slug: meta.slug,
+    name: meta.name,
+    useDeepResearch: Boolean(useDeepResearch),
+    geminiModel: String(geminiModel || 'hydrogen').toLowerCase(),
+    targetCount,
+    startingCount: initState.stats.total,
+    currentCount: initState.stats.total,
+    addedInRun: 0,
+    phase: 'syllabus',
+    currentChapter: '',
+    batchIndex: 0,
+    totalBatches: Math.max(1, Math.ceil(Math.max(1, targetCount - initState.stats.total) / Math.max(10, batchSize))),
+    startedAt: new Date().toISOString(),
+    finishedAt: null,
+    error: '',
+    logs: [],
+  };
+
+  try {
+    pushTopicGenLog(`Started Gemini Browser generator for "${meta.name}" (target: ${targetCount} MCQs, Model: ${geminiModel}, Deep Research: ${useDeepResearch ? 'ON' : 'OFF'}).`);
+
+    // Step 1: Syllabus preparation — NEVER regenerate if chapters are already saved!
+    let syllabus = Array.isArray(meta.syllabus) ? meta.syllabus : [];
+    if (syllabusMode === 'manual' && String(manualSyllabus || '').trim()) {
+      syllabus = parseManualSyllabus(manualSyllabus, targetCount);
+      meta = createOrUpdateTopicBank(ROOT, { ...meta, syllabus });
+      pushTopicGenLog(`Loaded manual syllabus with ${syllabus.length} chapter(s).`);
+    } else if (syllabus.length > 0 && !opts.forceRefreshSyllabus) {
+      pushTopicGenLog(`✓ Using existing saved syllabus (${syllabus.length} chapters) — jumping straight to MCQ generation!`);
+    } else {
+      pushTopicGenLog(`Step 1: Asking Gemini Browser${useDeepResearch ? ' (Deep Research ON)' : ''} to find & structure syllabus for "${meta.name}"...`);
+      const sylPrompt = buildSyllabusDiscoveryPrompt({
+        topicName: meta.name,
+        userPrompt,
+        examContext,
+        language,
+        targetCount,
+      });
+      const sylRes = await queue.enqueue({
+        mode: 'gemini-browser',
+        prompt: sylPrompt,
+        deepResearch: Boolean(useDeepResearch),
+        preferredModel: geminiModel,
+        shouldStop: () => topicBankGenJob.stopRequested,
+        timeoutMs: useDeepResearch ? 480_000 : 120_000,
+        log: m => pushTopicGenLog(m),
+      });
+      let parsedSyl = extractJsonArrayFromText(sylRes?.text || '')
+        .map(ch => ({
+          id: slugifyBankName(ch?.id || ch?.name || ch?.title || 'chapter'),
+          name: String(ch?.name || ch?.title || ch?.chapter || '').trim(),
+          targetCount: Math.max(10, Number(ch?.targetCount || ch?.count || 40)),
+        }))
+        .filter(ch => ch.name);
+      // If Deep Research returned a rich prose report instead of raw JSON, convert it in the same tab!
+      if (!parsedSyl.length && sylRes?.url) {
+        pushTopicGenLog('Converting Deep Research syllabus report into structured JSON in the same Gemini tab...');
+        const convRes = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt: `Based on your research above, output ONLY a valid JSON array of chapters summing to ${targetCount} MCQs. Format: [{"id":"cell-biology","name":"Cell Biology","targetCount":100}]. No commentary.`,
+          deepResearch: false,
+          preferredModel: geminiModel,
+          shouldStop: () => topicBankGenJob.stopRequested,
+          reuseSession: true,
+          sessionUrl: sylRes.url,
+          timeoutMs: 90_000,
+          log: m => pushTopicGenLog(m),
+        });
+        parsedSyl = extractJsonArrayFromText(convRes?.text || '')
+          .map(ch => ({
+            id: slugifyBankName(ch?.id || ch?.name || ch?.title || 'chapter'),
+            name: String(ch?.name || ch?.title || ch?.chapter || '').trim(),
+            targetCount: Math.max(10, Number(ch?.targetCount || ch?.count || 40)),
+          }))
+          .filter(ch => ch.name);
+      }
+      if (parsedSyl.length) {
+        syllabus = parsedSyl;
+        meta = createOrUpdateTopicBank(ROOT, { ...meta, syllabus });
+        pushTopicGenLog(`✓ Discovered syllabus with ${syllabus.length} chapters: ${syllabus.slice(0, 5).map(s => s.name).join(', ')}${syllabus.length > 5 ? '…' : ''}`);
+      } else {
+        syllabus = [{ id: slugifyBankName(meta.name), name: meta.name, targetCount }];
+        meta = createOrUpdateTopicBank(ROOT, { ...meta, syllabus });
+        pushTopicGenLog(`⚠️ Could not parse syllabus JSON — proceeding with single broad topic "${meta.name}".`);
+      }
+    }
+
+    if (topicBankGenJob.stopRequested) {
+      topicBankGenJob.phase = 'stopped';
+      pushTopicGenLog('Stopped by user after syllabus step.');
+      return;
+    }
+
+    // Step 2: Chapter-by-chapter batched compact JSONL generation in Gemini Browser
+    topicBankGenJob.phase = 'generating';
+    let st = getTopicBankState(ROOT, meta.slug);
+    let sessionUrl = '';
+    let consecutiveEmpty = 0;
+    const chapterRoundMap = new Map();
+
+    while (!topicBankGenJob.stopRequested && st.stats.total < targetCount) {
+      // Pick the syllabus chapter furthest behind its targetCount
+      const countsByTopic = new Map();
+      for (const t of st.topics) countsByTopic.set(t.id, t.total);
+      let chosen = syllabus[0];
+      let bestDeficit = -Infinity;
+      for (const ch of syllabus) {
+        const have = countsByTopic.get(ch.id) || 0;
+        const deficit = (Number(ch.targetCount) || Math.ceil(targetCount / Math.max(1, syllabus.length))) - have;
+        if (deficit > bestDeficit) {
+          bestDeficit = deficit;
+          chosen = ch;
+        }
+      }
+      if (!chosen) chosen = { id: slugifyBankName(meta.name), name: meta.name, targetCount };
+
+      const remaining = targetCount - st.stats.total;
+      const askCount = Math.min(batchSize, Math.max(10, remaining));
+      const chRound = chapterRoundMap.get(chosen.id) || 0;
+      chapterRoundMap.set(chosen.id, chRound + 1);
+      topicBankGenJob.batchIndex++;
+      topicBankGenJob.currentChapter = chosen.name;
+      pushTopicGenLog(`Batch #${topicBankGenJob.batchIndex}: Generating ${askCount} JSONL MCQs for "${chosen.name}" [Angle #${(chRound % 6) + 1}] (${st.stats.total}/${targetCount} saved)...`);
+
+      const chapterQs = st.questions.filter(q => q.topicId === chosen.id);
+      const existingStems = chapterQs.map(q => q.question).slice(-30);
+      const existingAnswers = [...new Set(chapterQs.map(q => q.answer).filter(Boolean))].slice(-60);
+
+      const batchPrompt = buildBatchMcqPrompt({
+        topicName: meta.name,
+        userPrompt,
+        examContext,
+        language,
+        chapterName: chosen.name,
+        batchCount: askCount,
+        batchRound: chRound,
+        existingStemsSample: existingStems,
+        existingAnswersSample: existingAnswers,
+      });
+
+      // Use fresh chat every 2 batches to prevent Chrome tab bloat/crashes on large 2000-MCQ runs
+      const shouldReuse = Boolean(sessionUrl && (topicBankGenJob.batchIndex % 2 === 0));
+      const res = await queue.enqueue({
+        mode: 'gemini-browser',
+        prompt: batchPrompt,
+        deepResearch: false,
+        preferredModel: geminiModel,
+        shouldStop: () => topicBankGenJob.stopRequested,
+        reuseSession: shouldReuse,
+        sessionUrl: shouldReuse ? sessionUrl : '',
+        timeoutMs: 180_000,
+        log: m => pushTopicGenLog(m),
+      });
+      if (res?.url) sessionUrl = res.url;
+
+      const parsedQs = extractJsonArrayFromText(res?.text || '');
+      if (!parsedQs.length) {
+        consecutiveEmpty++;
+        pushTopicGenLog(`⚠️ Batch #${topicBankGenJob.batchIndex} returned 0 parseable MCQs (retry count ${consecutiveEmpty}/3).`);
+        sessionUrl = ''; // force fresh tab on next retry
+        if (consecutiveEmpty >= 3) {
+          throw new Error('Gemini Browser returned 3 empty/unparseable batches in a row. All previously generated MCQs are safely saved.');
+        }
+        continue;
+      }
+      consecutiveEmpty = 0;
+
+      const addedRes = addQuestionsToTopicBank(ROOT, meta.slug, parsedQs, { id: chosen.id, name: chosen.name });
+      st = addedRes.state;
+      topicBankGenJob.currentCount = st.stats.total;
+      topicBankGenJob.addedInRun += addedRes.addedCount;
+      pushTopicGenLog(`✓ Batch #${topicBankGenJob.batchIndex}: +${addedRes.addedCount} unique MCQs saved (${addedRes.duplicatesSkipped || 0} dupes filtered) · Total: ${st.stats.total}/${targetCount}.`);
+    }
+
+    topicBankGenJob.phase = topicBankGenJob.stopRequested ? 'stopped' : 'done';
+    pushTopicGenLog(topicBankGenJob.stopRequested
+      ? `⏹ Stopped cleanly. Total saved in "${meta.name}": ${topicBankGenJob.currentCount} MCQs.`
+      : `🎉 Completed! Total saved in "${meta.name}": ${topicBankGenJob.currentCount} MCQs.`);
+  } catch (err) {
+    topicBankGenJob.phase = 'error';
+    topicBankGenJob.error = String(err?.message || err);
+    pushTopicGenLog(`❌ Error: ${topicBankGenJob.error}`);
+  } finally {
+    topicBankGenJob.running = false;
+    topicBankGenJob.finishedAt = new Date().toISOString();
+  }
+}
+
+async function handleTopicBanksRoute(req, res, url) {
+  const p = url.pathname.slice('/api/loksewa/topic-banks'.length) || '/';
+  try {
+    if ((p === '/' || p === '') && req.method === 'GET') {
+      return send(res, 200, { ok: true, banks: listTopicBanks(ROOT), job: topicBankGenJob });
+    }
+    if ((p === '/' || p === '') && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      if (!body.name && !body.slug) return send(res, 400, { ok: false, error: 'Topic name is required.' });
+      const meta = createOrUpdateTopicBank(ROOT, body);
+      return send(res, 200, { ok: true, meta, banks: listTopicBanks(ROOT) });
+    }
+    if (p === '/generate/status' && req.method === 'GET') {
+      return send(res, 200, { ok: true, job: topicBankGenJob, banks: listTopicBanks(ROOT) });
+    }
+    if (p === '/generate/stop' && req.method === 'POST') {
+      if (topicBankGenJob.running) {
+        topicBankGenJob.stopRequested = true;
+        pushTopicGenLog('Stop requested — finishing current Gemini Browser turn & keeping all saved questions...');
+      }
+      return send(res, 200, { ok: true, job: topicBankGenJob });
+    }
+    if (p === '/relook' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const name = String(body.name || topicBankGenJob.name || '').trim();
+      const slug = slugifyBankName(body.slug || topicBankGenJob.slug || name);
+      if (!slug) return send(res, 400, { ok: false, error: 'Topic / Studio Name is required before relooking.' });
+      let meta = loadTopicMeta(ROOT, slug);
+      if (!meta) {
+        meta = createOrUpdateTopicBank(ROOT, {
+          slug,
+          name: name || slug,
+          icon: String(body.icon || '🧬').trim(),
+          examContext: String(body.examContext || 'Competitive Entrance Exams').trim(),
+          language: String(body.language || 'English').trim(),
+          targetCount: Math.max(10, Math.min(5000, Number(body.targetCount) || 200)),
+          userPrompt: String(body.userPrompt || '').trim(),
+        });
+      }
+      const gRes = await readLatestGeminiResponse({ preserveCodeBlocks: true, log: m => pushTopicGenLog(m) });
+      const items = extractJsonArrayFromText(gRes?.text || '');
+      if (!items.length) {
+        return send(res, 400, {
+          ok: false,
+          error: `Read ${(gRes?.text || '').length} chars from open Gemini tab, but found 0 JSON syllabus/MCQ objects. Make sure Gemini finished outputting JSON.`,
+          preview: String(gRes?.text || '').slice(0, 300),
+        });
+      }
+      // Auto-detect whether the open Gemini tab contains MCQs or a Syllabus array!
+      const looksLikeMcq = items.some(it => (it?.question || it?.q) && Array.isArray(it?.options || it?.o));
+      if (looksLikeMcq) {
+        const chName = String(body.chapterName || topicBankGenJob.currentChapter || meta.name || 'General').trim();
+        const addedRes = addQuestionsToTopicBank(ROOT, meta.slug, items, { id: slugifyBankName(chName), name: chName });
+        topicBankGenJob.slug = meta.slug;
+        topicBankGenJob.name = meta.name;
+        topicBankGenJob.currentCount = addedRes.state.stats.total;
+        topicBankGenJob.phase = 'done';
+        topicBankGenJob.error = '';
+        pushTopicGenLog(`👁️ Relook imported +${addedRes.addedCount} unique MCQs (${addedRes.duplicatesSkipped || 0} dupes filtered) into "${meta.name}" (Total: ${addedRes.state.stats.total}).`);
+        return send(res, 200, {
+          ok: true,
+          importedType: 'mcqs',
+          addedCount: addedRes.addedCount,
+          duplicatesSkipped: addedRes.duplicatesSkipped || 0,
+          slug: meta.slug,
+          state: addedRes.state,
+          banks: listTopicBanks(ROOT),
+          job: topicBankGenJob,
+        });
+      }
+      // Otherwise treat as Syllabus array
+      const parsedSyl = items
+        .map(ch => ({
+          id: slugifyBankName(ch?.id || ch?.name || ch?.title || 'chapter'),
+          name: String(ch?.name || ch?.title || ch?.chapter || '').trim(),
+          targetCount: Math.max(10, Number(ch?.targetCount || ch?.count || 40)),
+        }))
+        .filter(ch => ch.name);
+      if (!parsedSyl.length) {
+        return send(res, 400, { ok: false, error: 'Parsed JSON from open Gemini tab did not match MCQs or syllabus chapters.' });
+      }
+      meta = createOrUpdateTopicBank(ROOT, { ...meta, syllabus: parsedSyl });
+      topicBankGenJob.slug = meta.slug;
+      topicBankGenJob.name = meta.name;
+      topicBankGenJob.phase = 'done';
+      topicBankGenJob.error = '';
+      pushTopicGenLog(`👁️ Relook saved syllabus with ${parsedSyl.length} chapters into "${meta.name}"!`);
+      return send(res, 200, {
+        ok: true,
+        importedType: 'syllabus',
+        chapterCount: parsedSyl.length,
+        syllabus: parsedSyl,
+        slug: meta.slug,
+        banks: listTopicBanks(ROOT),
+        job: topicBankGenJob,
+      });
+    }
+    if (p === '/generate/start' && req.method === 'POST') {
+      if (topicBankGenJob.running) {
+        return send(res, 409, { ok: false, error: `A generation job is already running for "${topicBankGenJob.name}". Stop it first or wait.` });
+      }
+      const body = (await readBody(req, 2e6)) || {};
+      const name = String(body.name || '').trim();
+      if (!name) return send(res, 400, { ok: false, error: 'Topic / Studio Name is required (e.g. Biology Entrance).' });
+      const opts = {
+        slug: slugifyBankName(body.slug || name),
+        name,
+        icon: String(body.icon || '🧬').trim(),
+        userPrompt: String(body.userPrompt || '').trim(),
+        examContext: String(body.examContext || 'Competitive Entrance Exams').trim(),
+        language: String(body.language || 'English').trim(),
+        targetCount: Math.max(10, Math.min(5000, Number(body.targetCount) || 200)),
+        batchSize: Math.max(10, Math.min(200, Number(body.batchSize) || 100)),
+        useDeepResearch: Boolean(body.useDeepResearch),
+        geminiModel: ['hydrogen', 'neon', 'auto', 'keep'].includes(String(body.geminiModel || '').toLowerCase())
+          ? String(body.geminiModel).toLowerCase()
+          : 'hydrogen',
+        syllabusMode: body.syllabusMode === 'manual' ? 'manual' : 'auto',
+        manualSyllabus: String(body.manualSyllabus || '').trim(),
+      };
+      // Fire asynchronously so UI can poll live batch-by-batch progress
+      runTopicBankGenerationLoop(opts);
+      return send(res, 202, { ok: true, started: true, slug: opts.slug, job: topicBankGenJob });
+    }
+
+    const segs = p.replace(/^\/+/, '').split('/');
+    const slug = decodeURIComponent(segs[0] || '');
+    const action = segs[1] || '';
+    if (!slug) return send(res, 404, { ok: false, error: 'Topic bank slug required.' });
+
+    if (action === 'state' && req.method === 'GET') {
+      return send(res, 200, { ok: true, ...getTopicBankState(ROOT, slug) });
+    }
+    if (action === 'mark-sent' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const st = markTopicQuestionsSent(ROOT, slug, body.ids || [], { setName: body.setName, channel: body.channel });
+      return send(res, 200, { ok: true, ...st });
+    }
+    if (action === 'unmark-sent' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const st = unmarkTopicQuestionsSent(ROOT, slug, body.ids || [], Boolean(body.resetAll));
+      return send(res, 200, { ok: true, ...st });
+    }
+    if (action === 'add' && req.method === 'POST') {
+      const body = (await readBody(req, 5e6)) || {};
+      const resAdd = addQuestionsToTopicBank(ROOT, slug, body.questions || [], body.fallbackTopic);
+      return send(res, 200, { ok: true, addedCount: resAdd.addedCount, ...resAdd.state });
+    }
+    if (action === 'delete-question' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const st = deleteTopicQuestion(ROOT, slug, body.id);
+      return send(res, 200, { ok: true, ...st });
+    }
+    if (!action && req.method === 'DELETE') {
+      const out = deleteTopicBank(ROOT, slug);
+      return send(res, 200, { ok: true, ...out, banks: listTopicBanks(ROOT) });
+    }
+    return send(res, 404, { ok: false, error: 'Topic Banks route not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err.message });
+  }
+}
+
+async function handleAgentRouterRoute(req, res, url) {
+  const sub = url.pathname.slice('/api/agent-router/'.length);
+  try {
+    if (sub === 'state' && req.method === 'GET') {
+      return send(res, 200, { ok: true, state: getAgentRouterPublicState(ROOT) });
+    }
+    if (sub === 'check-now' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const force = Boolean(body.force);
+      const trigger = force ? 'manual-force' : 'manual';
+      const out = await runAgentRouterCheckin(ROOT, { force, trigger });
+      return send(res, 200, { ok: Boolean(out.ok), ...out });
+    }
+    if (sub === 'settings' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const state = updateAgentRouterSettings(ROOT, body);
+      return send(res, 200, { ok: true, state });
+    }
+    if (sub === 'open-browser' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const out = await openAgentRouterInDebugChrome(body.target || 'console');
+      return send(res, 200, { ok: true, ...out });
+    }
+    if (sub === 'reset-today' && req.method === 'POST') {
+      const state = resetTodayCheckin(ROOT);
+      return send(res, 200, { ok: true, state });
+    }
+    if (sub === 'mark-today' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const state = markLoggedInTodayManually(ROOT, {
+        account: body.account || null,
+        note: body.note || 'Marked manually by user',
+      });
+      return send(res, 200, { ok: true, state });
+    }
+    return send(res, 404, { ok: false, error: 'Agent Router route not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err?.message || String(err) });
+  }
+}
+
+async function handleLoksewaFbPdfRoute(req, res, url) {
+  const sub = url.pathname.slice('/api/loksewa/fb-pdf'.length).replace(/^\/+/, '');
+  try {
+    if ((sub === '' || sub === 'state') && req.method === 'GET') {
+      return send(res, 200, {
+        ok: true,
+        config: getPublicFbPdfConfig(ROOT),
+        library: readFbPdfLibrary(ROOT),
+      });
+    }
+    if (sub === 'config' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const config = saveFbPdfConfig(ROOT, body);
+      return send(res, 200, { ok: true, config });
+    }
+    if (sub === 'download' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const out = await downloadFacebookToPdf(ROOT, {
+        url: body.url,
+        title: body.title,
+        addLinks: Boolean(body.addLinks),
+        cookiesFromBrowser: body.cookiesFromBrowser || '',
+      });
+      return send(res, 200, { ...out, config: getPublicFbPdfConfig(ROOT) });
+    }
+    if (sub === 'upload' && req.method === 'POST') {
+      const body = (await readBody(req, 65e6)) || {};
+      const out = saveUploadedPdfToLibrary(ROOT, {
+        filename: body.filename,
+        base64: body.base64,
+        title: body.title,
+      });
+      return send(res, 200, { ...out, config: getPublicFbPdfConfig(ROOT) });
+    }
+    if (sub === 'extract' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const out = await extractFromFbPdf(ROOT, {
+        itemId: body.itemId,
+        engine: body.engine || 'gemini-api',
+        contentType: body.contentType || 'auto',
+        language: body.language || 'auto',
+        customInstruction: body.customInstruction || '',
+        model: body.model || '',
+        apiKey: body.apiKey || '',
+      });
+      return send(res, 200, { ...out, config: getPublicFbPdfConfig(ROOT) });
+    }
+    if (sub === 'convert-to-gk' && req.method === 'POST') {
+      const body = (await readBody(req, 2e6)) || {};
+      const out = await convertExtractionToGkMcqs(ROOT, {
+        itemId: body.itemId,
+        count: body.count,
+        engine: body.engine || 'gemini-api',
+        model: body.model || '',
+        apiKey: body.apiKey || '',
+      });
+      return send(res, 200, out);
+    }
+    if (sub.startsWith('item/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(sub.slice('item/'.length));
+      const library = deleteFbPdfItem(ROOT, id);
+      return send(res, 200, { ok: true, library });
+    }
+    return send(res, 404, { ok: false, error: 'Loksewa FB-PDF route not found.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err?.message || String(err) });
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
-  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
+  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, schedulePostsApi: 1, agentRouterApi: 1, loksewaFbPdfApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
   if (url.pathname === '/api/server') return handleServerControl(req, res);
+  if (url.pathname.startsWith('/api/agent-router/')) return handleAgentRouterRoute(req, res, url);
+  if (url.pathname.startsWith('/api/music-visualizer/')) return handleMusicVisualizerRoute(req, res, url);
+  if (url.pathname.startsWith('/api/schedule-posts/')) return handleSchedulePostsRoute(req, res, url);
+  if (url.pathname.startsWith('/api/loksewa/fb-pdf')) return handleLoksewaFbPdfRoute(req, res, url);
+  if (url.pathname.startsWith('/api/loksewa/topic-banks')) return handleTopicBanksRoute(req, res, url);
   if (url.pathname.startsWith('/api/nepal-map-studio/')) return handleNepalMapStudioRoute(req, res, url);
   if (url.pathname.startsWith('/api/topic-planner/')) return handleTopicPlannerRoute(req, res, url);
   if (url.pathname.startsWith('/api/notebook-videos/')) return handleNotebookVideosRoute(req, res, url);
@@ -4566,6 +6843,7 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname.startsWith('/api/live4-questions/')) return handleLive4QuestionsRoute(req, res, url);
   if (url.pathname.startsWith('/api/live-host/')) return handleLiveHostRoute(req, res, url);
   if (url.pathname.startsWith('/api/fb-downloader/')) return handleFbDownloaderRoute(req, res, url);
+  if (url.pathname.startsWith('/api/human-evolution/')) return handleHumanEvolutionRoute(req, res, url);
   if (url.pathname.startsWith('/api/purplestick/')) return handlePurpleStickRoute(req, res, url);
   if (url.pathname.startsWith('/api/cringy-clips/')) return handleCringyClipsRoute(req, res, url);
   if (url.pathname.startsWith('/api/loksewa/')) return handleLoksewaRoute(req, res, url);
@@ -4600,4 +6878,6 @@ server.on('error', err => {
 });
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`aiprojects running at http://127.0.0.1:${PORT}/projects/daily-motivations/`);
+  startSchedulePostsTicker(ROOT);
+  startAgentRouterAutoCheck(ROOT);
 });

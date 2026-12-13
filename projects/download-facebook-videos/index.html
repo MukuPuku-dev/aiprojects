@@ -384,6 +384,143 @@
       font-size: 13.5px;
     }
     .banner-warn[hidden] { display: none; }
+
+    /* Viral Style Analyzer & Google Flow Remix Studio */
+    .btn-gemini {
+      background: linear-gradient(135deg, #4f8cff, #8b5cf6);
+      border-color: #6f7cff;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn-gemini:hover:not(:disabled) { filter: brightness(1.1); background: linear-gradient(135deg, #4f8cff, #8b5cf6); border-color: #93a3ff; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+    .btn-group-inline { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .style-panel { border-color: rgba(122, 184, 255, 0.35); background: linear-gradient(180deg, rgba(79, 140, 255, 0.06), var(--card)); }
+    .style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; margin-top: 10px; }
+    .style-card {
+      background: #13131a; border: 1px solid var(--line); border-radius: 12px; padding: 13px;
+      display: flex; flex-direction: column; gap: 8px; transition: border-color 0.15s;
+    }
+    .style-card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(234, 215, 183, 0.3); }
+    .style-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .style-card-name { font-weight: 800; font-size: 15px; color: var(--gold); }
+    .style-card-meta { font-size: 11.5px; color: var(--mut); margin-top: 2px; }
+    .style-card-desc { font-size: 13px; color: #d6d4df; line-height: 1.45; }
+    .swatch-row { display: flex; gap: 4px; flex-shrink: 0; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); display: inline-block; }
+    .style-dna-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dna-pill {
+      font-size: 11px; padding: 3px 8px; border-radius: 99px;
+      background: #1c1c26; border: 1px solid var(--line); color: #cfd3e6;
+    }
+    .dna-pill.ok { border-color: rgba(98, 217, 154, 0.4); color: var(--ok); }
+    .style-audio-bar { display: flex; align-items: center; gap: 8px; }
+    .style-audio-bar audio { height: 30px; flex: 1; min-width: 0; }
+    .style-card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+    .inspector-box {
+      margin-top: 14px; padding: 14px; border-radius: 12px; background: #101016; border: 1px solid rgba(122, 184, 255, 0.35);
+    }
+    .inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .dna-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .dna-item { background: #171720; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; }
+    .dna-item strong { display: block; color: var(--gold); margin-bottom: 3px; font-size: 12px; }
+    .tips-box { margin-top: 10px; background: #171720; border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; font-size: 12.5px; }
+    .tips-box ul { margin: 6px 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; color: #d8d6e3; }
+    .beats-table-wrap { margin-top: 12px; }
+    .beat-rows, .shots-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .beat-row, .shot-card {
+      background: #16161f; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .beat-row-head { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .shot-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .beat-row-meta { font-size: 12px; color: var(--mut); line-height: 1.45; }
+    .beat-row-meta strong { color: #e6e4f0; }
+    .beat-template { font-size: 12px; color: #c7d7ff; background: #0e0f16; padding: 7px 9px; border-radius: 7px; border: 1px solid rgba(122,184,255,0.2); }
+    .remix-builder {
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .remix-form-grid { display: grid; grid-template-columns: 1.4fr 1.4fr 0.7fr 0.7fr; gap: 10px; }
+    .remix-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+    .remix-output { margin-top: 14px; padding: 14px; border-radius: 12px; background: #101016; border: 1px solid rgba(234, 215, 183, 0.35); }
+    .remix-result-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .shot-prompt-area {
+      width: 100%; background: #0b0b10; color: #f1f0f7; border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 10px; font: 12.5px/1.45 var(--font); resize: vertical;
+    }
+    .shot-mini-video { width: 100%; max-height: 280px; background: #000; border-radius: 8px; margin-top: 4px; }
+    .final-reel-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(98, 217, 154, 0.08); border: 1px solid rgba(98, 217, 154, 0.35); }
+    /* Telegram Bot Link Inbox */
+    .tg-panel {
+      border-color: rgba(42, 171, 238, 0.35);
+      background: linear-gradient(180deg, rgba(42, 171, 238, 0.06), var(--card));
+    }
+    .tg-btn {
+      background: rgba(42, 171, 238, 0.16);
+      border-color: rgba(42, 171, 238, 0.45);
+      color: #8fd9ff;
+      font-weight: 600;
+    }
+    .tg-btn:hover:not(:disabled) {
+      background: rgba(42, 171, 238, 0.28);
+      border-color: #2aabee;
+      color: #fff;
+    }
+    .tg-status {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 3px;
+    }
+    .tg-status.err { color: #ff8e8b; }
+    .tg-status.ok { color: var(--ok); }
+    .tg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .tg-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #131318;
+      border: 1px solid var(--line);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .tg-item:hover { border-color: rgba(42, 171, 238, 0.45); background: #181a22; }
+    .tg-item.downloaded { opacity: 0.78; border-color: rgba(98, 217, 154, 0.28); }
+    .tg-info { flex: 1 1 300px; min-width: 0; }
+    .tg-label { font-weight: 600; font-size: 13.5px; color: var(--ink); word-break: break-word; }
+    .tg-url {
+      display: inline-block;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: #7ccdff;
+      text-decoration: none;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .tg-url:hover { text-decoration: underline; }
+    .tg-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--mut);
+      margin-top: 4px;
+    }
+    .tg-done-badge {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    @media (max-width: 860px) { .remix-form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -392,6 +529,7 @@
       <a class="back" href="../../index.html">← Story Studio</a>
       <h1>📥 Download <span>Facebook Videos</span></h1>
       <div class="head-actions">
+        <a id="open-style-studio-btn" class="btn-link btn-gemini" href="style-studio.html" style="border-color:#6f7cff">🎨 Style &amp; Remix Studio (<span id="header-style-count">0</span>) →</a>
         <button type="button" id="open-folder-btn" title="Open C:\Users\ai genius\Downloads\FacebookReels in File Explorer">📁 Open FacebookReels Folder</button>
       </div>
     </div>
@@ -457,6 +595,22 @@
       </div>
     </section>
 
+    <section id="telegram-inbox-panel" class="panel tg-panel" aria-labelledby="tg-title">
+      <div class="lib-head" style="margin-bottom:10px">
+        <div>
+          <p class="eyebrow">TELEGRAM BOT INBOX · 1-CLICK DOWNLOAD</p>
+          <h2 id="tg-title" style="margin-bottom:0">✈️ Telegram Links (<span id="tg-link-count">0</span>)</h2>
+          <div id="tg-status" class="tg-status">Checking Telegram Bot…</div>
+        </div>
+        <div class="lib-tools">
+          <a id="tg-open-bot-link" class="btn-link btn-sm" href="#" target="_blank" rel="noopener" hidden>✈ Open Bot Chat</a>
+          <button type="button" id="tg-clear-done-btn" class="btn-sm ghost" hidden>Clear Downloaded</button>
+          <button type="button" id="tg-sync-btn" class="btn-sm tg-btn">↻ Sync Telegram</button>
+        </div>
+      </div>
+      <div id="tg-link-list" class="tg-list"></div>
+    </section>
+
     <section id="player-panel" class="panel player-panel" hidden aria-labelledby="player-heading">
       <div class="player-head">
         <div>
@@ -465,6 +619,8 @@
           <div id="player-sub" class="player-sub"></div>
         </div>
         <div class="player-actions" style="margin-top:0">
+          <button type="button" id="player-gemini-style-btn" class="btn-gemini" title="Opens Gemini Browser, attaches this video, extracts full shot-by-shot style &amp; saves to Style Library">✨ Ask Gemini Browser (Extract Style)</button>
+          <button type="button" id="player-gemini-relook-btn" title="Import style already generated on your open Gemini Browser tab without re-uploading">👁️ Relook Gemini</button>
           <button type="button" id="player-win-btn" class="gold">▶ Open in Windows Player</button>
           <button type="button" id="player-folder-btn">📁 Show in Folder</button>
           <a id="player-save-link" class="btn-link" href="#" download>⬇ Save Copy</a>
@@ -475,6 +631,30 @@
       </div>
     </section>
 
+    <section id="style-extract-panel" class="panel style-panel" hidden>
+      <div class="lib-head" style="margin-bottom:8px">
+        <div>
+          <p class="eyebrow">GEMINI BROWSER STYLE EXTRACTOR</p>
+          <span id="extract-stage" class="stage-text">Ready</span>
+        </div>
+        <div class="btn-group-inline">
+          <a id="extract-open-studio-link" class="btn-link btn-gemini btn-sm" href="style-studio.html">🎨 Open Style &amp; Remix Studio →</a>
+          <button type="button" id="extract-close-btn" class="btn-sm">✕</button>
+        </div>
+      </div>
+      <pre id="extract-log" class="log-output" style="max-height:130px"></pre>
+      <details id="quick-paste-style" style="margin-top:10px">
+        <summary style="cursor:pointer;font-size:12.5px;color:var(--gold);font-weight:700;user-select:none">📥 Timed out or closed Gemini tab? Paste Style JSON here</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <textarea id="quick-paste-json" class="shot-prompt-area" rows="4" placeholder="Paste Gemini's Style Blueprint JSON here..."></textarea>
+          <div class="btn-group-inline">
+            <button type="button" id="quick-paste-clip-btn" class="btn-sm">📋 Paste Clipboard</button>
+            <button type="button" id="quick-paste-save-btn" class="gold btn-sm">📥 Save Style &amp; Extract Audio</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <section class="panel" aria-labelledby="lib-title">
       <div class="lib-head">
         <div>
@@ -482,6 +662,15 @@
           <h2 id="lib-title" style="margin-bottom:0">Downloaded Videos (<span id="video-count">0</span>)</h2>
         </div>
         <div class="lib-tools">
+          <select id="analyze-engine-select" title="Which production engine Gemini should target when analyzing a video style" style="padding:7px 10px;font-size:12.5px;background:#121217;color:var(--ink);border:1px solid var(--line);border-radius:9px">
+            <option value="auto" selected>🤖 Engine: Auto (Let Gemini Decide)</option>
+            <option value="google-flow">🎬 Google Flow (AI Video)</option>
+            <option value="threejs">🌐 Three.js + GLSL (WebGL 3D)</option>
+            <option value="blender">🧊 Blender 3D (Python bpy)</option>
+            <option value="manim">📐 Manim (Python Math/Motion)</option>
+            <option value="python-motion">🐍 Python (Pillow/OpenCV/FFmpeg)</option>
+            <option value="hybrid">🔀 Hybrid (Best Mix per Shot)</option>
+          </select>
           <input type="search" id="lib-search" class="search-input" placeholder="Filter videos…">
           <button type="button" id="refresh-btn">↻ Refresh</button>
         </div>
@@ -619,6 +808,7 @@
             </div>
             <div class="video-btns">
               <button type="button" class="${isPlaying ? 'gold' : ''}" data-action="play">${isPlaying ? 'Playing' : '▶ Play'}</button>
+              <button type="button" class="btn-gemini" data-action="gemini-style" title="Open Gemini Browser with this video attached to extract &amp; save its Style Blueprint">✨ Ask Gemini Browser</button>
               <button type="button" data-action="win-player" title="Open in Windows default video player">External</button>
               <button type="button" data-action="folder" title="Highlight in File Explorer">📁 Folder</button>
               <button type="button" class="danger" data-action="delete" title="Delete file">✕</button>
@@ -639,6 +829,9 @@
 
       if (action === 'play') {
         playVideo(video, true);
+      } else if (action === 'gemini-style') {
+        playVideo(video, false);
+        extractStyleWithGemini(video.name);
       } else if (action === 'win-player') {
         try {
           await apiFetch('/api/fb-downloader/open-player', {
@@ -683,6 +876,8 @@
         serverWarning.hidden = true;
         allVideos = data.videos || [];
         renderVideoList();
+        const cntEl = document.getElementById('header-style-count');
+        if (cntEl) cntEl.textContent = String((data.styles || []).length);
 
         const t = data.tools || {};
         toolsBar.innerHTML = `
@@ -731,6 +926,7 @@
         downloadBtn.textContent = '⬇ Download Video';
         if (job.status === 'completed' && job.file) {
           await loadStatus();
+          loadTelegramLinks(false).catch(() => {});
           const match = allVideos.find(v => v.name === job.file.name) || job.file;
           playVideo(match, false);
           urlInput.value = '';
@@ -743,13 +939,13 @@
       }
     }
 
-    downloadForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const url = urlInput.value.trim();
+    async function startDownload(rawUrl, { telegramLinkId = '' } = {}) {
+      const url = String(rawUrl || '').trim();
       if (!url) return;
       const quality = document.querySelector('input[name="quality"]:checked')?.value || '720p';
 
       if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+      urlInput.value = url;
       downloadBtn.disabled = true;
       downloadBtn.textContent = 'Downloading…';
       logDetails.open = false;
@@ -759,9 +955,10 @@
         const { job } = await apiFetch('/api/fb-downloader/download', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url, quality })
+          body: JSON.stringify({ url, quality, telegramLinkId })
         });
         updateJobUI(job);
+        progressBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         pollJob(job.id);
       } catch (err) {
         downloadBtn.disabled = false;
@@ -773,6 +970,11 @@
         stageText.textContent = err.message;
         metaText.textContent = '';
       }
+    }
+
+    downloadForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      await startDownload(urlInput.value);
     });
 
     pasteBtn.addEventListener('click', async () => {
@@ -825,10 +1027,241 @@
       }
     });
 
+    const extractPanel = document.getElementById('style-extract-panel');
+    const extractStage = document.getElementById('extract-stage');
+    const extractLog = document.getElementById('extract-log');
+    const extractStudioLink = document.getElementById('extract-open-studio-link');
+    let lastExtractFilename = '';
+
+    function showExtractStatus(title, lines, cls = '') {
+      extractPanel.hidden = false;
+      extractStage.textContent = title;
+      extractStage.className = 'stage-text' + (cls ? ` ${cls}` : '');
+      extractLog.textContent = Array.isArray(lines) ? lines.join('\n') : String(lines || '');
+      extractLog.scrollTop = extractLog.scrollHeight;
+      extractPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function pollStyleExtractJob(jobId, label) {
+      while (true) {
+        const { job } = await apiFetch(`/api/fb-downloader/style-jobs/${encodeURIComponent(jobId)}`);
+        showExtractStatus(
+          job.status === 'done' ? `✓ ${label} saved!` : (job.status === 'error' ? `✕ ${label} failed` : `⏳ ${label}...`),
+          job.logs?.length ? job.logs : [`[${job.kind}] ${job.status}...`],
+          job.status === 'done' ? 'ok' : (job.status === 'error' ? 'err' : '')
+        );
+        if (job.status === 'done') return job.result;
+        if (job.status === 'error') throw new Error(job.error || `${label} failed`);
+        await new Promise(r => setTimeout(r, 1400));
+      }
+    }
+
+    async function extractStyleWithGemini(filename) {
+      if (!filename) return;
+      lastExtractFilename = filename;
+      const preferredEngine = document.getElementById('analyze-engine-select')?.value || 'auto';
+      showExtractStatus(`⏳ Opening Gemini Browser & uploading "${filename}" (engine: ${preferredEngine}, 90s timeout)...`, ['Starting style extraction...']);
+      try {
+        const { jobId } = await apiFetch('/api/fb-downloader/styles/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename, preferredEngine })
+        });
+        const res = await pollStyleExtractJob(jobId, 'Style Blueprint');
+        await loadStatus();
+        if (res?.style?.id) {
+          const eng = res.style.productionStrategy?.primaryEngine || preferredEngine;
+          extractStudioLink.href = `style-studio.html?style=${encodeURIComponent(res.style.id)}&tab=blueprint`;
+          showExtractStatus(`✓ Saved "${res.style.styleName}" (${res.style.beats?.length || 0} shots · Best Engine: ${eng})! Click "Open Style & Remix Studio →" to create videos.`, extractLog.textContent, 'ok');
+        }
+      } catch (err) {
+        document.getElementById('quick-paste-style').open = true;
+        showExtractStatus(`✕ ${err.message}`, `${err.message}\n\nTip: If Gemini finished in Chrome, click 👁️ Relook Gemini or paste its JSON below.`, 'err');
+      }
+    }
+
+    async function relookStyleFromGemini(filename) {
+      lastExtractFilename = filename || lastExtractFilename || currentPlayingName;
+      showExtractStatus('⏳ Reading style from open Gemini Browser tab...', ['Relooking open Gemini tab...']);
+      try {
+        const { jobId } = await apiFetch('/api/fb-downloader/styles/relook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: lastExtractFilename })
+        });
+        const res = await pollStyleExtractJob(jobId, 'Relook Gemini Style');
+        await loadStatus();
+        if (res?.style?.id) {
+          extractStudioLink.href = `style-studio.html?style=${encodeURIComponent(res.style.id)}&tab=blueprint`;
+        }
+      } catch (err) {
+        showExtractStatus(`✕ Relook failed: ${err.message}`, err.message, 'err');
+      }
+    }
+
+    document.getElementById('player-gemini-style-btn')?.addEventListener('click', () => {
+      if (!currentPlayingName) return;
+      extractStyleWithGemini(currentPlayingName);
+    });
+    document.getElementById('player-gemini-relook-btn')?.addEventListener('click', () => {
+      relookStyleFromGemini(currentPlayingName);
+    });
+    document.getElementById('extract-close-btn')?.addEventListener('click', () => {
+      extractPanel.hidden = true;
+    });
+    document.getElementById('quick-paste-clip-btn')?.addEventListener('click', async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) document.getElementById('quick-paste-json').value = txt;
+      } catch {}
+    });
+    document.getElementById('quick-paste-save-btn')?.addEventListener('click', async () => {
+      const rawJson = (document.getElementById('quick-paste-json').value || '').trim();
+      if (!rawJson) return alert('Paste Gemini JSON first.');
+      try {
+        const res = await apiFetch('/api/fb-downloader/styles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rawJson, sourceVideoName: lastExtractFilename || currentPlayingName || allVideos[0]?.name || '' })
+        });
+        document.getElementById('quick-paste-json').value = '';
+        await loadStatus();
+        if (res.style?.id) {
+          extractStudioLink.href = `style-studio.html?style=${encodeURIComponent(res.style.id)}&tab=blueprint`;
+          showExtractStatus(`✓ Saved "${res.style.styleName}" (${res.style.beats?.length || 0} shots)! Click "Open Style & Remix Studio →"`, ['Saved to Style Library ✓'], 'ok');
+        }
+      } catch (err) {
+        showExtractStatus(`✕ Import failed: ${err.message}`, err.message, 'err');
+      }
+    });
+
+    const tgLinkListEl = document.getElementById('tg-link-list');
+    const tgLinkCountEl = document.getElementById('tg-link-count');
+    const tgStatusEl = document.getElementById('tg-status');
+    const tgSyncBtn = document.getElementById('tg-sync-btn');
+    const tgClearDoneBtn = document.getElementById('tg-clear-done-btn');
+    const tgOpenBotLink = document.getElementById('tg-open-bot-link');
+    let telegramLinks = [];
+    let telegramBotInfo = null;
+
+    function renderTelegramLinks() {
+      tgLinkCountEl.textContent = String(telegramLinks.length);
+      const doneCount = telegramLinks.filter(l => l.downloadedFile).length;
+      tgClearDoneBtn.hidden = doneCount === 0;
+      if (doneCount > 0) tgClearDoneBtn.textContent = `Clear Downloaded (${doneCount})`;
+
+      if (telegramBotInfo?.username) {
+        tgOpenBotLink.href = `https://t.me/${encodeURIComponent(telegramBotInfo.username)}`;
+        tgOpenBotLink.textContent = `✈ Open @${telegramBotInfo.username}`;
+        tgOpenBotLink.hidden = false;
+      }
+
+      if (telegramLinks.length === 0) {
+        const botHint = telegramBotInfo?.username ? `@${escapeHtml(telegramBotInfo.username)}` : 'your Telegram Bot';
+        tgLinkListEl.innerHTML = `<div class="empty-lib">No links from Telegram yet. Send or forward any Facebook Reel/Video link to <strong>${botHint}</strong>, then click <strong>↻ Sync Telegram</strong>.</div>`;
+        return;
+      }
+
+      tgLinkListEl.innerHTML = telegramLinks.map(item => {
+        const isDone = Boolean(item.downloadedFile);
+        return `
+          <div class="tg-item ${isDone ? 'downloaded' : ''}" data-tg-id="${escapeHtml(item.id)}">
+            <div class="tg-info">
+              ${item.label ? `<div class="tg-label">${escapeHtml(item.label)}</div>` : ''}
+              <a class="tg-url" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.url)}</a>
+              <div class="tg-meta">
+                <span>${formatDate(item.dateMs)}</span>
+                ${isDone ? `<span class="tg-done-badge">✓ Downloaded: ${escapeHtml(item.downloadedFile)}</span>` : ''}
+              </div>
+            </div>
+            <div class="video-btns">
+              <button type="button" class="${isDone ? '' : 'primary'}" data-tg-action="download" title="Download this link using the selected quality above">${isDone ? '↻ Re-download' : '⬇ Download'}</button>
+              <button type="button" data-tg-action="fill" title="Copy link into the URL box above">📋 Fill</button>
+              <button type="button" class="danger" data-tg-action="delete" title="Remove link from inbox">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadTelegramLinks(sync = false) {
+      if (sync) {
+        tgSyncBtn.disabled = true;
+        tgSyncBtn.textContent = 'Syncing…';
+        tgStatusEl.className = 'tg-status';
+        tgStatusEl.textContent = 'Fetching new links from Telegram Bot…';
+      }
+      try {
+        const data = sync
+          ? await apiFetch('/api/fb-downloader/telegram-links/sync', { method: 'POST' })
+          : await apiFetch('/api/fb-downloader/telegram-links');
+        telegramLinks = data.links || [];
+        telegramBotInfo = data.botInfo || telegramBotInfo;
+        renderTelegramLinks();
+        const botLabel = telegramBotInfo?.username ? `@${telegramBotInfo.username}` : `Chat ${data.chatId || ''}`.trim();
+        if (sync) {
+          const addedMsg = data.addedCount > 0 ? `Added ${data.addedCount} new link${data.addedCount === 1 ? '' : 's'} · ` : 'Up to date · ';
+          tgStatusEl.className = 'tg-status' + (data.addedCount > 0 ? ' ok' : '');
+          tgStatusEl.textContent = `${addedMsg}${botLabel} · Synced ${formatDate(data.lastSyncedAt || Date.now())}`;
+        } else {
+          tgStatusEl.className = 'tg-status';
+          tgStatusEl.textContent = data.lastSyncedAt
+            ? `${botLabel} · Last synced ${formatDate(data.lastSyncedAt)}`
+            : `${botLabel} · Click Sync Telegram to check for links`;
+        }
+      } catch (err) {
+        tgStatusEl.className = 'tg-status err';
+        tgStatusEl.textContent = `Telegram sync failed: ${err.message}`;
+        renderTelegramLinks();
+      } finally {
+        tgSyncBtn.disabled = false;
+        tgSyncBtn.textContent = '↻ Sync Telegram';
+      }
+    }
+
+    tgSyncBtn.addEventListener('click', () => loadTelegramLinks(true));
+
+    tgClearDoneBtn.addEventListener('click', async () => {
+      try {
+        const data = await apiFetch('/api/fb-downloader/telegram-links/clear-downloaded', { method: 'POST' });
+        telegramLinks = data.links || [];
+        renderTelegramLinks();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    tgLinkListEl.addEventListener('click', async e => {
+      const btn = e.target.closest('[data-tg-action]');
+      const row = e.target.closest('.tg-item');
+      if (!btn || !row) return;
+      const id = row.getAttribute('data-tg-id');
+      const action = btn.getAttribute('data-tg-action');
+      const item = telegramLinks.find(l => l.id === id);
+      if (!item) return;
+
+      if (action === 'download') {
+        await startDownload(item.url, { telegramLinkId: item.id });
+      } else if (action === 'fill') {
+        urlInput.value = item.url;
+        urlInput.focus();
+        urlInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'delete') {
+        try {
+          const data = await apiFetch(`/api/fb-downloader/telegram-links/${encodeURIComponent(item.id)}`, { method: 'DELETE' });
+          telegramLinks = data.links || [];
+          renderTelegramLinks();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+    });
+
     libSearch.addEventListener('input', renderVideoList);
     refreshBtn.addEventListener('click', loadStatus);
 
     loadStatus();
+    loadTelegramLinks(true);
   </script>
 </body>
 </html>

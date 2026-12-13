@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Human Evolution Flow Studio · Story Studio</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121722;
+      --card: #171e2d;
+      --line: #273247;
+      --ink: #f1f5f9;
+      --mut: #94a3b8;
+      --acc: #38bdf8;
+      --gold: #f59e0b;
+      --ok: #34d399;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14.5px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
+    }
+    .head-row {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back { color: #ead7b7; text-decoration: none; font-weight: 700; font-size: 13.5px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--acc); }
+    .status-pill {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #182235;
+      border: 1px solid var(--line);
+      color: var(--mut);
+    }
+    .status-pill.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
+    .status-pill.err { color: var(--err); border-color: rgba(248, 113, 113, 0.45); }
+    .controls-row {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    select, button, textarea {
+      background: #1b2436;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font: inherit;
+    }
+    button { cursor: pointer; font-weight: 600; transition: filter 0.15s, border-color 0.15s; }
+    button:hover:not(:disabled) { border-color: #4b5e80; filter: brightness(1.08); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+    button.gold { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fbbf24; color: #111827; font-weight: 800; }
+    button.ok { background: #059669; border-color: #34d399; color: #fff; }
+    button.danger { background: #2c1519; border-color: #7f1d1d; color: #fca5a5; }
+    button.tab { background: #141b29; color: var(--mut); }
+    button.tab.active { background: #1e2d47; color: #fff; border-color: var(--acc); }
+    label.ctrl { font-size: 12.5px; color: var(--mut); display: inline-flex; align-items: center; gap: 6px; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .ep-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ep-title { margin: 0; font-size: 20px; }
+    .ep-sub { color: var(--mut); font-size: 13px; margin-top: 2px; }
+    .ep-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .stitched-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0d1522;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .stitched-box[hidden] { display: none; }
+    .stitched-box video {
+      max-height: 360px;
+      max-width: 100%;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .era-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .era-card.done { border-color: rgba(52, 211, 153, 0.5); }
+    .era-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .era-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
+    .era-tech { font-size: 16.5px; font-weight: 800; color: #fff; }
+    .era-year {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #0f1624;
+      border: 1px solid var(--line);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .era-prompt {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      background: #0d121c;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #dbeafe;
+    }
+    .era-video {
+      width: 100%;
+      max-height: 290px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .era-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+    .era-status { font-size: 12px; color: #fcd34d; min-height: 16px; }
+    .era-status.ok { color: var(--ok); }
+    .era-status.err { color: var(--err); }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: #059669;
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #052e16;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 99px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="../../index.html">← Story Studio</a>
+      <h1>🌍 Human Evolution <span>Google Flow (Veo) Studio</span></h1>
+      <span id="server-pill" class="status-pill">Checking server…</span>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <label class="ctrl">Aspect
+          <select id="ar">
+            <option value="9:16" selected>9:16 Shorts</option>
+            <option value="16:9">16:9 Wide</option>
+          </select>
+        </label>
+        <label class="ctrl">Flow Model
+          <select id="model">
+            <option value="Veo 3.1 - Fast" selected>Veo 3.1 - Fast</option>
+            <option value="Veo 3.1 - Quality">Veo 3.1 - Quality</option>
+            <option value="Veo 3.1 - Lite">Veo 3.1 - Lite</option>
+            <option value="Omni 1.2 Flash">Omni 1.2 Flash</option>
+            <option value="Gemini Pro (Browser Veo)">Gemini Pro (Browser Veo)</option>
+          </select>
+        </label>
+        <label class="ctrl">Length
+          <select id="dur">
+            <option value="6s" selected>6s</option>
+            <option value="8s">8s</option>
+            <option value="4s">4s</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="controls-row" id="ep-tabs"></div>
+  </header>
+
+  <main>
+    <section class="panel" id="ep-banner">
+      <div class="ep-header">
+        <div>
+          <h2 class="ep-title" id="ep-title">Loading episodes…</h2>
+          <div class="ep-sub" id="ep-sub"></div>
+        </div>
+        <div class="ep-actions">
+          <label class="ctrl"><input type="checkbox" id="hud-toggle" checked /> Overlay Animated HUD</label>
+          <button type="button" class="primary" id="gen-all-btn">🚀 Generate All Missing Clips in Flow</button>
+          <button type="button" class="gold" id="stitch-btn">🎬 Stitch Episode MP4 (FFmpeg)</button>
+        </div>
+      </div>
+      <div id="stitch-status" class="era-status" style="margin-top:8px;"></div>
+      <div id="stitched-box" class="stitched-box" hidden>
+        <video id="stitched-video" controls playsinline></video>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:800;font-size:16px;color:#34d399;">✓ Stitched Episode Ready</div>
+          <div id="stitched-meta" style="font-size:13px;color:var(--mut);"></div>
+          <a id="stitched-dl" class="btn-link" href="#" download>⬇ Download Final MP4</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="era-grid" id="era-grid"></section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const PROJECT_ID = 'human-evolution-3d-factory';
+    const PROMPT_STORAGE_KEY = 'human-evo-custom-prompts-v1';
+
+    let EPISODES = [];
+    let CLIPS_BY_DAY = {};
+    let STITCHED_BY_EP = {};
+    let activeEpId = 1;
+    let customPrompts = {};
+    let batchRunning = false;
+
+    try { customPrompts = JSON.parse(localStorage.getItem(PROMPT_STORAGE_KEY) || '{}'); } catch {}
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatBytes(b) {
+      if (!b) return '0 B';
+      const u = ['B', 'KB', 'MB', 'GB'];
+      let i = 0, v = b;
+      while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+      return `${v.toFixed(i === 0 ? 0 : 1)} ${u[i]}`;
+    }
+
+    async function apiFetch(url, opts) {
+      const r = await fetch(url, opts);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || `Request failed (${r.status})`);
+      return j;
+    }
+
+    function getActiveEpisode() {
+      return EPISODES.find(e => e.id === activeEpId) || EPISODES[0];
+    }
+
+    function promptFor(era) {
+      return (customPrompts[era.day] || era.prompt || '').trim();
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('ep-tabs');
+      tabsEl.innerHTML = EPISODES.map(ep => {
+        const doneCount = ep.eras.filter(e => Boolean(CLIPS_BY_DAY[e.day])).length;
+        return `<button type="button" class="tab ${ep.id === activeEpId ? 'active' : ''}" data-ep="${ep.id}">Ep ${ep.id}: ${escapeHtml(ep.shortTitle)} (${doneCount}/${ep.eras.length})</button>`;
+      }).join('');
+    }
+
+    function renderActiveEpisode() {
+      const ep = getActiveEpisode();
+      if (!ep) return;
+      renderTabs();
+
+      const doneCount = ep.eras.filter(e => Boolean(CLIPS_BY_DAY[e.day])).length;
+      document.getElementById('ep-title').textContent = `Episode ${ep.id}: ${ep.title}`;
+      document.getElementById('ep-sub').textContent = `${ep.metricLabel} · ${doneCount}/${ep.eras.length} Google Flow clips ready · Zero narration, real moving cinema`;
+
+      const stitched = STITCHED_BY_EP[ep.id];
+      const box = document.getElementById('stitched-box');
+      if (stitched) {
+        box.hidden = false;
+        const vid = document.getElementById('stitched-video');
+        if (vid.getAttribute('data-src') !== stitched.url) {
+          vid.src = stitched.url;
+          vid.setAttribute('data-src', stitched.url);
+        }
+        document.getElementById('stitched-meta').textContent = `${stitched.file} · ${formatBytes(stitched.size)}`;
+        const dl = document.getElementById('stitched-dl');
+        dl.href = stitched.url;
+        dl.setAttribute('download', `${ep.slug}-${document.getElementById('ar').value.replace(':', 'x')}.mp4`);
+      } else {
+        box.hidden = true;
+      }
+
+      const grid = document.getElementById('era-grid');
+      grid.innerHTML = ep.eras.map((era, idx) => {
+        const clip = CLIPS_BY_DAY[era.day];
+        const pText = promptFor(era);
+        return `
+          <div class="era-card ${clip ? 'done' : ''}" data-day="${era.day}">
+            <div class="era-top">
+              <div>
+                <div class="era-badge" style="color:${ep.accent}">ERA ${idx + 1} · ${escapeHtml(era.eraName)}</div>
+                <div class="era-tech">${escapeHtml(era.techName)}</div>
+              </div>
+              <div class="era-year">${escapeHtml(era.yearLabel)} · ${escapeHtml(era.metricText)}</div>
+            </div>
+            ${clip ? `<video class="era-video" src="${escapeHtml(clip.url)}" controls playsinline preload="metadata"></video>` : ''}
+            <textarea class="era-prompt" data-prompt-day="${era.day}">${escapeHtml(pText)}</textarea>
+            <div class="era-btns">
+              <button type="button" class="${clip ? '' : 'primary'}" data-act="gen" data-day="${era.day}">⚡ ${clip ? 'Regenerate in Flow' : 'Generate in Flow'}</button>
+              <button type="button" data-act="copy" data-day="${era.day}">📋 Copy Prompt</button>
+              ${clip ? `<button type="button" class="danger" data-act="del" data-day="${era.day}" title="Delete clip">✕</button>` : ''}
+            </div>
+            <div class="era-status ${clip ? 'ok' : ''}" id="st-${era.day}">${clip ? `✓ Saved (${clip.file} · ${formatBytes(clip.size)})` : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setEraStatus(day, msg, cls = '') {
+      const el = document.getElementById(`st-${day}`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'era-status' + (cls ? ` ${cls}` : '');
+    }
+
+    async function loadState() {
+      const pill = document.getElementById('server-pill');
+      try {
+        const data = await apiFetch('/api/human-evolution/status');
+        EPISODES = data.episodes || [];
+        CLIPS_BY_DAY = data.clipsByDay || {};
+        STITCHED_BY_EP = data.stitchedByEp || {};
+        pill.textContent = data.ffmpegFound ? 'Server & FFmpeg: Online ✓' : 'Server Online (FFmpeg missing)';
+        pill.className = 'status-pill ' + (data.ffmpegFound ? 'ok' : 'err');
+        renderActiveEpisode();
+      } catch (err) {
+        pill.textContent = 'Server Offline — start Story Studio.vbs';
+        pill.className = 'status-pill err';
+        // Fallback: load local flow-episodes.json for prompt viewing/copying
+        try {
+          const r = await fetch('src/flow-episodes.json');
+          EPISODES = await r.json();
+          renderActiveEpisode();
+        } catch {}
+      }
+    }
+
+    async function generateEraClip(era) {
+      const btn = document.querySelector(`button[data-act="gen"][data-day="${era.day}"]`);
+      if (btn) btn.disabled = true;
+      setEraStatus(era.day, 'Generating real moving video in Google Flow… keep Flow Chrome window open.');
+      try {
+        const payload = {
+          project: PROJECT_ID,
+          day: era.day,
+          prompt: promptFor(era),
+          model: document.getElementById('model').value,
+          aspect: document.getElementById('ar').value,
+          duration: document.getElementById('dur').value,
+          burnSubtitles: false
+        };
+        const res = await apiFetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        toast(`Era ${era.techName} saved ✓`);
+        await loadState();
+        setEraStatus(era.day, `✓ Saved to ${res.file || `day-${String(era.day).padStart(2, '0')}.mp4`}`, 'ok');
+        return true;
+      } catch (err) {
+        setEraStatus(era.day, `Failed: ${err.message}`, 'err');
+        return false;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.getElementById('ep-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ep]');
+      if (!btn) return;
+      activeEpId = Number(btn.getAttribute('data-ep'));
+      document.getElementById('stitch-status').textContent = '';
+      renderActiveEpisode();
+    });
+
+    document.getElementById('era-grid').addEventListener('input', e => {
+      const ta = e.target.closest('textarea[data-prompt-day]');
+      if (!ta) return;
+      const day = Number(ta.getAttribute('data-prompt-day'));
+      customPrompts[day] = ta.value;
+      try { localStorage.setItem(PROMPT_STORAGE_KEY, JSON.stringify(customPrompts)); } catch {}
+    });
+
+    document.getElementById('era-grid').addEventListener('click', async e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      const day = Number(btn.getAttribute('data-day'));
+      const ep = getActiveEpisode();
+      const era = ep?.eras.find(x => x.day === day);
+      if (!era) return;
+
+      if (act === 'gen') {
+        await generateEraClip(era);
+      } else if (act === 'copy') {
+        await navigator.clipboard.writeText(promptFor(era)).catch(() => {});
+        toast(`Copied prompt for ${era.techName}`);
+      } else if (act === 'del') {
+        if (!confirm(`Delete generated clip for ${era.techName}?`)) return;
+        try {
+          await apiFetch(`/api/human-evolution/clip/${day}`, { method: 'DELETE' });
+          toast('Clip deleted');
+          await loadState();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+    });
+
+    document.getElementById('gen-all-btn').addEventListener('click', async () => {
+      if (batchRunning) return;
+      const ep = getActiveEpisode();
+      if (!ep) return;
+      const missing = ep.eras.filter(e => !CLIPS_BY_DAY[e.day]);
+      if (missing.length === 0) {
+        toast('All 6 clips for this episode are already generated!');
+        return;
+      }
+      batchRunning = true;
+      const btn = document.getElementById('gen-all-btn');
+      btn.disabled = true;
+      const st = document.getElementById('stitch-status');
+      try {
+        for (let i = 0; i < missing.length; i++) {
+          st.className = 'era-status';
+          st.textContent = `Batch generating ${i + 1}/${missing.length}: ${missing[i].eraName} — ${missing[i].techName}…`;
+          const ok = await generateEraClip(missing[i]);
+          if (!ok) break;
+        }
+        st.className = 'era-status ok';
+        st.textContent = 'Batch complete! Click "Stitch Episode MP4 (FFmpeg)" to build your final video.';
+      } finally {
+        batchRunning = false;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('stitch-btn').addEventListener('click', async () => {
+      const ep = getActiveEpisode();
+      if (!ep) return;
+      const btn = document.getElementById('stitch-btn');
+      const st = document.getElementById('stitch-status');
+      btn.disabled = true;
+      st.className = 'era-status';
+      st.textContent = 'Stitching Google Flow clips with animated HUD & smooth crossfades via FFmpeg…';
+      try {
+        const res = await apiFetch('/api/human-evolution/stitch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            episodeId: ep.id,
+            aspect: document.getElementById('ar').value,
+            includeHud: document.getElementById('hud-toggle').checked
+          })
+        });
+        CLIPS_BY_DAY = res.clipsByDay || CLIPS_BY_DAY;
+        STITCHED_BY_EP = res.stitchedByEp || STITCHED_BY_EP;
+        renderActiveEpisode();
+        st.className = 'era-status ok';
+        st.textContent = `✓ Stitched ${res.stitched.clipCount} era clip(s) into ${res.stitched.file} (${formatBytes(res.stitched.size)})!`;
+        toast('Final Episode MP4 stitched ✓');
+      } catch (err) {
+        st.className = 'era-status err';
+        st.textContent = `Stitch failed: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadState();
+  </script>
+</body>
+</html>

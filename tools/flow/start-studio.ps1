@@ -1,3 +1,6 @@
+param(
+    [switch]$NoBrowser
+)
 $ErrorActionPreference = 'Stop'
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $url = 'http://127.0.0.1:8787'
@@ -62,8 +65,12 @@ try {
         }
     }
 
-    Start-Process "$url/"
+    if (-not $NoBrowser) {
+        Start-Process "$url/"
+    }
 } catch {
-    Add-Type -AssemblyName System.Windows.Forms
-    [System.Windows.Forms.MessageBox]::Show($_.Exception.Message, 'Story Studio', 'OK', 'Error') | Out-Null
+    if (-not $NoBrowser) {
+        Add-Type -AssemblyName System.Windows.Forms
+        [System.Windows.Forms.MessageBox]::Show($_.Exception.Message, 'Story Studio', 'OK', 'Error') | Out-Null
+    }
 }

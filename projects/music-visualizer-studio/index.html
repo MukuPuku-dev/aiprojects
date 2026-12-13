@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BeatSync 3D Music Studio · Audio-Reactive Three.js Reels</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #15151e;
+      --ink: #f4f3f8;
+      --mut: #a3a0b2;
+      --cyan: #00e5ff;
+      --gold: #f5c36c;
+      --ok: #5ee39a;
+      --line: #2a2938;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); min-height: 100vh; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 11, 16, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 12px 18px;
+    }
+    .head-row { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--cyan); }
+    .head-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, input, select {
+      background: #21202c; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 8px 11px; font: inherit;
+    }
+    button { cursor: pointer; transition: 0.15s; }
+    button:hover:not(:disabled) { border-color: #4b4960; background: #292838; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: linear-gradient(135deg, #00d4ff, #a855f7); border-color: #38bdf8; color: #050712; font-weight: 800; }
+    button.gold { background: var(--gold); border-color: var(--gold); color: #161108; font-weight: 700; }
+    button.danger { color: #ff8e8b; border-color: rgba(255, 91, 87, 0.35); background: transparent; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    .layout {
+      max-width: 1400px; margin: 0 auto; padding: 18px;
+      display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start;
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 68px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px; }
+    .eyebrow { margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+    h2 { margin: 0 0 10px; font-size: 15.5px; }
+
+    .track-list { display: flex; flex-direction: column; gap: 7px; max-height: 40vh; overflow-y: auto; }
+    .track-item {
+      background: #101018; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+      cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .track-item:hover { border-color: #4b4960; }
+    .track-item.active { border-color: var(--cyan); background: rgba(0, 229, 255, 0.08); }
+    .track-name { font-weight: 700; font-size: 13px; word-break: break-word; }
+    .track-meta { font-size: 11.5px; color: var(--mut); margin-top: 2px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 99px;
+      background: #13131c; border: 1px solid var(--line); font-size: 11px; font-family: ui-monospace, Consolas, monospace;
+    }
+    .pill.ok { border-color: rgba(94, 227, 154, 0.45); color: var(--ok); }
+    .pill.cyan { border-color: rgba(0, 229, 255, 0.45); color: var(--cyan); }
+
+    .controls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .controls-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+    .span-2 { grid-column: span 2; }
+
+    .transport-bar {
+      width: 100%; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 11px; background: #12121b; border: 1px solid var(--line);
+    }
+    .scrubber { flex: 1 1 200px; accent-color: var(--cyan); cursor: pointer; padding: 0; border: 0; background: transparent; }
+    .time-readout { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--cyan); min-width: 96px; text-align: right; }
+
+    .beat-graph-box {
+      width: 100%; background: #0d0e16; border: 1px solid var(--line); border-radius: 11px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .beat-graph-controls {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--mut);
+    }
+    .beat-graph-controls label { display: flex; align-items: center; gap: 5px; }
+    .beat-graph-controls input[type="range"] { width: 92px; padding: 0; border: 0; accent-color: var(--gold); }
+    #beat-graph-canvas {
+      width: 100%; height: 136px; display: block; border-radius: 8px;
+      background: #07080d; border: 1px solid #222334; cursor: crosshair; user-select: none;
+    }
+    .region-bar {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding: 8px 10px; border-radius: 9px; background: rgba(0, 229, 255, 0.06);
+      border: 1px solid rgba(0, 229, 255, 0.28); font-size: 12px;
+    }
+    .region-bar[hidden] { display: none; }
+
+    .preview-shell {
+      margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      background: #08080e; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+    }
+    .preview-frame {
+      border: 1px solid var(--line); border-radius: 12px; background: #000;
+      width: 340px; height: 604px; max-width: 100%;
+    }
+    .preview-frame.wide { width: 100%; height: 420px; }
+    .preview-frame.square { width: 440px; height: 440px; max-width: 100%; }
+
+    .log-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #0b0b10;
+      border: 1px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      white-space: pre-wrap; max-height: 160px; overflow-y: auto; color: #d7d5e6;
+    }
+    .log-box[hidden] { display: none; }
+
+    .renders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .render-card { background: #101018; border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .render-card video { width: 100%; max-height: 300px; background: #000; border-radius: 8px; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="../../index.html">← Story Studio</a>
+      <h1>🎵 BeatSync <span>3D Music Studio</span></h1>
+      <span class="pill cyan">90ms Fast-Beat Detection · Exact 1:1 Studio Marble Run</span>
+      <div class="head-actions">
+        <button type="button" id="btn-refresh" class="btn-sm">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR: MUSIC TRACK LIBRARY -->
+    <aside class="sidebar">
+      <section class="panel">
+        <p class="eyebrow">MUSIC LIBRARY</p>
+        <h2>🎵 Tracks (<span id="track-count">0</span>)</h2>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          <input type="file" id="file-upload-audio" accept=".mp3,.wav,.m4a,.mp4,.ogg,.webm" style="padding:7px;font-size:12.5px" />
+          <button type="button" id="btn-upload-audio" class="gold btn-sm">⬆ Upload &amp; Analyze Beats</button>
+        </div>
+
+        <div id="track-list" class="track-list"></div>
+      </section>
+    </aside>
+
+    <!-- MAIN STUDIO -->
+    <main style="display:flex;flex-direction:column;gap:16px">
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <p class="eyebrow">3D BEAT-SYNCED PREVIEW &amp; LOCAL GPU RENDER</p>
+            <h2 id="active-track-heading" style="margin:0">Select a track on the left</h2>
+          </div>
+          <button type="button" id="btn-render-mp4" class="primary">🎬 Render MP4 (Local GPU)</button>
+        </div>
+
+        <div class="controls-grid">
+          <label>
+            <span>Aspect Ratio</span>
+            <select id="sel-aspect">
+              <option value="9:16" selected>9:16 (Reels / Shorts)</option>
+              <option value="16:9">16:9 (YouTube 1080p)</option>
+              <option value="1:1">1:1 (Square)</option>
+            </select>
+          </label>
+          <label>
+            <span>Render FPS</span>
+            <select id="sel-fps">
+              <option value="30" selected>30 fps (Fast)</option>
+              <option value="60">60 fps (Ultra Smooth)</option>
+            </select>
+          </label>
+          <label>
+            <span>Duration (sec)</span>
+            <input type="number" id="inp-duration" min="3" max="180" step="0.5" value="15" />
+          </label>
+          <label>
+            <span>Optional Top Title</span>
+            <input type="text" id="inp-title" placeholder="Blank = clean 3D" />
+          </label>
+        </div>
+
+        <div id="render-log" class="log-box" hidden></div>
+
+        <div class="preview-shell">
+          <!-- SINGLE UNIFIED TRANSPORT BAR (ZERO DUPLICATE PLAY BUTTONS!) -->
+          <div class="transport-bar">
+            <button type="button" id="btn-master-play" class="gold btn-sm" style="min-width:96px">▶ Play</button>
+            <button type="button" id="btn-master-restart" class="btn-sm" title="Back to 0:00">⏮</button>
+            <input type="range" id="master-scrubber" class="scrubber" min="0" max="100" step="0.05" value="0" />
+            <span id="master-time" class="time-readout">00:00 / 00:00</span>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;white-space:nowrap">
+              <input type="checkbox" id="chk-compare-ref" style="accent-color:var(--cyan)" />
+              <span>Compare Original</span>
+            </label>
+            <select id="sel-ref-video" class="btn-sm" style="max-width:220px" hidden></select>
+          </div>
+
+          <!-- LIVE VISUAL AUDIO-SPIKE & AUTO-DETECTED BEAT GRAPH -->
+          <div class="beat-graph-box">
+            <div class="beat-graph-controls">
+              <strong style="color:var(--ink)">📊 Audio Spikes &amp; Beats (<span id="graph-beat-count" style="color:var(--cyan)">0</span>)</strong>
+              <button type="button" id="btn-ask-gemini-beats" class="primary btn-sm" title="Upload this audio directly to Gemini Browser so Gemini listens to the melody, fast runs &amp; rail glides and snaps every beat to the exact 10ms audio spike">✨ Ask Gemini Audio</button>
+              <button type="button" id="btn-relook-gemini-beats" class="btn-sm" title="Read beat map from already-open Gemini Browser tab">👁️ Relook</button>
+              <select id="sel-graph-zoom" class="btn-sm" style="padding:4px 8px;font-size:11.5px;margin-left:auto">
+                <option value="8" selected>Zoom: 8s Window (Close-Up)</option>
+                <option value="4">Zoom: 4s Window (Ultra Fast)</option>
+                <option value="full">Zoom: Full Song</option>
+              </select>
+              <label style="cursor:pointer;color:var(--cyan);font-weight:700" title="Show matching 1, 2, 3... numbers on both the audio spikes and 3D bounce pads">
+                <input type="checkbox" id="chk-beat-numbers" style="accent-color:var(--cyan)" />
+                <span>#️⃣ Number Beats (1, 2, 3…)</span>
+              </label>
+            </div>
+            <canvas id="beat-graph-canvas"></canvas>
+            <div id="region-action-bar" class="region-bar" hidden>
+              <strong id="region-label" style="color:var(--cyan);font-family:ui-monospace,Consolas,monospace">0.00s – 0.00s</strong>
+              <button type="button" class="btn-sm" id="btn-reg-loop" title="Play only this selected region">▶ Play Part</button>
+              <button type="button" class="btn-sm" id="btn-reg-0" title="Remove beats in this part -> smooth Twin Blue Rail glide">🔇 Silent / Rail (0)</button>
+              <button type="button" class="btn-sm" id="btn-reg-1" title="Snap 1 beat to the strongest audio spike in this part">1️⃣ 1 Beat</button>
+              <button type="button" class="btn-sm" id="btn-reg-2" title="Snap 2 beats to the top 2 audio spikes in this part">2️⃣ 2 Beats</button>
+              <button type="button" class="btn-sm" id="btn-reg-3" title="Snap 3 beats to the top 3 audio spikes in this part">3️⃣ 3 Beats</button>
+              <button type="button" class="btn-sm" id="btn-reg-4" title="Snap 4 beats to the top 4 audio spikes in this part">4️⃣ 4 Beats</button>
+              <button type="button" class="gold btn-sm" id="btn-reg-fast" title="Deep-scan this exact part to catch missed fast notes">⚡ Smart Catch Fast Notes</button>
+              <button type="button" class="btn-sm" id="btn-reg-undo" title="Undo last beat change">↩ Undo</button>
+              <button type="button" class="danger btn-sm" id="btn-reg-clear" title="Clear selection" style="margin-left:auto">✕</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--mut)">
+              <span>Legend: <span style="color:#4b6a9b">■ Loudness</span> · <span style="color:#f5c36c">━ Audio Spikes</span> · <span style="color:#00e5ff">┃ Beats</span> · <span style="color:#ff4d6d">┃ Playhead</span></span>
+              <span><strong>Click</strong> = Jump · <strong>Drag</strong> across any part to set Silent / 1 / 2 / 3 / 4 Beats or Smart Catch Fast Notes</span>
+            </div>
+          </div>
+
+          <audio id="solo-audio-el" preload="auto" style="display:none"></audio>
+
+          <div id="compare-stage" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start;width:100%">
+            <div id="ref-video-col" hidden style="display:none;flex-direction:column;align-items:center;gap:6px">
+              <span class="pill">📹 Visual Reference (Muted)</span>
+              <video id="ref-video-el" muted playsinline class="preview-frame" style="object-fit:contain"></video>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <span id="our-3d-label" class="pill cyan" hidden>✨ Our Live BeatSync 3D</span>
+              <iframe id="preview-iframe" class="preview-frame" hidden></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">READY TO POST</p>
+        <h2>🎬 Rendered Videos (<span id="render-count">0</span>)</h2>
+        <div id="renders-grid" class="renders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const state = {
+      tracks: [],
+      fbAudios: [],
+      fbVideos: [],
+      renders: [],
+      selectedTrackId: '',
+      analysis: null,
+      editableOnsets: [],
+      onsetUndoStack: [],
+      selection: null, // { t0, t1 }
+      dragging: false,
+      dragStartT: 0,
+      playUntilT: null,
+      offsetMs: 0,
+      playing: false,
+      rafId: 0,
+    };
+
+    /**
+     * Smartly inspect the 100Hz audio flux curve inside [t0, t1] and snap `targetCount` beats
+     * to the strongest distinct real audio spikes (or run a sensitive fast-note scan when targetCount === 'fast').
+     */
+    function smartDetectBeatsInRegion(t0, t1, targetCount) {
+      const a = state.analysis;
+      if (!a || !Array.isArray(a.flux) || !a.flux.length) return [];
+      if (targetCount === 0) return [];
+      const flux = a.flux;
+      const energy = a.energy || [];
+      const fps = a.analysisFps || 100;
+      const i0 = Math.max(1, Math.floor(t0 * fps));
+      const i1 = Math.min(flux.length - 2, Math.ceil(t1 * fps));
+      if (i1 <= i0) return [Math.round(((t0 + t1) * 0.5) * 1000) / 1000];
+
+      // Find all local maxima of flux inside [i0, i1]
+      const peaks = [];
+      for (let i = i0; i <= i1; i++) {
+        if (flux[i] >= flux[i - 1] && flux[i] >= flux[i + 1]) {
+          // Combined prominence: spike height + sharp rise above immediate neighbors
+          const localBase = 0.5 * (flux[Math.max(0, i - 3)] + flux[Math.min(flux.length - 1, i + 3)]);
+          const score = flux[i] + Math.max(0, flux[i] - localBase) * 0.7;
+          peaks.push({ i, t: Math.round((i / fps) * 1000) / 1000, score, flux: flux[i], energy: energy[i] ?? 1 });
+        }
+      }
+
+      if (targetCount === 'fast') {
+        // High-sensitivity fast-note scan ONLY inside this selected slice (catches 55ms rapid runs!)
+        const minGapF = Math.max(1, Math.round(0.055 * fps));
+        const sliceFlux = flux.slice(i0, i1 + 1);
+        const meanF = sliceFlux.reduce((s, x) => s + x, 0) / Math.max(1, sliceFlux.length);
+        const maxF = Math.max(...sliceFlux, 0.01);
+        const thresh = Math.min(meanF + 0.025, maxF * 0.28);
+        const picked = [];
+        let lastI = -minGapF;
+        for (const p of peaks) {
+          if (p.i - lastI < minGapF) continue;
+          if (p.flux >= thresh && p.energy > 0.02) {
+            picked.push(p.t);
+            lastI = p.i;
+          }
+        }
+        return picked;
+      }
+
+      // Pick exact top `N` strongest well-separated real spikes inside [t0, t1]
+      const n = Math.max(1, Number(targetCount) || 1);
+      const minSepSec = Math.max(0.05, Math.min(0.18, (t1 - t0) / (n * 2.2)));
+      peaks.sort((a, b) => b.score - a.score);
+      const chosen = [];
+      for (const p of peaks) {
+        if (chosen.every(c => Math.abs(c - p.t) >= minSepSec)) {
+          chosen.push(p.t);
+          if (chosen.length >= n) break;
+        }
+      }
+      // Fallback if region was super flat: evenly place remaining beats
+      while (chosen.length < n) {
+        const frac = (chosen.length + 0.5) / n;
+        chosen.push(Math.round((t0 + (t1 - t0) * frac) * 1000) / 1000);
+      }
+      return chosen.sort((a, b) => a - b);
+    }
+
+    async function applyRegionMode(mode) {
+      if (!state.selection || !state.selectedTrackId) return;
+      const { t0, t1 } = state.selection;
+      state.onsetUndoStack.push([...state.editableOnsets]);
+      if (state.onsetUndoStack.length > 25) state.onsetUndoStack.shift();
+
+      const outside = state.editableOnsets.filter(bt => bt < t0 || bt > t1);
+      const insideNew = smartDetectBeatsInRegion(t0, t1, mode);
+      const merged = [...outside, ...insideNew].sort((a, b) => a - b);
+      state.editableOnsets = merged;
+      $('graph-beat-count').textContent = String(merged.length);
+      drawBeatGraph(t0);
+
+      try {
+        const res = await api('/api/music-visualizer/save-onsets', {
+          method: 'POST',
+          body: JSON.stringify({ trackId: state.selectedTrackId, onsets: merged }),
+        });
+        state.tracks = res.tracks || state.tracks;
+        state.analysis = res.analysis || state.analysis;
+        renderAll();
+        await loadTrackPreview(t0);
+        const label = mode === 0 ? 'Silent / Twin Rail (0 beats)' : (mode === 'fast' ? `Smart Fast-Scan (${insideNew.length} beats)` : `${insideNew.length} Beat(s) snapped to audio spikes`);
+        showLog(`✓ [${t0.toFixed(2)}s–${t1.toFixed(2)}s] -> ${label} · Total: ${merged.length} beats`);
+      } catch (err) {
+        showLog(`✕ Could not save region beats: ${err.message}`);
+      }
+    }
+
+    function updateRegionBar() {
+      const bar = $('region-action-bar');
+      if (!state.selection) {
+        bar.hidden = true;
+        return;
+      }
+      bar.hidden = false;
+      const { t0, t1 } = state.selection;
+      $('region-label').textContent = `${t0.toFixed(2)}s – ${t1.toFixed(2)}s (${(t1 - t0).toFixed(2)}s)`;
+    }
+
+    function recomputeOnsetsFromSliders() {
+      const a = state.analysis;
+      if (!a || !Array.isArray(a.flux) || !a.flux.length) return;
+      const flux = a.flux;
+      const energy = a.energy || [];
+      const fps = a.analysisFps || 100;
+      const thresh = Number($('rng-thresh').value) || 0.065;
+      const minGapMs = Number($('rng-mingap').value) || 75;
+      const minGapFrames = Math.max(1, Math.round((minGapMs / 1000) * fps));
+      const winHalf = Math.round(0.18 * fps);
+      const out = [];
+      let lastPeak = -minGapFrames;
+      for (let i = 1; i < flux.length - 1; i++) {
+        if (i - lastPeak < minGapFrames) continue;
+        const lo = Math.max(0, i - winHalf);
+        const hi = Math.min(flux.length - 1, i + winHalf);
+        let sum = 0;
+        for (let k = lo; k <= hi; k++) sum += flux[k];
+        const localMean = sum / Math.max(1, hi - lo + 1);
+        if (flux[i] > localMean + thresh && flux[i] >= flux[i - 1] && flux[i] >= flux[i + 1] && (energy[i] ?? 1) > 0.04) {
+          out.push(Math.round((i / fps) * 1000) / 1000);
+          lastPeak = i;
+        }
+      }
+      state.editableOnsets = out;
+      $('graph-beat-count').textContent = String(out.length);
+      drawBeatGraph(getMasterMedia().currentTime || 0);
+    }
+
+    function getGraphWindow(curTime) {
+      const dur = state.analysis?.durationSec || Number($('inp-duration').value) || 30;
+      const z = $('sel-graph-zoom').value;
+      if (z === 'full') return { tStart: 0, tEnd: dur, dur };
+      const span = Number(z) || 8;
+      let tStart = Math.max(0, curTime - span * 0.35);
+      let tEnd = tStart + span;
+      if (tEnd > dur) { tEnd = dur; tStart = Math.max(0, dur - span); }
+      return { tStart, tEnd: Math.max(tStart + 0.5, tEnd), dur };
+    }
+
+    function drawBeatGraph(curTime = 0) {
+      const canvas = $('beat-graph-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(100, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#07080d';
+      ctx.fillRect(0, 0, w, h);
+
+      const a = state.analysis;
+      if (!a || !Array.isArray(a.flux)) {
+        ctx.fillStyle = '#7c798c';
+        ctx.font = '12px system-ui';
+        ctx.fillText('Select a track to view its audio spikes & detected beats...', 14, h / 2);
+        return;
+      }
+
+      const fps = a.analysisFps || 100;
+      const { tStart, tEnd } = getGraphWindow(curTime);
+      const span = tEnd - tStart;
+      const xOf = t => ((t - tStart) / span) * w;
+
+      // Time grid ticks every 1s
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillStyle = '#6f6c82';
+      ctx.font = '10px ui-monospace, Consolas, monospace';
+      const firstSec = Math.ceil(tStart);
+      for (let s = firstSec; s <= Math.floor(tEnd); s++) {
+        const x = xOf(s);
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        ctx.fillText(`${s}s`, x + 3, 11);
+      }
+
+      // 0. Highlighted drag-selected region [t0, t1]
+      if (state.selection) {
+        const sx0 = Math.max(0, xOf(state.selection.t0));
+        const sx1 = Math.min(w, xOf(state.selection.t1));
+        if (sx1 > sx0) {
+          ctx.fillStyle = 'rgba(0, 229, 255, 0.16)';
+          ctx.fillRect(sx0, 0, sx1 - sx0, h);
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(sx0, 0); ctx.lineTo(sx0, h);
+          ctx.moveTo(sx1, 0); ctx.lineTo(sx1, h);
+          ctx.stroke();
+        }
+      }
+
+      // 1. Blue-grey Loudness Envelope (energy)
+      const energy = a.energy || [];
+      if (energy.length) {
+        ctx.fillStyle = 'rgba(75, 106, 155, 0.34)';
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        const i0 = Math.max(0, Math.floor(tStart * fps));
+        const i1 = Math.min(energy.length - 1, Math.ceil(tEnd * fps));
+        const step = Math.max(1, Math.floor((i1 - i0) / w));
+        for (let i = i0; i <= i1; i += step) {
+          const x = xOf(i / fps);
+          const y = h - energy[i] * (h - 22);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 2. Gold Audio-Spike Curve (log-spectral flux)
+      const flux = a.flux || [];
+      ctx.strokeStyle = '#f5c36c';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      const f0 = Math.max(0, Math.floor(tStart * fps));
+      const f1 = Math.min(flux.length - 1, Math.ceil(tEnd * fps));
+      const fStep = Math.max(1, Math.floor((f1 - f0) / w));
+      let started = false;
+      for (let i = f0; i <= f1; i += fStep) {
+        const x = xOf(i / fps);
+        const y = h - flux[i] * (h - 18) - 2;
+        if (!started) { ctx.moveTo(x, y); started = true; }
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // 3. Cyan Detected Beat Markers (flash bright white/magenta right when playhead hits!)
+      const showNums = Boolean($('chk-beat-numbers')?.checked);
+      ctx.font = 'bold 10px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      for (let bi = 0; bi < state.editableOnsets.length; bi++) {
+        const bt = state.editableOnsets[bi];
+        if (bt < tStart || bt > tEnd) continue;
+        const x = xOf(bt);
+        const nearPlayhead = Math.abs(curTime - bt) < 0.06;
+        ctx.strokeStyle = nearPlayhead ? '#ff2bd6' : 'rgba(0, 229, 255, 0.85)';
+        ctx.lineWidth = nearPlayhead ? 3 : 1.5;
+        ctx.beginPath(); ctx.moveTo(x, showNums ? 24 : 14); ctx.lineTo(x, h); ctx.stroke();
+        ctx.fillStyle = nearPlayhead ? '#ffffff' : '#00e5ff';
+        ctx.beginPath(); ctx.arc(x, showNums ? 24 : 16, nearPlayhead ? 4.5 : 2.5, 0, Math.PI * 2); ctx.fill();
+        if (showNums) {
+          ctx.fillStyle = nearPlayhead ? '#ff2bd6' : '#00e5ff';
+          ctx.fillText(String(bi + 1), x, 19);
+        }
+      }
+      ctx.textAlign = 'left';
+
+      // 4. Red Live Playhead
+      if (curTime >= tStart && curTime <= tEnd) {
+        const px = xOf(curTime);
+        ctx.strokeStyle = '#ff4d6d';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      }
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function showLog(text) {
+      const box = $('render-log');
+      box.hidden = false;
+      box.textContent = Array.isArray(text) ? text.join('\n') : String(text || '');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function fmtSec(s) {
+      const n = Math.max(0, Number(s) || 0);
+      const m = Math.floor(n / 60);
+      const sec = (n % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${sec}`;
+    }
+
+    // Selected uploaded track is ALWAYS the single master audio clock (never plays a different song!)
+    function getMasterMedia() {
+      return $('solo-audio-el');
+    }
+
+    function pushTimeTo3D(tSec) {
+      const iframe = $('preview-iframe');
+      if (iframe && !iframe.hidden && iframe.contentWindow) {
+        const shifted = Math.max(0, tSec + (state.offsetMs / 1000));
+        iframe.contentWindow.postMessage({ type: 'beatsync-seek', timeSec: shifted }, '*');
+      }
+      if ($('chk-compare-ref').checked) {
+        const vid = $('ref-video-el');
+        if (vid && vid.readyState >= 1) {
+          const vDur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 999;
+          const targetT = Math.min(tSec, Math.max(0, vDur - 0.05));
+          if (Math.abs((vid.currentTime || 0) - targetT) > 0.18) {
+            vid.currentTime = targetT;
+          }
+        }
+      }
+      drawBeatGraph(tSec);
+    }
+
+    function stopMasterPlayback() {
+      $('solo-audio-el').pause();
+      $('ref-video-el').pause();
+      state.playing = false;
+      $('btn-master-play').textContent = '▶ Play';
+      if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+    }
+
+    function syncTick() {
+      const media = getMasterMedia();
+      const t = media.currentTime || 0;
+      const dur = Number.isFinite(media.duration) && media.duration > 0 ? media.duration : Number($('inp-duration').value || 38.9);
+      $('master-scrubber').max = String(dur);
+      $('master-scrubber').value = String(t);
+      $('master-time').textContent = `${fmtSec(t)} / ${fmtSec(dur)}`;
+      pushTimeTo3D(t);
+      if (state.playUntilT !== null && t >= state.playUntilT) {
+        state.playUntilT = null;
+        stopMasterPlayback();
+        return;
+      }
+      if (!media.paused && !media.ended) {
+        state.rafId = requestAnimationFrame(syncTick);
+      } else {
+        $('ref-video-el').pause();
+        state.playing = false;
+        $('btn-master-play').textContent = '▶ Play';
+        state.rafId = 0;
+      }
+    }
+
+    async function loadTrackPreview(seekToSec = 0) {
+      if (!state.selectedTrackId) return;
+      stopMasterPlayback();
+      const tr = state.tracks.find(t => t.id === state.selectedTrackId);
+      if (!tr) return;
+
+      // Load full 100Hz audio-spike analysis for the visual Beat Graph
+      try {
+        const aRes = await api(`/api/music-visualizer/track-analysis/${encodeURIComponent(tr.id)}`);
+        state.analysis = aRes.analysis || null;
+        state.editableOnsets = [...(state.analysis?.onsets || [])];
+        $('graph-beat-count').textContent = String(state.editableOnsets.length);
+        drawBeatGraph(seekToSec);
+      } catch {}
+
+      $('active-track-heading').textContent = `🎵 ${tr.name} (${tr.durationSec}s · ${tr.bpm} BPM · ${state.editableOnsets.length || tr.onsetCount} beats)`;
+      if (tr.durationSec) $('inp-duration').value = String(Math.round(tr.durationSec * 10) / 10);
+
+      const audio = $('solo-audio-el');
+      if (audio.dataset.loaded !== tr.id) {
+        audio.src = tr.audioUrl;
+        audio.dataset.loaded = tr.id;
+      }
+      audio.currentTime = seekToSec;
+
+      const params = new URLSearchParams({
+        trackId: tr.id,
+        styleId: 'studio-marble-wall',
+        themeId: 'olive-studio',
+        aspectRatio: $('sel-aspect').value || '9:16',
+        title: $('inp-title').value.trim(),
+        interactive: '1',
+        beatNumbers: $('chk-beat-numbers')?.checked ? '1' : '0',
+        t: String(Date.now()),
+      });
+      const ar = $('sel-aspect').value || '9:16';
+      const iframe = $('preview-iframe');
+      iframe.className = 'preview-frame' + (ar === '16:9' ? ' wide' : ar === '1:1' ? ' square' : '');
+      iframe.hidden = false;
+      iframe.onload = () => { if (seekToSec > 0) pushTimeTo3D(seekToSec); };
+      iframe.src = `/api/music-visualizer/preview?${params.toString()}`;
+      $('master-scrubber').value = String(seekToSec);
+      $('master-scrubber').max = String(tr.durationSec || 38.9);
+      $('master-time').textContent = `${fmtSec(seekToSec)} / ${fmtSec(tr.durationSec || 0)}`;
+    }
+
+    function updateCompareMode() {
+      stopMasterPlayback();
+      const on = $('chk-compare-ref').checked;
+      $('sel-ref-video').hidden = !on;
+      $('ref-video-col').hidden = !on;
+      $('ref-video-col').style.display = on ? 'flex' : 'none';
+      $('our-3d-label').hidden = !on;
+      if (on) {
+        const chosen = $('sel-ref-video').value;
+        const vid = $('ref-video-el');
+        vid.muted = true;
+        if (chosen && vid.dataset.loaded !== chosen) {
+          vid.src = `/api/fb-downloader/video/${encodeURIComponent(chosen)}`;
+          vid.dataset.loaded = chosen;
+        }
+        vid.currentTime = $('solo-audio-el').currentTime || 0;
+      }
+      pushTimeTo3D($('solo-audio-el').currentTime || 0);
+    }
+
+    function clearTrackPreview() {
+      stopMasterPlayback();
+      state.selectedTrackId = '';
+      state.analysis = null;
+      state.editableOnsets = [];
+      state.onsetUndoStack = [];
+      state.selection = null;
+      state.playUntilT = null;
+      updateRegionBar();
+      $('active-track-heading').textContent = 'Select or upload a track on the left';
+      $('graph-beat-count').textContent = '0';
+      $('master-scrubber').value = '0';
+      $('master-time').textContent = '00:00.0 / 00:00.0';
+      const audio = $('solo-audio-el');
+      audio.removeAttribute('src');
+      audio.dataset.loaded = '';
+      audio.load();
+      const iframe = $('preview-iframe');
+      iframe.hidden = true;
+      iframe.removeAttribute('src');
+      drawBeatGraph(0);
+    }
+
+    function renderAll() {
+      $('track-count').textContent = String(state.tracks.length);
+      $('render-count').textContent = String(state.renders.length);
+
+      const hadSelection = Boolean(state.selectedTrackId && state.tracks.some(t => t.id === state.selectedTrackId));
+      if (!state.tracks.length) {
+        if (state.selectedTrackId || state.analysis || !$('preview-iframe').hidden) clearTrackPreview();
+      } else if (!hadSelection) {
+        state.selectedTrackId = state.tracks[0].id;
+      }
+
+      const tBox = $('track-list');
+      if (!state.tracks.length) {
+        tBox.innerHTML = `<div style="font-size:12px;color:var(--mut);padding:12px;border:1px dashed var(--line);border-radius:10px;text-align:center">No tracks yet.<br/>Upload any MP3, WAV, M4A, or MP4 above!</div>`;
+      } else {
+        tBox.innerHTML = state.tracks.map(t => `
+          <div class="track-item ${t.id === state.selectedTrackId ? 'active' : ''}" data-track="${esc(t.id)}">
+            <div style="min-width:0">
+              <div class="track-name">🎵 ${esc(t.name)}</div>
+              <div class="track-meta">${t.durationSec}s · ${t.bpm} BPM · ${t.onsetCount} beats</div>
+            </div>
+            <button type="button" class="danger btn-sm btn-del-track" data-del="${esc(t.id)}" title="Delete">✕</button>
+          </div>
+        `).join('');
+      }
+
+      const rBox = $('renders-grid');
+      if (!state.renders.length) {
+        rBox.innerHTML = `<div style="font-size:12.5px;color:var(--mut)">No rendered videos yet. Click <strong>🎬 Render MP4 (Local GPU)</strong> above!</div>`;
+      } else {
+        rBox.innerHTML = state.renders.map(r => `
+          <div class="render-card">
+            <video controls playsinline preload="metadata" src="${esc(r.url)}?t=${r.mtimeMs}"></video>
+            <div style="font-size:12px;font-weight:700;word-break:break-all">${esc(r.filename)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="pill ok">${r.sizeMb} MB</span>
+              <div style="display:flex;gap:6px">
+                <a class="back" href="${esc(r.url)}" download="${esc(r.filename)}">⬇ MP4</a>
+                <button type="button" class="danger btn-sm btn-del-render" data-file="${esc(r.filename)}">✕</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (state.selectedTrackId && $('preview-iframe').hidden) {
+        loadTrackPreview();
+      }
+    }
+
+    async function loadState() {
+      const [data, vidRes] = await Promise.all([
+        api('/api/music-visualizer/state'),
+        api('/api/fb-downloader/videos').catch(() => ({ videos: [] })),
+      ]);
+      state.tracks = data.tracks || [];
+      state.fbAudios = data.fbAudios || [];
+      state.fbVideos = vidRes.videos || [];
+      state.renders = data.renders || [];
+      const prevVid = $('sel-ref-video').value;
+      $('sel-ref-video').innerHTML = state.fbVideos.length
+        ? state.fbVideos.map(v => `<option value="${esc(v.name)}" ${v.name === prevVid ? 'selected' : ''}>${esc(v.name)}</option>`).join('')
+        : `<option value="">(No downloaded videos)</option>`;
+      renderAll();
+    }
+
+    // SINGLE MASTER PLAY / PAUSE BUTTON
+    $('btn-master-play').addEventListener('click', async () => {
+      if (!state.selectedTrackId) return alert('Select or upload a track first!');
+      const media = getMasterMedia();
+      if (media.paused || media.ended) {
+        if (media.ended) media.currentTime = 0;
+        try {
+          await media.play();
+          if ($('chk-compare-ref').checked) {
+            const vid = $('ref-video-el');
+            vid.muted = true;
+            vid.currentTime = media.currentTime || 0;
+            vid.play().catch(() => {});
+          }
+          state.playing = true;
+          $('btn-master-play').textContent = '⏸ Pause';
+          if (!state.rafId) state.rafId = requestAnimationFrame(syncTick);
+        } catch (err) {
+          showLog(`Playback blocked: ${err.message}`);
+        }
+      } else {
+        stopMasterPlayback();
+      }
+    });
+
+    $('btn-master-restart').addEventListener('click', () => {
+      const media = getMasterMedia();
+      media.currentTime = 0;
+      $('master-scrubber').value = '0';
+      $('master-time').textContent = `00:00.0 / ${fmtSec(media.duration || Number($('inp-duration').value || 0))}`;
+      pushTimeTo3D(0);
+    });
+
+    $('master-scrubber').addEventListener('input', (e) => {
+      const t = Number(e.target.value) || 0;
+      const media = getMasterMedia();
+      media.currentTime = t;
+      $('master-time').textContent = `${fmtSec(t)} / ${fmtSec(media.duration || Number($('inp-duration').value || 0))}`;
+      pushTimeTo3D(t);
+    });
+
+    $('chk-compare-ref').addEventListener('change', updateCompareMode);
+    $('sel-ref-video').addEventListener('change', updateCompareMode);
+    $('sel-aspect').addEventListener('change', loadTrackPreview);
+    $('inp-title').addEventListener('change', loadTrackPreview);
+    $('sel-graph-zoom').addEventListener('change', () => drawBeatGraph(getMasterMedia().currentTime || 0));
+    $('chk-beat-numbers').addEventListener('change', () => {
+      drawBeatGraph(getMasterMedia().currentTime || 0);
+      loadTrackPreview();
+    });
+
+    function canvasTimeFromEvent(e) {
+      const rect = $('beat-graph-canvas').getBoundingClientRect();
+      const curT = getMasterMedia().currentTime || 0;
+      const { tStart, tEnd } = getGraphWindow(curT);
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      return Math.round((tStart + frac * (tEnd - tStart)) * 1000) / 1000;
+    }
+
+    $('beat-graph-canvas').addEventListener('mousedown', (e) => {
+      if (!state.analysis || e.button !== 0) return;
+      state.dragging = true;
+      state.dragStartT = canvasTimeFromEvent(e);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!state.dragging || !state.analysis) return;
+      const tNow = canvasTimeFromEvent(e);
+      if (Math.abs(tNow - state.dragStartT) >= 0.08) {
+        state.selection = { t0: Math.min(state.dragStartT, tNow), t1: Math.max(state.dragStartT, tNow) };
+        updateRegionBar();
+        drawBeatGraph(getMasterMedia().currentTime || 0);
+      }
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!state.dragging) return;
+      state.dragging = false;
+      const tEnd = canvasTimeFromEvent(e);
+      if (Math.abs(tEnd - state.dragStartT) < 0.08) {
+        // Simple click -> jump playhead there!
+        const media = getMasterMedia();
+        media.currentTime = tEnd;
+        state.playUntilT = null;
+        $('master-scrubber').value = String(tEnd);
+        $('master-time').textContent = `${fmtSec(tEnd)} / ${fmtSec(media.duration || state.analysis?.durationSec || 0)}`;
+        pushTimeTo3D(tEnd);
+      } else {
+        state.selection = { t0: Math.min(state.dragStartT, tEnd), t1: Math.max(state.dragStartT, tEnd) };
+        updateRegionBar();
+        drawBeatGraph(getMasterMedia().currentTime || 0);
+      }
+    });
+
+    $('btn-reg-loop').addEventListener('click', async () => {
+      if (!state.selection) return;
+      const media = getMasterMedia();
+      media.currentTime = state.selection.t0;
+      state.playUntilT = state.selection.t1;
+      try {
+        await media.play();
+        if ($('chk-compare-ref').checked) {
+          const vid = $('ref-video-el');
+          vid.muted = true;
+          vid.currentTime = state.selection.t0;
+          vid.play().catch(() => {});
+        }
+        state.playing = true;
+        $('btn-master-play').textContent = '⏸ Pause';
+        if (!state.rafId) state.rafId = requestAnimationFrame(syncTick);
+      } catch {}
+    });
+    $('btn-reg-0').addEventListener('click', () => applyRegionMode(0));
+    $('btn-reg-1').addEventListener('click', () => applyRegionMode(1));
+    $('btn-reg-2').addEventListener('click', () => applyRegionMode(2));
+    $('btn-reg-3').addEventListener('click', () => applyRegionMode(3));
+    $('btn-reg-4').addEventListener('click', () => applyRegionMode(4));
+    $('btn-reg-fast').addEventListener('click', () => applyRegionMode('fast'));
+    $('btn-reg-undo').addEventListener('click', async () => {
+      if (!state.onsetUndoStack.length || !state.selectedTrackId) return;
+      state.editableOnsets = state.onsetUndoStack.pop();
+      $('graph-beat-count').textContent = String(state.editableOnsets.length);
+      const res = await api('/api/music-visualizer/save-onsets', {
+        method: 'POST',
+        body: JSON.stringify({ trackId: state.selectedTrackId, onsets: state.editableOnsets }),
+      });
+      state.tracks = res.tracks || state.tracks;
+      state.analysis = res.analysis || state.analysis;
+      renderAll();
+      await loadTrackPreview(state.selection?.t0 || 0);
+      showLog(`↩ Undid last beat change (${state.editableOnsets.length} beats).`);
+    });
+    $('btn-reg-clear').addEventListener('click', () => {
+      state.selection = null;
+      state.playUntilT = null;
+      updateRegionBar();
+      drawBeatGraph(getMasterMedia().currentTime || 0);
+    });
+
+    $('btn-upload-audio').addEventListener('click', async () => {
+      const file = $('file-upload-audio').files?.[0];
+      if (!file) return alert('Choose an MP3, WAV, M4A, or MP4 file first.');
+      const btn = $('btn-upload-audio');
+      btn.disabled = true;
+      showLog(`Uploading "${file.name}" & analyzing fast beats (90ms resolution)...`);
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const ext = (file.name.match(/\.[^.]+$/) || ['.mp3'])[0];
+        const res = await api('/api/music-visualizer/upload-track', {
+          method: 'POST',
+          body: JSON.stringify({ name: file.name, ext, base64: b64 }),
+        });
+        state.tracks = res.tracks || [];
+        if (res.track?.id) state.selectedTrackId = res.track.id;
+        $('file-upload-audio').value = '';
+        renderAll();
+        loadTrackPreview();
+        showLog(`✓ Analyzed "${res.track?.name}" -> ${res.track?.analysis?.durationSec}s · ${res.track?.analysis?.bpm} BPM · ${res.track?.analysis?.onsetCount} beat hits!`);
+      } catch (err) {
+        showLog(`✕ Upload failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('track-list').addEventListener('click', async (e) => {
+      const del = e.target.closest('.btn-del-track');
+      if (del) {
+        e.stopPropagation();
+        if (!confirm('Permanently delete this music track and its beat data?')) return;
+        const delId = del.dataset.del;
+        const wasSelected = delId === state.selectedTrackId;
+        const res = await api(`/api/music-visualizer/tracks/${encodeURIComponent(delId)}`, { method: 'DELETE' });
+        state.tracks = res.tracks || [];
+        if (wasSelected) clearTrackPreview();
+        renderAll();
+        if (state.selectedTrackId) loadTrackPreview(0);
+        return;
+      }
+      const item = e.target.closest('.track-item');
+      if (!item) return;
+      state.selectedTrackId = item.dataset.track;
+      renderAll();
+      loadTrackPreview(0);
+    });
+
+    async function runGeminiBeatJob(endpoint, label) {
+      if (!state.selectedTrackId) return alert('Upload or select a music track first!');
+      stopMasterPlayback();
+      const btn = $('btn-ask-gemini-beats');
+      const relookBtn = $('btn-relook-gemini-beats');
+      btn.disabled = true;
+      relookBtn.disabled = true;
+      showLog(`⏳ ${label}...`);
+      try {
+        const { jobId } = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify({ trackId: state.selectedTrackId }),
+        });
+        while (true) {
+          const { job } = await api(`/api/music-visualizer/jobs/${encodeURIComponent(jobId)}`);
+          showLog(job.logs?.length ? job.logs : [`${label} (${job.status})...`]);
+          if (job.status === 'done') {
+            state.tracks = job.result?.tracks || state.tracks;
+            state.analysis = job.result?.analysis || state.analysis;
+            renderAll();
+            await loadTrackPreview(0);
+            break;
+          }
+          if (job.status === 'error') throw new Error(job.error || `${label} failed`);
+          await new Promise(r => setTimeout(r, 1400));
+        }
+      } catch (err) {
+        showLog(`✕ ${label} failed: ${err.message}\n\nTip: If Gemini finished in Chrome, click 👁️ Relook!`);
+      } finally {
+        btn.disabled = false;
+        relookBtn.disabled = false;
+      }
+    }
+
+    $('btn-ask-gemini-beats').addEventListener('click', () =>
+      runGeminiBeatJob('/api/music-visualizer/analyze-gemini', 'Sending audio to Gemini Browser + snapping beats to 10ms spikes')
+    );
+    $('btn-relook-gemini-beats').addEventListener('click', () =>
+      runGeminiBeatJob('/api/music-visualizer/relook-gemini', 'Reading beat map from open Gemini tab')
+    );
+
+    $('btn-render-mp4').addEventListener('click', async () => {
+      if (!state.selectedTrackId) return alert('Select a music track first!');
+      stopMasterPlayback();
+      const btn = $('btn-render-mp4');
+      btn.disabled = true;
+      showLog('Starting local GPU Three.js render + FFmpeg audio merge...');
+      try {
+        const { jobId } = await api('/api/music-visualizer/render', {
+          method: 'POST',
+          body: JSON.stringify({
+            trackId: state.selectedTrackId,
+            styleId: 'studio-marble-wall',
+            themeId: 'olive-studio',
+            aspectRatio: $('sel-aspect').value,
+            fps: Number($('sel-fps').value) || 30,
+            durationSec: Number($('inp-duration').value) || 15,
+            title: $('inp-title').value.trim(),
+          }),
+        });
+        while (true) {
+          const { job } = await api(`/api/music-visualizer/jobs/${encodeURIComponent(jobId)}`);
+          showLog(job.logs?.length ? job.logs : [`Rendering... (${job.status})`]);
+          if (job.status === 'done') {
+            state.renders = job.result?.renders || state.renders;
+            renderAll();
+            break;
+          }
+          if (job.status === 'error') throw new Error(job.error || 'Render failed');
+          await new Promise(r => setTimeout(r, 1200));
+        }
+      } catch (err) {
+        showLog(`✕ Render failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('renders-grid').addEventListener('click', async (e) => {
+      const del = e.target.closest('.btn-del-render');
+      if (!del) return;
+      if (!confirm(`Delete "${del.dataset.file}"?`)) return;
+      await api(`/api/music-visualizer/renders/${encodeURIComponent(del.dataset.file)}`, { method: 'DELETE' });
+      await loadState();
+    });
+
+    $('btn-refresh').addEventListener('click', loadState);
+    loadState();
+  </script>
+</body>
+</html>

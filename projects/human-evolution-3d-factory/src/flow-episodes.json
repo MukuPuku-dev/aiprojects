@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "slug": "episode-01",
+    "title": "The Evolution of Drinking Water",
+    "shortTitle": "Evolution of Water",
+    "metricLabel": "WATER ACCESS & PURITY",
+    "accent": "#38bdf8",
+    "eras": [
+      {
+        "day": 1,
+        "eraName": "PRE-STONE AGE",
+        "yearLabel": "3,000,000 BCE",
+        "techName": "NATURAL PUDDLE",
+        "metricText": "10%",
+        "barStart": 0.05,
+        "barEnd": 0.15,
+        "prompt": "Ultra-photorealistic cinematic live-action footage, National Geographic documentary style, shot on ARRI Alexa 65. A prehistoric early human kneels beside a muddy rainwater puddle in a wild primal savanna during falling rain, actively scooping murky brown water with cupped bare hands and drinking as droplets splash. Smooth handheld dolly-in camera, rich natural rain and water splash sound effects, zero speech, zero narration, no on-screen text."
+      },
+      {
+        "day": 2,
+        "eraName": "STONE AGE",
+        "yearLabel": "10,000 BCE",
+        "techName": "CLAY POTTERY",
+        "metricText": "32%",
+        "barStart": 0.15,
+        "barEnd": 0.32,
+        "prompt": "Ultra-photorealistic cinematic live-action footage, shot on 35mm cinema lens. A Neolithic woman in woven linen kneels beside a rushing crystal-clear mountain stream, dipping a handcrafted terracotta clay amphora into the flowing water and lifting it up as sparkling droplets cascade down the clay. Warm morning sunbeams, natural rushing stream audio, zero dialogue, no text."
+      },
+      {
+        "day": 3,
+        "eraName": "BRONZE AGE",
+        "yearLabel": "2,500 BCE",
+        "techName": "SHADUF & WELL",
+        "metricText": "52%",
+        "barStart": 0.32,
+        "barEnd": 0.52,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. An ancient Bronze Age Egyptian farmer pulls down a tall wooden counterweighted shaduf lever at a circular stone well, lifting a dripping leather bucket full of fresh water and pouring it into a sunlit stone irrigation trough as water splashes vigorously. Golden Nile valley light, natural wood creak and water splash sound, zero speech, no text."
+      },
+      {
+        "day": 4,
+        "eraName": "CLASSICAL ERA",
+        "yearLabel": "100 CE",
+        "techName": "ROMAN AQUEDUCT",
+        "metricText": "72%",
+        "barStart": 0.52,
+        "barEnd": 0.72,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Roman citizens in linen tunics hold bronze pitchers under a carved marble public fountain pouring a steady sparkling stream of clear water, with towering multi-tiered stone Roman aqueduct arches spanning the sunlit Mediterranean valley behind them. Smooth sweeping camera push-in, crisp fountain water sound, zero speech, no text."
+      },
+      {
+        "day": 5,
+        "eraName": "INDUSTRIAL ERA",
+        "yearLabel": "1880 CE",
+        "techName": "FILTRATION & PIPES",
+        "metricText": "90%",
+        "barStart": 0.72,
+        "barEnd": 0.90,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A Victorian waterworks engineer in a leather apron turns a large red-and-brass pressure valve on a gleaming copper and cast-iron municipal filtration pipe network; crystal-clear filtered water gushes from a brass test faucet into a glass flask. Atmospheric shafts of light, metallic valve turn and rushing water sound, zero speech, no text."
+      },
+      {
+        "day": 6,
+        "eraName": "MODERN & FUTURE",
+        "yearLabel": "2026+ CE",
+        "techName": "ATMOSPHERIC HARVESTER",
+        "metricText": "100%",
+        "barStart": 0.90,
+        "barEnd": 1.00,
+        "prompt": "Ultra-photorealistic cinematic sci-fi documentary footage. Inside a sleek sunlit desert eco-station, a modern scientist pours crystal-pure water from a glowing white glass solar atmospheric water harvesting tower that visibly condenses mist from thin air into an illuminated cyan reservoir, taking a refreshing sip. Smooth cinematic orbit, clean futuristic hum and water pour audio, zero dialogue, no text."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "episode-02",
+    "title": "The Evolution of Hunting & Projectiles",
+    "shortTitle": "Evolution of Hunting",
+    "metricLabel": "EFFECTIVE RANGE",
+    "accent": "#f97316",
+    "eras": [
+      {
+        "day": 7,
+        "eraName": "PRE-STONE AGE",
+        "yearLabel": "2,500,000 BCE",
+        "techName": "THROWN STONE",
+        "metricText": "20 m",
+        "barStart": 0.08,
+        "barEnd": 0.16,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A prehistoric hunter crouched on dusty savanna grass springs forward and hurls a heavy hand-shaped river stone with full body momentum across the wild African plains at golden sunset, dust kicking up from his feet. Dynamic tracking shot, wind and rustling grass foley, zero speech, no text."
+      },
+      {
+        "day": 8,
+        "eraName": "STONE AGE",
+        "yearLabel": "40,000 BCE",
+        "techName": "FLINT SPEAR & ATLATL",
+        "metricText": "90 m",
+        "barStart": 0.16,
+        "barEnd": 0.32,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. An Ice Age Paleolithic hunter in animal pelts steps forward on a snow-dusted ridge and launches a long wooden spear tipped with sharp knapped flint using a carved antler atlatl thrower, the spear slicing swiftly through the misty mountain air. Crisp slow-motion release, whooshing wind audio, zero speech, no text."
+      },
+      {
+        "day": 9,
+        "eraName": "NEOLITHIC & BRONZE",
+        "yearLabel": "8,000 BCE",
+        "techName": "BOW & ARROW",
+        "metricText": "250 m",
+        "barStart": 0.32,
+        "barEnd": 0.50,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. An ancient Bronze Age archer in a sunbeam-lit forest clearing draws a curved yew wooden bow to full tension and releases a feathered bronze-tipped arrow that rockets forward through floating dust motes. Crisp bowstring twang and arrow whoosh, shallow depth of field, zero dialogue, no text."
+      },
+      {
+        "day": 10,
+        "eraName": "MEDIEVAL ERA",
+        "yearLabel": "1200 CE",
+        "techName": "TREBUCHET & CROSSBOW",
+        "metricText": "500 m",
+        "barStart": 0.50,
+        "barEnd": 0.68,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Medieval siege engineers pull the trigger rope on a towering timber counterweight trebuchet on a misty green hillside; the massive counterweight drops and the wooden arm whips upward, hurling a blazing projectile high across the sky with trailing sparks and smoke. Dramatic timber thunder and fire whoosh, zero speech, no text."
+      },
+      {
+        "day": 11,
+        "eraName": "INDUSTRIAL ERA",
+        "yearLabel": "1860 CE",
+        "techName": "RIFLED BARREL",
+        "metricText": "2,000 m",
+        "barStart": 0.68,
+        "barEnd": 0.85,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A 19th-century master marksman at a historic outdoor test range operates a precision brass-and-steel rifled breech mechanism and fires a test shot downrange, sending a crisp burst of muzzle flash and white smoke curling into golden twilight air. Realistic mechanical click and thunderous crack, zero speech, no text."
+      },
+      {
+        "day": 12,
+        "eraName": "MODERN & FUTURE",
+        "yearLabel": "2026+ CE",
+        "techName": "AUTONOMOUS DRONE",
+        "metricText": "10,000 m",
+        "barStart": 0.85,
+        "barEnd": 1.00,
+        "prompt": "Ultra-photorealistic cinematic sci-fi footage. On a dramatic twilight mountain ridge, an aerospace operator taps a glowing telemetry tablet as a sleek carbon-fiber quad-rotor autonomous drone lifts off with spinning propellers and sweeps a crisp cyan LIDAR laser scan beam across the valley below. Smooth aerial camera move, high-tech rotor hum, zero dialogue, no text."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "episode-03",
+    "title": "The Evolution of Travel & Transport",
+    "shortTitle": "Evolution of Travel",
+    "metricLabel": "MAX SPEED",
+    "accent": "#a855f7",
+    "eras": [
+      {
+        "day": 13,
+        "eraName": "PRE-STONE AGE",
+        "yearLabel": "2,000,000 BCE",
+        "techName": "ON FOOT",
+        "metricText": "8 km/h",
+        "barStart": 0.06,
+        "barEnd": 0.16,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A small group of early human nomads walks steadily barefoot along a winding dirt trail across vast golden savanna hills at sunrise, carrying wooden staffs as footprints press into the dusty earth. Smooth low-angle tracking shot, footsteps and morning savanna breeze, zero speech, no text."
+      },
+      {
+        "day": 14,
+        "eraName": "STONE AGE",
+        "yearLabel": "6,000 BCE",
+        "techName": "DUGOUT CANOE",
+        "metricText": "16 km/h",
+        "barStart": 0.16,
+        "barEnd": 0.30,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Two Neolithic paddlers glide smoothly down a misty emerald forest river in a hand-carved wooden dugout canoe, dipping wooden paddles in rhythmic strokes that leave a clean V-shaped wake across the glassy water. Warm sunbeams, natural water splash and bird calls, zero dialogue, no text."
+      },
+      {
+        "day": 15,
+        "eraName": "BRONZE AGE",
+        "yearLabel": "2,000 BCE",
+        "techName": "SPOKED CHARIOT",
+        "metricText": "40 km/h",
+        "barStart": 0.30,
+        "barEnd": 0.48,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A Bronze Age charioteer grips leather reins aboard a fast two-wheeled bronze-and-wood spoked chariot pulled by two galloping horses along a sunlit packed desert road, spinning spoked wheels kicking up dramatic golden dust clouds. Dynamic side tracking shot, thundering hooves and rattling wheels, zero speech, no text."
+      },
+      {
+        "day": 16,
+        "eraName": "AGE OF SAIL",
+        "yearLabel": "1500 CE",
+        "techName": "CARAVEL SHIP",
+        "metricText": "55 km/h",
+        "barStart": 0.48,
+        "barEnd": 0.65,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A grand wooden three-masted caravel sailing ship surges through deep blue rolling ocean waves with massive white canvas sails billowing full in the wind, sea spray bursting over the bow while sailors haul rigging on deck. Sweeping cinema shot, crashing waves and snapping canvas sound, zero dialogue, no text."
+      },
+      {
+        "day": 17,
+        "eraName": "INDUSTRIAL ERA",
+        "yearLabel": "1850 CE",
+        "techName": "STEAM LOCOMOTIVE",
+        "metricText": "130 km/h",
+        "barStart": 0.65,
+        "barEnd": 0.82,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A gleaming black-and-brass 19th-century steam locomotive thunders across a dramatic stone mountain viaduct with spinning iron drive rods and massive sunlit plumes of white steam billowing into the crisp twilight air. Dynamic aerial tracking shot, rhythmic chugging steam and iron rail clatter, zero speech, no text."
+      },
+      {
+        "day": 18,
+        "eraName": "MODERN & FUTURE",
+        "yearLabel": "2026+ CE",
+        "techName": "MAGLEV & ROCKET",
+        "metricText": "28,000 km/h",
+        "barStart": 0.82,
+        "barEnd": 1.00,
+        "prompt": "Ultra-photorealistic cinematic sci-fi footage at blue hour. A sleek aerodynamic silver maglev bullet train glides effortlessly at high speed along an elevated neon-lit track while a gleaming white reusable orbital rocket ignites on a coastal launchpad in the background and lifts off on a brilliant pillar of fire and billowing exhaust clouds. Deep rocket rumble and sleek electromagnetic whoosh, zero speech, no text."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "episode-04",
+    "title": "The Evolution of Food & Cooking",
+    "shortTitle": "Evolution of Food & Fire",
+    "metricLabel": "CALORIC EFFICIENCY",
+    "accent": "#22c55e",
+    "eras": [
+      {
+        "day": 19,
+        "eraName": "PRE-STONE AGE",
+        "yearLabel": "3,000,000 BCE",
+        "techName": "WILD FORAGING",
+        "metricText": "1.5x",
+        "barStart": 0.06,
+        "barEnd": 0.16,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. An early prehistoric human walks through lush sunlit ancient forest undergrowth, carefully plucking ripe wild red berries and figs from branches and gathering them into cupped hands. Dappled emerald sunlight, rustling leaves and forest ambiance, zero speech, no text."
+      },
+      {
+        "day": 20,
+        "eraName": "STONE AGE",
+        "yearLabel": "400,000 BCE",
+        "techName": "OPEN CAMPFIRE",
+        "metricText": "5.0x",
+        "barStart": 0.16,
+        "barEnd": 0.32,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A Stone Age family sits around a crackling stone-ring campfire at twilight, slowly turning a wooden roasting spit over vivid flickering orange flames as glowing embers drift upward into the dark blue sky. Warm firelight dancing on faces, crisp crackling fire audio, zero dialogue, no text."
+      },
+      {
+        "day": 21,
+        "eraName": "NEOLITHIC ERA",
+        "yearLabel": "8,000 BCE",
+        "techName": "EARLY AGRICULTURE",
+        "metricText": "12.0x",
+        "barStart": 0.32,
+        "barEnd": 0.50,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Early Neolithic farmers swing curved flint sickles through swaying golden wheat fields while a woman nearby grinds golden grain on a circular stone quern beside a warmly glowing clay bread oven. Golden hour Mediterranean sunlight, rhythmic wheat rustle and stone grinding sound, zero speech, no text."
+      },
+      {
+        "day": 22,
+        "eraName": "MEDIEVAL ERA",
+        "yearLabel": "1100 CE",
+        "techName": "WINDMILL & IRON POT",
+        "metricText": "22.0x",
+        "barStart": 0.50,
+        "barEnd": 0.68,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Giant wooden windmill sails rotate steadily against a sunlit countryside sky while a medieval cook stirs a bubbling cast-iron cauldron hanging over a stone hearth, thick fragrant steam rising into warm shafts of light. Creaking windmill wood and simmering pot foley, zero dialogue, no text."
+      },
+      {
+        "day": 23,
+        "eraName": "INDUSTRIAL ERA",
+        "yearLabel": "1900 CE",
+        "techName": "MECHANIZED HARVEST",
+        "metricText": "36.0x",
+        "barStart": 0.68,
+        "barEnd": 0.85,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A gleaming red steel tractor and mechanized combine harvester sweeps across an endless golden wheat field kicking up sunlit chaff dust, cutting cleanly to neat rows of shining silver tin cans gliding along a factory conveyor belt. Crisp mechanical engine hum, zero speech, no text."
+      },
+      {
+        "day": 24,
+        "eraName": "MODERN & FUTURE",
+        "yearLabel": "2026+ CE",
+        "techName": "VERTICAL HYDROPONICS",
+        "metricText": "50.0x",
+        "barStart": 0.85,
+        "barEnd": 1.00,
+        "prompt": "Ultra-photorealistic cinematic sci-fi documentary footage. A modern agricultural scientist walks down a gleaming glass aisle between towering vertical hydroponic farm racks overflowing with lush emerald greens bathed in glowing magenta and cyan LED grow lights as fine nutrient mist sprays softly through the air. Smooth dolly move, gentle mist hiss and clean hum, zero dialogue, no text."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "episode-05",
+    "title": "The Evolution of Shelter & Energy",
+    "shortTitle": "Evolution of Shelter & Energy",
+    "metricLabel": "ENERGY OUTPUT",
+    "accent": "#eab308",
+    "eras": [
+      {
+        "day": 25,
+        "eraName": "PRE-STONE AGE",
+        "yearLabel": "2,000,000 BCE",
+        "techName": "NATURAL CAVE",
+        "metricText": "0.5 kW",
+        "barStart": 0.05,
+        "barEnd": 0.15,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Prehistoric humans huddle safely beneath a rugged natural rocky cave overhang, warming their hands near a small glowing fire while heavy wind-driven rain pours dramatically down outside the cave mouth. Natural pouring rain and soft fire crackle, zero speech, no text."
+      },
+      {
+        "day": 26,
+        "eraName": "STONE AGE",
+        "yearLabel": "15,000 BCE",
+        "techName": "MAMMOTH-BONE HUT",
+        "metricText": "2.0 kW",
+        "barStart": 0.15,
+        "barEnd": 0.30,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Ice Age hunters in thick fur cloaks step inside a domed Paleolithic hut built from giant curved ivory mammoth tusks and stitched hides in a snowy tundra, warm firelight glowing inside as gentle woodsmoke curls upward from the top vent into twilight snow flurries. Crisp arctic wind audio, zero dialogue, no text."
+      },
+      {
+        "day": 27,
+        "eraName": "BRONZE AGE",
+        "yearLabel": "2,500 BCE",
+        "techName": "MUDBRICK & STONE",
+        "metricText": "10 kW",
+        "barStart": 0.30,
+        "barEnd": 0.48,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Ancient Mesopotamian builders and villagers move through a geometric terraced sunlit mudbrick and carved stone courtyard house as flickering oil torches ignite along the arched entrance at golden dusk. Smooth gliding camera, warm evening village ambiance, zero speech, no text."
+      },
+      {
+        "day": 28,
+        "eraName": "MEDIEVAL ERA",
+        "yearLabel": "1300 CE",
+        "techName": "WATERWHEEL MILL",
+        "metricText": "150 kW",
+        "barStart": 0.48,
+        "barEnd": 0.66,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. A giant wooden waterwheel spins powerfully through a rushing sparkling river beside a half-timbered stone millhouse, flinging sunlit water spray as a medieval miller watches from a wooden footbridge and heavy wooden gears turn inside the open window. Rushing water and rhythmic wheel groan, zero dialogue, no text."
+      },
+      {
+        "day": 29,
+        "eraName": "INDUSTRIAL ERA",
+        "yearLabel": "1920 CE",
+        "techName": "COAL POWER & GRID",
+        "metricText": "50,000 kW",
+        "barStart": 0.66,
+        "barEnd": 0.84,
+        "prompt": "Ultra-photorealistic cinematic live-action footage. Inside a towering red-brick 1920s power station, an engineer walks past massive spinning copper generator turbines while outside through huge arched windows twin smokestacks billow steam and high-voltage steel transmission towers pulse with bright electric energy lighting up a twilight city. Deep turbine hum and electric crackle, zero speech, no text."
+      },
+      {
+        "day": 30,
+        "eraName": "MODERN & FUTURE",
+        "yearLabel": "2026+ CE",
+        "techName": "SOLAR & FUSION CITY",
+        "metricText": "1,000,000 kW",
+        "barStart": 0.84,
+        "barEnd": 1.00,
+        "prompt": "Ultra-photorealistic cinematic sci-fi footage at golden twilight. Smooth sweeping aerial shot over a breathtaking green smart city: gleaming glass skyscrapers topped with angled solar arrays and sky gardens, giant white wind turbines spinning gracefully along the bay, and a luminous clean cyan tokamak fusion dome pulsing peacefully at the city center while people stroll along illuminated waterfront promenades. Clean resonant futuristic hum, zero dialogue, no text."
+      }
+    ]
+  }
+]

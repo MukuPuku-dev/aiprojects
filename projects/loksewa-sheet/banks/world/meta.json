@@ -1,0 +1,95 @@
+{
+  "slug": "world",
+  "name": "World",
+  "icon": "🌍",
+  "description": "",
+  "examContext": "General Knowledge & Competitive Quiz Shorts",
+  "language": "English",
+  "userPrompt": "Generate 500 viral, high-yield General Knowledge MCQs covering World Geography, History, Science, Space, and Awards.",
+  "targetCount": 500,
+  "useDeepResearch": false,
+  "syllabus": [
+    {
+      "id": "world-superlatives-records",
+      "name": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "targetCount": 40
+    },
+    {
+      "id": "countries-capitals-currencies",
+      "name": "Countries, Capitals, Currencies & Parliaments",
+      "targetCount": 40
+    },
+    {
+      "id": "physical-geography-landforms",
+      "name": "Physical Geography: Mountains, Deserts, Volcanoes & Plateaus",
+      "targetCount": 35
+    },
+    {
+      "id": "rivers-oceans-straits",
+      "name": "World Water Bodies: Rivers, Lakes, Oceans, Straits & Canals",
+      "targetCount": 35
+    },
+    {
+      "id": "international-borders-sobriquets",
+      "name": "International Boundaries, Geographical Sobriquets & Old Names",
+      "targetCount": 25
+    },
+    {
+      "id": "ancient-world-civilizations",
+      "name": "Ancient World Civilizations & Empires",
+      "targetCount": 30
+    },
+    {
+      "id": "modern-world-history-wars",
+      "name": "Modern World History: Revolutions, World Wars & Cold War",
+      "targetCount": 40
+    },
+    {
+      "id": "solar-system-astronomy",
+      "name": "Solar System, Planets, Stars & Cosmic Phenomena",
+      "targetCount": 35
+    },
+    {
+      "id": "space-exploration-missions",
+      "name": "Space Exploration: Historic Missions, Telescopes & Space Agencies",
+      "targetCount": 35
+    },
+    {
+      "id": "inventions-discoveries-scientists",
+      "name": "Landmark Scientific Inventions, Discoveries & Famous Scientists",
+      "targetCount": 35
+    },
+    {
+      "id": "everyday-science-human-body",
+      "name": "High-Yield General Science: Human Body, Chemistry & Physics Facts",
+      "targetCount": 35
+    },
+    {
+      "id": "nobel-prize-global-awards",
+      "name": "Nobel Prize & Prestigious International Awards",
+      "targetCount": 30
+    },
+    {
+      "id": "international-organizations-hq",
+      "name": "United Nations, Global Organizations & Headquarters",
+      "targetCount": 30
+    },
+    {
+      "id": "world-heritage-monuments",
+      "name": "UNESCO World Heritage Sites, Wonders & Iconic Monuments",
+      "targetCount": 20
+    },
+    {
+      "id": "global-sports-tournaments",
+      "name": "World Sports: Olympics, FIFA World Cup & Major Trophies",
+      "targetCount": 20
+    },
+    {
+      "id": "famous-books-authors-days",
+      "name": "Classic World Literature, Authors & International Observance Days",
+      "targetCount": 15
+    }
+  ],
+  "createdAt": "2026-12-09T01:43:41.091Z",
+  "updatedAt": "2026-12-09T02:24:48.680Z"
+}

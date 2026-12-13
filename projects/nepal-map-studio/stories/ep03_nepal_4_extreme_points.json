@@ -1,0 +1,372 @@
+{
+  "episode": 3,
+  "id": "ep03_nepal_4_extreme_points",
+  "title_ne": "नेपालको पूर्व-पश्चिम-उत्तर-दक्षिण अन्तिम बिन्दु कहाँ? 🇳🇵",
+  "title_en": "Nepal Extreme Points — 4 Corners of Nepal",
+  "brand_pill": "नेपाल चिनौं • ४ अन्तिम बिन्दु",
+  "voice": "Charon",
+  "playback_speed": 1.08,
+  "fps": 24,
+  "show_fact_chip": true,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "hop_zoom": 5.8,
+    "hop_pitch": 0,
+    "hop_center_pull": 0.65,
+    "fly_duration_sec": 1.35,
+    "fly_duration_direct_sec": 1.35,
+    "fly_ratio": 0.28,
+    "hold_zoom_delta": 0.14,
+    "hold_pitch_delta": 0,
+    "hold_bearing_delta": 0,
+    "hook_lon_drift": 0,
+    "hook_zoom_drift": 0.25,
+    "hook_pitch_drift": 0,
+    "hook_bearing_drift": 0,
+    "terrain_exaggeration": 0,
+    "show_nepal_border": true,
+    "border_color": "#F43F5E",
+    "border_glow_color": "#FB7185",
+    "border_width": 3.4,
+    "card_anim_style": "slide",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.08,
+    "spoken_district_spotlight": false,
+    "spotlight_color": "#FF2D55",
+    "top_hud_y": 10,
+    "card_top_y": 60,
+    "caption_bottom_y": 276,
+    "map_theme": "satellite_flat",
+    "show_minimap": true,
+    "safe_area_mode": true,
+    "sfx_enabled": true
+  },
+  "extreme_box": {
+    "east": {
+      "lon": 88.20467,
+      "lat": 27.83856,
+      "color": "#F97316",
+      "label": "88°12′ E",
+      "deg": 88,
+      "min": 12,
+      "dir": "E",
+      "name_ne": "लेलेप, ताप्लेजुङ"
+    },
+    "south": {
+      "lon": 88.00765,
+      "lat": 26.36118,
+      "color": "#22C55E",
+      "label": "26°22′ N",
+      "deg": 26,
+      "min": 22,
+      "dir": "N",
+      "name_ne": "लोदावारी, झापा"
+    },
+    "north": {
+      "lon": 81.615,
+      "lat": 30.46745,
+      "color": "#E0F2FE",
+      "label": "30°27′ N",
+      "deg": 30,
+      "min": 27,
+      "dir": "N",
+      "name_ne": "च्याङ्ला भञ्ज्याङ, हुम्ला"
+    },
+    "west": {
+      "lon": 80.05093,
+      "lat": 28.88556,
+      "color": "#22D3EE",
+      "label": "80°4′ E",
+      "deg": 80,
+      "min": 4,
+      "dir": "E",
+      "name_ne": "दोधारा, कञ्चनपुर"
+    }
+  },
+  "beats": [
+    {
+      "id": "00_hook_outline",
+      "kind": "hook",
+      "badge": "तपाईंलाई थाहा छ? 🇳🇵",
+      "headline": "नेपालको ४ छेउ कहाँ छन्?",
+      "subline": "पूर्व • दक्षिण • उत्तर • पश्चिम अन्तिम बिन्दु",
+      "narration": "तपाईंलाई थाहा छ, नेपालको चार छेउ ठ्याक्कै कहाँ छन्?",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.38,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F43F5E",
+      "fx": {
+        "draw_outline": true
+      },
+      "duration_est": 4
+    },
+    {
+      "id": "01_intro_four_dots",
+      "kind": "hook",
+      "badge": "नेपाल भूगोल • ४ अन्तिम बिन्दु",
+      "headline": "आज नक्सामै हेरौँ!",
+      "subline": "चारै सिमानाका वास्तविक रेखाहरू सहित",
+      "narration": "तपाईंलाई नेपालको पूर्व, पश्चिम, उत्तर, दक्षिण सिमानाहरू त थाहै छ, आउनुहोस् आज नक्सामा पनि हेरौँ।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.38,
+        "zoom": 5.55,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F43F5E",
+      "fx": {
+        "flash_four_dots": true
+      },
+      "duration_est": 5.2
+    },
+    {
+      "id": "02_east_lelep",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "पूर्वी अन्तिम बिन्दु • EAST",
+      "nickname": "पूर्वी बिन्दु",
+      "target": "लेलेप, ताप्लेजुङ",
+      "fact_chip": "देशान्तर: 88°12′ E (नेपालको सबैभन्दा पूर्वी छेउ)",
+      "narration": "पहिलो, नेपालको सबैभन्दा पूर्वी बिन्दु ताप्लेजुङको लेलेप हो, जुन अठासी डिग्री बाह्र मिनेट पूर्वी देशान्तरमा पर्छ।",
+      "camera": {
+        "lon": 87.92,
+        "lat": 27.78,
+        "zoom": 7.6,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "taplejung"
+      ],
+      "pins": [
+        {
+          "ne": "लेलेप, ताप्लेजुङ",
+          "lon": 88.20467,
+          "lat": 27.83856
+        }
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "extreme": "east",
+        "revealed_lines": [
+          "east"
+        ],
+        "animate_line": "east",
+        "counter": {
+          "deg": 88,
+          "min": 12,
+          "dir": "E",
+          "color": "#F97316"
+        },
+        "dim_rest": true
+      },
+      "duration_est": 10.5
+    },
+    {
+      "id": "03_south_lodabari",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "दक्षिणी अन्तिम बिन्दु • SOUTH",
+      "nickname": "दक्षिणी बिन्दु",
+      "target": "लोदावारी, झापा",
+      "fact_chip": "अक्षांश: 26°22′ N (नेपालको सबैभन्दा दक्षिणी छेउ)",
+      "narration": "दोस्रो, नेपालको सबैभन्दा दक्षिणी बिन्दु झापाको लोदावारी हो, जुन छब्बीस डिग्री बाइस मिनेट उत्तरी अक्षांशमा पर्छ।",
+      "camera": {
+        "lon": 87.96,
+        "lat": 26.56,
+        "zoom": 7.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "jhapa"
+      ],
+      "pins": [
+        {
+          "ne": "लोदावारी, झापा",
+          "lon": 88.00765,
+          "lat": 26.36118
+        }
+      ],
+      "accent": "#22C55E",
+      "fx": {
+        "extreme": "south",
+        "revealed_lines": [
+          "east",
+          "south"
+        ],
+        "animate_line": "south",
+        "counter": {
+          "deg": 26,
+          "min": 22,
+          "dir": "N",
+          "color": "#22C55E"
+        },
+        "dim_rest": true
+      },
+      "duration_est": 10
+    },
+    {
+      "id": "04_north_chyangla",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "उत्तरी अन्तिम बिन्दु • NORTH",
+      "nickname": "उत्तरी बिन्दु",
+      "target": "च्याङ्ला भञ्ज्याङ, हुम्ला",
+      "fact_chip": "अक्षांश: 30°27′ N (दक्षिणी रेखासँग ठ्याक्कै समानान्तर)",
+      "narration": "तेस्रो, नेपालको सबैभन्दा उत्तरी बिन्दु हुम्लाको च्याङ्ला भञ्ज्याङ हो, जुन तीस डिग्री सत्ताइस मिनेट उत्तरी अक्षांशमा पर्छ।",
+      "camera": {
+        "lon": 81.85,
+        "lat": 30.05,
+        "zoom": 7.45,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "humla"
+      ],
+      "pins": [
+        {
+          "ne": "च्याङ्ला भञ्ज्याङ, हुम्ला",
+          "lon": 81.615,
+          "lat": 30.46745
+        }
+      ],
+      "accent": "#E0F2FE",
+      "fx": {
+        "extreme": "north",
+        "revealed_lines": [
+          "east",
+          "south",
+          "north"
+        ],
+        "animate_line": "north",
+        "counter": {
+          "deg": 30,
+          "min": 27,
+          "dir": "N",
+          "color": "#E0F2FE"
+        },
+        "dim_rest": true
+      },
+      "duration_est": 10
+    },
+    {
+      "id": "05_west_quiz_dodhara",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "क्विज • पश्चिमी बिन्दु • WEST",
+      "nickname": "पश्चिमी बिन्दु कुन हो?",
+      "target": "दोधारा, कञ्चनपुर",
+      "fact_chip": "देशान्तर: 80°4′ E (पूर्वी रेखासँग ठ्याक्कै समानान्तर)",
+      "narration": "र अब एउटा प्रश्न! नेपालको सबैभन्दा पश्चिमी बिन्दु कहाँ पर्छ? तीन सेकेन्ड सोच्नुहोस्... सही उत्तर हो कञ्चनपुरको दोधारा, अस्सी डिग्री चार मिनेट पूर्वी देशान्तर।",
+      "camera": {
+        "lon": 80.42,
+        "lat": 28.88,
+        "zoom": 7.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "kanchanpur"
+      ],
+      "pins": [
+        {
+          "ne": "दोधारा, कञ्चनपुर",
+          "lon": 80.05093,
+          "lat": 28.88556
+        }
+      ],
+      "accent": "#22D3EE",
+      "fx": {
+        "extreme": "west",
+        "quiz_countdown_sec": 3.4,
+        "revealed_lines": [
+          "east",
+          "south",
+          "north",
+          "west"
+        ],
+        "animate_line": "west",
+        "counter": {
+          "deg": 80,
+          "min": 4,
+          "dir": "E",
+          "color": "#22D3EE"
+        },
+        "dim_rest": true
+      },
+      "duration_est": 10.5
+    },
+    {
+      "id": "06_full_box_finale",
+      "kind": "hook",
+      "badge": "नेपालको भौगोलिक सीमाना बाकस",
+      "headline": "यी हुन् नेपालका चार छेउ",
+      "subline": "पूर्व–पश्चिम ~८८५ कि.मी. • उत्तर–दक्षिण ~१९३ कि.मी.",
+      "narration": "यी चारै समानान्तर रेखाहरूले नेपालको ठ्याक्कै पूर्व–पश्चिम र उत्तर–दक्षिण अन्तिम सिमाना देखाउँछन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.38,
+        "zoom": 5.45,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "taplejung",
+        "jhapa",
+        "humla",
+        "kanchanpur"
+      ],
+      "accent": "#F43F5E",
+      "fx": {
+        "revealed_lines": [
+          "east",
+          "south",
+          "north",
+          "west"
+        ],
+        "show_box_fill": true,
+        "show_dimensions": true
+      },
+      "duration_est": 6
+    },
+    {
+      "id": "99_outro_thanks",
+      "kind": "outro",
+      "badge": "Subscribe • Share 🇳🇵",
+      "headline": "हेर्नु भएकोमा धन्यवाद 🙏",
+      "subline": "तपाईंलाई पहिले थाहा थियो? कमेन्टमा लेख्नुस् 👇",
+      "narration": "हेर्नु भएकोमा धन्यवाद! तपाईंलाई यी चारै बिन्दु पहिले थाहा थियो? कमेन्टमा लेख्नुहोस् र शेयर गर्नुहोस्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.38,
+        "zoom": 5.45,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F43F5E",
+      "fx": {
+        "revealed_lines": [
+          "east",
+          "south",
+          "north",
+          "west"
+        ],
+        "show_box_fill": true,
+        "fade_out_end": true
+      },
+      "duration_est": 4.2
+    }
+  ]
+}

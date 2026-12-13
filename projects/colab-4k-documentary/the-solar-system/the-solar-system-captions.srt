@@ -1,0 +1,1423 @@
+1
+00:00:00,903 --> 00:00:02,800
+Four point six billion years ago, there
+
+2
+00:00:02,800 --> 00:00:06,200
+was no Earth. No oceans. No sky.
+
+3
+00:00:07,275 --> 00:00:10,100
+Only a cold, drifting cloud of hydrogen,
+
+4
+00:00:10,400 --> 00:00:13,100
+helium, and the ashes of dead stars.
+
+5
+00:00:14,100 --> 00:00:17,900
+Then, somewhere nearby, a shockwave rippled through
+
+6
+00:00:17,900 --> 00:00:22,000
+the dark. Gravity woke up. The cloud
+
+7
+00:00:22,000 --> 00:00:25,000
+began to collapse, spinning faster and faster,
+
+8
+00:00:25,300 --> 00:00:27,700
+flattening into a glowing disk of dust
+
+9
+00:00:27,700 --> 00:00:31,300
+and fire. At its center, pressure climbed
+
+10
+00:00:31,300 --> 00:00:34,400
+until hydrogen atoms fused into helium, and
+
+11
+00:00:34,400 --> 00:00:38,000
+a star ignited. That star is our
+
+12
+00:00:38,133 --> 00:00:41,100
+Sun. And before we travel outward, there
+
+13
+00:00:41,100 --> 00:00:43,200
+is one number that puts everything else
+
+14
+00:00:43,200 --> 00:00:46,890
+in its place: ninety-nine point eight six
+
+15
+00:00:46,890 --> 00:00:48,800
+percent. That is how much of the
+
+16
+00:00:48,860 --> 00:00:51,300
+Solar System's total mass belongs to the
+
+17
+00:00:51,467 --> 00:00:55,600
+Sun alone. Every planet, every moon, every
+
+18
+00:00:55,600 --> 00:00:58,600
+asteroid, every comet, and every human being
+
+19
+00:00:58,600 --> 00:01:00,200
+who has ever lived is just a
+
+20
+00:01:00,200 --> 00:01:03,100
+rounding error: zero point one four percent
+
+21
+00:01:03,100 --> 00:01:06,100
+of leftover debris orbiting a nuclear furnace.
+
+22
+00:01:06,900 --> 00:01:08,900
+You could fit one point three million
+
+23
+00:01:08,900 --> 00:01:11,700
+Earths inside it. Every single second, it
+
+24
+00:01:11,700 --> 00:01:14,200
+converts six hundred million tons of hydrogen
+
+25
+00:01:14,200 --> 00:01:17,300
+into helium, flooding the surrounding darkness with
+
+26
+00:01:17,300 --> 00:01:19,400
+the light and gravity that hold our
+
+27
+00:01:19,400 --> 00:01:23,100
+entire neighborhood together. In textbooks, the Solar
+
+28
+00:01:23,150 --> 00:01:26,000
+System looks crowded: eight neat marbles lined
+
+29
+00:01:26,000 --> 00:01:28,200
+up like beads on a string. That
+
+30
+00:01:28,200 --> 00:01:31,700
+diagram is a necessary lie. In reality,
+
+31
+00:01:32,000 --> 00:01:36,600
+space is overwhelmingly, terrifyingly empty. Earth orbits
+
+32
+00:01:36,600 --> 00:01:38,700
+one hundred fifty million kilometers from the
+
+33
+00:01:38,833 --> 00:01:42,000
+Sun, a distance astronomers call one Astronomical
+
+34
+00:01:42,100 --> 00:01:44,900
+Unit. Even moving at three hundred thousand
+
+35
+00:01:44,900 --> 00:01:47,500
+kilometers per second, sunlight takes eight minutes
+
+36
+00:01:47,500 --> 00:01:49,200
+and twenty seconds just to reach our
+
+37
+00:01:49,200 --> 00:01:51,600
+doorstep. Zoom out to the orbit of
+
+38
+00:01:51,600 --> 00:01:54,250
+Neptune, thirty times farther away, and the
+
+39
+00:01:54,200 --> 00:01:56,800
+planets shrink into invisible specks of dust
+
+40
+00:01:56,900 --> 00:02:00,700
+suspended in a black cathedral. Today, we
+
+41
+00:02:00,700 --> 00:02:02,200
+are going to cross it, from the
+
+42
+00:02:02,200 --> 00:02:04,000
+scorched edge of the Sun to the
+
+43
+00:02:04,000 --> 00:02:08,000
+frozen frontier fifteen billion kilometers away. Our
+
+44
+00:02:08,000 --> 00:02:10,100
+first stop is Mercury, hugging the Sun
+
+45
+00:02:10,100 --> 00:02:12,400
+at just zero point three nine Astronomical
+
+46
+00:02:12,480 --> 00:02:15,200
+Units. Because it sits so deep inside
+
+47
+00:02:15,200 --> 00:02:18,100
+the Sun's gravitational well, Mercury has to
+
+48
+00:02:18,100 --> 00:02:21,200
+sprint, whipping around its orbit at forty-seven
+
+49
+00:02:21,200 --> 00:02:23,600
+kilometers per second, faster than any other
+
+50
+00:02:23,600 --> 00:02:26,500
+planet. It is a tiny, scarred world
+
+51
+00:02:26,500 --> 00:02:28,600
+of solid iron wrapped in a thin
+
+52
+00:02:28,600 --> 00:02:31,400
+rocky crust, bearing the craters of four
+
+53
+00:02:31,400 --> 00:02:34,400
+billion years of violent impacts. Without an
+
+54
+00:02:34,400 --> 00:02:36,300
+atmosphere to trap heat or soften the
+
+55
+00:02:36,300 --> 00:02:39,500
+glare, Mercury lives in brutal extremes: four
+
+56
+00:02:39,500 --> 00:02:42,300
+hundred thirty degrees Celsius on its sunlit
+
+57
+00:02:42,300 --> 00:02:45,100
+face, and minus one hundred eighty degrees
+
+58
+00:02:45,100 --> 00:02:47,400
+in the pitch-black shadow just across the
+
+59
+00:02:47,400 --> 00:02:50,600
+terminator. Move outward to Venus, and at
+
+60
+00:02:50,600 --> 00:02:52,200
+first glance you might think you have
+
+61
+00:02:52,200 --> 00:02:54,900
+found Earth's twin. Almost the same size.
+
+62
+00:02:55,150 --> 00:02:57,100
+Almost the same mass. Almost the same
+
+63
+00:02:57,100 --> 00:03:00,700
+gravity. Yet Venus is spinning backward, rotating
+
+64
+00:03:00,700 --> 00:03:03,300
+so slowly that a single Venusian day
+
+65
+00:03:03,300 --> 00:03:06,600
+lasts longer than its entire year. Shrouded
+
+66
+00:03:06,600 --> 00:03:09,300
+in thick, creamy clouds of sulfuric acid,
+
+67
+00:03:09,600 --> 00:03:11,600
+it reflects seventy-five percent of the sunlight
+
+68
+00:03:11,600 --> 00:03:13,600
+that hits it, making it the brightest
+
+69
+00:03:13,600 --> 00:03:16,200
+planet in our night sky. From space,
+
+70
+00:03:16,200 --> 00:03:18,900
+it looks serene, almost pearlescent. It is
+
+71
+00:03:18,900 --> 00:03:21,200
+the greatest disguise in the Solar System.
+
+72
+00:03:22,100 --> 00:03:25,300
+Drop beneath that golden veil, and serenity
+
+73
+00:03:25,300 --> 00:03:28,700
+turns into a furnace. Venus is trapped
+
+74
+00:03:28,700 --> 00:03:32,100
+in a runaway greenhouse effect. Its crushing
+
+75
+00:03:32,100 --> 00:03:35,100
+carbon dioxide atmosphere presses down with ninety-two
+
+76
+00:03:35,100 --> 00:03:37,600
+times the atmospheric pressure of Earth, the
+
+77
+00:03:37,600 --> 00:03:40,300
+equivalent of standing nearly a kilometer underwater.
+
+78
+00:03:40,850 --> 00:03:43,100
+Even though Mercury sits far closer to
+
+79
+00:03:43,100 --> 00:03:46,200
+the Sun, Venus is hotter: a relentless
+
+80
+00:03:46,200 --> 00:03:49,000
+four hundred sixty-five degrees Celsius, hot enough
+
+81
+00:03:49,000 --> 00:03:51,200
+to melt lead, day and night, pole
+
+82
+00:03:51,200 --> 00:03:53,800
+to pole. Every robotic lander we have
+
+83
+00:03:53,800 --> 00:03:55,300
+ever sent to its surface has been
+
+84
+00:03:55,300 --> 00:03:58,300
+crushed, cooked, and silenced within two hours.
+
+85
+00:03:59,100 --> 00:04:01,100
+Venus is a haunting reminder of how
+
+86
+00:04:01,100 --> 00:04:03,900
+razor-thin the margin for habitability really is.
+
+87
+00:04:05,100 --> 00:04:07,400
+And then, at one hundred fifty million
+
+88
+00:04:07,400 --> 00:04:11,100
+kilometers from the Sun, everything changes. Earth
+
+89
+00:04:11,100 --> 00:04:14,000
+sits squarely inside the Habitable Zone, not
+
+90
+00:04:14,000 --> 00:04:15,700
+too close to boil its water away,
+
+91
+00:04:16,000 --> 00:04:17,800
+not too far to lock it forever
+
+92
+00:04:17,800 --> 00:04:20,600
+in ice. Seventy-one percent of its crust
+
+93
+00:04:20,600 --> 00:04:23,300
+is covered by liquid oceans, moderated by
+
+94
+00:04:23,300 --> 00:04:26,700
+a nitrogen-oxygen atmosphere and shifting tectonic plates
+
+95
+00:04:26,700 --> 00:04:29,800
+that recycle carbon over geological time. On
+
+96
+00:04:29,800 --> 00:04:32,300
+its night side, something exists that appears
+
+97
+00:04:32,300 --> 00:04:34,900
+nowhere else we have ever looked: webs
+
+98
+00:04:34,900 --> 00:04:37,300
+of artificial golden light, built by a
+
+99
+00:04:37,300 --> 00:04:38,950
+species that learned to stare back at
+
+100
+00:04:38,900 --> 00:04:41,800
+the stars and measure them. Yet distance
+
+101
+00:04:41,800 --> 00:04:44,800
+alone did not save Earth. Deep inside
+
+102
+00:04:44,800 --> 00:04:47,400
+our planet, swirling liquid iron generates a
+
+103
+00:04:47,400 --> 00:04:51,300
+vast invisible magnetosphere. Every second, the Sun
+
+104
+00:04:51,300 --> 00:04:53,800
+blasts a supersonic solar wind of charged
+
+105
+00:04:53,800 --> 00:04:55,950
+particles straight toward us at over a
+
+106
+00:04:55,900 --> 00:04:58,700
+million kilometers per hour. Without a magnetic
+
+107
+00:04:58,700 --> 00:05:01,000
+shield, that wind would slowly strip our
+
+108
+00:05:01,000 --> 00:05:04,700
+atmosphere into space. Instead, Earth's magnetic field
+
+109
+00:05:04,700 --> 00:05:07,100
+deflects the storm around us, funneling a
+
+110
+00:05:07,100 --> 00:05:08,700
+sliver of its energy down toward the
+
+111
+00:05:08,700 --> 00:05:11,300
+poles, where colliding particles ignite the upper
+
+112
+00:05:11,300 --> 00:05:13,500
+atmosphere in shimmering curtains of green and
+
+113
+00:05:13,500 --> 00:05:17,300
+violet aurora. Beside Earth orbits an unusually
+
+114
+00:05:17,300 --> 00:05:20,100
+large companion. Four and a half billion
+
+115
+00:05:20,100 --> 00:05:23,700
+years ago, a Mars-sized protoplanet slammed into
+
+116
+00:05:23,700 --> 00:05:26,200
+the young Earth, throwing molten debris into
+
+117
+00:05:26,200 --> 00:05:29,300
+orbit that coalesced into the Moon. It
+
+118
+00:05:29,300 --> 00:05:31,100
+is far more than a silent lantern
+
+119
+00:05:31,100 --> 00:05:33,600
+in the night. The Moon's steady gravitational
+
+120
+00:05:33,600 --> 00:05:36,500
+pull drives our ocean tides and, even
+
+121
+00:05:36,500 --> 00:05:40,338
+more crucially, stabilizes Earth's twenty-three point four
+
+122
+00:05:40,338 --> 00:05:43,300
+degree axial tilt. Without it, our planet
+
+123
+00:05:43,300 --> 00:05:46,000
+would wobble chaotically over millions of years,
+
+124
+00:05:46,200 --> 00:05:49,000
+swinging between extreme ice ages and blistering
+
+125
+00:05:49,000 --> 00:05:52,500
+summers. In nineteen sixty-nine, humanity crossed those
+
+126
+00:05:52,500 --> 00:05:55,200
+three hundred eighty-four thousand kilometers of vacuum
+
+127
+00:05:55,300 --> 00:05:57,100
+and left footprints on another world for
+
+128
+00:05:57,100 --> 00:06:00,200
+the first time. Half an Astronomical Unit
+
+129
+00:06:00,200 --> 00:06:03,800
+farther out lies Mars: smaller, colder, and
+
+130
+00:06:03,800 --> 00:06:07,200
+painted in rusted iron oxide dust. Despite
+
+131
+00:06:07,200 --> 00:06:09,700
+being half Earth's diameter, Mars holds the
+
+132
+00:06:09,700 --> 00:06:11,900
+most extreme geology in the inner Solar
+
+133
+00:06:11,967 --> 00:06:14,900
+System. Towering above its rusty plains is
+
+134
+00:06:14,900 --> 00:06:18,200
+Olympus Mons, a shield volcano nearly twenty-two
+
+135
+00:06:18,200 --> 00:06:20,700
+kilometers high, almost three times the height
+
+136
+00:06:20,700 --> 00:06:23,400
+of Mount Everest. Stretching across its equator
+
+137
+00:06:23,600 --> 00:06:26,233
+is Valles Marineris, a canyon system four
+
+138
+00:06:26,233 --> 00:06:29,100
+thousand kilometers long, wide enough to swallow
+
+139
+00:06:29,100 --> 00:06:32,500
+the entire continental United States. Its carbon
+
+140
+00:06:32,500 --> 00:06:34,800
+dioxide atmosphere is less than one percent
+
+141
+00:06:34,800 --> 00:06:36,800
+as thick as Earth's, leaving the sky
+
+142
+00:06:36,900 --> 00:06:40,620
+a faint, dusty butterscotch. Mars was not
+
+143
+00:06:40,620 --> 00:06:43,520
+always a frozen desert. Billions of years
+
+144
+00:06:43,520 --> 00:06:46,520
+ago, rivers carved winding deltas across its
+
+145
+00:06:46,520 --> 00:06:49,320
+crust, pooling into lakes and perhaps a
+
+146
+00:06:49,320 --> 00:06:53,520
+vast northern ocean. Today, rovers roll across
+
+147
+00:06:53,520 --> 00:06:57,020
+ancient dried lakebeds like Jezero Crater, drilling
+
+148
+00:06:57,020 --> 00:06:59,020
+into clay minerals that only form in
+
+149
+00:06:59,020 --> 00:07:03,420
+liquid water. So what happened? Because Mars
+
+150
+00:07:03,420 --> 00:07:05,920
+is small, its molten core cooled too
+
+151
+00:07:05,920 --> 00:07:10,020
+quickly. Its global magnetic field collapsed. Left
+
+152
+00:07:10,020 --> 00:07:12,820
+exposed to the relentless solar wind, its
+
+153
+00:07:12,820 --> 00:07:15,420
+thick atmosphere was stripped away atom by
+
+154
+00:07:15,420 --> 00:07:18,220
+atom, its oceans boiled into vapor or
+
+155
+00:07:18,220 --> 00:07:21,520
+froze underground, and a potentially living world
+
+156
+00:07:21,620 --> 00:07:25,575
+fell silent. Beyond Mars, between two point
+
+157
+00:07:25,575 --> 00:07:27,820
+two and three point two Astronomical Units,
+
+158
+00:07:28,020 --> 00:07:31,420
+stretches the Main Asteroid Belt. Hollywood imagines
+
+159
+00:07:31,420 --> 00:07:33,820
+it as a claustrophobic minefield of tumbling
+
+160
+00:07:33,820 --> 00:07:37,020
+boulders. In truth, the average distance between
+
+161
+00:07:37,020 --> 00:07:39,520
+two sizable asteroids is nearly a million
+
+162
+00:07:39,520 --> 00:07:42,820
+kilometers; spacecraft fly straight through without ever
+
+163
+00:07:42,820 --> 00:07:45,620
+seeing a rock up close. Billions of
+
+164
+00:07:45,620 --> 00:07:48,220
+fragments orbit here, from dust grains to
+
+165
+00:07:48,220 --> 00:07:50,720
+the dwarf planet Ceres, nine hundred forty
+
+166
+00:07:50,720 --> 00:07:54,320
+kilometers wide. Combined, the entire belt weighs
+
+167
+00:07:54,320 --> 00:07:56,220
+less than four percent of Earth's Moon.
+
+168
+00:07:57,220 --> 00:07:58,420
+It is the wreckage of a fifth
+
+169
+00:07:58,420 --> 00:08:00,120
+rocky planet that never got to form,
+
+170
+00:08:00,720 --> 00:08:02,820
+torn apart before birth by the colossal
+
+171
+00:08:02,820 --> 00:08:05,120
+gravitational tug of the giant waiting just
+
+172
+00:08:05,120 --> 00:08:08,607
+ahead. Cross the frost line, five point
+
+173
+00:08:08,607 --> 00:08:10,920
+two Astronomical Units from the Sun, and
+
+174
+00:08:10,920 --> 00:08:14,120
+the rules of planet-building transform. Out here,
+
+175
+00:08:14,520 --> 00:08:17,320
+water, ammonia, and methane freeze into solid
+
+176
+00:08:17,320 --> 00:08:19,820
+ice, giving young planets enough raw material
+
+177
+00:08:19,820 --> 00:08:23,220
+to grow to monstrous scale. First comes
+
+178
+00:08:23,220 --> 00:08:25,020
+Jupiter. It is two and a half
+
+179
+00:08:25,020 --> 00:08:27,120
+times more massive than every other planet
+
+180
+00:08:27,120 --> 00:08:29,420
+in the Solar System combined. There is
+
+181
+00:08:29,420 --> 00:08:31,420
+no solid ground beneath its amber and
+
+182
+00:08:31,420 --> 00:08:34,420
+ivory clouds, only crushing layers of hydrogen
+
+183
+00:08:34,620 --> 00:08:37,520
+compressed into a shimmering liquid metal. Spinning
+
+184
+00:08:37,520 --> 00:08:39,820
+once every ten hours, its fierce jet
+
+185
+00:08:39,820 --> 00:08:42,320
+streams drive the Great Red Spot, an
+
+186
+00:08:42,320 --> 00:08:45,520
+anticyclonic hurricane wider than the entire Earth
+
+187
+00:08:45,520 --> 00:08:48,620
+that has raged for centuries. Jupiter is
+
+188
+00:08:48,620 --> 00:08:50,620
+practically a miniature solar system of its
+
+189
+00:08:50,620 --> 00:08:53,820
+own, surrounded by ninety-five known moons. Four
+
+190
+00:08:53,820 --> 00:08:56,320
+of them, discovered by Galileo in sixteen
+
+191
+00:08:56,320 --> 00:08:59,520
+ten, are entire worlds unto themselves. Io,
+
+192
+00:08:59,620 --> 00:09:02,420
+squeezed relentlessly by Jupiter's gravity, is the
+
+193
+00:09:02,420 --> 00:09:04,420
+most volcanically active body in the Solar
+
+194
+00:09:04,503 --> 00:09:07,120
+System, its surface paved in glowing sulfur.
+
+195
+00:09:07,720 --> 00:09:09,820
+Next is Europa: a smooth shell of
+
+196
+00:09:09,820 --> 00:09:12,020
+cracked water ice hiding a salty global
+
+197
+00:09:12,020 --> 00:09:14,120
+ocean twice the volume of all Earth's
+
+198
+00:09:14,120 --> 00:09:17,820
+seas combined. Beyond lie Ganymede, larger than
+
+199
+00:09:17,820 --> 00:09:20,320
+Mercury and possessing its own magnetic field,
+
+200
+00:09:20,420 --> 00:09:23,470
+and ancient, crater-scarred Callisto. Locked in a
+
+201
+00:09:23,420 --> 00:09:26,120
+rhythmic orbital resonance, they dance like clockwork
+
+202
+00:09:26,120 --> 00:09:28,720
+around their giant master. Nearly twice as
+
+203
+00:09:28,720 --> 00:09:30,378
+far from the Sun, at nine point
+
+204
+00:09:30,378 --> 00:09:33,020
+five Astronomical Units, awaits the most iconic
+
+205
+00:09:33,020 --> 00:09:36,120
+silhouette in astronomy: Saturn. A pale gold
+
+206
+00:09:36,120 --> 00:09:38,120
+gas giant so light for its size
+
+207
+00:09:38,120 --> 00:09:39,820
+that its average density is lower than
+
+208
+00:09:39,820 --> 00:09:43,020
+liquid water. Surrounding it is a breathtaking
+
+209
+00:09:43,020 --> 00:09:45,620
+ring system stretching two hundred eighty-two thousand
+
+210
+00:09:45,620 --> 00:09:48,420
+kilometers across, nearly three-quarters of the distance
+
+211
+00:09:48,420 --> 00:09:50,320
+from Earth to the Moon. Yet for
+
+212
+00:09:50,320 --> 00:09:52,120
+all that staggering width, the rings are
+
+213
+00:09:52,120 --> 00:09:55,120
+astonishingly thin: in most places, barely ten
+
+214
+00:09:55,120 --> 00:09:57,520
+to thirty meters thick. Made of billions
+
+215
+00:09:57,520 --> 00:09:59,520
+of shards of nearly pure water ice,
+
+216
+00:09:59,720 --> 00:10:01,320
+they are likely the shattered remains of
+
+217
+00:10:01,320 --> 00:10:03,420
+an icy moon torn apart by Saturn's
+
+218
+00:10:03,420 --> 00:10:06,420
+tides, sculpted by shepherd moons into razor-sharp
+
+219
+00:10:06,420 --> 00:10:08,620
+ringlets and dark gaps like the Cassini
+
+220
+00:10:08,670 --> 00:10:12,800
+Division. Saturn's moons rival Jupiter's in wonder.
+
+221
+00:10:13,500 --> 00:10:15,400
+Titan is the only moon in the
+
+222
+00:10:15,480 --> 00:10:18,100
+Solar System wrapped in a dense, hazy
+
+223
+00:10:18,100 --> 00:10:21,600
+golden atmosphere, thicker than Earth's, where methane
+
+224
+00:10:21,600 --> 00:10:24,300
+rain falls from orange clouds to carve
+
+225
+00:10:24,300 --> 00:10:28,600
+rivers and fill dark hydrocarbon seas. Closer
+
+226
+00:10:28,600 --> 00:10:31,700
+in orbits tiny Enceladus, just five hundred
+
+227
+00:10:31,700 --> 00:10:35,100
+kilometers wide. Covered in brilliant white snow,
+
+228
+00:10:35,200 --> 00:10:37,900
+its south pole fractures open to blast
+
+229
+00:10:37,900 --> 00:10:40,800
+towering geysers of water vapor and organic
+
+230
+00:10:40,800 --> 00:10:44,600
+molecules hundreds of kilometers into space, feeding
+
+231
+00:10:44,600 --> 00:10:47,150
+Saturn's outer E-ring and proving that a
+
+232
+00:10:47,100 --> 00:10:50,200
+warm, hidden ocean churns beneath its frozen
+
+233
+00:10:50,200 --> 00:10:53,300
+crust. Double your distance from the Sun
+
+234
+00:10:53,300 --> 00:10:56,600
+again, to nineteen point two Astronomical Units,
+
+235
+00:10:57,000 --> 00:10:59,529
+and sunlight fades to a pale four
+
+236
+00:10:59,529 --> 00:11:02,700
+hundredth of what Earth receives. Here drifts
+
+237
+00:11:02,700 --> 00:11:05,000
+Uranus, the first of the Ice Giants.
+
+238
+00:11:05,800 --> 00:11:07,800
+Unlike Jupiter and Saturn, most of its
+
+239
+00:11:07,800 --> 00:11:10,000
+mass is not hydrogen gas, but a
+
+240
+00:11:10,000 --> 00:11:13,200
+dense, slushy mantle of water, ammonia, and
+
+241
+00:11:13,200 --> 00:11:16,400
+methane ices, topped by a serene cyan
+
+242
+00:11:16,400 --> 00:11:20,500
+haze. Stranger still is its posture: Uranus
+
+243
+00:11:20,500 --> 00:11:23,200
+is knocked completely onto its side, tilted
+
+244
+00:11:23,200 --> 00:11:26,300
+at ninety-seven point eight degrees, encircled by
+
+245
+00:11:26,300 --> 00:11:30,300
+thirteen faint vertical rings. Likely struck by
+
+246
+00:11:30,300 --> 00:11:32,500
+an Earth-sized world in its youth, it
+
+247
+00:11:32,500 --> 00:11:34,700
+rolls around the Sun, giving each pole
+
+248
+00:11:34,700 --> 00:11:37,900
+forty-two continuous years of dim sunlight, followed
+
+249
+00:11:37,900 --> 00:11:40,900
+by forty-two years of unbroken frozen night.
+
+250
+00:11:40,900 --> 00:11:45,300
+Thirty Astronomical Units out, four point five
+
+251
+00:11:45,300 --> 00:11:48,200
+billion kilometers from the Sun, turns Neptune,
+
+252
+00:11:48,500 --> 00:11:51,000
+the farthest major planet. It is the
+
+253
+00:11:51,000 --> 00:11:53,000
+only planet found not by chance through
+
+254
+00:11:53,000 --> 00:11:56,200
+a telescope, but by pure mathematics, predicted
+
+255
+00:11:56,200 --> 00:11:58,700
+on paper from the subtle gravitational tugs
+
+256
+00:11:58,700 --> 00:12:01,955
+it exerted on Uranus. Despite receiving nine
+
+257
+00:12:01,955 --> 00:12:04,800
+hundred times less sunlight than Earth, Neptune
+
+258
+00:12:04,800 --> 00:12:06,900
+radiates more than twice the internal heat
+
+259
+00:12:06,900 --> 00:12:09,800
+it absorbs, powering the most violent weather
+
+260
+00:12:09,800 --> 00:12:13,300
+in the Solar System: supersonic azure winds
+
+261
+00:12:13,400 --> 00:12:16,100
+screaming at over two thousand one hundred
+
+262
+00:12:16,100 --> 00:12:18,800
+kilometers per hour. Orbiting it backward is
+
+263
+00:12:18,800 --> 00:12:21,300
+Triton, a captured frozen world from the
+
+264
+00:12:21,300 --> 00:12:23,700
+Kuiper Belt that erupts with dark nitrogen
+
+265
+00:12:23,700 --> 00:12:26,700
+geysers. Dive thousands of kilometers beneath the
+
+266
+00:12:26,700 --> 00:12:28,700
+cloud tops of Uranus or Neptune, and
+
+267
+00:12:28,700 --> 00:12:31,700
+physics enters territory almost impossible to imagine.
+
+268
+00:12:32,400 --> 00:12:34,800
+Pressures climb to millions of times Earth's
+
+269
+00:12:34,800 --> 00:12:37,400
+atmosphere while temperatures soar past five thousand
+
+270
+00:12:37,400 --> 00:12:40,800
+degrees. Down here, methane molecules are ripped
+
+271
+00:12:40,800 --> 00:12:43,800
+apart. Stripped of their hydrogen, pure carbon
+
+272
+00:12:43,800 --> 00:12:46,900
+atoms crush together into solid crystal lattices,
+
+273
+00:12:47,200 --> 00:12:50,000
+forming gleaming diamonds that grow heavier and
+
+274
+00:12:50,000 --> 00:12:53,000
+sink steadily through a hot, electrically conducting
+
+275
+00:12:53,000 --> 00:12:56,200
+ocean of superionic water. Deep inside the
+
+276
+00:12:56,200 --> 00:12:58,400
+coldest outer planets of our Solar System,
+
+277
+00:12:58,600 --> 00:13:02,400
+it is literally raining diamonds. Beyond Neptune's
+
+278
+00:13:02,400 --> 00:13:05,000
+orbit lies a vast, doughnut-shaped frontier of
+
+279
+00:13:05,000 --> 00:13:08,200
+frozen fossils: the Kuiper Belt. Stretching from
+
+280
+00:13:08,200 --> 00:13:10,800
+thirty to fifty Astronomical Units, it holds
+
+281
+00:13:10,800 --> 00:13:13,200
+hundreds of thousands of icy remnants left
+
+282
+00:13:13,200 --> 00:13:14,600
+over from the birth of the Solar
+
+283
+00:13:14,633 --> 00:13:17,400
+System. Its most famous citizen is Pluto,
+
+284
+00:13:17,900 --> 00:13:19,814
+reclassified as a dwarf planet in two
+
+285
+00:13:19,814 --> 00:13:22,400
+thousand six, yet revealed in breathtaking detail
+
+286
+00:13:22,400 --> 00:13:24,350
+by the New Horizons flyby in two
+
+287
+00:13:24,350 --> 00:13:26,900
+thousand fifteen. Far from a dead iceball,
+
+288
+00:13:27,200 --> 00:13:29,800
+Pluto boasts towering mountains of water ice,
+
+289
+00:13:30,100 --> 00:13:32,900
+tenuous blue atmospheric haze, and a vast
+
+290
+00:13:32,900 --> 00:13:36,200
+heart-shaped glacier of convecting nitrogen ice named
+
+291
+00:13:36,200 --> 00:13:39,000
+Tombaugh Regio, locked in a binary dance
+
+292
+00:13:39,000 --> 00:13:42,060
+with its oversized moon Charon. How do
+
+293
+00:13:42,060 --> 00:13:44,660
+we know what lies even farther? In
+
+294
+00:13:44,660 --> 00:13:48,560
+nineteen seventy-seven, NASA launched twin emissaries, Voyager
+
+295
+00:13:48,560 --> 00:13:51,460
+One and Voyager Two, riding a rare
+
+296
+00:13:51,560 --> 00:13:55,560
+once-in-one-hundred-seventy-five-year alignment of the outer planets to
+
+297
+00:13:55,560 --> 00:13:58,260
+slingshot across the entire outer Solar System.
+
+298
+00:13:59,460 --> 00:14:02,760
+Decades later, after passing Jupiter, Saturn, Uranus,
+
+299
+00:14:02,760 --> 00:14:05,060
+and Neptune, they kept flying into the
+
+300
+00:14:05,060 --> 00:14:08,060
+dark. At roughly one hundred twenty Astronomical
+
+301
+00:14:08,140 --> 00:14:10,610
+Units, over eighteen billion kilometers from the
+
+302
+00:14:10,693 --> 00:14:13,360
+Sun, their instruments felt the solar wind
+
+303
+00:14:13,360 --> 00:14:16,460
+abruptly die down and cosmic radiation surge.
+
+304
+00:14:17,260 --> 00:14:19,760
+They had crossed the Heliopause, the magnetic
+
+305
+00:14:19,760 --> 00:14:22,360
+boundary of the Sun's protective bubble, becoming
+
+306
+00:14:22,360 --> 00:14:25,160
+the first human-made objects to enter interstellar
+
+307
+00:14:25,160 --> 00:14:28,860
+space. Yet even Voyager has not truly
+
+308
+00:14:28,860 --> 00:14:32,160
+left the Sun's gravitational grasp. Far beyond
+
+309
+00:14:32,160 --> 00:14:34,460
+the Heliopause, from two thousand to as
+
+310
+00:14:34,460 --> 00:14:36,660
+far as one hundred thousand Astronomical Units
+
+311
+00:14:36,660 --> 00:14:39,760
+out, lies the Oort Cloud: a vast,
+
+312
+00:14:39,860 --> 00:14:42,560
+spherical shell of trillions of frozen icy
+
+313
+00:14:42,560 --> 00:14:45,360
+bodies enveloping the entire Solar System like
+
+314
+00:14:45,360 --> 00:14:48,660
+a ghostly halo. It reaches nearly halfway
+
+315
+00:14:48,660 --> 00:14:51,160
+to the nearest neighboring star, Proxima Centauri.
+
+316
+00:14:51,960 --> 00:14:54,060
+Whenever a passing star gently nudges one
+
+317
+00:14:54,060 --> 00:14:56,760
+of these frozen wanderers inward, it falls
+
+318
+00:14:56,760 --> 00:14:58,960
+toward the Sun for millennia, sprouting a
+
+319
+00:14:58,960 --> 00:15:02,510
+luminous tail as a long-period comet. It
+
+320
+00:15:02,460 --> 00:15:04,660
+will take Voyager One three hundred years
+
+321
+00:15:04,860 --> 00:15:06,560
+just to reach the Oort Cloud's inner
+
+322
+00:15:06,560 --> 00:15:09,060
+edge, and thirty thousand years to pass
+
+323
+00:15:09,060 --> 00:15:11,860
+through it. Zoom out one more time,
+
+324
+00:15:12,060 --> 00:15:15,260
+and another illusion shatters. Our Solar System
+
+325
+00:15:15,260 --> 00:15:16,860
+is not sitting still in a flat
+
+326
+00:15:16,860 --> 00:15:19,460
+plane. The Sun is racing around the
+
+327
+00:15:19,460 --> 00:15:21,102
+center of the Milky Way at eight
+
+328
+00:15:21,102 --> 00:15:24,260
+hundred twenty-eight thousand kilometers per hour, dragging
+
+329
+00:15:24,260 --> 00:15:27,160
+all eight planets, every moon, every asteroid,
+
+330
+00:15:27,260 --> 00:15:29,160
+and the entire Oort Cloud behind it
+
+331
+00:15:29,260 --> 00:15:32,360
+in a sweeping three-dimensional corkscrew through interstellar
+
+332
+00:15:32,360 --> 00:15:35,560
+space. One single lap around the galaxy,
+
+333
+00:15:35,860 --> 00:15:38,560
+one Cosmic Year, takes two hundred thirty
+
+334
+00:15:38,560 --> 00:15:41,260
+million years. The last time our Solar
+
+335
+00:15:41,327 --> 00:15:42,860
+System stood on this side of the
+
+336
+00:15:42,860 --> 00:15:45,860
+Milky Way, the earliest dinosaurs were just
+
+337
+00:15:45,860 --> 00:15:48,831
+beginning to walk the Earth. In nineteen
+
+338
+00:15:48,831 --> 00:15:51,360
+ninety, as Voyager One sped six billion
+
+339
+00:15:51,360 --> 00:15:54,360
+kilometers from home, Carl Sagan persuaded NASA
+
+340
+00:15:54,360 --> 00:15:56,160
+to turn its camera back one last
+
+341
+00:15:56,160 --> 00:15:59,760
+time. Across the vast dark void, caught
+
+342
+00:15:59,760 --> 00:16:01,960
+in a single scattered beam of sunlight,
+
+343
+00:16:02,360 --> 00:16:04,560
+Earth appeared as a mote of dust
+
+344
+00:16:04,760 --> 00:16:06,760
+barely a fraction of a pixel wide.
+
+345
+00:16:07,760 --> 00:16:10,860
+Everything we have seen on this fifteen-billion-kilometer
+
+346
+00:16:10,860 --> 00:16:13,660
+voyage—the boiling furnace of the Sun, the
+
+347
+00:16:13,660 --> 00:16:16,260
+crushing hell of Venus, the canyons of
+
+348
+00:16:16,260 --> 00:16:19,360
+Mars, the raging storms of Jupiter, the
+
+349
+00:16:19,360 --> 00:16:22,760
+icy cathedral of Saturn's rings, the diamond-filled
+
+350
+00:16:22,760 --> 00:16:26,660
+abyss of Neptune—frames that one fragile blue
+
+351
+00:16:26,660 --> 00:16:31,060
+point. Eight worlds, hundreds of moons, trillions
+
+352
+00:16:31,060 --> 00:16:33,560
+of comets, bound together by a single
+
+353
+00:16:33,560 --> 00:16:36,560
+star for four point six billion years.
+
+354
+00:16:37,360 --> 00:16:39,210
+And on just one tiny oasis in
+
+355
+00:16:39,160 --> 00:16:41,760
+the dark, the universe finally opened its
+
+356
+00:16:41,760 --> 00:16:44,360
+eyes, and began to explore itself.

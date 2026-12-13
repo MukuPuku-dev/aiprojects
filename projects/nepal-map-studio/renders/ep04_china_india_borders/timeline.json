@@ -1,0 +1,1948 @@
+{
+  "id": "ep04_china_india_borders",
+  "total_duration": 85.638,
+  "audio_url": "renders/ep04_china_india_borders/master_voice.wav",
+  "beats": [
+    {
+      "id": "00_hook",
+      "kind": "hook",
+      "badge": "लोकसेवा विशेष • सीमावर्ती भूगोल",
+      "headline": "भारत र चीन छुने कति जिल्ला र प्रदेश?",
+      "subline": "सिमाना सहित नक्सामै स्पष्ट हेरौँ 🇳🇵",
+      "narration": "नेपालका कति जिल्ला र प्रदेशले भारत र चीन छुन्छन्? नक्सामै स्पष्ट सिमाना सहित हेरौँ!",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "fx": {
+        "show_intl_borders": true
+      },
+      "duration_est": 4.4,
+      "start": 0.0,
+      "end": 5.755,
+      "duration": 5.755,
+      "words": [
+        {
+          "word": "नेपालका",
+          "start": 0.189,
+          "end": 0.755
+        },
+        {
+          "word": "कति",
+          "start": 0.755,
+          "end": 1.038
+        },
+        {
+          "word": "जिल्ला",
+          "start": 1.038,
+          "end": 1.321
+        },
+        {
+          "word": "र",
+          "start": 1.321,
+          "end": 1.415
+        },
+        {
+          "word": "प्रदेशले",
+          "start": 1.415,
+          "end": 1.887
+        },
+        {
+          "word": "भारत",
+          "start": 1.887,
+          "end": 2.358
+        },
+        {
+          "word": "र",
+          "start": 2.358,
+          "end": 2.453
+        },
+        {
+          "word": "चीन",
+          "start": 2.453,
+          "end": 2.736
+        },
+        {
+          "word": "छुन्छन्?",
+          "start": 2.736,
+          "end": 3.113
+        },
+        {
+          "word": "नक्सामै",
+          "start": 3.491,
+          "end": 3.895
+        },
+        {
+          "word": "स्पष्ट",
+          "start": 3.962,
+          "end": 4.528
+        },
+        {
+          "word": "सिमाना",
+          "start": 4.528,
+          "end": 4.906
+        },
+        {
+          "word": "सहित",
+          "start": 4.906,
+          "end": 5.189
+        },
+        {
+          "word": "हेरौँ!",
+          "start": 5.189,
+          "end": 5.472
+        }
+      ]
+    },
+    {
+      "id": "01_india_only_25",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "जिल्ला • भारत सिमाना",
+      "nickname": "भारतलाई मात्र छुने जिल्ला",
+      "target": "२५ वटा जिल्ला",
+      "fact_chip": "दक्षिण, पूर्व र पश्चिम भारतसँग सिमाना जोडिएका जिल्ला",
+      "narration": "नेपालमा भारतलाई मात्र छुने जिल्ला पच्चीस वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 27.95,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari"
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india"
+      },
+      "duration_est": 4.2,
+      "start": 5.755,
+      "end": 8.821,
+      "duration": 3.066,
+      "words": [
+        {
+          "word": "नेपालमा",
+          "start": 6.038,
+          "end": 6.415
+        },
+        {
+          "word": "भारतलाई",
+          "start": 6.415,
+          "end": 6.792
+        },
+        {
+          "word": "मात्र",
+          "start": 6.792,
+          "end": 7.264
+        },
+        {
+          "word": "छुने",
+          "start": 7.264,
+          "end": 7.547
+        },
+        {
+          "word": "जिल्ला",
+          "start": 7.547,
+          "end": 7.83
+        },
+        {
+          "word": "पच्चीस",
+          "start": 7.83,
+          "end": 8.208
+        },
+        {
+          "word": "वटा",
+          "start": 8.208,
+          "end": 8.491
+        },
+        {
+          "word": "छन्।",
+          "start": 8.491,
+          "end": 8.585
+        }
+      ]
+    },
+    {
+      "id": "02_china_only_13",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "जिल्ला • चीन सिमाना",
+      "nickname": "चीनलाई मात्र छुने जिल्ला",
+      "target": "१३ वटा जिल्ला",
+      "fact_chip": "उत्तरतर्फ चीन (तिब्बत) सँग मात्र जोडिएका हिमाली जिल्ला",
+      "narration": "चीनलाई मात्र छुने जिल्ला तेह्र वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.75,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "bajhang",
+        "dhading",
+        "dolakha",
+        "dolpa",
+        "gorkha",
+        "humla",
+        "manang",
+        "mugu",
+        "mustang",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhupalchok",
+        "solukhumbu"
+      ],
+      "accent": "#EF4444",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "china"
+      },
+      "duration_est": 4,
+      "start": 8.821,
+      "end": 11.085,
+      "duration": 2.264,
+      "words": [
+        {
+          "word": "चीनलाई",
+          "start": 9.057,
+          "end": 9.34
+        },
+        {
+          "word": "मात्र",
+          "start": 9.34,
+          "end": 9.717
+        },
+        {
+          "word": "छुने",
+          "start": 9.717,
+          "end": 9.906
+        },
+        {
+          "word": "जिल्ला",
+          "start": 9.906,
+          "end": 10.189
+        },
+        {
+          "word": "तेह्र",
+          "start": 10.189,
+          "end": 10.566
+        },
+        {
+          "word": "वटा",
+          "start": 10.566,
+          "end": 10.755
+        },
+        {
+          "word": "छन्।",
+          "start": 10.755,
+          "end": 10.943
+        }
+      ]
+    },
+    {
+      "id": "03_both_2",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "जिल्ला • दुवै देश छुने",
+      "nickname": "भारत र चीन दुवै छुने जिल्ला",
+      "target": "२ वटा — ताप्लेजुङ र दार्चुला",
+      "fact_chip": "पूर्वी र पश्चिमी त्रिदेशीय सिमानामा पर्ने २ जिल्ला",
+      "narration": "भारत र चीन दुवै छुने जिल्ला दुई वटा छन् — ताप्लेजुङ र दार्चुला।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.45,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "darchula",
+        "taplejung"
+      ],
+      "pins": [
+        {
+          "ne": "ताप्लेजुङ",
+          "lon": 87.9157,
+          "lat": 27.6937
+        },
+        {
+          "ne": "दार्चुला",
+          "lon": 80.8146,
+          "lat": 29.9274
+        }
+      ],
+      "accent": "#FACC15",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both"
+      },
+      "duration_est": 5.2,
+      "start": 11.085,
+      "end": 15.283,
+      "duration": 4.198,
+      "words": [
+        {
+          "word": "भारत",
+          "start": 11.226,
+          "end": 11.604
+        },
+        {
+          "word": "र",
+          "start": 11.604,
+          "end": 11.698
+        },
+        {
+          "word": "चीन",
+          "start": 11.698,
+          "end": 12.075
+        },
+        {
+          "word": "दुवै",
+          "start": 12.075,
+          "end": 12.358
+        },
+        {
+          "word": "छुने",
+          "start": 12.358,
+          "end": 12.547
+        },
+        {
+          "word": "जिल्ला",
+          "start": 12.547,
+          "end": 12.83
+        },
+        {
+          "word": "दुई",
+          "start": 12.83,
+          "end": 13.113
+        },
+        {
+          "word": "वटा",
+          "start": 13.113,
+          "end": 13.302
+        },
+        {
+          "word": "छन्",
+          "start": 13.302,
+          "end": 13.491
+        },
+        {
+          "word": "—",
+          "start": 13.491,
+          "end": 13.774
+        },
+        {
+          "word": "ताप्लेजुङ",
+          "start": 13.774,
+          "end": 14.34
+        },
+        {
+          "word": "र",
+          "start": 14.434,
+          "end": 14.528
+        },
+        {
+          "word": "दार्चुला।",
+          "start": 14.528,
+          "end": 15.0
+        }
+      ]
+    },
+    {
+      "id": "04_totals_27_15",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "जम्मा सीमावर्ती जिल्ला",
+      "nickname": "जम्मा भारत र चीन छुने जिल्ला",
+      "target": "भारत २७ • चीन १५ जिल्ला",
+      "fact_chip": "भारत (२५+२ = २७) र चीन (१३+२ = १५)",
+      "narration": "यसरी जम्मा भारत छुने सत्ताइस र चीन छुने पन्ध्र जिल्ला हुन्छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari",
+        "bajhang",
+        "dhading",
+        "dolakha",
+        "dolpa",
+        "gorkha",
+        "humla",
+        "manang",
+        "mugu",
+        "mustang",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhupalchok",
+        "solukhumbu",
+        "darchula",
+        "taplejung"
+      ],
+      "accent": "#38BDF8",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both"
+      },
+      "duration_est": 4.8,
+      "start": 15.283,
+      "end": 19.009,
+      "duration": 3.726,
+      "words": [
+        {
+          "word": "यसरी",
+          "start": 15.566,
+          "end": 15.755
+        },
+        {
+          "word": "जम्मा",
+          "start": 15.755,
+          "end": 16.132
+        },
+        {
+          "word": "भारत",
+          "start": 16.132,
+          "end": 16.415
+        },
+        {
+          "word": "छुने",
+          "start": 16.415,
+          "end": 16.604
+        },
+        {
+          "word": "सत्ताइस",
+          "start": 16.604,
+          "end": 17.358
+        },
+        {
+          "word": "र",
+          "start": 17.358,
+          "end": 17.453
+        },
+        {
+          "word": "चीन",
+          "start": 17.453,
+          "end": 17.642
+        },
+        {
+          "word": "छुने",
+          "start": 17.642,
+          "end": 17.925
+        },
+        {
+          "word": "पन्ध्र",
+          "start": 17.925,
+          "end": 18.302
+        },
+        {
+          "word": "जिल्ला",
+          "start": 18.302,
+          "end": 18.491
+        },
+        {
+          "word": "हुन्छन्।",
+          "start": 18.491,
+          "end": 18.868
+        }
+      ]
+    },
+    {
+      "id": "05_neither_37",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "भित्री जिल्ला",
+      "nickname": "कुनै पनि देश नछुने जिल्ला",
+      "target": "३७ वटा जिल्ला",
+      "fact_chip": "नेपालको भित्री भागमा पर्ने (अन्तर्राष्ट्रिय सिमाना नछुने)",
+      "narration": "र कुनै पनि देश नछुने जिल्ला सैँतीस वटा छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.75,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "arghakhanchi",
+        "baglung",
+        "bajura",
+        "bhaktapur",
+        "bhojpur",
+        "dailekh",
+        "dhankuta",
+        "doti",
+        "gulmi",
+        "jajarkot",
+        "jumla",
+        "kabhrepalanchok",
+        "kalikot",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "makwanpur",
+        "myagdi",
+        "nuwakot",
+        "okhaldhunga",
+        "palpa",
+        "parbat",
+        "pyuthan",
+        "ramechhap",
+        "rolpa",
+        "rukum_east",
+        "rukum_west",
+        "salyan",
+        "sindhuli",
+        "surkhet",
+        "syangja",
+        "tanahun",
+        "terhathum",
+        "udayapur"
+      ],
+      "accent": "#10B981",
+      "fx": {
+        "show_intl_borders": true
+      },
+      "duration_est": 4.2,
+      "start": 19.009,
+      "end": 21.792,
+      "duration": 2.783,
+      "words": [
+        {
+          "word": "र",
+          "start": 19.151,
+          "end": 19.245
+        },
+        {
+          "word": "कुनै",
+          "start": 19.245,
+          "end": 19.528
+        },
+        {
+          "word": "पनि",
+          "start": 19.528,
+          "end": 19.717
+        },
+        {
+          "word": "देश",
+          "start": 19.717,
+          "end": 19.906
+        },
+        {
+          "word": "नछुने",
+          "start": 19.906,
+          "end": 20.283
+        },
+        {
+          "word": "जिल्ला",
+          "start": 20.283,
+          "end": 20.566
+        },
+        {
+          "word": "सैँतीस",
+          "start": 20.566,
+          "end": 21.226
+        },
+        {
+          "word": "वटा",
+          "start": 21.226,
+          "end": 21.415
+        },
+        {
+          "word": "छन्।",
+          "start": 21.415,
+          "end": 21.509
+        }
+      ]
+    },
+    {
+      "id": "06_prov_both_4",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "७ प्रदेश • दुवै देश छुने",
+      "nickname": "भारत र चीन दुवै छुने प्रदेश",
+      "target": "४ वटा — कोशी, बागमती, गण्डकी, सुदूरपश्चिम",
+      "fact_chip": "उत्तर चीन र दक्षिण भारत दुवै सिमाना जोडिएका ४ प्रदेश",
+      "narration": "अब सात प्रदेशको कुरा गरौँ। भारत र चीन दुवै छुने प्रदेश चार वटा छन् — कोशी, बागमती, गण्डकी र सुदूरपश्चिम।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "baglung",
+        "baitadi",
+        "bajhang",
+        "bajura",
+        "bhaktapur",
+        "bhojpur",
+        "chitwan",
+        "dadeldhura",
+        "darchula",
+        "dhading",
+        "dhankuta",
+        "dolakha",
+        "doti",
+        "gorkha",
+        "ilam",
+        "jhapa",
+        "kabhrepalanchok",
+        "kailali",
+        "kanchanpur",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "makwanpur",
+        "manang",
+        "morang",
+        "mustang",
+        "myagdi",
+        "nawalparasi_east",
+        "nuwakot",
+        "okhaldhunga",
+        "panchthar",
+        "parbat",
+        "ramechhap",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhuli",
+        "sindhupalchok",
+        "solukhumbu",
+        "sunsari",
+        "syangja",
+        "tanahun",
+        "taplejung",
+        "terhathum",
+        "udayapur"
+      ],
+      "pins": [
+        {
+          "ne": "कोशी",
+          "lon": 87.288,
+          "lat": 27.109
+        },
+        {
+          "ne": "बागमती",
+          "lon": 85.447,
+          "lat": 27.676
+        },
+        {
+          "ne": "गण्डकी",
+          "lon": 83.968,
+          "lat": 28.301
+        },
+        {
+          "ne": "सुदूरपश्चिम",
+          "lon": 80.889,
+          "lat": 29.331
+        }
+      ],
+      "accent": "#F59E0B",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both"
+      },
+      "duration_est": 7.4,
+      "start": 21.792,
+      "end": 29.528,
+      "duration": 7.736,
+      "words": [
+        {
+          "word": "अब",
+          "start": 22.075,
+          "end": 22.264
+        },
+        {
+          "word": "सात",
+          "start": 22.264,
+          "end": 22.547
+        },
+        {
+          "word": "प्रदेशको",
+          "start": 22.547,
+          "end": 23.019
+        },
+        {
+          "word": "कुरा",
+          "start": 23.019,
+          "end": 23.208
+        },
+        {
+          "word": "गरौँ।",
+          "start": 23.208,
+          "end": 23.396
+        },
+        {
+          "word": "भारत",
+          "start": 23.868,
+          "end": 24.245
+        },
+        {
+          "word": "र",
+          "start": 24.245,
+          "end": 24.34
+        },
+        {
+          "word": "चीन",
+          "start": 24.34,
+          "end": 24.623
+        },
+        {
+          "word": "दुवै",
+          "start": 24.623,
+          "end": 24.811
+        },
+        {
+          "word": "छुने",
+          "start": 24.811,
+          "end": 25.094
+        },
+        {
+          "word": "प्रदेश",
+          "start": 25.094,
+          "end": 25.472
+        },
+        {
+          "word": "चार",
+          "start": 25.472,
+          "end": 25.849
+        },
+        {
+          "word": "वटा",
+          "start": 25.849,
+          "end": 26.038
+        },
+        {
+          "word": "छन्",
+          "start": 26.038,
+          "end": 26.226
+        },
+        {
+          "word": "—",
+          "start": 26.226,
+          "end": 26.604
+        },
+        {
+          "word": "कोशी,",
+          "start": 26.604,
+          "end": 26.981
+        },
+        {
+          "word": "बागमती,",
+          "start": 27.17,
+          "end": 27.736
+        },
+        {
+          "word": "गण्डकी",
+          "start": 27.925,
+          "end": 28.302
+        },
+        {
+          "word": "र",
+          "start": 28.302,
+          "end": 28.679
+        },
+        {
+          "word": "सुदूरपश्चिम।",
+          "start": 28.679,
+          "end": 29.245
+        }
+      ]
+    },
+    {
+      "id": "07_prov_india_2",
+      "kind": "nickname",
+      "index": 7,
+      "tag": "७ प्रदेश • भारत मात्र",
+      "nickname": "भारत मात्र छुने प्रदेश",
+      "target": "२ वटा — मधेश र लुम्बिनी",
+      "fact_chip": "दक्षिणी भारत सिमाना मात्र छुने २ प्रदेश",
+      "narration": "भारत मात्र छुने प्रदेश दुई वटा छन् — मधेश र लुम्बिनी।",
+      "camera": {
+        "lon": 84.5,
+        "lat": 27.65,
+        "zoom": 5.85,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "arghakhanchi",
+        "banke",
+        "bara",
+        "bardiya",
+        "dang",
+        "dhanusha",
+        "gulmi",
+        "kapilvastu",
+        "mahottari",
+        "nawalparasi_west",
+        "palpa",
+        "parsa",
+        "pyuthan",
+        "rautahat",
+        "rolpa",
+        "rukum_east",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha"
+      ],
+      "pins": [
+        {
+          "ne": "मधेश",
+          "lon": 85.695,
+          "lat": 26.906
+        },
+        {
+          "ne": "लुम्बिनी",
+          "lon": 82.849,
+          "lat": 28.022
+        }
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india"
+      },
+      "duration_est": 4.8,
+      "start": 29.528,
+      "end": 33.444,
+      "duration": 3.916,
+      "words": [
+        {
+          "word": "भारत",
+          "start": 29.811,
+          "end": 30.189
+        },
+        {
+          "word": "मात्र",
+          "start": 30.189,
+          "end": 30.566
+        },
+        {
+          "word": "छुने",
+          "start": 30.566,
+          "end": 30.755
+        },
+        {
+          "word": "प्रदेश",
+          "start": 30.755,
+          "end": 31.132
+        },
+        {
+          "word": "दुई",
+          "start": 31.132,
+          "end": 31.321
+        },
+        {
+          "word": "वटा",
+          "start": 31.321,
+          "end": 31.509
+        },
+        {
+          "word": "छन्",
+          "start": 31.509,
+          "end": 31.698
+        },
+        {
+          "word": "—",
+          "start": 31.698,
+          "end": 32.075
+        },
+        {
+          "word": "मधेश",
+          "start": 32.075,
+          "end": 32.429
+        },
+        {
+          "word": "र",
+          "start": 32.642,
+          "end": 32.83
+        },
+        {
+          "word": "लुम्बिनी।",
+          "start": 32.83,
+          "end": 33.208
+        }
+      ]
+    },
+    {
+      "id": "08_prov_china_1",
+      "kind": "nickname",
+      "index": 8,
+      "tag": "७ प्रदेश • चीन मात्र",
+      "nickname": "चीन मात्र छुने प्रदेश",
+      "target": "१ वटा मात्र — कर्णाली प्रदेश",
+      "fact_chip": "कुनै पनि देश नछुने प्रदेश शून्य (०) छ!",
+      "narration": "चीन मात्र छुने प्रदेश एक वटा मात्र छ — कर्णाली प्रदेश।",
+      "camera": {
+        "lon": 82.25,
+        "lat": 29.25,
+        "zoom": 6.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "dailekh",
+        "dolpa",
+        "humla",
+        "jajarkot",
+        "jumla",
+        "kalikot",
+        "mugu",
+        "rukum_west",
+        "salyan",
+        "surkhet"
+      ],
+      "pins": [
+        {
+          "ne": "कर्णाली प्रदेश",
+          "lon": 82.147,
+          "lat": 29.082
+        }
+      ],
+      "accent": "#EF4444",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "china"
+      },
+      "duration_est": 5.6,
+      "start": 33.444,
+      "end": 37.075,
+      "duration": 3.631,
+      "words": [
+        {
+          "word": "चीन",
+          "start": 33.679,
+          "end": 33.868
+        },
+        {
+          "word": "मात्र",
+          "start": 33.868,
+          "end": 34.245
+        },
+        {
+          "word": "छुने",
+          "start": 34.245,
+          "end": 34.434
+        },
+        {
+          "word": "प्रदेश",
+          "start": 34.434,
+          "end": 34.811
+        },
+        {
+          "word": "एक",
+          "start": 35.0,
+          "end": 35.094
+        },
+        {
+          "word": "वटा",
+          "start": 35.094,
+          "end": 35.283
+        },
+        {
+          "word": "मात्र",
+          "start": 35.283,
+          "end": 35.566
+        },
+        {
+          "word": "छ",
+          "start": 35.566,
+          "end": 35.755
+        },
+        {
+          "word": "—",
+          "start": 35.755,
+          "end": 36.038
+        },
+        {
+          "word": "कर्णाली",
+          "start": 36.038,
+          "end": 36.415
+        },
+        {
+          "word": "प्रदेश।",
+          "start": 36.415,
+          "end": 36.792
+        }
+      ]
+    },
+    {
+      "id": "09_quiz_zero_prov",
+      "kind": "nickname",
+      "index": 9,
+      "tag": "लोकसेवा क्विज • ७ प्रदेश",
+      "nickname": "कुनै पनि देश नछुने प्रदेश कति छन्?",
+      "target": "शून्य (०) — सातै प्रदेशले सिमाना छुन्छन्!",
+      "fact_chip": "नेपालका सातै प्रदेशले भारत वा चीनमध्ये कम्तीमा १ देश छुन्छन्",
+      "narration": "अब एउटा सानो लोकसेवा प्रश्न! कुनै पनि देश नछुने प्रदेश कति वटा छन्? तीन सेकेन्ड सोच्नुहोस्... सही उत्तर हो शून्य! नेपालका सातै प्रदेशले कम्तीमा एक देश छुन्छन्।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.65,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "achham",
+        "arghakhanchi",
+        "baglung",
+        "baitadi",
+        "bajhang",
+        "bajura",
+        "banke",
+        "bara",
+        "bardiya",
+        "bhaktapur",
+        "bhojpur",
+        "chitwan",
+        "dadeldhura",
+        "dailekh",
+        "dang",
+        "darchula",
+        "dhading",
+        "dhankuta",
+        "dhanusha",
+        "dolakha",
+        "dolpa",
+        "doti",
+        "gorkha",
+        "gulmi",
+        "humla",
+        "ilam",
+        "jajarkot",
+        "jhapa",
+        "jumla",
+        "kabhrepalanchok",
+        "kailali",
+        "kalikot",
+        "kanchanpur",
+        "kapilvastu",
+        "kaski",
+        "kathmandu",
+        "khotang",
+        "lalitpur",
+        "lamjung",
+        "mahottari",
+        "makwanpur",
+        "manang",
+        "morang",
+        "mugu",
+        "mustang",
+        "myagdi",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "nuwakot",
+        "okhaldhunga",
+        "palpa",
+        "panchthar",
+        "parbat",
+        "parsa",
+        "pyuthan",
+        "ramechhap",
+        "rasuwa",
+        "rautahat",
+        "rolpa",
+        "rukum_east",
+        "rukum_west",
+        "rupandehi",
+        "salyan",
+        "sankhuwasabha",
+        "saptari",
+        "sarlahi",
+        "sindhuli",
+        "sindhupalchok",
+        "siraha",
+        "solukhumbu",
+        "sunsari",
+        "surkhet",
+        "syangja",
+        "tanahun",
+        "taplejung",
+        "terhathum",
+        "udayapur"
+      ],
+      "accent": "#22D3EE",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "quiz_countdown_sec": 3.4
+      },
+      "duration_est": 9.2,
+      "start": 37.075,
+      "end": 48.585,
+      "duration": 11.51,
+      "words": [
+        {
+          "word": "अब",
+          "start": 37.358,
+          "end": 37.453
+        },
+        {
+          "word": "एउटा",
+          "start": 37.453,
+          "end": 37.642
+        },
+        {
+          "word": "सानो",
+          "start": 37.642,
+          "end": 38.019
+        },
+        {
+          "word": "लोकसेवा",
+          "start": 38.019,
+          "end": 38.491
+        },
+        {
+          "word": "प्रश्न!",
+          "start": 38.491,
+          "end": 38.868
+        },
+        {
+          "word": "कुनै",
+          "start": 39.245,
+          "end": 39.528
+        },
+        {
+          "word": "पनि",
+          "start": 39.528,
+          "end": 39.811
+        },
+        {
+          "word": "देश",
+          "start": 39.811,
+          "end": 40.094
+        },
+        {
+          "word": "नछुने",
+          "start": 40.094,
+          "end": 40.377
+        },
+        {
+          "word": "प्रदेश",
+          "start": 40.377,
+          "end": 40.755
+        },
+        {
+          "word": "कति",
+          "start": 40.755,
+          "end": 41.038
+        },
+        {
+          "word": "वटा",
+          "start": 41.038,
+          "end": 41.226
+        },
+        {
+          "word": "छन्?",
+          "start": 41.226,
+          "end": 41.415
+        },
+        {
+          "word": "तीन",
+          "start": 41.887,
+          "end": 42.075
+        },
+        {
+          "word": "सेकेन्ड",
+          "start": 42.075,
+          "end": 42.264
+        },
+        {
+          "word": "सोच्नुहोस्...",
+          "start": 42.264,
+          "end": 42.736
+        },
+        {
+          "word": "सही",
+          "start": 43.585,
+          "end": 43.962
+        },
+        {
+          "word": "उत्तर",
+          "start": 43.962,
+          "end": 44.245
+        },
+        {
+          "word": "हो",
+          "start": 44.245,
+          "end": 44.528
+        },
+        {
+          "word": "शून्य!",
+          "start": 44.717,
+          "end": 45.094
+        },
+        {
+          "word": "नेपालका",
+          "start": 45.66,
+          "end": 46.038
+        },
+        {
+          "word": "सातै",
+          "start": 46.038,
+          "end": 46.509
+        },
+        {
+          "word": "प्रदेशले",
+          "start": 46.509,
+          "end": 46.981
+        },
+        {
+          "word": "कम्तीमा",
+          "start": 46.981,
+          "end": 47.453
+        },
+        {
+          "word": "एक",
+          "start": 47.453,
+          "end": 47.83
+        },
+        {
+          "word": "देश",
+          "start": 47.83,
+          "end": 47.925
+        },
+        {
+          "word": "छुन्छन्।",
+          "start": 47.925,
+          "end": 48.302
+        }
+      ]
+    },
+    {
+      "id": "10_border_length_2926",
+      "kind": "nickname",
+      "index": 10,
+      "tag": "अन्तर्राष्ट्रिय सिमानाको लम्बाइ",
+      "nickname": "नेपालको कुल सिमाना कति छ?",
+      "target": "२,९२६ कि.मी. (भारत १,६९० • चीन १,२३६)",
+      "fact_chip": "भारततर्फ झन्डै ५८% र चीनतर्फ झन्डै ४२% सिमाना",
+      "narration": "अब सिमानाको लम्बाइ हेरौँ। नेपालको कुल अन्तर्राष्ट्रिय सिमाना दुई हजार नौ सय छब्बीस किलोमिटर छ — जसमा भारततर्फ एक हजार छ सय नब्बे र चीनतर्फ एक हजार दुई सय छत्तीस किलोमिटर पर्छ।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.55,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "darchula",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari",
+        "taplejung",
+        "bajhang",
+        "dhading",
+        "dolakha",
+        "dolpa",
+        "gorkha",
+        "humla",
+        "manang",
+        "mugu",
+        "mustang",
+        "rasuwa",
+        "sankhuwasabha",
+        "sindhupalchok",
+        "solukhumbu"
+      ],
+      "accent": "#A855F7",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both"
+      },
+      "duration_est": 9.8,
+      "start": 48.585,
+      "end": 60.283,
+      "duration": 11.698,
+      "words": [
+        {
+          "word": "अब",
+          "start": 48.868,
+          "end": 49.057
+        },
+        {
+          "word": "सिमानाको",
+          "start": 49.057,
+          "end": 49.528
+        },
+        {
+          "word": "लम्बाइ",
+          "start": 49.528,
+          "end": 50.0
+        },
+        {
+          "word": "हेरौँ।",
+          "start": 50.0,
+          "end": 50.189
+        },
+        {
+          "word": "नेपालको",
+          "start": 50.66,
+          "end": 51.321
+        },
+        {
+          "word": "कुल",
+          "start": 51.321,
+          "end": 51.604
+        },
+        {
+          "word": "अन्तर्राष्ट्रिय",
+          "start": 51.604,
+          "end": 52.264
+        },
+        {
+          "word": "सिमाना",
+          "start": 52.264,
+          "end": 52.83
+        },
+        {
+          "word": "दुई",
+          "start": 52.83,
+          "end": 53.08
+        },
+        {
+          "word": "हजार",
+          "start": 53.08,
+          "end": 53.413
+        },
+        {
+          "word": "नौ",
+          "start": 53.413,
+          "end": 53.579
+        },
+        {
+          "word": "सय",
+          "start": 53.579,
+          "end": 53.746
+        },
+        {
+          "word": "छब्बीस",
+          "start": 53.746,
+          "end": 54.245
+        },
+        {
+          "word": "किलोमिटर",
+          "start": 54.245,
+          "end": 54.717
+        },
+        {
+          "word": "छ",
+          "start": 54.717,
+          "end": 54.906
+        },
+        {
+          "word": "—",
+          "start": 54.906,
+          "end": 55.094
+        },
+        {
+          "word": "जसमा",
+          "start": 55.094,
+          "end": 55.472
+        },
+        {
+          "word": "भारततर्फ",
+          "start": 55.472,
+          "end": 56.132
+        },
+        {
+          "word": "एक",
+          "start": 56.132,
+          "end": 56.293
+        },
+        {
+          "word": "हजार",
+          "start": 56.293,
+          "end": 56.617
+        },
+        {
+          "word": "छ",
+          "start": 56.617,
+          "end": 56.698
+        },
+        {
+          "word": "सय",
+          "start": 56.698,
+          "end": 56.859
+        },
+        {
+          "word": "नब्बे",
+          "start": 56.859,
+          "end": 57.264
+        },
+        {
+          "word": "र",
+          "start": 57.264,
+          "end": 57.453
+        },
+        {
+          "word": "चीनतर्फ",
+          "start": 57.453,
+          "end": 58.113
+        },
+        {
+          "word": "एक",
+          "start": 58.113,
+          "end": 58.246
+        },
+        {
+          "word": "हजार",
+          "start": 58.246,
+          "end": 58.513
+        },
+        {
+          "word": "दुई",
+          "start": 58.513,
+          "end": 58.712
+        },
+        {
+          "word": "सय",
+          "start": 58.712,
+          "end": 58.845
+        },
+        {
+          "word": "छत्तीस",
+          "start": 58.845,
+          "end": 59.245
+        },
+        {
+          "word": "किलोमिटर",
+          "start": 59.245,
+          "end": 59.623
+        },
+        {
+          "word": "पर्छ।",
+          "start": 59.623,
+          "end": 60.0
+        }
+      ]
+    },
+    {
+      "id": "11_five_indian_states",
+      "kind": "nickname",
+      "index": 11,
+      "tag": "छिमेकी सिमाना • भारत र चीन",
+      "nickname": "भारतका कति राज्यले नेपाल छुन्छन्?",
+      "target": "५ राज्य + चीनको तिब्बत क्षेत्र",
+      "fact_chip": "सिक्किम, पश्चिम बङ्गाल, बिहार, उत्तर प्रदेश र उत्तराखण्ड",
+      "narration": "नेपाललाई भारतका पाँच राज्य — सिक्किम, पश्चिम बङ्गाल, बिहार, उत्तर प्रदेश र उत्तराखण्डले छुन्छन्, भने उत्तरतर्फ चीनको तिब्बत स्वशासित क्षेत्र जोडिएको छ।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.15,
+        "zoom": 5.5,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "baitadi",
+        "banke",
+        "bara",
+        "bardiya",
+        "chitwan",
+        "dadeldhura",
+        "dang",
+        "darchula",
+        "dhanusha",
+        "ilam",
+        "jhapa",
+        "kailali",
+        "kanchanpur",
+        "kapilvastu",
+        "mahottari",
+        "morang",
+        "nawalparasi_east",
+        "nawalparasi_west",
+        "panchthar",
+        "parsa",
+        "rautahat",
+        "rupandehi",
+        "saptari",
+        "sarlahi",
+        "siraha",
+        "sunsari",
+        "taplejung"
+      ],
+      "accent": "#F97316",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india"
+      },
+      "duration_est": 8.6,
+      "start": 60.283,
+      "end": 69.528,
+      "duration": 9.245,
+      "words": [
+        {
+          "word": "नेपाललाई",
+          "start": 60.566,
+          "end": 60.943
+        },
+        {
+          "word": "भारतका",
+          "start": 60.943,
+          "end": 61.509
+        },
+        {
+          "word": "पाँच",
+          "start": 61.509,
+          "end": 61.792
+        },
+        {
+          "word": "राज्य",
+          "start": 61.792,
+          "end": 62.17
+        },
+        {
+          "word": "—",
+          "start": 62.17,
+          "end": 62.453
+        },
+        {
+          "word": "सिक्किम,",
+          "start": 62.453,
+          "end": 62.925
+        },
+        {
+          "word": "पश्चिम",
+          "start": 62.925,
+          "end": 63.302
+        },
+        {
+          "word": "बङ्गाल,",
+          "start": 63.302,
+          "end": 63.679
+        },
+        {
+          "word": "बिहार,",
+          "start": 63.679,
+          "end": 64.151
+        },
+        {
+          "word": "उत्तर",
+          "start": 64.151,
+          "end": 64.434
+        },
+        {
+          "word": "प्रदेश",
+          "start": 64.434,
+          "end": 64.811
+        },
+        {
+          "word": "र",
+          "start": 64.811,
+          "end": 64.906
+        },
+        {
+          "word": "उत्तराखण्डले",
+          "start": 64.906,
+          "end": 65.66
+        },
+        {
+          "word": "छुन्छन्,",
+          "start": 65.66,
+          "end": 66.038
+        },
+        {
+          "word": "भने",
+          "start": 66.038,
+          "end": 66.321
+        },
+        {
+          "word": "उत्तरतर्फ",
+          "start": 66.415,
+          "end": 67.17
+        },
+        {
+          "word": "चीनको",
+          "start": 67.17,
+          "end": 67.547
+        },
+        {
+          "word": "तिब्बत",
+          "start": 67.547,
+          "end": 67.925
+        },
+        {
+          "word": "स्वशासित",
+          "start": 67.925,
+          "end": 68.396
+        },
+        {
+          "word": "क्षेत्र",
+          "start": 68.396,
+          "end": 68.679
+        },
+        {
+          "word": "जोडिएको",
+          "start": 68.679,
+          "end": 69.057
+        },
+        {
+          "word": "छ।",
+          "start": 69.057,
+          "end": 69.245
+        }
+      ]
+    },
+    {
+      "id": "12_landlocked_sea_dist",
+      "kind": "nickname",
+      "index": 12,
+      "tag": "भूपरिवेष्ठित नेपाल",
+      "nickname": "नेपालबाट सबैभन्दा नजिकको समुद्र?",
+      "target": "बङ्गालको खाडी — १,१२७ कि.मी.",
+      "fact_chip": "भारत र चीनबीच अवस्थित सुन्दर भूपरिवेष्ठित राष्ट्र नेपाल",
+      "narration": "भारत र चीनको बीचमा रहेको भूपरिवेष्ठित नेपालबाट सबैभन्दा नजिकको समुद्र बङ्गालको खाडी हो, जुन झन्डै एक हजार एक सय सत्ताइस किलोमिटर टाढा पर्छ।",
+      "camera": {
+        "lon": 86.2,
+        "lat": 27.2,
+        "zoom": 5.9,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "jhapa"
+      ],
+      "pins": [
+        {
+          "ne": "झापा (नजिकको नाका)",
+          "lon": 87.9611,
+          "lat": 26.5632
+        }
+      ],
+      "accent": "#14B8A6",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "india"
+      },
+      "duration_est": 8.2,
+      "start": 69.528,
+      "end": 78.208,
+      "duration": 8.68,
+      "words": [
+        {
+          "word": "भारत",
+          "start": 69.811,
+          "end": 70.189
+        },
+        {
+          "word": "र",
+          "start": 70.189,
+          "end": 70.283
+        },
+        {
+          "word": "चीनको",
+          "start": 70.283,
+          "end": 70.566
+        },
+        {
+          "word": "बीचमा",
+          "start": 70.566,
+          "end": 70.849
+        },
+        {
+          "word": "रहेको",
+          "start": 70.849,
+          "end": 71.132
+        },
+        {
+          "word": "भूपरिवेष्ठित",
+          "start": 71.132,
+          "end": 71.887
+        },
+        {
+          "word": "नेपालबाट",
+          "start": 71.887,
+          "end": 72.453
+        },
+        {
+          "word": "सबैभन्दा",
+          "start": 72.453,
+          "end": 72.925
+        },
+        {
+          "word": "नजिकको",
+          "start": 72.925,
+          "end": 73.396
+        },
+        {
+          "word": "समुद्र",
+          "start": 73.396,
+          "end": 73.868
+        },
+        {
+          "word": "बङ्गालको",
+          "start": 73.868,
+          "end": 74.34
+        },
+        {
+          "word": "खाडी",
+          "start": 74.34,
+          "end": 74.623
+        },
+        {
+          "word": "हो,",
+          "start": 74.623,
+          "end": 74.811
+        },
+        {
+          "word": "जुन",
+          "start": 75.094,
+          "end": 75.189
+        },
+        {
+          "word": "झन्डै",
+          "start": 75.189,
+          "end": 75.566
+        },
+        {
+          "word": "एक",
+          "start": 75.566,
+          "end": 75.732
+        },
+        {
+          "word": "हजार",
+          "start": 75.732,
+          "end": 76.065
+        },
+        {
+          "word": "एक",
+          "start": 76.065,
+          "end": 76.232
+        },
+        {
+          "word": "सय",
+          "start": 76.232,
+          "end": 76.398
+        },
+        {
+          "word": "सत्ताइस",
+          "start": 76.398,
+          "end": 76.981
+        },
+        {
+          "word": "किलोमिटर",
+          "start": 76.981,
+          "end": 77.358
+        },
+        {
+          "word": "टाढा",
+          "start": 77.358,
+          "end": 77.642
+        },
+        {
+          "word": "पर्छ।",
+          "start": 77.642,
+          "end": 77.925
+        }
+      ]
+    },
+    {
+      "id": "99_outro_recap",
+      "kind": "outro",
+      "badge": "छोटकरीमा याद राख्नुहोस्! 🇳🇵",
+      "headline": "जिल्ला: २५, १३, २, ३७",
+      "subline": "प्रदेश: ४, २, १ • सेभ र शेयर गर्नुहोस् 🙏",
+      "narration": "छोटकरीमा याद राख्नुहोस् — जिल्लामा पच्चीस, तेह्र, दुई, सैँतीस अनि प्रदेशमा चार, दुई, एक! हेर्नु भएकोमा धन्यवाद।",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "zoom": 5.6,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "highlight_districts": [
+        "darchula",
+        "taplejung"
+      ],
+      "accent": "#F5B82E",
+      "fx": {
+        "show_intl_borders": true,
+        "active_intl_side": "both",
+        "fade_out_end": true
+      },
+      "duration_est": 6.4,
+      "start": 78.208,
+      "end": 85.638,
+      "duration": 7.43,
+      "words": [
+        {
+          "word": "छोटकरीमा",
+          "start": 78.491,
+          "end": 78.962
+        },
+        {
+          "word": "याद",
+          "start": 78.962,
+          "end": 79.151
+        },
+        {
+          "word": "राख्नुहोस्",
+          "start": 79.151,
+          "end": 79.717
+        },
+        {
+          "word": "—",
+          "start": 79.717,
+          "end": 79.811
+        },
+        {
+          "word": "जिल्लामा",
+          "start": 79.811,
+          "end": 80.283
+        },
+        {
+          "word": "पच्चीस,",
+          "start": 80.283,
+          "end": 80.736
+        },
+        {
+          "word": "तेह्र,",
+          "start": 80.736,
+          "end": 81.113
+        },
+        {
+          "word": "दुई,",
+          "start": 81.113,
+          "end": 81.34
+        },
+        {
+          "word": "सैँतीस",
+          "start": 81.34,
+          "end": 81.792
+        },
+        {
+          "word": "अनि",
+          "start": 81.792,
+          "end": 81.981
+        },
+        {
+          "word": "प्रदेशमा",
+          "start": 81.981,
+          "end": 82.453
+        },
+        {
+          "word": "चार,",
+          "start": 82.453,
+          "end": 82.913
+        },
+        {
+          "word": "दुई,",
+          "start": 82.913,
+          "end": 83.373
+        },
+        {
+          "word": "एक!",
+          "start": 83.373,
+          "end": 83.679
+        },
+        {
+          "word": "हेर्नु",
+          "start": 83.679,
+          "end": 83.868
+        },
+        {
+          "word": "भएकोमा",
+          "start": 83.868,
+          "end": 84.151
+        },
+        {
+          "word": "धन्यवाद।",
+          "start": 84.151,
+          "end": 84.623
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "id": "saarc-bimstec-asean-three-clubs",
+  "title": "One Continent, Three Clubs: Why ASEAN Won and SAARC Froze",
+  "subtitle": "Rapid-Beat Explainer",
+  "hook": "A quarter of humanity lives in South Asia, yet its countries trade with each other barely five percent of the time.",
+  "niche": "History & Human Curiosity",
+  "language": "en",
+  "characters": [
+    {
+      "code": "ASHA",
+      "name": "Asha",
+      "role": "Lead guide",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background: round white circle head, thin black ink outlines, small backpack, red scarf, curious open expression"
+    },
+    {
+      "code": "RAJ",
+      "name": "Raj",
+      "role": "Skeptical sidekick",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background: round white circle head, thin black ink outlines, baseball cap, blue jacket, raised eyebrow, holding a folded paper map"
+    }
+  ],
+  "blocks": [
+    {
+      "blockId": 1,
+      "title": "Block 1 · Hook",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "map-diagram",
+          "label": "1 in 4 humans",
+          "emotion": "dramatically",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "A quarter of humanity lives here,",
+          "visual": "Ink map of South Asia packed with tiny stickman crowds, Asha pointing at it.",
+          "dynamic": true,
+          "motionPrompt": "Fast zoom out from the crowded map as Asha's pointing arm swings toward a red X appearing beside it."
+        },
+        {
+          "beat": 2,
+          "cardType": "red-x",
+          "label": "~5% trade",
+          "emotion": "urgently",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "yet they trade barely five percent",
+          "visual": "Giant red X over a tiny trade arrow between South Asian country outlines.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curiously",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "with each other. Now look east.",
+          "visual": "Asha and Raj turn their heads toward the right edge of the frame.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "map-diagram",
+          "label": "Southeast Asia",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "Southeast Asia built a trade machine",
+          "visual": "Map of Southeast Asia with busy arrows and ship icons linking every country.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "from very different nations.",
+          "visual": "Raj stands among stickmen in different national outfits, shaking hands.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "split-compare",
+          "label": "Same continent, opposite results",
+          "emotion": "dramatically",
+          "characters": [],
+          "narration": "Same continent. Same century. Opposite results.",
+          "visual": "Split screen: frozen gray South Asia on the left, bustling colorful Southeast Asia on the right.",
+          "dynamic": true,
+          "motionPrompt": "Camera slides from the frozen left half to the busy right half as a dividing line wipes across."
+        },
+        {
+          "beat": 7,
+          "cardType": "whiteboard-prop",
+          "label": "3 clubs",
+          "emotion": "curiously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Today we compare three clubs:",
+          "visual": "Asha beside a whiteboard showing three empty club badges with question marks.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 8,
+          "cardType": "whiteboard-prop",
+          "label": "SAARC · BIMSTEC · ASEAN",
+          "emotion": "seriously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "SAARC, BIMSTEC, and ASEAN.",
+          "visual": "Whiteboard badges fill in with the three acronyms in bold ink letters.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 9,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curiously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Who joined, who stalled,",
+          "visual": "Raj scratches his head holding a checklist with ticks and crosses.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 10,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "urgently",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "who actually delivers for ordinary people?",
+          "visual": "Ordinary stickman farmer and shopkeeper wait hopefully at a gate while Asha and Raj look on.",
+          "dynamic": true,
+          "motionPrompt": "Camera pushes in on the hopeful farmer and shopkeeper, then pans to Asha opening a map."
+        },
+        {
+          "beat": 11,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "Follow Asha and Raj across the map.",
+          "visual": "Asha and Raj with backpacks stepping onto a drawn path across a huge ink map.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 12,
+          "cardType": "map-diagram",
+          "label": "Dhaka · 1985",
+          "emotion": "dramatically",
+          "characters": [],
+          "narration": "Our first stop: Dhaka, 1985.",
+          "visual": "Map zooms onto Bangladesh with a glowing pin on Dhaka and the year 1985.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 2,
+      "title": "Block 2 · SAARC Is Born",
+      "beats": [
+        {
+          "beat": 13,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "In December 1985, Dhaka hosted a summit.",
+          "visual": "Ink conference hall in Dhaka with a long round table, Asha and Raj peeking in.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 14,
+          "cardType": "whiteboard-prop",
+          "label": "SAARC Charter",
+          "emotion": "seriously",
+          "characters": [],
+          "narration": "Seven leaders signed the SAARC charter.",
+          "visual": "Seven stickman leaders around a table with a big scroll labeled SAARC Charter.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 15,
+          "cardType": "map-diagram",
+          "label": "Founders",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Bangladesh, Bhutan, India, Maldives,",
+          "visual": "South Asia map where Bangladesh, Bhutan, India, Maldives light up one by one.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 16,
+          "cardType": "map-diagram",
+          "label": "Founders",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Nepal, Pakistan, and Sri Lanka.",
+          "visual": "Nepal, Pakistan, and Sri Lanka light up, completing a seven-country glow.",
+          "dynamic": true,
+          "motionPrompt": "Seven glowing countries pulse once, then camera lifts to reveal Afghanistan outlined in dotted ink."
+        },
+        {
+          "beat": 17,
+          "cardType": "map-diagram",
+          "label": "Afghanistan · 2007",
+          "emotion": "curiously",
+          "characters": [],
+          "narration": "Afghanistan joined later, in 2007.",
+          "visual": "Dotted Afghanistan outline fills solid with a small 2007 tag.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 18,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "The idea began with Bangladesh.",
+          "visual": "Asha holds a glowing lightbulb above a small Bangladesh outline.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 19,
+          "cardType": "map-diagram",
+          "label": "Secretariat · Kathmandu",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Its secretariat sits in Kathmandu.",
+          "visual": "Mountain-backed Kathmandu pin with a small office building and Raj waving beside it.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 20,
+          "cardType": "whiteboard-prop",
+          "label": "Goal: cooperation",
+          "emotion": "seriously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Goal: cooperation, not conflict.",
+          "visual": "Whiteboard shows a handshake icon circled and a crossed-swords icon crossed out.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 21,
+          "cardType": "whiteboard-prop",
+          "label": "Charter rule",
+          "emotion": "seriously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Leaders agreed to avoid bilateral disputes",
+          "visual": "Charter scroll with a highlighted clause and Raj tapping it with a pointer.",
+          "dynamic": true,
+          "motionPrompt": "Pointer taps the clause, which lifts off the scroll and shrinks into a small padlock icon."
+        },
+        {
+          "beat": 22,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "inside the meeting room.",
+          "visual": "Closed meeting room door with a 'No Bilateral Issues' sign, Asha and Raj outside.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 23,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wryly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Sounds wise. But there's a catch.",
+          "visual": "Raj tilts his head, one eyebrow raised, holding a fish-hook shaped question mark.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 24,
+          "cardType": "red-x",
+          "label": "Silence = frozen",
+          "emotion": "seriously",
+          "characters": [],
+          "narration": "Silence can freeze everything.",
+          "visual": "Round table covered in ice crystals with a red X over a speech bubble.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 3,
+      "title": "Block 3 · SAARC Stalls",
+      "beats": [
+        {
+          "beat": 25,
+          "cardType": "whiteboard-prop",
+          "label": "SAFTA · 2006",
+          "emotion": "calmly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "SAFTA took effect in 2006.",
+          "visual": "Asha beside a whiteboard reading SAFTA 2006 with a trade-agreement stamp.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 26,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "Tariffs were meant to fall.",
+          "visual": "Price tags with tax labels dropping down a staircase of ink steps.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 27,
+          "cardType": "split-compare",
+          "label": "Promise vs reality",
+          "emotion": "wryly",
+          "characters": [],
+          "narration": "Yet intra-regional trade stayed tiny.",
+          "visual": "Left: a big arrow labeled Promise. Right: a thin small arrow labeled Reality.",
+          "dynamic": true,
+          "motionPrompt": "Big arrow on the left deflates and shrinks to match the thin arrow on the right."
+        },
+        {
+          "beat": 28,
+          "cardType": "whiteboard-prop",
+          "label": "~5% of total trade",
+          "emotion": "seriously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Around five percent of total trade.",
+          "visual": "Pie chart with a tiny five percent slice highlighted, Raj pointing at it.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 29,
+          "cardType": "red-x",
+          "label": "Closed routes",
+          "emotion": "urgently",
+          "characters": [],
+          "narration": "Roads, rails, and borders stayed closed.",
+          "visual": "Border gate, rail track, and road each with a red X and a stop sign.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 30,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "wryly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Trucks waited. Goods took detours.",
+          "visual": "Raj beside a long queue of stickman trucks and a winding detour arrow.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 31,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "seriously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Then came the political rift.",
+          "visual": "A crack splitting the ink floor between two groups of stickmen leaders.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 32,
+          "cardType": "map-diagram",
+          "label": "Last summit · Kathmandu 2014",
+          "emotion": "dramatically",
+          "characters": [],
+          "narration": "The 2014 Kathmandu summit was the last.",
+          "visual": "Kathmandu pin with the year 2014 and a final-flag icon planted on top.",
+          "dynamic": true,
+          "motionPrompt": "Flag on the Kathmandu pin tilts and a calendar page flips forward beyond 2014."
+        },
+        {
+          "beat": 33,
+          "cardType": "red-x",
+          "label": "Islamabad 2016",
+          "emotion": "seriously",
+          "characters": [],
+          "narration": "Islamabad's 2016 summit was called off",
+          "visual": "Islamabad summit banner with a big red X stamped across it.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 34,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "seriously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "after several members withdrew.",
+          "visual": "Several stickman delegates walking away from a table, leaving empty chairs.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 35,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "Since then, the summit table sits empty.",
+          "visual": "Dusty empty round table with cobwebs while Asha and Raj look at it sadly.",
+          "dynamic": true,
+          "motionPrompt": "Dust drifts across the empty table as Asha turns and points toward a new door on the map."
+        },
+        {
+          "beat": 36,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curiously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "So countries looked for another door.",
+          "visual": "Asha stands before a new glowing door drawn on the edge of the Bay of Bengal.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 4,
+      "title": "Block 4 · Enter BIMSTEC",
+      "beats": [
+        {
+          "beat": 37,
+          "cardType": "whiteboard-prop",
+          "label": "BIMSTEC",
+          "emotion": "warmly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "That door was BIMSTEC.",
+          "visual": "Door swings open revealing a bold BIMSTEC logo-style lettering in ink.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 38,
+          "cardType": "map-diagram",
+          "label": "Bangkok · 1997",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Born in Bangkok, 1997.",
+          "visual": "Map pin on Bangkok with the year 1997 and a small birth-cake icon.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 39,
+          "cardType": "whiteboard-prop",
+          "label": "Bay of Bengal Initiative",
+          "emotion": "curiously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Bay of Bengal Initiative",
+          "visual": "Raj writes 'Bay of Bengal Initiative' on a whiteboard above a drawn bay.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 40,
+          "cardType": "whiteboard-prop",
+          "label": "Multi-Sectoral Technical",
+          "emotion": "curiously",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "for Multi-Sectoral Technical,",
+          "visual": "Whiteboard adds gear and wrench icons next to the first line.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 41,
+          "cardType": "whiteboard-prop",
+          "label": "and Economic Cooperation",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "and Economic Cooperation.",
+          "visual": "Whiteboard adds coin and ship icons completing the full name.",
+          "dynamic": true,
+          "motionPrompt": "Whiteboard text collapses into a small acronym badge that slides toward a seven-country map."
+        },
+        {
+          "beat": 42,
+          "cardType": "map-diagram",
+          "label": "5 South Asian members",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Seven members: five South Asian,",
+          "visual": "Bangladesh, Bhutan, India, Nepal, Sri Lanka highlighted in one color on the map.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 43,
+          "cardType": "map-diagram",
+          "label": "+ Myanmar, Thailand",
+          "emotion": "warmly",
+          "characters": [],
+          "narration": "plus Myanmar and Thailand.",
+          "visual": "Myanmar and Thailand highlighted in a second color linking to the first group.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 44,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "A bridge between two Asias.",
+          "visual": "Asha and Raj cross a drawn bridge between a South Asia shore and a Southeast Asia shore.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 45,
+          "cardType": "split-compare",
+          "label": "SAARC vs BIMSTEC table",
+          "emotion": "curiously",
+          "characters": [],
+          "narration": "Pakistan is not in the room.",
+          "visual": "Left: SAARC table with eight chairs. Right: BIMSTEC table with seven chairs, Pakistan's chair absent.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 46,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "India-Pakistan tension stays outside.",
+          "visual": "Raj closing a small door on a storm cloud labeled Rivalry.",
+          "dynamic": true,
+          "motionPrompt": "Storm cloud shrinks as the door shuts, then camera pans right to a harbor and ship."
+        },
+        {
+          "beat": 47,
+          "cardType": "map-diagram",
+          "label": "Secretariat · Dhaka",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Its secretariat sits in Dhaka.",
+          "visual": "Dhaka pin with a small office building and a BIMSTEC flag.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 48,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Landlocked Nepal and Bhutan gain sea paths.",
+          "visual": "Asha pointing along a dotted line from mountain kingdoms down to a Bay of Bengal port.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 5,
+      "title": "Block 5 · BIMSTEC Reality",
+      "beats": [
+        {
+          "beat": 49,
+          "cardType": "whiteboard-prop",
+          "label": "Priority sectors",
+          "emotion": "calmly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Energy, transport, trade, and fisheries.",
+          "visual": "Four icons on a whiteboard: lightning bolt, truck, coin, fish.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 50,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "warmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Each sector got a lead country.",
+          "visual": "Raj handing little flags to stickman delegates, each flag matched to an icon.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 51,
+          "cardType": "whiteboard-prop",
+          "label": "FTA talks · 2004",
+          "emotion": "curiously",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "Free trade talks began in 2004.",
+          "visual": "Asha beside a whiteboard with a calendar page 2004 and a handshake sketch.",
+          "dynamic": true,
+          "motionPrompt": "Calendar pages rapidly flip forward as the handshake sketch gathers dust."
+        },
+        {
+          "beat": 52,
+          "cardType": "red-x",
+          "label": "Still unfinished",
+          "emotion": "wryly",
+          "characters": [],
+          "narration": "Two decades on, still unfinished.",
+          "visual": "Half-written contract with a cobweb and a red X on the signature line.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 53,
+          "cardType": "whiteboard-prop",
+          "label": "Charter · 2022",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "The charter finally came in 2022,",
+          "visual": "Raj holding a freshly signed charter scroll stamped 2022.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 54,
+          "cardType": "whiteboard-prop",
+          "label": "Legal identity",
+          "emotion": "warmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "giving BIMSTEC legal personality.",
+          "visual": "Badge icon with a small ID card stamped 'Official' beside the scroll.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 55,
+          "cardType": "map-diagram",
+          "label": "Bangkok summit · 2025",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Bangkok hosted the 2025 summit.",
+          "visual": "Bangkok pin with a summit hall icon and the year 2025.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 56,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "seriously",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "Leaders pledged stronger connectivity and security.",
+          "visual": "Seven stickman leaders shaking hands over a road-and-ship diagram.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 57,
+          "cardType": "split-compare",
+          "label": "Promise vs delivery",
+          "emotion": "wryly",
+          "characters": [],
+          "narration": "Promise is big. Delivery is slow.",
+          "visual": "Left: huge blueprint roll. Right: a snail carrying a tiny brick.",
+          "dynamic": true,
+          "motionPrompt": "Snail inches across the frame toward the blueprint while the camera slowly pulls back."
+        },
+        {
+          "beat": 58,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "calmly",
+          "characters": [
+            "RAJ"
+          ],
+          "narration": "Roads and power grids",
+          "visual": "Raj looking at a half-built road and a power line ending in mid-air.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 59,
+          "cardType": "whiteboard-prop",
+          "label": "Blueprints",
+          "emotion": "wryly",
+          "characters": [
+            "ASHA"
+          ],
+          "narration": "are still mostly blueprints.",
+          "visual": "Asha pinning blueprints on a wall, each marked 'Planned'.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 60,
+          "cardType": "flat-scene",
+          "label": "",
+          "emotion": "curiously",
+          "characters": [
+            "ASHA",
+            "RAJ"
+          ],
+          "narration": "Now, the club everyone envies.",
+          "visual": "Asha and Raj gazing across a sea at a shining skyline labeled ASEAN.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 6,
+      "title": "Block 6 · ASEAN Origins",
+      "beats": [
+        {
+          "beat": 61,
+          "cardType": "map-diagram",
+          "label": "Bangkok · 1967",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Bangkok again, August 1967.",
+          "visual": "Bangkok pin with the date August 1967 and a signing-table icon.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 62,
+          "cardType": "whiteboard-prop",
+          "label": "Bangkok Declaration",
+          "emotion": "seriously",
+          "characters": [],
+          "narration": "Five founders signed the Bangkok Declaration.",
+          "visual": "Five stickman founders around a table signing a scroll titled Bangkok Declaration.",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 63,
+          "cardType": "map-diagram",
+          "label": "Founders",
+          "emotion": "calmly",
+          "characters": [],
+          "narration": "Indonesia, Malaysia, Philippines,",
+          "visual": "Map of Southeast Asia lighting up Indonesia, Malaysia, and Philippines.",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-03T06:31:28.497Z"
+}

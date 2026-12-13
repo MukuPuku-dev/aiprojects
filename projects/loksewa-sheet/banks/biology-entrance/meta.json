@@ -1,0 +1,135 @@
+{
+  "slug": "biology-entrance",
+  "name": "Biology GK",
+  "icon": "🧬",
+  "description": "",
+  "examContext": "Competitive Medical & Science Entrance Exams (CEE / NEET / MBBS)",
+  "language": "English",
+  "userPrompt": "Do a research and generate 2000 MCQs that are likely to be asked in competitive entrance exams from Biology that have been asked previously and can be asked again or high-yield important questions.",
+  "targetCount": 2000,
+  "useDeepResearch": true,
+  "syllabus": [
+    {
+      "id": "biological-classification-microbes",
+      "name": "Biological Classification, Monera, Protista, Fungi & Viruses",
+      "targetCount": 90
+    },
+    {
+      "id": "plant-kingdom-biodiversity",
+      "name": "Plant Kingdom: Algae, Bryophytes, Pteridophytes & Gymnosperms",
+      "targetCount": 85
+    },
+    {
+      "id": "morphology-anatomy-flowering-plants",
+      "name": "Morphology, Taxonomy & Anatomy of Flowering Plants",
+      "targetCount": 90
+    },
+    {
+      "id": "animal-kingdom-classification",
+      "name": "Animal Kingdom: Non-Chordates & Chordates Classification",
+      "targetCount": 100
+    },
+    {
+      "id": "animal-tissues-histology",
+      "name": "Structural Organisation & Animal Tissues (Histology)",
+      "targetCount": 70
+    },
+    {
+      "id": "selected-animals-type-study",
+      "name": "Type Study: Plasmodium, Earthworm (Pheretima) & Frog (Rana)",
+      "targetCount": 75
+    },
+    {
+      "id": "cell-biology-organelles",
+      "name": "Cell Biology: Ultrastructure, Organelles & Biomembranes",
+      "targetCount": 85
+    },
+    {
+      "id": "biomolecules-enzymes",
+      "name": "Biomolecules: Carbohydrates, Proteins, Lipids, Nucleic Acids & Enzymes",
+      "targetCount": 80
+    },
+    {
+      "id": "cell-cycle-division",
+      "name": "Cell Cycle, Mitosis & Meiosis",
+      "targetCount": 65
+    },
+    {
+      "id": "plant-physiology-transport-photosynthesis",
+      "name": "Plant Physiology: Water Relations, Mineral Nutrition & Photosynthesis",
+      "targetCount": 85
+    },
+    {
+      "id": "plant-respiration-growth-regulators",
+      "name": "Plant Respiration & Plant Growth Regulators (Phytohormones)",
+      "targetCount": 65
+    },
+    {
+      "id": "plant-reproduction-developmental-botany",
+      "name": "Sexual Reproduction in Flowering Plants & Developmental Botany",
+      "targetCount": 85
+    },
+    {
+      "id": "human-digestion-respiration",
+      "name": "Human Physiology: Digestion, Absorption & Breathing Mechanics",
+      "targetCount": 85
+    },
+    {
+      "id": "human-circulation-excretion",
+      "name": "Human Physiology: Body Fluids, Circulation & Excretory System",
+      "targetCount": 90
+    },
+    {
+      "id": "human-locomotion-neural-control",
+      "name": "Human Physiology: Locomotion, Nervous System & Sense Organs",
+      "targetCount": 85
+    },
+    {
+      "id": "human-endocrine-system",
+      "name": "Human Physiology: Endocrine Glands, Hormones & Disorders",
+      "targetCount": 80
+    },
+    {
+      "id": "human-reproduction-health",
+      "name": "Human Reproduction, Embryology & Reproductive Health",
+      "targetCount": 90
+    },
+    {
+      "id": "principles-of-inheritance",
+      "name": "Genetics: Mendelian & Post-Mendelian Inheritance and Variation",
+      "targetCount": 95
+    },
+    {
+      "id": "molecular-basis-of-inheritance",
+      "name": "Molecular Biology: DNA Replication, Transcription, Translation & Gene Regulation",
+      "targetCount": 105
+    },
+    {
+      "id": "evolutionary-biology",
+      "name": "Origin of Life, Theories of Evolution & Human Evolution",
+      "targetCount": 70
+    },
+    {
+      "id": "human-health-diseases-immunology",
+      "name": "Human Health, Microbial Diseases, Immunology & Vaccines",
+      "targetCount": 95
+    },
+    {
+      "id": "biotechnology-principles-applications",
+      "name": "Biotechnology: Recombinant DNA, PCR, Vectors & Applications",
+      "targetCount": 90
+    },
+    {
+      "id": "applied-biology-microbes-welfare",
+      "name": "Applied Biology: Microbes in Human Welfare, Plant Breeding & Medical Technology",
+      "targetCount": 50
+    },
+    {
+      "id": "ecology-environment-conservation",
+      "name": "Ecology, Ecosystems, Pollution, Animal Behavior & Biodiversity Conservation",
+      "targetCount": 90
+    }
+  ],
+  "createdAt": "2026-12-07T06:13:30.932Z",
+  "updatedAt": "2026-12-07T12:33:21.613Z"
+}

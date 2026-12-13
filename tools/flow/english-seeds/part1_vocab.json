@@ -1,0 +1,2172 @@
+[
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'diligent'?",
+    "options": [
+      "Reckless",
+      "Hardworking",
+      "Careless",
+      "Sluggish"
+    ],
+    "answer": "Hardworking",
+    "explanation": "'Diligent' describes someone who shows steady, careful, and hardworking effort."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select the best antonym for the word 'scarce'.",
+    "options": [
+      "Plentiful",
+      "Meager",
+      "Limited",
+      "Rare"
+    ],
+    "answer": "Plentiful",
+    "explanation": "'Scarce' means in short supply, so its opposite is 'plentiful'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'brief'?",
+    "options": [
+      "Lengthy",
+      "Endless",
+      "Concise",
+      "Rambling"
+    ],
+    "answer": "Concise",
+    "explanation": "Both 'brief' and 'concise' describe something short and to the point."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the word most opposite in meaning to 'hostile'.",
+    "options": [
+      "Aggressive",
+      "Bitter",
+      "Harsh",
+      "Friendly"
+    ],
+    "answer": "Friendly",
+    "explanation": "'Hostile' means unfriendly or antagonistic, making 'friendly' its direct antonym."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'cautious'?",
+    "options": [
+      "Careful",
+      "Rash",
+      "Hasty",
+      "Impulsive"
+    ],
+    "answer": "Careful",
+    "explanation": "'Cautious' means being careful to avoid potential danger or mistakes."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select the antonym of the verb 'expand'.",
+    "options": [
+      "Enlarge",
+      "Shrink",
+      "Stretch",
+      "Multiply"
+    ],
+    "answer": "Shrink",
+    "explanation": "'Expand' means to grow larger, whereas 'shrink' means to become smaller."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'feeble'?",
+    "options": [
+      "Sturdy",
+      "Mighty",
+      "Weak",
+      "Brisk"
+    ],
+    "answer": "Weak",
+    "explanation": "'Feeble' means lacking physical strength or effectiveness, which is synonymous with 'weak'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the antonym for the word 'artificial'.",
+    "options": [
+      "Synthetic",
+      "Imitation",
+      "Manufactured",
+      "Genuine"
+    ],
+    "answer": "Genuine",
+    "explanation": "'Artificial' means human-made or simulated, while 'genuine' means authentic and real."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'drowsy'?",
+    "options": [
+      "Sleepy",
+      "Alert",
+      "Lively",
+      "Restless"
+    ],
+    "answer": "Sleepy",
+    "explanation": "'Drowsy' means tired and ready to fall asleep, matching 'sleepy'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select the word most opposite in meaning to 'transparent'.",
+    "options": [
+      "Clear",
+      "Opaque",
+      "Glossy",
+      "Bright"
+    ],
+    "answer": "Opaque",
+    "explanation": "'Transparent' allows light to pass through clearly, whereas 'opaque' blocks light completely."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'ambiguous'?",
+    "options": [
+      "Certain",
+      "Exact",
+      "Unclear",
+      "Obvious"
+    ],
+    "answer": "Unclear",
+    "explanation": "'Ambiguous' means open to more than one interpretation and therefore unclear."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the best antonym for 'arrogant'.",
+    "options": [
+      "Proud",
+      "Boastful",
+      "Haughty",
+      "Humble"
+    ],
+    "answer": "Humble",
+    "explanation": "'Arrogant' describes an exaggerated sense of superiority, the opposite of 'humble'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'resilient'?",
+    "options": [
+      "Adaptable",
+      "Fragile",
+      "Brittle",
+      "Rigid"
+    ],
+    "answer": "Adaptable",
+    "explanation": "'Resilient' means able to recover quickly and adapt well to difficulty."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the word most opposite in meaning to 'alleviate'.",
+    "options": [
+      "Relieve",
+      "Worsen",
+      "Soothe",
+      "Ease"
+    ],
+    "answer": "Worsen",
+    "explanation": "'Alleviate' means to make pain or hardship less severe, while 'worsen' intensifies it."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'obstinate'?",
+    "options": [
+      "Flexible",
+      "Docile",
+      "Stubborn",
+      "Compliant"
+    ],
+    "answer": "Stubborn",
+    "explanation": "'Obstinate' refers to someone who stubbornly refuses to change their opinion or course."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the best antonym for the word 'verbose'.",
+    "options": [
+      "Wordy",
+      "Rambling",
+      "Talkative",
+      "Succinct"
+    ],
+    "answer": "Succinct",
+    "explanation": "'Verbose' means using too many words, whereas 'succinct' means brief and clearly expressed."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'clandestine'?",
+    "options": [
+      "Secret",
+      "Public",
+      "Overt",
+      "Blatant"
+    ],
+    "answer": "Secret",
+    "explanation": "'Clandestine' describes activities kept hidden or done in secret."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the antonym of the adjective 'lethargic'.",
+    "options": [
+      "Weary",
+      "Energetic",
+      "Idle",
+      "Listless"
+    ],
+    "answer": "Energetic",
+    "explanation": "'Lethargic' means lacking energy or enthusiasm, making 'energetic' its direct opposite."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'plausible'?",
+    "options": [
+      "Absurd",
+      "Doubtful",
+      "Believable",
+      "Improbable"
+    ],
+    "answer": "Believable",
+    "explanation": "'Plausible' describes an argument or statement that seems reasonable and believable."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the word most opposite in meaning to 'reckless'.",
+    "options": [
+      "Foolish",
+      "Hasty",
+      "Carefree",
+      "Prudent"
+    ],
+    "answer": "Prudent",
+    "explanation": "'Reckless' means acting without regard for danger, whereas 'prudent' means wise and careful."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'affluent'?",
+    "options": [
+      "Wealthy",
+      "Destitute",
+      "Needy",
+      "Impoverished"
+    ],
+    "answer": "Wealthy",
+    "explanation": "'Affluent' describes people or communities that have great material wealth."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the best antonym for the noun 'discord'.",
+    "options": [
+      "Strife",
+      "Harmony",
+      "Friction",
+      "Conflict"
+    ],
+    "answer": "Harmony",
+    "explanation": "'Discord' means disagreement or clash, so its opposite is 'harmony'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'vindictive'?",
+    "options": [
+      "Forgiving",
+      "Merciful",
+      "Revengeful",
+      "Gentle"
+    ],
+    "answer": "Revengeful",
+    "explanation": "'Vindictive' describes a strong, unreasoning desire for revenge."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the antonym for the adjective 'banal'.",
+    "options": [
+      "Trite",
+      "Commonplace",
+      "Dull",
+      "Original"
+    ],
+    "answer": "Original",
+    "explanation": "'Banal' means so predictable and ordinary as to lack freshness, opposite of 'original'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'tangible'?",
+    "options": [
+      "Concrete",
+      "Abstract",
+      "Imaginary",
+      "Vague"
+    ],
+    "answer": "Concrete",
+    "explanation": "'Tangible' means perceptible by touch or clearly real and concrete."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the word most opposite in meaning to 'audacious'.",
+    "options": [
+      "Daring",
+      "Timid",
+      "Fearless",
+      "Brazen"
+    ],
+    "answer": "Timid",
+    "explanation": "'Audacious' means boldly willing to take risks, whereas 'timid' means shy and fearful."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'loquacious'?",
+    "options": [
+      "Reticent",
+      "Reserved",
+      "Talkative",
+      "Silent"
+    ],
+    "answer": "Talkative",
+    "explanation": "'Loquacious' describes someone who tends to talk a great deal."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the best antonym for the word 'magnanimous'.",
+    "options": [
+      "Noble",
+      "Gracious",
+      "Chivalrous",
+      "Petty"
+    ],
+    "answer": "Petty",
+    "explanation": "'Magnanimous' means noble and forgiving toward rivals, while 'petty' means small-minded."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'pernicious'?",
+    "options": [
+      "Harmful",
+      "Beneficial",
+      "Harmless",
+      "Wholesome"
+    ],
+    "answer": "Harmful",
+    "explanation": "'Pernicious' means causing serious damage in a gradual or subtle way."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the antonym of the word 'equivocal'.",
+    "options": [
+      "Cryptic",
+      "Definite",
+      "Uncertain",
+      "Evasive"
+    ],
+    "answer": "Definite",
+    "explanation": "'Equivocal' means deliberately vague or ambiguous, whereas 'definite' is clear and certain."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'sycophant'?",
+    "options": [
+      "Critic",
+      "Skeptic",
+      "Flatterer",
+      "Rebel"
+    ],
+    "answer": "Flatterer",
+    "explanation": "A 'sycophant' is an insincere flatterer who praises powerful people for personal gain."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the word most opposite in meaning to 'fastidious'.",
+    "options": [
+      "Picky",
+      "Particular",
+      "Demanding",
+      "Sloppy"
+    ],
+    "answer": "Sloppy",
+    "explanation": "'Fastidious' means very attentive to accuracy and detail, the opposite of 'sloppy'."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'intrepid'?",
+    "options": [
+      "Fearless",
+      "Cowardly",
+      "Nervous",
+      "Hesitant"
+    ],
+    "answer": "Fearless",
+    "explanation": "'Intrepid' means fearless and adventurous in the face of danger."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the best antonym for the verb 'obfuscate'.",
+    "options": [
+      "Confuse",
+      "Clarify",
+      "Cloud",
+      "Complicate"
+    ],
+    "answer": "Clarify",
+    "explanation": "'Obfuscate' means to make something deliberately obscure or confusing, whereas 'clarify' makes it clear."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is closest in meaning to 'parsimonious'?",
+    "options": [
+      "Lavish",
+      "Extravagant",
+      "Stingy",
+      "Charitable"
+    ],
+    "answer": "Stingy",
+    "explanation": "'Parsimonious' means extremely unwilling to spend money or share resources."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the antonym for the adjective 'ebullient'.",
+    "options": [
+      "Exuberant",
+      "Cheerful",
+      "Buoyant",
+      "Subdued"
+    ],
+    "answer": "Subdued",
+    "explanation": "'Ebullient' means overflowing with cheerful energy, while 'subdued' means quiet and restrained."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is a synonym for 'recalcitrant'?",
+    "options": [
+      "Defiant",
+      "Obedient",
+      "Submissive",
+      "Yielding"
+    ],
+    "answer": "Defiant",
+    "explanation": "'Recalcitrant' describes someone stubbornly uncooperative and defiant toward authority."
+  },
+  {
+    "topicId": "synonyms-antonyms",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the word most opposite in meaning to 'venerable'.",
+    "options": [
+      "Esteemed",
+      "Disreputable",
+      "Honored",
+      "Respected"
+    ],
+    "answer": "Disreputable",
+    "explanation": "'Venerable' means accorded great respect due to age or dignity, opposite of 'disreputable'."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "What is a single word for a person who writes someone else's life story?",
+    "options": [
+      "Autobiographer",
+      "Biographer",
+      "Cartographer",
+      "Calligrapher"
+    ],
+    "answer": "Biographer",
+    "explanation": "A 'biographer' writes an account of another person's life, unlike an autobiographer."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word refers to a list of books or sources cited in a work?",
+    "options": [
+      "Biography",
+      "Anthology",
+      "Bibliography",
+      "Glossary"
+    ],
+    "answer": "Bibliography",
+    "explanation": "A 'bibliography' lists the books, articles, and references consulted or cited."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the one-word substitute for a person who always expects the worst outcome.",
+    "options": [
+      "Altruist",
+      "Realist",
+      "Idealist",
+      "Pessimist"
+    ],
+    "answer": "Pessimist",
+    "explanation": "A 'pessimist' tends to see the worst aspect of situations and expect bad results."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word describes handwriting that is impossible to read?",
+    "options": [
+      "Illegible",
+      "Ineligible",
+      "Inaudible",
+      "Invisible"
+    ],
+    "answer": "Illegible",
+    "explanation": "'Illegible' means not clear enough to be read, whereas 'ineligible' means unqualified."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a person who journeys to a sacred place for devotion?",
+    "options": [
+      "Nomad",
+      "Pilgrim",
+      "Immigrant",
+      "Vagrant"
+    ],
+    "answer": "Pilgrim",
+    "explanation": "A 'pilgrim' travels to a holy or sacred destination for religious reasons."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word means a large enclosure where birds are kept?",
+    "options": [
+      "Apiary",
+      "Aquarium",
+      "Aviary",
+      "Sanctuary"
+    ],
+    "answer": "Aviary",
+    "explanation": "An 'aviary' houses birds (from Latin 'avis'), whereas an 'apiary' houses bees."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a person who never drinks alcoholic beverages.",
+    "options": [
+      "Connoisseur",
+      "Gourmet",
+      "Epicure",
+      "Teetotaler"
+    ],
+    "answer": "Teetotaler",
+    "explanation": "A 'teetotaler' practices complete abstinence from alcoholic drinks."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "What is the one-word term for an extreme fear of enclosed spaces?",
+    "options": [
+      "Claustrophobia",
+      "Agoraphobia",
+      "Acrophobia",
+      "Hydrophobia"
+    ],
+    "answer": "Claustrophobia",
+    "explanation": "'Claustrophobia' is an intense, irrational fear of confined or small spaces."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word denotes a system of government ruled by elected representatives of the people?",
+    "options": [
+      "Autocracy",
+      "Democracy",
+      "Theocracy",
+      "Monarchy"
+    ],
+    "answer": "Democracy",
+    "explanation": "'Democracy' comes from Greek roots meaning rule by the people."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select one word for a person who pursues an activity for pleasure rather than pay.",
+    "options": [
+      "Veteran",
+      "Specialist",
+      "Amateur",
+      "Mentor"
+    ],
+    "answer": "Amateur",
+    "explanation": "An 'amateur' engages in a sport or art unpaid, out of love for it."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which word means a medicine that counteracts the effects of a poison?",
+    "options": [
+      "Antibiotic",
+      "Antiseptic",
+      "Analgesic",
+      "Antidote"
+    ],
+    "answer": "Antidote",
+    "explanation": "An 'antidote' is a substance given specifically to neutralize a poison or toxin."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a person who promotes human welfare through charitable donations?",
+    "options": [
+      "Philanthropist",
+      "Misanthrope",
+      "Narcissist",
+      "Egoist"
+    ],
+    "answer": "Philanthropist",
+    "explanation": "A 'philanthropist' loves humanity and gives money or effort to improve others' lives."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word describes a person who believes the existence of God is unknowable?",
+    "options": [
+      "Atheist",
+      "Agnostic",
+      "Theist",
+      "Fanatic"
+    ],
+    "answer": "Agnostic",
+    "explanation": "An 'agnostic' holds that nothing is known or can be known about the existence of God."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select one word for a person who collects or studies postage stamps.",
+    "options": [
+      "Numismatist",
+      "Botanist",
+      "Philatelist",
+      "Archivist"
+    ],
+    "answer": "Philatelist",
+    "explanation": "A 'philatelist' collects and studies postage stamps and postal history."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word means the study or collection of coins and currency?",
+    "options": [
+      "Philately",
+      "Epigraphy",
+      "Heraldry",
+      "Numismatics"
+    ],
+    "answer": "Numismatics",
+    "explanation": "'Numismatics' is the study and collection of coins, banknotes, and medals."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a being that has unlimited power.",
+    "options": [
+      "Omnipotent",
+      "Omniscient",
+      "Omnipresent",
+      "Omnivorous"
+    ],
+    "answer": "Omnipotent",
+    "explanation": "'Omnipotent' combines 'omni' (all) and 'potent' (powerful) to mean all-powerful."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word describes someone who possesses complete and unlimited knowledge?",
+    "options": [
+      "Omnipotent",
+      "Omniscient",
+      "Omnipresent",
+      "Prescient"
+    ],
+    "answer": "Omniscient",
+    "explanation": "'Omniscient' means knowing everything, derived from Latin roots for 'all' and 'knowing'."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is the one-word term for the killing of one's own brother?",
+    "options": [
+      "Patricide",
+      "Matricide",
+      "Fratricide",
+      "Regicide"
+    ],
+    "answer": "Fratricide",
+    "explanation": "'Fratricide' comes from Latin 'frater' (brother) and '-cide' (killing)."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word refers to a place where beehives are kept for honey production?",
+    "options": [
+      "Aviary",
+      "Orchard",
+      "Granary",
+      "Apiary"
+    ],
+    "answer": "Apiary",
+    "explanation": "An 'apiary' is a collection of beehives (from Latin 'apis', meaning bee)."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a person who walks while asleep.",
+    "options": [
+      "Somnambulist",
+      "Insomniac",
+      "Hypnotist",
+      "Ventriloquist"
+    ],
+    "answer": "Somnambulist",
+    "explanation": "A 'somnambulist' is a sleepwalker, from Latin 'somnus' (sleep) and 'ambulare' (walk)."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word describes a speech spoken by a character alone on stage?",
+    "options": [
+      "Dialogue",
+      "Soliloquy",
+      "Epilogue",
+      "Prologue"
+    ],
+    "answer": "Soliloquy",
+    "explanation": "A 'soliloquy' reveals a character's inner thoughts aloud while alone onstage."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is a single word for something certain to happen and impossible to avoid?",
+    "options": [
+      "Infallible",
+      "Indelible",
+      "Inevitable",
+      "Incorrigible"
+    ],
+    "answer": "Inevitable",
+    "explanation": "'Inevitable' means unavoidable and bound to occur."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select one word for someone considered incapable of making mistakes.",
+    "options": [
+      "Invincible",
+      "Invulnerable",
+      "Inevitable",
+      "Infallible"
+    ],
+    "answer": "Infallible",
+    "explanation": "'Infallible' means never failing or making an error."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word names a humorous five-line poem with an AABBA rhyme scheme?",
+    "options": [
+      "Limerick",
+      "Sonnet",
+      "Haiku",
+      "Elegy"
+    ],
+    "answer": "Limerick",
+    "explanation": "A 'limerick' is a playful five-line verse following the strict AABBA rhyme pattern."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a person who endures pain or hardship without complaining.",
+    "options": [
+      "Hedonist",
+      "Stoic",
+      "Epicurean",
+      "Cynic"
+    ],
+    "answer": "Stoic",
+    "explanation": "A 'stoic' remains calm and uncomplaining in the face of pain or adversity."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a government ruled by religious leaders in God's name?",
+    "options": [
+      "Plutocracy",
+      "Aristocracy",
+      "Theocracy",
+      "Meritocracy"
+    ],
+    "answer": "Theocracy",
+    "explanation": "'Theocracy' derives from Greek 'theos' (God) and 'kratos' (rule)."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word means a person who dislikes or distrusts humankind?",
+    "options": [
+      "Misogynist",
+      "Philanthropist",
+      "Ascetic",
+      "Misanthrope"
+    ],
+    "answer": "Misanthrope",
+    "explanation": "A 'misanthrope' avoids human society out of dislike or distrust of people."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select one word for an official pardon granted to political offenders.",
+    "options": [
+      "Amnesty",
+      "Armistice",
+      "Asylum",
+      "Verdict"
+    ],
+    "answer": "Amnesty",
+    "explanation": "'Amnesty' is a formal government pardon excusing a group of political offenses."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a specialist who draws or produces maps?",
+    "options": [
+      "Choreographer",
+      "Cartographer",
+      "Stenographer",
+      "Demographer"
+    ],
+    "answer": "Cartographer",
+    "explanation": "A 'cartographer' designs and creates geographic maps and charts."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word denotes a person who writes or compiles dictionaries?",
+    "options": [
+      "Calligrapher",
+      "Bibliographer",
+      "Lexicographer",
+      "Demographer"
+    ],
+    "answer": "Lexicographer",
+    "explanation": "A 'lexicographer' edits, compiles, and defines entries for dictionaries."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a person who practices strict self-denial for spiritual discipline.",
+    "options": [
+      "Aesthetic",
+      "Hedonist",
+      "Libertine",
+      "Ascetic"
+    ],
+    "answer": "Ascetic",
+    "explanation": "An 'ascetic' abstains from worldly indulgences, often for religious or philosophical reasons."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a government controlled exclusively by the wealthy class?",
+    "options": [
+      "Plutocracy",
+      "Autocracy",
+      "Technocracy",
+      "Kleptocracy"
+    ],
+    "answer": "Plutocracy",
+    "explanation": "'Plutocracy' comes from Greek 'ploutos' (wealth) and refers to rule by the rich."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word names an artist skilled in decorative, stylized handwriting?",
+    "options": [
+      "Typographer",
+      "Calligrapher",
+      "Lithographer",
+      "Cartographer"
+    ],
+    "answer": "Calligrapher",
+    "explanation": "A 'calligrapher' practices calligraphy, the visual art of beautiful lettering."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select one word for a fraud who falsely claims special knowledge or skill.",
+    "options": [
+      "Virtuoso",
+      "Savant",
+      "Charlatan",
+      "Polymath"
+    ],
+    "answer": "Charlatan",
+    "explanation": "A 'charlatan' is an impostor who deceives others by pretending to have expertise."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which word describes a scholar with deep mastery across many different subjects?",
+    "options": [
+      "Pedant",
+      "Dilettante",
+      "Novice",
+      "Polymath"
+    ],
+    "answer": "Polymath",
+    "explanation": "A 'polymath' draws on wide-ranging knowledge across multiple academic or artistic fields."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "What is one word for a formal speech praising someone who has recently died?",
+    "options": [
+      "Eulogy",
+      "Elegy",
+      "Epitaph",
+      "Obituary"
+    ],
+    "answer": "Eulogy",
+    "explanation": "A 'eulogy' is a tribute speech honoring a deceased person, typically delivered at a funeral."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word means a short inscription carved on a tombstone?",
+    "options": [
+      "Epigram",
+      "Epitaph",
+      "Epilogue",
+      "Epitome"
+    ],
+    "answer": "Epitaph",
+    "explanation": "An 'epitaph' is a brief phrase written on a grave marker in memory of the dead."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose one word for a person who dabbles casually in an art without serious study.",
+    "options": [
+      "Connoisseur",
+      "Virtuoso",
+      "Dilettante",
+      "Maestro"
+    ],
+    "answer": "Dilettante",
+    "explanation": "A 'dilettante' cultivates an area of interest superficially rather than as a dedicated expert."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "What is the one-word term for an intense, irrational fear of heights?",
+    "options": [
+      "Agoraphobia",
+      "Claustrophobia",
+      "Arachnophobia",
+      "Acrophobia"
+    ],
+    "answer": "Acrophobia",
+    "explanation": "'Acrophobia' combines Greek 'akron' (summit or height) with 'phobos' (fear)."
+  },
+  {
+    "topicId": "one-word",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which single word describes someone with an irresistible compulsion to steal?",
+    "options": [
+      "Kleptomaniac",
+      "Pyromaniac",
+      "Megalomaniac",
+      "Hypochondriac"
+    ],
+    "answer": "Kleptomaniac",
+    "explanation": "A 'kleptomaniac' experiences a recurrent, uncontrollable urge to steal items."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word meaning a special right or advantage.",
+    "options": [
+      "Priviledge",
+      "Privilege",
+      "Privilage",
+      "Previlage"
+    ],
+    "answer": "Privilege",
+    "explanation": "'Privilege' is spelled with 'i-l-e-g-e' and has no 'd' before the 'g'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled word referring to a yearly chart of dates.",
+    "options": [
+      "Calender",
+      "Calandar",
+      "Calendar",
+      "Callendar"
+    ],
+    "answer": "Calendar",
+    "explanation": "'Calendar' ends in '-ar', whereas 'calender' is a machine for pressing paper or cloth."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which option correctly spells the word meaning essential or required?",
+    "options": [
+      "Neccessary",
+      "Necesary",
+      "Neccesary",
+      "Necessary"
+    ],
+    "answer": "Necessary",
+    "explanation": "Remember 'one collar, two sleeves': 'necessary' has one 'c' and two 's' letters."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for a place where meals are served.",
+    "options": [
+      "Restaurant",
+      "Restaraunt",
+      "Resturant",
+      "Restuarant"
+    ],
+    "answer": "Restaurant",
+    "explanation": "'Restaurant' keeps the French spelling 'au' in the middle and ends with '-rant'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled word for a space completely devoid of air.",
+    "options": [
+      "Vaccum",
+      "Vacuum",
+      "Vacume",
+      "Vaccuum"
+    ],
+    "answer": "Vacuum",
+    "explanation": "'Vacuum' is spelled with one 'c' and a double 'u'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which option shows the standard spelling of the day after today?",
+    "options": [
+      "Tommorow",
+      "Tomorow",
+      "Tomorrow",
+      "Tommorrow"
+    ],
+    "answer": "Tomorrow",
+    "explanation": "'Tomorrow' has only one 'm' and a double 'r'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence with the correct derivative: She finally made a tough _______.",
+    "options": [
+      "decide",
+      "decisive",
+      "decisively",
+      "decision"
+    ],
+    "answer": "decision",
+    "explanation": "The noun 'decision' is required after the adjective 'tough'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Which negative prefix forms the opposite of the adjective 'legal'?",
+    "options": [
+      "il-",
+      "im-",
+      "ir-",
+      "un-"
+    ],
+    "answer": "il-",
+    "explanation": "Words beginning with 'l' typically take the negative prefix 'il-', forming 'illegal'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "What is the correct plural form of the noun 'thesis'?",
+    "options": [
+      "Thesises",
+      "Theses",
+      "Thesi",
+      "Thesae"
+    ],
+    "answer": "Theses",
+    "explanation": "Greek-origin nouns ending in '-is' change to '-es' in the plural, making 'theses'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence: Her academic _______ earned her a full scholarship.",
+    "options": [
+      "excellent",
+      "excellently",
+      "excellence",
+      "excel"
+    ],
+    "answer": "excellence",
+    "explanation": "A noun ('excellence') is needed as the subject modified by 'her academic'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for a regular musical beat.",
+    "options": [
+      "Rythm",
+      "Rhythym",
+      "Rhythem",
+      "Rhythm"
+    ],
+    "answer": "Rhythm",
+    "explanation": "'Rhythm' contains two 'h' letters and uses 'y' as its only vowel letter."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled word for a ranked system of authority.",
+    "options": [
+      "Hierarchy",
+      "Heirarchy",
+      "Hierarcy",
+      "Hierachy"
+    ],
+    "answer": "Hierarchy",
+    "explanation": "'Hierarchy' starts with 'hier-' (not 'heir-') and ends with '-archy'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which option correctly spells the verb meaning to spell wrongly?",
+    "options": [
+      "Mispell",
+      "Misspell",
+      "Misspel",
+      "Mispel"
+    ],
+    "answer": "Misspell",
+    "explanation": "Adding the prefix 'mis-' to 'spell' keeps both 's' letters, giving 'misspell'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for a burial ground.",
+    "options": [
+      "Cemetary",
+      "Cemetry",
+      "Cemetery",
+      "Semetery"
+    ],
+    "answer": "Cemetery",
+    "explanation": "'Cemetery' uses three 'e' vowels and contains no 'a'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled adjective meaning strange or uncanny.",
+    "options": [
+      "Wierd",
+      "Weard",
+      "Weired",
+      "Weird"
+    ],
+    "answer": "Weird",
+    "explanation": "'Weird' is a famous exception to the 'i before e' rule, spelled 'w-e-i-r-d'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word meaning a formal promise or assurance.",
+    "options": [
+      "Guarantee",
+      "Garantee",
+      "Guarentee",
+      "Gaurantee"
+    ],
+    "answer": "Guarantee",
+    "explanation": "'Guarantee' begins with 'guar-' and ends with '-antee'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which option correctly spells the adjective meaning easily seen or observed?",
+    "options": [
+      "Noticable",
+      "Noticeable",
+      "Noticeble",
+      "Notiseable"
+    ],
+    "answer": "Noticeable",
+    "explanation": "Keep the silent 'e' before '-able' after 'c' so the 'c' stays soft: 'noticeable'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled noun form of 'pronounce'.",
+    "options": [
+      "Pronounciation",
+      "Pronunciasion",
+      "Pronunciation",
+      "Pronuncation"
+    ],
+    "answer": "Pronunciation",
+    "explanation": "Although 'pronounce' has 'ou', its noun form 'pronunciation' drops the 'o'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled adjective meaning playfully troublesome.",
+    "options": [
+      "Mischievious",
+      "Mischevous",
+      "Mischevious",
+      "Mischievous"
+    ],
+    "answer": "Mischievous",
+    "explanation": "'Mischievous' has only three syllables and no 'i' after the 'v'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which of the following words is spelled INCORRECTLY?",
+    "options": [
+      "Febuary",
+      "Library",
+      "Secretary",
+      "January"
+    ],
+    "answer": "Febuary",
+    "explanation": "The second month of the year is spelled 'February', retaining its first 'r'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which negative prefix correctly pairs with the adjective 'mature'?",
+    "options": [
+      "in-",
+      "im-",
+      "un-",
+      "il-"
+    ],
+    "answer": "im-",
+    "explanation": "Adjectives starting with 'm' or 'p' take 'im-', producing 'immature'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which negative prefix correctly pairs with the word 'relevant'?",
+    "options": [
+      "in-",
+      "im-",
+      "ir-",
+      "dis-"
+    ],
+    "answer": "ir-",
+    "explanation": "Words starting with 'r' take the prefix 'ir-', forming 'irrelevant'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence: Every applicant must satisfy all three selection _______.",
+    "options": [
+      "criterion",
+      "criterias",
+      "criterium",
+      "criteria"
+    ],
+    "answer": "criteria",
+    "explanation": "'Criteria' is the plural form of the singular noun 'criterion'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "What is the correct plural form of the noun 'hypothesis'?",
+    "options": [
+      "Hypotheses",
+      "Hypothesises",
+      "Hypothesi",
+      "Hypothesae"
+    ],
+    "answer": "Hypotheses",
+    "explanation": "Like 'thesis' to 'theses', 'hypothesis' forms its plural by changing '-is' to '-es'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence: Voters demanded greater financial _______ from local officials.",
+    "options": [
+      "accountable",
+      "accountability",
+      "accountably",
+      "account"
+    ],
+    "answer": "accountability",
+    "explanation": "The abstract noun 'accountability' properly follows the adjectives 'greater financial'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Which word is the correct verb derivative of the noun 'beauty'?",
+    "options": [
+      "Beautize",
+      "Beauticate",
+      "Beautify",
+      "Beautish"
+    ],
+    "answer": "Beautify",
+    "explanation": "Adding the verb-forming suffix '-ify' to 'beauty' creates 'beautify'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence: New software will _______ our monthly invoicing workflow.",
+    "options": [
+      "simple",
+      "simplicity",
+      "simply",
+      "simplify"
+    ],
+    "answer": "simplify",
+    "explanation": "After the modal verb 'will', the base verb form 'simplify' is required."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word meaning thorough and guided by conscience.",
+    "options": [
+      "Conscientious",
+      "Concientious",
+      "Conscentious",
+      "Conscientous"
+    ],
+    "answer": "Conscientious",
+    "explanation": "'Conscientious' keeps the full root 'scien' and ends with '-tious'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled verb meaning to replace something older.",
+    "options": [
+      "Supercede",
+      "Supersede",
+      "Supersceed",
+      "Superceed"
+    ],
+    "answer": "Supersede",
+    "explanation": "'Supersede' is the only common English verb ending in '-sede' rather than '-cede'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for a period of one thousand years.",
+    "options": [
+      "Milennium",
+      "Millenium",
+      "Millennium",
+      "Milenium"
+    ],
+    "answer": "Millennium",
+    "explanation": "'Millennium' has both a double 'l' and a double 'n'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which option shows the correct spelling of a written survey form?",
+    "options": [
+      "Questionaire",
+      "Questionnair",
+      "Questioneer",
+      "Questionnaire"
+    ],
+    "answer": "Questionnaire",
+    "explanation": "'Questionnaire' keeps its French double 'n' and '-aire' ending."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for a person who coordinates between groups.",
+    "options": [
+      "Liaison",
+      "Liason",
+      "Laison",
+      "Liasion"
+    ],
+    "answer": "Liaison",
+    "explanation": "'Liaison' is spelled 'l-i-a-i-s-o-n' with two 'i' letters surrounding the 'a'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled word meaning general agreement among a group.",
+    "options": [
+      "Concensus",
+      "Consensus",
+      "Consencus",
+      "Consensuss"
+    ],
+    "answer": "Consensus",
+    "explanation": "'Consensus' comes from Latin 'consentire' and uses 's', not 'c', in the second syllable."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled verb meaning to vaccinate against disease.",
+    "options": [
+      "Innoculate",
+      "Inocullate",
+      "Inoculate",
+      "Innaculate"
+    ],
+    "answer": "Inoculate",
+    "explanation": "'Inoculate' has only one 'n' and one 'c', derived from Latin 'in-' plus 'oculus'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Which option correctly spells the word for glowing, bright-colored lighting?",
+    "options": [
+      "Flourescent",
+      "Florescent",
+      "Fluoresent",
+      "Fluorescent"
+    ],
+    "answer": "Fluorescent",
+    "explanation": "'Fluorescent' starts with 'fluo-' (from fluorite) and includes the 'sc' cluster."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Select the correctly spelled word meaning persistence despite obstacles.",
+    "options": [
+      "Perseverance",
+      "Perseverence",
+      "Perserverance",
+      "Persaverance"
+    ],
+    "answer": "Perseverance",
+    "explanation": "'Perseverance' has no second 'r' before 'v' and ends in '-ance'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correctly spelled word for someone who launches a business.",
+    "options": [
+      "Entreprenuer",
+      "Entrepreneur",
+      "Entrapreneur",
+      "Entrepreuner"
+    ],
+    "answer": "Entrepreneur",
+    "explanation": "'Entrepreneur' retains its French spelling with '-pre-' and '-neur' at the end."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "What is the correct plural form of the noun 'analysis'?",
+    "options": [
+      "Analysises",
+      "Analysi",
+      "Analyses",
+      "Analysae"
+    ],
+    "answer": "Analyses",
+    "explanation": "Nouns of Greek origin ending in '-sis' take '-ses' in the plural, yielding 'analyses'."
+  },
+  {
+    "topicId": "derivatives-spelling",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Complete the sentence: His _______ remarks offended several senior diplomats.",
+    "options": [
+      "contempt",
+      "contemptuously",
+      "contemn",
+      "contemptuous"
+    ],
+    "answer": "contemptuous",
+    "explanation": "The adjective 'contemptuous' (showing scorn) correctly modifies the noun 'remarks'."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "I do not know _______ the flight will depart on time.",
+    "options": [
+      "whether",
+      "weather",
+      "wether",
+      "whither"
+    ],
+    "answer": "whether",
+    "explanation": "'Whether' introduces a choice or doubt, whereas 'weather' refers to atmospheric conditions."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Press the _______ pedal gently when driving on icy roads.",
+    "options": [
+      "break",
+      "brake",
+      "broke",
+      "braking"
+    ],
+    "answer": "brake",
+    "explanation": "A 'brake' slows down a vehicle, while 'break' means to fracture or pause."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Architects inspected the construction _______ before approving the final blueprint.",
+    "options": [
+      "sight",
+      "cite",
+      "site",
+      "scythe"
+    ],
+    "answer": "site",
+    "explanation": "'Site' means a physical location, 'sight' means vision, and 'cite' means to quote."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The old wooden bridge could not _______ the heavy truck's weight.",
+    "options": [
+      "bare",
+      "bier",
+      "beer",
+      "bear"
+    ],
+    "answer": "bear",
+    "explanation": "The verb 'bear' means to support or endure, whereas 'bare' means uncovered."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "After years of tension, both nations signed a lasting _______ treaty.",
+    "options": [
+      "peace",
+      "piece",
+      "pace",
+      "peas"
+    ],
+    "answer": "peace",
+    "explanation": "'Peace' means freedom from conflict, while 'piece' refers to a portion of something."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Speak louder so everyone in the back row can _______ you.",
+    "options": [
+      "here",
+      "hear",
+      "heir",
+      "hare"
+    ],
+    "answer": "hear",
+    "explanation": "'Hear' is the verb for perceiving sound, while 'here' indicates a place."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Engineers reinforced the skyscraper frame with high-strength _______.",
+    "options": [
+      "steal",
+      "stile",
+      "steel",
+      "stale"
+    ],
+    "answer": "steel",
+    "explanation": "'Steel' is a strong metal alloy, whereas 'steal' means to take without permission."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Do not _______ clean drinking water during the dry summer season.",
+    "options": [
+      "waist",
+      "wrest",
+      "west",
+      "waste"
+    ],
+    "answer": "waste",
+    "explanation": "'Waste' means to use carelessly, while 'waist' is the middle part of the body."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Sift two cups of white _______ before mixing the cake batter.",
+    "options": [
+      "flour",
+      "flower",
+      "floor",
+      "flare"
+    ],
+    "answer": "flour",
+    "explanation": "'Flour' is ground grain used in baking, whereas 'flower' is a plant blossom."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Check the front desk to see if any urgent _______ arrived.",
+    "options": [
+      "male",
+      "mail",
+      "mall",
+      "maul"
+    ],
+    "answer": "mail",
+    "explanation": "'Mail' refers to letters and packages, whereas 'male' refers to biological sex."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The grandmother told an unforgettable _______ about her childhood mountain village.",
+    "options": [
+      "tail",
+      "tall",
+      "tale",
+      "tile"
+    ],
+    "answer": "tale",
+    "explanation": "'Tale' means a story or narrative, while 'tail' is an animal's rear appendage."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Severe thunderstorms forced the airline to _______ its original flight route.",
+    "options": [
+      "altar",
+      "alder",
+      "utter",
+      "alter"
+    ],
+    "answer": "alter",
+    "explanation": "'Alter' is a verb meaning to change, whereas 'altar' is a sacred table in a shrine."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The carpenter smoothed the _______ timber with fine-grit sandpaper.",
+    "options": [
+      "coarse",
+      "course",
+      "cause",
+      "corpse"
+    ],
+    "answer": "coarse",
+    "explanation": "'Coarse' means rough in texture, while 'course' refers to a path, class, or meal."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Two rival knights agreed to settle their dispute in a _______.",
+    "options": [
+      "dual",
+      "duel",
+      "dole",
+      "drool"
+    ],
+    "answer": "duel",
+    "explanation": "A 'duel' is a formal contest between two opponents, while 'dual' means consisting of two parts."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She has a natural _______ for designing bright, minimalist interiors.",
+    "options": [
+      "flare",
+      "flayer",
+      "flair",
+      "floor"
+    ],
+    "answer": "flair",
+    "explanation": "'Flair' means stylish talent or instinct, whereas 'flare' means a sudden burst of light or flame."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "A _______ of excited fans rushed toward the open stadium gates.",
+    "options": [
+      "hoard",
+      "heard",
+      "hard",
+      "horde"
+    ],
+    "answer": "horde",
+    "explanation": "A 'horde' is a large crowd of people, while a 'hoard' is a hidden stockpile of valuables."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Double-check every figure to _______ complete accuracy in the annual report.",
+    "options": [
+      "ensure",
+      "insure",
+      "assure",
+      "endure"
+    ],
+    "answer": "ensure",
+    "explanation": "'Ensure' means to make certain, whereas 'insure' refers to buying financial insurance."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Winning the championship boosted team _______ across the entire school.",
+    "options": [
+      "moral",
+      "morale",
+      "mural",
+      "morel"
+    ],
+    "answer": "morale",
+    "explanation": "'Morale' refers to group spirit and confidence, while 'moral' relates to ethics or a lesson."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The mysterious teaser trailer managed to _______ everyone's curiosity immediately.",
+    "options": [
+      "peak",
+      "peek",
+      "pique",
+      "pick"
+    ],
+    "answer": "pique",
+    "explanation": "'Pique' means to stimulate interest, 'peak' is a summit, and 'peek' means a quick glance."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Street vendors used to _______ handmade crafts along the busy avenue.",
+    "options": [
+      "pedal",
+      "petal",
+      "puddle",
+      "peddle"
+    ],
+    "answer": "peddle",
+    "explanation": "'Peddle' means to sell goods door-to-door or on the street, whereas 'pedal' operates a bike."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Historians often _______ over ancient manuscripts searching for subtle clues.",
+    "options": [
+      "pore",
+      "pour",
+      "poor",
+      "paw"
+    ],
+    "answer": "pore",
+    "explanation": "'Pore over' means to study intently, whereas 'pour' means to make a liquid flow."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The board had to _______ in spending after quarterly profits fell.",
+    "options": [
+      "reign",
+      "rein",
+      "rain",
+      "rune"
+    ],
+    "answer": "rein",
+    "explanation": "'Rein in' means to restrain or control (like a horse's reins), whereas 'reign' means royal rule."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Every volunteer played a vital _______ in organizing the flood relief camp.",
+    "options": [
+      "roll",
+      "rule",
+      "role",
+      "rail"
+    ],
+    "answer": "role",
+    "explanation": "'Role' means a part or function played by someone, while 'roll' refers to a list or movement."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Climbing that icy cliff required _______ determination and steady nerves.",
+    "options": [
+      "shear",
+      "shire",
+      "share",
+      "sheer"
+    ],
+    "answer": "sheer",
+    "explanation": "'Sheer' means pure or utter, whereas 'shear' is a verb meaning to cut wool or metal."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Every employee was expected to _______ the company line during external audits.",
+    "options": [
+      "toe",
+      "tow",
+      "toll",
+      "tone"
+    ],
+    "answer": "toe",
+    "explanation": "The idiom 'toe the line' means to follow rules strictly, originating from lining up feet at a mark."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Rescuers searched in _______ for any sign of the missing drone.",
+    "options": [
+      "vein",
+      "vain",
+      "vane",
+      "vine"
+    ],
+    "answer": "vain",
+    "explanation": "'In vain' means without success, whereas 'vein' is a blood vessel and 'vane' turns in wind."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The university agreed to _______ the application fee for low-income applicants.",
+    "options": [
+      "wave",
+      "weave",
+      "waive",
+      "wive"
+    ],
+    "answer": "waive",
+    "explanation": "'Waive' means to voluntarily give up a right or fee, while 'wave' is a hand gesture or ocean swell."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Campaign volunteers will _______ the neighborhood to gather voter feedback.",
+    "options": [
+      "canvas",
+      "canvases",
+      "canter",
+      "canvass"
+    ],
+    "answer": "canvass",
+    "explanation": "'Canvass' (double 's') means to solicit votes or opinions, while 'canvas' is heavy woven cloth."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The president gave formal _______ to the newly passed budget bill.",
+    "options": [
+      "assent",
+      "ascent",
+      "accent",
+      "asset"
+    ],
+    "answer": "assent",
+    "explanation": "'Assent' means official approval or agreement, whereas 'ascent' means an upward climb."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The chef crafted a bold sauce to delight every diner's _______.",
+    "options": [
+      "palette",
+      "palate",
+      "pallet",
+      "pellet"
+    ],
+    "answer": "palate",
+    "explanation": "'Palate' refers to the roof of the mouth or sense of taste, while 'palette' holds paint."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "International treaties strictly _______ the use of chemical weapons in warfare.",
+    "options": [
+      "prescribe",
+      "subscribe",
+      "proscribe",
+      "inscribe"
+    ],
+    "answer": "proscribe",
+    "explanation": "'Proscribe' means to forbid or outlaw, whereas 'prescribe' means to recommend or authorize."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "A sudden hailstorm can _______ havoc on newly planted spring crops.",
+    "options": [
+      "reek",
+      "wreck",
+      "rake",
+      "wreak"
+    ],
+    "answer": "wreak",
+    "explanation": "'Wreak' means to inflict damage or chaos ('wreak havoc'), whereas 'reek' means to smell strongly."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The crowd waited with _______ breath for the jury's final verdict.",
+    "options": [
+      "bated",
+      "baited",
+      "batted",
+      "betted"
+    ],
+    "answer": "bated",
+    "explanation": "'With bated breath' comes from 'abated' (held back in suspense), not 'baited' like a hook."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The senate voted to formally _______ the official for serious misconduct.",
+    "options": [
+      "censor",
+      "censure",
+      "sensor",
+      "censer"
+    ],
+    "answer": "censure",
+    "explanation": "'Censure' means to issue formal disapproval, whereas 'censor' means to suppress content."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "She hesitated to _______ the sensitive topic of sudden budget cuts.",
+    "options": [
+      "brooch",
+      "breach",
+      "broach",
+      "branch"
+    ],
+    "answer": "broach",
+    "explanation": "'Broach' means to raise a delicate subject for discussion, while a 'brooch' is a decorative pin."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The commander had to _______ his scattered troops before dawn broke.",
+    "options": [
+      "martial",
+      "marital",
+      "mortal",
+      "marshal"
+    ],
+    "answer": "marshal",
+    "explanation": "The verb 'marshal' means to gather and organize, whereas 'martial' means relating to war."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Harsh online criticism did not _______ the seasoned investigative journalist.",
+    "options": [
+      "faze",
+      "phase",
+      "phrase",
+      "craze"
+    ],
+    "answer": "faze",
+    "explanation": "'Faze' means to disturb or rattle someone, whereas 'phase' means a stage in a process."
+  },
+  {
+    "topicId": "homophones",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The sudden crisis truly tested the young commander's _______ under pressure.",
+    "options": [
+      "metal",
+      "mettle",
+      "medal",
+      "meddle"
+    ],
+    "answer": "mettle",
+    "explanation": "'Mettle' means courage and resilience of spirit, whereas 'metal' is a chemical element or alloy."
+  }
+]

@@ -1,0 +1,1960 @@
+{
+  "updatedAt": "2026-12-07T07:16:28.159Z",
+  "questions": [
+    {
+      "id": "biology-entrance-mxcvnoyd-6itf",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which cells of the gastric glands secrete intrinsic factor essential for the absorption of vitamin B12?",
+      "options": [
+        "Chief cells",
+        "Parietal cells",
+        "Mucous neck cells",
+        "Argentaffin cells"
+      ],
+      "answer": "Parietal cells",
+      "explanation": "Parietal (oxyntic) cells in the gastric mucosa secrete both hydrochloric acid and Castle's intrinsic factor required for vitamin B12 absorption in the ileum."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyg-trzp",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Glisson's capsule is a characteristic anatomical feature of which organ in mammals?",
+      "options": [
+        "Pancreas",
+        "Spleen",
+        "Liver",
+        "Kidney"
+      ],
+      "answer": "Liver",
+      "explanation": "Glisson's capsule is a thin connective tissue sheath that surrounds each hepatic lobule in the mammalian liver."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyg-qwth",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which enzyme converts inactive trypsinogen into active trypsin in the small intestine?",
+      "options": [
+        "Enterokinase",
+        "Pepsin",
+        "Chymotrypsin",
+        "Carboxypeptidase"
+      ],
+      "answer": "Enterokinase",
+      "explanation": "Enterokinase (enteropeptidase) secreted by the intestinal mucosa cleaves trypsinogen into active trypsin, which then activates other pancreatic zymogens."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyg-1ajn",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Brunner's glands are located in which layer of the duodenum?",
+      "options": [
+        "Mucosa",
+        "Submucosa",
+        "Muscularis externa",
+        "Serosa"
+      ],
+      "answer": "Submucosa",
+      "explanation": "Brunner's glands are compound tubular submucosal glands in the duodenum that secrete alkaline mucus to neutralize acidic chyme."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyg-wq47",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "The sphincter of Oddi guards the opening of the hepatopancreatic ampulla into which structure?",
+      "options": [
+        "Stomach",
+        "Duodenum",
+        "Jejunum",
+        "Ileum"
+      ],
+      "answer": "Duodenum",
+      "explanation": "The sphincter of Oddi is a muscular valve controlling the flow of bile and pancreatic juice from the ampulla of Vater into the duodenum."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyg-vtlv",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "How are long-chain fatty acids and monoglycerides primarily absorbed into the intestinal mucosal cells?",
+      "options": [
+        "Active transport via sodium pumps",
+        "Facilitated diffusion via GLUT transporters",
+        "Incorporation into micelles followed by simple diffusion",
+        "Direct entry into blood capillaries"
+      ],
+      "answer": "Incorporation into micelles followed by simple diffusion",
+      "explanation": "Bile salts emulsify lipids into water-soluble micelles that deliver fatty acids and monoglycerides to the brush border for passive diffusion into enterocytes."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyh-9u2a",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which vitamin deficiency is most likely to occur following a total gastrectomy?",
+      "options": [
+        "Vitamin C",
+        "Vitamin B12",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "answer": "Vitamin B12",
+      "explanation": "Removal of the stomach eliminates parietal cells that produce intrinsic factor, leading to pernicious anemia due to vitamin B12 malabsorption."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyh-dmbj",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What is the dental formula of a normal adult human?",
+      "options": [
+        "2123 / 2123",
+        "2102 / 2102",
+        "2122 / 2122",
+        "2133 / 2133"
+      ],
+      "answer": "2123 / 2123",
+      "explanation": "Each quadrant of an adult human jaw contains 2 incisors, 1 canine, 2 premolars, and 3 molars, totaling 32 teeth."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyh-6tv2",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which hormone stimulates the gallbladder to contract and release bile into the duodenum?",
+      "options": [
+        "Gastrin",
+        "Secretin",
+        "Cholecystokinin",
+        "Gastric inhibitory peptide"
+      ],
+      "answer": "Cholecystokinin",
+      "explanation": "Cholecystokinin (CCK) is secreted by duodenal I-cells in response to fats and proteins, triggering gallbladder contraction and pancreatic enzyme secretion."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyh-z0xt",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Rennin (chymosin) acts on milk protein casein in the presence of calcium ions to form which insoluble product?",
+      "options": [
+        "Peptones",
+        "Paracasein",
+        "Proteoses",
+        "Caseinogen"
+      ],
+      "answer": "Paracasein",
+      "explanation": "Rennin hydrolyzes soluble casein into paracasein, which combines with calcium ions to form insoluble calcium paracaseinate curd in infants."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyh-dlf2",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which gastrointestinal hormone stimulates the secretion of water and bicarbonate ions from the exocrine pancreas?",
+      "options": [
+        "Secretin",
+        "Motilin",
+        "Somatostatin",
+        "Ghrelin"
+      ],
+      "answer": "Secretin",
+      "explanation": "Secretin is released by duodenal S-cells when acidic chyme enters the duodenum, stimulating pancreatic ductal cells to secrete bicarbonate-rich fluid."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-nzrp",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "hard",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "The crypts of Lieberkuhn contain Paneth cells, which are primarily involved in secreting:",
+      "options": [
+        "Hydrochloric acid",
+        "Lysozyme",
+        "Bile salts",
+        "Intrinsic factor"
+      ],
+      "answer": "Lysozyme",
+      "explanation": "Paneth cells at the base of intestinal crypts secrete antimicrobial peptides and lysozyme to regulate intestinal flora."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-3lva",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which of the following digestive juices contains no enzymes?",
+      "options": [
+        "Saliva",
+        "Gastric juice",
+        "Bile",
+        "Succus entericus"
+      ],
+      "answer": "Bile",
+      "explanation": "Bile contains bile salts, bile pigments, cholesterol, and phospholipids for fat emulsification, but completely lacks digestive enzymes."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-9e52",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What is the vital capacity (VC) of the human lungs equal to?",
+      "options": [
+        "TV + IRV",
+        "TV + ERV",
+        "IRV + ERV + TV",
+        "IRV + ERV + TV + RV"
+      ],
+      "answer": "IRV + ERV + TV",
+      "explanation": "Vital capacity is the maximum volume of air a person can breathe in after a forced expiration, comprising inspiratory reserve, expiratory reserve, and tidal volumes."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-ysup",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Under which physiological condition does the oxygen-hemoglobin dissociation curve shift to the right?",
+      "options": [
+        "Decreased pCO2",
+        "Increased pH",
+        "Increased 2,3-BPG concentration",
+        "Decreased body temperature"
+      ],
+      "answer": "Increased 2,3-BPG concentration",
+      "explanation": "Elevated 2,3-bisphosphoglycerate, high pCO2, low pH (Bohr effect), and high temperature reduce hemoglobin's affinity for oxygen, promoting O2 unloading in tissues."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-z69x",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Approximately what percentage of carbon dioxide is transported in the blood in the form of bicarbonate ions?",
+      "options": [
+        "7%",
+        "23%",
+        "70%",
+        "97%"
+      ],
+      "answer": "70%",
+      "explanation": "Roughly 70% of CO2 diffuses into RBCs where carbonic anhydrase converts it into carbonic acid, which dissociates into H+ and plasma HCO3-."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-t5fs",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "The chloride shift (Hamburger phenomenon) occurs during the transport of:",
+      "options": [
+        "Oxygen from lungs to tissues",
+        "Carbon dioxide from tissues to lungs",
+        "Oxygen from tissues to lungs",
+        "Nitrogen in blood plasma"
+      ],
+      "answer": "Carbon dioxide from tissues to lungs",
+      "explanation": "As bicarbonate ions diffuse out of RBCs into plasma in systemic capillaries, chloride ions move into RBCs to maintain electrical neutrality."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-r3cx",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which center in the pons moderates the functions of the respiratory rhythm center by limiting the duration of inspiration?",
+      "options": [
+        "Pneumotaxic center",
+        "Apneustic center",
+        "Chemosensitive area",
+        "Cardioaccelerator center"
+      ],
+      "answer": "Pneumotaxic center",
+      "explanation": "The pneumotaxic center in the upper pons sends inhibitory signals to the dorsal respiratory group, shortening inspiration and increasing respiratory rate."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-9luo",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What is the partial pressure of oxygen (pO2) in alveolar air and oxygenated blood respectively?",
+      "options": [
+        "104 mmHg and 95 mmHg",
+        "159 mmHg and 104 mmHg",
+        "95 mmHg and 40 mmHg",
+        "40 mmHg and 45 mmHg"
+      ],
+      "answer": "104 mmHg and 95 mmHg",
+      "explanation": "Alveolar pO2 is maintained around 104 mmHg, while arterial oxygenated blood reaches about 95 mmHg due to physiological shunting."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyi-ynbl",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which lung volume remains in the lungs even after the most forcible expiration?",
+      "options": [
+        "Expiratory reserve volume",
+        "Tidal volume",
+        "Residual volume",
+        "Functional residual capacity"
+      ],
+      "answer": "Residual volume",
+      "explanation": "Residual volume (about 1100–1200 mL) prevents alveolar collapse and ensures continuous gas exchange between breaths."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-unno",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Pulmonary surfactant, which reduces alveolar surface tension, is secreted by:",
+      "options": [
+        "Type I alveolar cells",
+        "Type II alveolar cells",
+        "Alveolar macrophages",
+        "Goblet cells"
+      ],
+      "answer": "Type II alveolar cells",
+      "explanation": "Type II pneumocytes synthesize and secrete dipalmitoylphosphatidylcholine (surfactant) to prevent atelectasis at low lung volumes."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-s2x5",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "hard",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "The Haldane effect states that:",
+      "options": [
+        "High pCO2 decreases hemoglobin affinity for O2",
+        "Oxygenation of blood promotes the dissociation of CO2 from hemoglobin",
+        "Increased temperature shifts the O2 curve to the left",
+        "Carbonic anhydrase is inhibited by chloride ions"
+      ],
+      "answer": "Oxygenation of blood promotes the dissociation of CO2 from hemoglobin",
+      "explanation": "In pulmonary capillaries, oxygen binding to hemoglobin increases its acidity, facilitating the release of H+ and CO2 for exhalation."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-8fcz",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which occupational respiratory disorder is characterized by fibrosis of the upper lung lobes due to prolonged exposure to stone-grinding dust?",
+      "options": [
+        "Emphysema",
+        "Silicosis",
+        "Asthma",
+        "Pleurisy"
+      ],
+      "answer": "Silicosis",
+      "explanation": "Inhalation of crystalline silica dust triggers chronic inflammation and irreversible pulmonary fibrosis known as silicosis."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-h96c",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Why does carbon monoxide (CO) poisoning cause severe tissue hypoxia even when arterial pO2 is normal?",
+      "options": [
+        "CO destroys alveoli directly",
+        "CO binds to hemoglobin with ~200 times greater affinity than O2",
+        "CO inhibits carbonic anhydrase in RBCs",
+        "CO paralyzes the diaphragm"
+      ],
+      "answer": "CO binds to hemoglobin with ~200 times greater affinity than O2",
+      "explanation": "Carbon monoxide forms stable carboxyhemoglobin, blocking oxygen binding sites and shifting the O2 dissociation curve of remaining sites to the left."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-9ol0",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What prevents the trachea from collapsing when air pressure inside it drops during inspiration?",
+      "options": [
+        "Smooth muscle tone",
+        "C-shaped hyaline cartilage rings",
+        "Pleural fluid tension",
+        "Elastic connective tissue"
+      ],
+      "answer": "C-shaped hyaline cartilage rings",
+      "explanation": "Incomplete C-shaped rings of hyaline cartilage support the tracheal wall while allowing posterior esophageal expansion during swallowing."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-mezu",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which plasma protein is primarily responsible for maintaining colloid osmotic pressure in human blood?",
+      "options": [
+        "Fibrinogen",
+        "Albumin",
+        "Alpha-globulin",
+        "Prothrombin"
+      ],
+      "answer": "Albumin",
+      "explanation": "Albumin is the most abundant plasma protein and generates the oncotic pressure necessary to retain fluid within blood vessels."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-plwe",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which white blood cells are the most abundant phagocytes in human blood and form the first line of cellular defense?",
+      "options": [
+        "Lymphocytes",
+        "Monocytes",
+        "Neutrophils",
+        "Eosinophils"
+      ],
+      "answer": "Neutrophils",
+      "explanation": "Neutrophils constitute 60–65% of total leukocytes and rapidly migrate to infection sites to engulf and destroy pathogens."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-7mkd",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "A person with blood group AB negative can safely receive packed red blood cells from which donor?",
+      "options": [
+        "A positive",
+        "B positive",
+        "O negative",
+        "AB positive"
+      ],
+      "answer": "O negative",
+      "explanation": "An AB negative recipient lacks anti-A and anti-B antibodies but lacks the Rh(D) antigen, so they must receive Rh-negative blood such as O negative."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-l88e",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Erythroblastosis fetalis can occur when:",
+      "options": [
+        "An Rh+ mother carries an Rh- fetus",
+        "An Rh- mother carries a second Rh+ fetus",
+        "An Rh- mother carries her first Rh- fetus",
+        "An Rh+ mother carries an Rh+ fetus"
+      ],
+      "answer": "An Rh- mother carries a second Rh+ fetus",
+      "explanation": "Maternal anti-Rh IgG antibodies formed after a first Rh+ pregnancy cross the placenta in a subsequent Rh+ pregnancy and hemolyze fetal RBCs."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-yi4e",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which metal ion is essential for the conversion of prothrombin to thrombin during blood coagulation?",
+      "options": [
+        "Magnesium (Mg2+)",
+        "Calcium (Ca2+)",
+        "Iron (Fe2+)",
+        "Potassium (K+)"
+      ],
+      "answer": "Calcium (Ca2+)",
+      "explanation": "Calcium ions (Factor IV) act as an essential cofactor for prothrombinase complex assembly and the activation of prothrombin to thrombin."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyj-79pl",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which structure is known as the natural pacemaker of the human heart?",
+      "options": [
+        "Atrioventricular node",
+        "Sinoatrial node",
+        "Bundle of His",
+        "Purkinje fibers"
+      ],
+      "answer": "Sinoatrial node",
+      "explanation": "The sinoatrial (SA) node in the right upper corner of the right atrium generates action potentials at the highest intrinsic rate (70–75/min)."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-auob",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What produces the second heart sound ('dub') during the cardiac cycle?",
+      "options": [
+        "Closure of tricuspid and bicuspid valves",
+        "Closure of semilunar valves",
+        "Opening of semilunar valves",
+        "Contraction of atrial musculature"
+      ],
+      "answer": "Closure of semilunar valves",
+      "explanation": "The second heart sound ('dub') occurs at the beginning of ventricular diastole due to the sudden closure of the aortic and pulmonary semilunar valves."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-ny3m",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "In a standard electrocardiogram (ECG), what does the QRS complex represent?",
+      "options": [
+        "Atrial depolarization",
+        "Ventricular depolarization",
+        "Ventricular repolarization",
+        "Atrial repolarization"
+      ],
+      "answer": "Ventricular depolarization",
+      "explanation": "The QRS complex reflects the rapid spread of electrical depolarization through the ventricular myocardium just before ventricular systole."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-cxyp",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "If a healthy adult has a heart rate of 75 beats per minute and a stroke volume of 70 mL, what is the cardiac output?",
+      "options": [
+        "5250 mL/min",
+        "4500 mL/min",
+        "6000 mL/min",
+        "3500 mL/min"
+      ],
+      "answer": "5250 mL/min",
+      "explanation": "Cardiac output equals stroke volume multiplied by heart rate (70 mL × 75 beats/min = 5250 mL/min or ~5.25 L/min)."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-p3j8",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which blood vessel carries oxygenated blood from the lungs to the left atrium of the heart?",
+      "options": [
+        "Pulmonary artery",
+        "Pulmonary vein",
+        "Superior vena cava",
+        "Coronary sinus"
+      ],
+      "answer": "Pulmonary vein",
+      "explanation": "Four pulmonary veins return freshly oxygenated blood from the alveolar capillaries directly into the left atrium."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-z9k7",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "easy",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "What is the correct pathway of action potential conduction in the human heart?",
+      "options": [
+        "SA node → AV node → Purkinje fibers → Bundle of His",
+        "SA node → AV node → Bundle of His → Purkinje fibers",
+        "AV node → SA node → Bundle of His → Purkinje fibers",
+        "SA node → Bundle of His → AV node → Purkinje fibers"
+      ],
+      "answer": "SA node → AV node → Bundle of His → Purkinje fibers",
+      "explanation": "Cardiac impulses originate at the SA node, pause briefly at the AV node, travel down the AV bundle (Bundle of His), and spread via Purkinje fibers."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-958u",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Why does the AV node introduce a slight delay (~0.1 seconds) in conducting cardiac impulses to the ventricles?",
+      "options": [
+        "To prevent retrograde blood flow into veins",
+        "To allow complete atrial emptying before ventricular contraction",
+        "To increase systemic arterial blood pressure",
+        "To synchronize left and right atrial systole"
+      ],
+      "answer": "To allow complete atrial emptying before ventricular contraction",
+      "explanation": "The nodal delay ensures that the atria finish contracting and pumping blood into the ventricles before ventricular systole begins."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-v34u",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which white blood cells secrete histamine, serotonin, and heparin and are involved in inflammatory reactions?",
+      "options": [
+        "Basophils",
+        "Neutrophils",
+        "Lymphocytes",
+        "Monocytes"
+      ],
+      "answer": "Basophils",
+      "explanation": "Basophils release vasoactive mediators like histamine and anticoagulants like heparin during allergic and inflammatory responses."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-fbzd",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "medium",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "Which vein drains blood from the digestive tract and spleen directly into the liver before it reaches the systemic circulation?",
+      "options": [
+        "Hepatic vein",
+        "Hepatic portal vein",
+        "Renal vein",
+        "Inferior vena cava"
+      ],
+      "answer": "Hepatic portal vein",
+      "explanation": "The hepatic portal vein carries nutrient-rich venous blood from gastrointestinal capillaries to the liver sinusoids for metabolic processing."
+    },
+    {
+      "id": "biology-entrance-mxcvnoyk-vvoi",
+      "topicId": "human-physiology-i-digestion-breathing-body-flui",
+      "topic": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "section": "Human Physiology I: Digestion, Breathing & Body Fluids",
+      "difficulty": "hard",
+      "provenance": "High-Yield Entrance Exam",
+      "question": "In a cardiac cycle lasting 0.8 seconds, what is the duration of joint diastole when all four chambers are relaxed?",
+      "options": [
+        "0.1 seconds",
+        "0.3 seconds",
+        "0.4 seconds",
+        "0.5 seconds"
+      ],
+      "answer": "0.4 seconds",
+      "explanation": "In a 0.8-second cycle, atrial systole takes 0.1 s, ventricular systole takes 0.3 s, and all four chambers remain in joint diastole for 0.4 s."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgm-9x15",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which organism exhibits growth without any cell division?",
+      "options": [
+        "Amoeba",
+        "Mountain boulder",
+        "Planaria",
+        "Hydra"
+      ],
+      "answer": "Mountain boulder",
+      "explanation": "Non-living objects grow externally via surface material accumulation (accretion)."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgq-ru0x",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is reproduction NOT an all-inclusive defining property of living organisms?",
+      "options": [
+        "Many organisms are sterile",
+        "Bacteria divide amitotically",
+        "Plants reproduce vegetatively",
+        "Fungi form asexual spores"
+      ],
+      "answer": "Many organisms are sterile",
+      "explanation": "Mules, worker bees, and infertile human couples are living yet cannot reproduce."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgr-it1w",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "In vitro metabolic reactions in a cell-free system are classified as:",
+      "options": [
+        "Living things",
+        "Living reactions",
+        "Non-living reactions",
+        "Cellular organizations"
+      ],
+      "answer": "Living reactions",
+      "explanation": "Isolated metabolic reactions outside a cell are living reactions, not living things."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgr-v94x",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which organism shows true regeneration rather than simple fragmentation?",
+      "options": [
+        "Spirogyra",
+        "Planaria",
+        "Filamentous algae",
+        "Protonema of mosses"
+      ],
+      "answer": "Planaria",
+      "explanation": "Planaria regenerates its entire lost body from fragmented pieces via neoblasts."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgs-z61f",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which taxonomic category is a real biological unit rather than a purely conceptual rank?",
+      "options": [
+        "Genus",
+        "Species",
+        "Order",
+        "Phylum"
+      ],
+      "answer": "Species",
+      "explanation": "Biological species exist in nature as reproductively isolated interbreeding populations."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgt-2xkz",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "In the scientific name Mangifera indica Linn., what does 'Linn.' signify?",
+      "options": [
+        "First described by Linnaeus",
+        "Collected from Linnaean gardens",
+        "Belongs to family Linaceae",
+        "Valid only in Latin"
+      ],
+      "answer": "First described by Linnaeus",
+      "explanation": "Author citation indicates the scientist who first validly published the species description."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgu-plne",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which pair represents a tautonym, strictly prohibited under ICBN rules?",
+      "options": [
+        "Rattus rattus",
+        "Mangifera indica",
+        "Solanum tuberosum",
+        "Homo sapiens"
+      ],
+      "answer": "Rattus rattus",
+      "explanation": "Identical genus and species epithets (tautonyms) are valid in ICZN, banned in ICBN."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgu-ppyr",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "As we move from Kingdom down to Species, the number of common characteristics:",
+      "options": [
+        "Decreases progressively",
+        "Increases progressively",
+        "Remains constant",
+        "Fluctuates randomly"
+      ],
+      "answer": "Increases progressively",
+      "explanation": "Lower taxonomic ranks share far more homologous traits than higher ranks."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgv-74uw",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which taxonomic suffix correctly denotes a plant 'Order' under ICN?",
+      "options": [
+        "-aceae",
+        "-ales",
+        "-opsida",
+        "-phyta"
+      ],
+      "answer": "-ales",
+      "explanation": "Plant orders end in -ales (e.g., Sapindales), whereas families end in -aceae."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgv-qyb2",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which two organisms belong to the same Order despite different Families?",
+      "options": [
+        "Cat and Dog",
+        "Tiger and Leopard",
+        "Wheat and Mango",
+        "Housefly and Honeybee"
+      ],
+      "answer": "Cat and Dog",
+      "explanation": "Felidae (cat) and Canidae (dog) both belong to the order Carnivora."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgv-yfrc",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which taxonomic aid serves as a quick referral system in taxonomic studies?",
+      "options": [
+        "Museum",
+        "Herbarium",
+        "Zoological park",
+        "Flora"
+      ],
+      "answer": "Herbarium",
+      "explanation": "Standardized dried, pressed plant sheets provide rapid reference for identification."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgv-s2f7",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What crucial information is typically ABSENT on a standard herbarium sheet label?",
+      "options": [
+        "Date of collection",
+        "Collector's name",
+        "Height of the plant",
+        "Local and botanical names"
+      ],
+      "answer": "Height of the plant",
+      "explanation": "Herbarium labels record date, place, names, family, and collector, but not plant height."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgw-o5rk",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which taxonomic aid contains the actual account of habitat and distribution of plants in a given area?",
+      "options": [
+        "Manual",
+        "Monograph",
+        "Flora",
+        "Catalogue"
+      ],
+      "answer": "Flora",
+      "explanation": "Flora indexes plant species occurring in a specific geographic region with habitat details."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgw-sll3",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "A taxonomist needing comprehensive information on ANY ONE taxon should consult a:",
+      "options": [
+        "Monograph",
+        "Manual",
+        "Flora",
+        "Key"
+      ],
+      "answer": "Monograph",
+      "explanation": "A monograph provides exhaustive taxonomic data focused exclusively on a single taxon."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgw-3nw8",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "In a taxonomic key, each statement within a contrasting pair (couplet) is called a:",
+      "options": [
+        "Lead",
+        "Taxon",
+        "Rank",
+        "Variant"
+      ],
+      "answer": "Lead",
+      "explanation": "A couplet consists of two opposing choices, and each individual choice is a lead."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgx-c80f",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which statement regarding biological museums is INCORRECT?",
+      "options": [
+        "Insects are pinned in insect boxes",
+        "Large mammals are stuffed and preserved",
+        "Live plants are grown for ex-situ study",
+        "Specimens are kept in preservative solutions"
+      ],
+      "answer": "Live plants are grown for ex-situ study",
+      "explanation": "Museums house dead preserved specimens; live plants are maintained in botanical gardens."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgx-0uww",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why are scientific names written in Latin or Latinized regardless of origin?",
+      "options": [
+        "Latin is a dead language",
+        "Latin has the largest vocabulary",
+        "Linnaeus spoke only Latin",
+        "Latin avoids binomial rules"
+      ],
+      "answer": "Latin is a dead language",
+      "explanation": "Being a dead language, Latin spellings and meanings never change over time."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgx-bfyr",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which group represents taxa at the SAME taxonomic hierarchy level?",
+      "options": [
+        "Mammalia, Insecta, Dicotyledonae",
+        "Primata, Diptera, Poaceae",
+        "Felidae, Canidae, Sapindales",
+        "Chordata, Arthropoda, Angiospermae"
+      ],
+      "answer": "Mammalia, Insecta, Dicotyledonae",
+      "explanation": "All three represent the taxonomic rank of Class."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgy-htnh",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which property is exclusively unique to human beings among all living organisms?",
+      "options": [
+        "Consciousness",
+        "Self-consciousness",
+        "Metabolism",
+        "Cellular organization"
+      ],
+      "answer": "Self-consciousness",
+      "explanation": "All organisms exhibit consciousness to stimuli, but only humans possess self-consciousness."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgy-5w9s",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "In binomial nomenclature, what is the correct formatting when handwritten?",
+      "options": [
+        "Underlined together as one line",
+        "Separately underlined",
+        "Written in all capital letters",
+        "Enclosed within quotation marks"
+      ],
+      "answer": "Separately underlined",
+      "explanation": "Handwritten genus and specific epithets must be underlined separately to indicate italics."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgy-x54j",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which pair of plants belongs to the same Family?",
+      "options": [
+        "Potato and Brinjal",
+        "Mango and Wheat",
+        "Brinjal and Mango",
+        "Potato and Pea"
+      ],
+      "answer": "Potato and Brinjal",
+      "explanation": "Solanum tuberosum and Solanum melongena both belong to the family Solanaceae."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgz-vtqx",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which taxonomic category is defined primarily by aggregates of closely related characters rather than interbreeding?",
+      "options": [
+        "Species",
+        "Family",
+        "Population",
+        "Deme"
+      ],
+      "answer": "Family",
+      "explanation": "Families are characterized using both vegetative and reproductive features of related genera."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgz-fxih",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "A coma patient on life support is considered living primarily because of:",
+      "options": [
+        "Self-consciousness",
+        "Ongoing cellular metabolism",
+        "Ability to reproduce",
+        "External physical growth"
+      ],
+      "answer": "Ongoing cellular metabolism",
+      "explanation": "Brain-dead patients lack self-consciousness, yet cellular metabolism continues without exception."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgz-fma6",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which term denotes the branch of systematics that includes evolutionary relationships among organisms?",
+      "options": [
+        "Taxonomy",
+        "Phylogeny",
+        "Nomenclature",
+        "Identification"
+      ],
+      "answer": "Phylogeny",
+      "explanation": "Systematics encompasses identification, nomenclature, classification, plus evolutionary (phylogenetic) relationships."
+    },
+    {
+      "id": "biology-entrance-mxcxpbgz-94xv",
+      "topicId": "the-living-world",
+      "topic": "The Living World",
+      "section": "The Living World",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which suffix is used for a plant 'Division' (equivalent to Animal Phylum)?",
+      "options": [
+        "-phyta",
+        "-ales",
+        "-aceae",
+        "-idae"
+      ],
+      "answer": "-phyta",
+      "explanation": "Plant divisions end in -phyta (e.g., Spermatophyta, Angiospermae as traditional exception)."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn1-zygr",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do Archaebacteria survive in extreme habitats unlike Eubacteria?",
+      "options": [
+        "Presence of peptidoglycan",
+        "Branched ether-linked membrane lipids",
+        "Presence of 80S ribosomes",
+        "Absence of cell wall"
+      ],
+      "answer": "Branched ether-linked membrane lipids",
+      "explanation": "Ether-linked branched lipids prevent membrane breakdown under extreme heat or salinity."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn2-lsdh",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What triggers the formation of heterocysts in filamentous cyanobacteria like Nostoc?",
+      "options": [
+        "High atmospheric oxygen",
+        "Combined nitrogen depletion",
+        "Excess phosphate availability",
+        "High light intensity"
+      ],
+      "answer": "Combined nitrogen depletion",
+      "explanation": "Nitrogen starvation induces differentiation of thick-walled cells for anaerobic nitrogen fixation."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn2-h1e4",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the cell wall structure of diatoms result in diatomaceous earth formation?",
+      "options": [
+        "Chitin accumulation",
+        "Silica-impregnated overlapping valves",
+        "Calcium carbonate shells",
+        "Cellulose-pectin matrix"
+      ],
+      "answer": "Silica-impregnated overlapping valves",
+      "explanation": "Indestructible silica walls accumulate on ocean floors after cell death."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn2-o2hk",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What causes the red coloration of seawater during a 'red tide'?",
+      "options": [
+        "Rapid multiplication of Gonyaulax",
+        "Excessive growth of red algae",
+        "Bloom of Oscillatoria",
+        "Accumulation of Euglena cysts"
+      ],
+      "answer": "Rapid multiplication of Gonyaulax",
+      "explanation": "Dinoflagellate blooms release toxins and pigments, turning sea water red."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-85c2",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do slime moulds form fruiting bodies during unfavorable conditions?",
+      "options": [
+        "To increase photosynthetic rate",
+        "To disperse resistant spores",
+        "To initiate binary fission",
+        "To absorb dissolved nutrients"
+      ],
+      "answer": "To disperse resistant spores",
+      "explanation": "Plasmodium differentiates into spore-bearing sporangia for survival and wind dispersal."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-rx3o",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the primary cause of Sleeping Sickness in humans by Trypanosoma?",
+      "options": [
+        "Bite of Anopheles mosquito",
+        "Bite of infected Tsetse fly",
+        "Ingestion of contaminated water",
+        "Bite of sandfly"
+      ],
+      "answer": "Bite of infected Tsetse fly",
+      "explanation": "Glossina palpalis transmits flagellated Trypanosoma into human bloodstream."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-6uq7",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "In Ascomycetes, how does dikaryophase formation occur prior to karyogamy?",
+      "options": [
+        "Immediate nuclear fusion after plasmogamy",
+        "Delayed nuclear fusion following plasmogamy",
+        "Meiosis preceding plasmogamy",
+        "Mitotic division of zygote"
+      ],
+      "answer": "Delayed nuclear fusion following plasmogamy",
+      "explanation": "Plasmogamy creates an intervening (n + n) dikaryotic stage before karyogamy."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-thge",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why are Deuteromycetes commonly referred to as 'imperfect fungi'?",
+      "options": [
+        "They lack a cell wall",
+        "Sexual reproduction is unknown in them",
+        "They possess non-septate hyphae",
+        "They lack asexual spores"
+      ],
+      "answer": "Sexual reproduction is unknown in them",
+      "explanation": "Only asexual or vegetative phases are known; sexual stages trigger reclassification."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-g0ak",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "How do lichens act as effective pollution indicators in urban environments?",
+      "options": [
+        "They absorb heavy metals rapidly",
+        "They fail to grow in sulfur dioxide-polluted areas",
+        "They change color with carbon monoxide",
+        "They multiply rapidly in acid rain"
+      ],
+      "answer": "They fail to grow in sulfur dioxide-polluted areas",
+      "explanation": "Sensitive mycobiont-phycobiont symbiosis collapses upon sulfur dioxide exposure."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn3-zqhy",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do viruses remain inert outside a specific living host cell?",
+      "options": [
+        "They lack genetic material",
+        "They lack autonomous metabolic machinery",
+        "Their capsid dissolves in air",
+        "They possess only RNA"
+      ],
+      "answer": "They lack autonomous metabolic machinery",
+      "explanation": "Viruses require host ribosomes and enzymes for replication and protein synthesis."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-50g9",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What distinguishes the infectious mechanism of viroids from viruses?",
+      "options": [
+        "Viroids infect via viral capsid proteins",
+        "Viroids are free low-molecular-weight RNA",
+        "Viroids replicate using reverse transcriptase",
+        "Viroids possess double-stranded DNA"
+      ],
+      "answer": "Viroids are free low-molecular-weight RNA",
+      "explanation": "T.O. Diener discovered viroids lack a protein coat and contain free RNA."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-uczc",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How do prions cause neurodegenerative diseases like Bovine Spongiform Encephalopathy?",
+      "options": [
+        "By inserting viral DNA into neurons",
+        "By inducing misfolding of normal host proteins",
+        "By secreting neurotoxic exotoxins",
+        "By lysing glial cell membranes"
+      ],
+      "answer": "By inducing misfolding of normal host proteins",
+      "explanation": "Abnormally folded proteins convert normal cellular prion proteins into pathogenic forms."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-uxx2",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is a sexual system of classification considered artificial by modern taxonomists?",
+      "options": [
+        "It relies solely on vegetative characters",
+        "It gives equal weightage to vegetative and sexual characters",
+        "It ignores floral morphology",
+        "It uses cytological chromosome numbers"
+      ],
+      "answer": "It gives equal weightage to vegetative and sexual characters",
+      "explanation": "Linnaeus grouped organisms using few superficial traits, separating closely related species."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-62m4",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the immediate consequence of the 'Law of Priority' in biological nomenclature?",
+      "options": [
+        "Most descriptive name is retained",
+        "Earliest validly published name is accepted",
+        "Name with most citations wins",
+        "Latest revised genus name applies"
+      ],
+      "answer": "Earliest validly published name is accepted",
+      "explanation": "ICBN/ICZN mandates adopting the oldest valid publication to prevent synonym confusion."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-amjl",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does cladistics establish evolutionary relationships among taxa?",
+      "options": [
+        "By counting overall phenotypic similarities",
+        "By identifying shared derived characters",
+        "By comparing ecological niches",
+        "By measuring geographic distribution"
+      ],
+      "answer": "By identifying shared derived characters",
+      "explanation": "Synapomorphies reveal common ancestry and branching order on phylogenetic trees."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-v0tb",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does numerical taxonomy assign equal importance to all observable characters?",
+      "options": [
+        "To prioritize evolutionary fossil records",
+        "To eliminate subjective bias using computer algorithms",
+        "To focus exclusively on biochemical traits",
+        "To simplify binomial naming"
+      ],
+      "answer": "To eliminate subjective bias using computer algorithms",
+      "explanation": "All traits get equal weight so software computes unbiased similarity matrices."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn4-65p3",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What causes Euglena to switch from autotrophic to heterotrophic nutrition?",
+      "options": [
+        "Presence of high CO2",
+        "Deprivation of sunlight",
+        "Drop in ambient temperature",
+        "Increase in water salinity"
+      ],
+      "answer": "Deprivation of sunlight",
+      "explanation": "Without light for photosynthesis, Euglena behaves as a predator on smaller organisms."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn5-fy2f",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do methanogens in the gut of ruminants facilitate cellulose digestion?",
+      "options": [
+        "They secrete cellulase directly",
+        "They convert fermentation byproducts into methane",
+        "They synthesize essential amino acids",
+        "They neutralize stomach acidity"
+      ],
+      "answer": "They convert fermentation byproducts into methane",
+      "explanation": "Anaerobic methanogens consume hydrogen and CO2, driving ruminant fermentation forward."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn5-a9rk",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the contractile vacuole maintain homeostasis in freshwater Amoeba?",
+      "options": [
+        "By pumping out excess entering water",
+        "By secreting digestive enzymes",
+        "By storing reserve glycogen",
+        "By regulating oxygen diffusion"
+      ],
+      "answer": "By pumping out excess entering water",
+      "explanation": "Osmoregulation expels water entering hypertonic cytoplasm from hypotonic freshwater."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn8-8141",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What leads to the formation of basidiospores in club fungi like Agaricus?",
+      "options": [
+        "Mitosis inside an ascus",
+        "Karyogamy and meiosis inside a basidium",
+        "Fragmentation of primary mycelium",
+        "Budding of conidiophores"
+      ],
+      "answer": "Karyogamy and meiosis inside a basidium",
+      "explanation": "Diploid nucleus in the basidium undergoes meiosis to produce four exogenous spores."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn8-1x44",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why was Kingdom Protista established in Whittaker's Five-Kingdom Classification?",
+      "options": [
+        "To separate prokaryotes from eukaryotes",
+        "To group all unicellular eukaryotes together",
+        "To isolate parasitic organisms",
+        "To separate autotrophs from heterotrophs"
+      ],
+      "answer": "To group all unicellular eukaryotes together",
+      "explanation": "Whittaker unified single-celled eukaryotes with diverse nutrition under Protista."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn8-fbyr",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the pellicle benefit Euglenoids in the absence of a cell wall?",
+      "options": [
+        "It provides rigid mechanical defense",
+        "It makes the body flexible for metaboly",
+        "It prevents desiccation on land",
+        "It enables silica deposition"
+      ],
+      "answer": "It makes the body flexible for metaboly",
+      "explanation": "Protein-rich pellicle strips allow shape-changing gliding movements in water."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn9-ke3r",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the role of mycorrhizal association in Pinus seed germination?",
+      "options": [
+        "It provides mechanical scarification",
+        "It enhances mineral and water absorption",
+        "It synthesizes gibberellins for dormancy break",
+        "It protects against fungal pathogens"
+      ],
+      "answer": "It enhances mineral and water absorption",
+      "explanation": "Obligate fungal partner supplies essential phosphorus and water to developing seedlings."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn9-tgck",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do bacteriophages typically possess double-stranded DNA unlike plant viruses?",
+      "options": [
+        "Bacterial hosts lack RNA polymerases",
+        "dsDNA integrates easily into bacterial chromosomes",
+        "Plant cell walls block DNA entry",
+        "Bacterial ribosomes only translate viral DNA"
+      ],
+      "answer": "dsDNA integrates easily into bacterial chromosomes",
+      "explanation": "dsDNA enables lysogenic integration into host circular DNA and efficient transcription."
+    },
+    {
+      "id": "biology-entrance-mxcxrtn9-483x",
+      "topicId": "taxonomy-biological-classification",
+      "topic": "Taxonomy & Biological Classification",
+      "section": "Taxonomy & Biological Classification",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What happens to the taxonomic status of a genus when it contains only a single species?",
+      "options": [
+        "It becomes polytypic",
+        "It is classified as monotypic",
+        "It is merged into a family",
+        "It loses its specific epithet"
+      ],
+      "answer": "It is classified as monotypic",
+      "explanation": "A taxon with a single subordinate member (e.g., Homo) is termed monotypic."
+    },
+    {
+      "id": "biology-entrance-mxcxspkk-eyn5",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which class of algae is characterized by chlorophyll a, chlorophyll c, and fucoxanthin?",
+      "options": [
+        "Chlorophyceae",
+        "Phaeophyceae",
+        "Rhodophyceae",
+        "Cyanophyceae"
+      ],
+      "answer": "Phaeophyceae",
+      "explanation": "Brown algae possess chlorophyll a, c, carotenoids, and xanthophyll fucoxanthin."
+    },
+    {
+      "id": "biology-entrance-mxcxspkk-pnql",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the primary stored food material in members of Rhodophyceae?",
+      "options": [
+        "Laminarin and mannitol",
+        "Floridean starch",
+        "Starch and oil droplets",
+        "Paramylon bodies"
+      ],
+      "answer": "Floridean starch",
+      "explanation": "Red algae store floridean starch, structurally similar to amylopectin and glycogen."
+    },
+    {
+      "id": "biology-entrance-mxcxspkk-cksk",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Agar, widely used in microbiological culture media, is commercially obtained from which algae?",
+      "options": [
+        "Laminaria and Sargassum",
+        "Gelidium and Gracilaria",
+        "Chlorella and Spirulina",
+        "Ulothrix and Spirogyra"
+      ],
+      "answer": "Gelidium and Gracilaria",
+      "explanation": "Gelidium and Gracilaria are red algae yielding commercial agar-agar."
+    },
+    {
+      "id": "biology-entrance-mxcxspkl-wwwf",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which unicellular green alga is rich in proteins and used as a food supplement by space travelers?",
+      "options": [
+        "Chlamydomonas",
+        "Chlorella",
+        "Volvox",
+        "Spirogyra"
+      ],
+      "answer": "Chlorella",
+      "explanation": "Chlorella is a protein-rich unicellular alga used as single-cell protein."
+    },
+    {
+      "id": "biology-entrance-mxcxspkl-3k5d",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "In Phaeophyceae, the cell wall is composed of cellulose covered on the outside by a gelatinous coating of:",
+      "options": [
+        "Pectin",
+        "Algin",
+        "Carrageen",
+        "Suberin"
+      ],
+      "answer": "Algin",
+      "explanation": "Brown algae have a cellulose wall coated externally with hydrocolloid algin."
+    },
+    {
+      "id": "biology-entrance-mxcxspkl-nd4g",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which type of sexual reproduction involves fusion of a large non-motile female gamete with a smaller motile male gamete?",
+      "options": [
+        "Isogamy",
+        "Anisogamy",
+        "Oogamy",
+        "Autogamy"
+      ],
+      "answer": "Oogamy",
+      "explanation": "Oogamy pairs a large static egg with a small motile sperm, as in Volvox."
+    },
+    {
+      "id": "biology-entrance-mxcxspkm-omu6",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which brown alga is commonly known as 'kelp' and can reach heights of up to 100 meters?",
+      "options": [
+        "Ectocarpus",
+        "Dictyota",
+        "Macrocystis",
+        "Fucus"
+      ],
+      "answer": "Macrocystis",
+      "explanation": "Giant kelps like Macrocystis form massive underwater marine forests."
+    },
+    {
+      "id": "biology-entrance-mxcxspkn-r544",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Pyrenoids found in the chloroplasts of green algae are composed of:",
+      "options": [
+        "Starch surrounded by lipid",
+        "Protein besides starch",
+        "Cellulose surrounded by pectin",
+        "Glycogen and phycobilins"
+      ],
+      "answer": "Protein besides starch",
+      "explanation": "Pyrenoids contain a central proteinaceous core surrounded by a starch sheath."
+    },
+    {
+      "id": "biology-entrance-mxcxspkn-nlnv",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which red alga lacks phycobilins in normal appearance and has a characteristic ribbon-like or flattened thallus?",
+      "options": [
+        "Porphyra",
+        "Polysiphonia",
+        "Batrachospermum",
+        "Chondrus"
+      ],
+      "answer": "Porphyra",
+      "explanation": "Porphyra is an edible marine red alga with a sheet-like thallus."
+    },
+    {
+      "id": "biology-entrance-mxcxspkp-ny3g",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Flagellated cells are completely absent in the life cycle of which algal class?",
+      "options": [
+        "Chlorophyceae",
+        "Phaeophyceae",
+        "Rhodophyceae",
+        "Xanthophyceae"
+      ],
+      "answer": "Rhodophyceae",
+      "explanation": "Red algae lack motile flagellated stages throughout their entire life cycle."
+    },
+    {
+      "id": "biology-entrance-mxcxspkq-3qt6",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What are the three distinct parts of the plant body in typical brown algae like Laminaria?",
+      "options": [
+        "Rhizoid, cauloid, phylloid",
+        "Holdfast, stipe, frond",
+        "Root, stem, leaf",
+        "Foot, seta, capsule"
+      ],
+      "answer": "Holdfast, stipe, frond",
+      "explanation": "Phaeophyceae attach via holdfast, supported by stipe and leaf-like frond."
+    },
+    {
+      "id": "biology-entrance-mxcxspkq-y9y7",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which green alga forms a motile hollow spherical colony known as a coenobium?",
+      "options": [
+        "Ulothrix",
+        "Volvox",
+        "Chara",
+        "Oedogonium"
+      ],
+      "answer": "Volvox",
+      "explanation": "Volvox forms a flagellated spherical colony with a fixed cell number."
+    },
+    {
+      "id": "biology-entrance-mxcxspkq-3dxk",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Carrageen, a commercially important hydrocolloid, is derived from which group of algae?",
+      "options": [
+        "Brown algae",
+        "Red algae",
+        "Green algae",
+        "Blue-green algae"
+      ],
+      "answer": "Red algae",
+      "explanation": "Rhodophyceae like Chondrus crispus produce water-holding carrageen."
+    },
+    {
+      "id": "biology-entrance-mxcxspkr-q826",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which alga exhibits a diplontic life cycle, unlike most other algae that are haplontic?",
+      "options": [
+        "Spirogyra",
+        "Volvox",
+        "Fucus",
+        "Chlamydomonas"
+      ],
+      "answer": "Fucus",
+      "explanation": "Fucus has a dominant diploid sporophyte with gametic meiosis."
+    },
+    {
+      "id": "biology-entrance-mxcxspkr-qpln",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the shape of the chloroplast in Spirogyra?",
+      "options": [
+        "Cup-shaped",
+        "Girdle-shaped",
+        "Spiral ribbon-shaped",
+        "Reticulate"
+      ],
+      "answer": "Spiral ribbon-shaped",
+      "explanation": "Spirogyra features spirally coiled ribbon-like chloroplasts with pyrenoids."
+    },
+    {
+      "id": "biology-entrance-mxcxspks-simj",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which pair of algae exhibits a haplo-diplontic life cycle?",
+      "options": [
+        "Spirogyra and Chlamydomonas",
+        "Ectocarpus and Polysiphonia",
+        "Fucus and Sargassum",
+        "Volvox and Ulothrix"
+      ],
+      "answer": "Ectocarpus and Polysiphonia",
+      "explanation": "Ectocarpus, Polysiphonia, and kelps alternate between haploid and diploid phases."
+    },
+    {
+      "id": "biology-entrance-mxcxspks-64l9",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "The zoospores of Phaeophyceae are characteristically:",
+      "options": [
+        "Multiflagellate with equal apical flagella",
+        "Pear-shaped with two unequal lateral flagella",
+        "Non-flagellated and thick-walled",
+        "Biflagellate with equal anterior flagella"
+      ],
+      "answer": "Pear-shaped with two unequal lateral flagella",
+      "explanation": "Brown algal zoospores are pyriform with two laterally attached unequal flagella."
+    },
+    {
+      "id": "biology-entrance-mxcxspks-oi0g",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which pigment is responsible for the characteristic red color of Rhodophyceae, allowing them to live at great ocean depths?",
+      "options": [
+        "Fucoxanthin",
+        "r-Phycoerythrin",
+        "Chlorophyll b",
+        "Beta-carotene"
+      ],
+      "answer": "r-Phycoerythrin",
+      "explanation": "r-Phycoerythrin absorbs blue-green light penetrating deep ocean waters."
+    },
+    {
+      "id": "biology-entrance-mxcxspks-iz1u",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "In Chlorophyceae, the rigid cell wall consists of an inner layer of cellulose and an outer layer of:",
+      "options": [
+        "Algin",
+        "Pectose",
+        "Chitin",
+        "Silica"
+      ],
+      "answer": "Pectose",
+      "explanation": "Green algal walls have an inner cellulosic and outer pectose layer."
+    },
+    {
+      "id": "biology-entrance-mxcxspkt-ifqv",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which green alga is commonly called 'stonewort' due to calcium carbonate encrustation on its thallus?",
+      "options": [
+        "Chara",
+        "Nitella",
+        "Cladophora",
+        "Acetabularia"
+      ],
+      "answer": "Chara",
+      "explanation": "Chara deposits lime on its articulated, nodal-internodal plant body."
+    },
+    {
+      "id": "biology-entrance-mxcxspkt-dqdq",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Sexual reproduction in Spirogyra occurs via which specialized process?",
+      "options": [
+        "Zoospore formation",
+        "Conjugation",
+        "Fragmentation",
+        "Autospore formation"
+      ],
+      "answer": "Conjugation",
+      "explanation": "Non-flagellated gametes fuse through a conjugation tube in Spirogyra."
+    },
+    {
+      "id": "biology-entrance-mxcxspkt-3216",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which marine brown algae are widely harvested as human food in East Asia?",
+      "options": [
+        "Porphyra, Laminaria, and Sargassum",
+        "Chlamydomonas, Ulothrix, and Volvox",
+        "Gelidium, Gracilaria, and Batrachospermum",
+        "Oedogonium, Chara, and Zygnema"
+      ],
+      "answer": "Porphyra, Laminaria, and Sargassum",
+      "explanation": "About 70 marine algal species including Laminaria and Sargassum are eaten."
+    },
+    {
+      "id": "biology-entrance-mxcxspkt-0ezq",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Isogamous reproduction with non-flagellated gametes is a classic feature of:",
+      "options": [
+        "Ulothrix",
+        "Spirogyra",
+        "Volvox",
+        "Fucus"
+      ],
+      "answer": "Spirogyra",
+      "explanation": "Spirogyra produces morphologically similar, non-motile gametes during conjugation."
+    },
+    {
+      "id": "biology-entrance-mxcxspku-hgc1",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which structure in Ulothrix holds the filament attached to the substratum?",
+      "options": [
+        "Holdfast cell",
+        "Heterocyst",
+        "Akinete",
+        "Haptera"
+      ],
+      "answer": "Holdfast cell",
+      "explanation": "The basal colorless cell of Ulothrix anchors the unbranched filament."
+    },
+    {
+      "id": "biology-entrance-mxcxspku-tz33",
+      "topicId": "plant-kingdom-algae",
+      "topic": "Plant Kingdom: Algae",
+      "section": "Plant Kingdom: Algae",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who is widely recognized as the 'Father of Indian Phycology'?",
+      "options": [
+        "M.O.P. Iyengar",
+        "F.E. Fritsch",
+        "R.N. Singh",
+        "H.D. Kumar"
+      ],
+      "answer": "M.O.P. Iyengar",
+      "explanation": "M.O.P. Iyengar pioneered algal research in India and discovered Fritschiella."
+    }
+  ]
+}

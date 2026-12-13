@@ -262,10 +262,11 @@ main{max-width:1240px;margin:0 auto;padding:15px;display:flex;flex-direction:col
       <button type="button" class="primary" id="btn-create-episode">✨ Generate Episode Script</button>
     </div>
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
-      <div class="sub" style="margin-bottom:6px"><b>Or paste your own written story</b> (any chapters/script — selected AI converts it into rapid Ink Explainer beats with your chosen opening hook):</div>
-      <textarea id="paste-story-input" rows="4" style="width:100%" placeholder="Paste your full story text here..."></textarea>
-      <div class="row" style="margin-top:6px">
-        <button type="button" class="blue" id="btn-convert-story">📋 Convert Pasted Story into Episode</button>
+      <div class="sub" style="margin-bottom:6px"><b>Or paste your own story / AI-generated episode JSON</b> — convert plain text with AI, OR paste raw JSON copied from Claude/Gemini and import it directly with zero AI changes:</div>
+      <textarea id="paste-story-input" rows="4" style="width:100%" placeholder="Paste your full story text OR raw AI-generated episode JSON ({ &quot;title&quot;: ..., &quot;blocks&quot;: [...] }) here..."></textarea>
+      <div class="row" style="margin-top:6px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="primary" id="btn-import-json" title="Directly load AI-generated episode JSON copied from Claude/Gemini without calling any AI">📥 Import Pasted JSON Directly (No AI)</button>
+        <button type="button" class="blue" id="btn-convert-story">📋 Convert Pasted Story into Episode (AI)</button>
       </div>
     </div>
     <details id="audio-first-details" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
@@ -1872,6 +1873,43 @@ async function createEpisodeFromPastedStory() {
     $("#btn-convert-story"),
     "Converting your story into rapid 4–8 word Ink Explainer beats with Gemini…"
   );
+}
+
+async function importPastedEpisodeJson() {
+  if (isFile) { toast("Open via http://127.0.0.1:8787 to import episodes"); return; }
+  const raw = ($("#paste-story-input").value || "").trim();
+  if (!raw) { toast("Paste the AI-generated JSON into the box first"); return; }
+  const btn = $("#btn-import-json");
+  btn.disabled = true;
+  $("#ep-gen-status").textContent = "Importing pasted episode JSON directly (no AI)…";
+  try {
+    // Normalize smart quotes in case copied from a browser rich view
+    const cleaned = raw.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
+    const parsed = parseGeminiJson(cleaned);
+    if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.blocks) && !Array.isArray(parsed.beats))) {
+      throw new Error('Pasted JSON must be an Ink Explainer episode object with a "blocks" (or "beats") array.');
+    }
+    const sr = await fetch("/api/explainer/episode", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ project: PROJECT_ID, episode: parsed })
+    });
+    const sj = await sr.json();
+    if (!sr.ok || !sj.ok || !sj.episode) throw new Error(sj.error || "Could not save imported episode");
+    state.episodeId = sj.episode.id;
+    saveState();
+    stopPlayback();
+    await refreshAssets(true);
+    $("#ep-gen-status").textContent = `✓ Imported episode "${sj.episode.title}" (${inkExplainerActiveBeats().length} beats) directly — no AI used.`;
+    $("#paste-story-input").value = "";
+    $("#new-episode-panel").classList.add("hide");
+    toast(`Imported "${sj.episode.title}" directly ✓`);
+  } catch (err) {
+    $("#ep-gen-status").textContent = `Import error: ${err.message}`;
+    toast(`Import error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function splitScriptIntoBlocks(rawScript) {
@@ -4841,6 +4879,7 @@ $("#topic-chips").addEventListener("click", e => {
 });
 $("#btn-create-episode").addEventListener("click", createGeminiEpisode);
 $("#btn-convert-story").addEventListener("click", createEpisodeFromPastedStory);
+$("#btn-import-json")?.addEventListener("click", importPastedEpisodeJson);
 $("#btn-af-tone-script").addEventListener("click", aiAutoToneAudioFirstScript);
 $("#btn-audio-only").addEventListener("click", createAudioOnlyEpisode);
 $("#btn-audio-first").addEventListener("click", createAudioFirstEpisode);

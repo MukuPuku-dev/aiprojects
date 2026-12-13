@@ -1,0 +1,2546 @@
+{
+  "duration": 210.91,
+  "words": [
+    {
+      "word": "Saturn's",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "word": "moons",
+      "start": 0.5,
+      "end": 1.1
+    },
+    {
+      "word": "rival",
+      "start": 1.1,
+      "end": 1.6
+    },
+    {
+      "word": "Jupiter's",
+      "start": 1.6,
+      "end": 2.2
+    },
+    {
+      "word": "in",
+      "start": 2.2,
+      "end": 2.4
+    },
+    {
+      "word": "wonder.",
+      "start": 2.4,
+      "end": 2.8
+    },
+    {
+      "word": "Titan",
+      "start": 3.5,
+      "end": 4.0
+    },
+    {
+      "word": "is",
+      "start": 4.1,
+      "end": 4.2
+    },
+    {
+      "word": "the",
+      "start": 4.2,
+      "end": 4.4
+    },
+    {
+      "word": "only",
+      "start": 4.5,
+      "end": 4.9
+    },
+    {
+      "word": "moon",
+      "start": 4.9,
+      "end": 5.2
+    },
+    {
+      "word": "in",
+      "start": 5.2,
+      "end": 5.3
+    },
+    {
+      "word": "the",
+      "start": 5.3,
+      "end": 5.4
+    },
+    {
+      "word": "Solar",
+      "start": 5.48,
+      "end": 5.8
+    },
+    {
+      "word": "System",
+      "start": 5.867,
+      "end": 6.2
+    },
+    {
+      "word": "wrapped",
+      "start": 6.2,
+      "end": 6.6
+    },
+    {
+      "word": "in",
+      "start": 6.6,
+      "end": 6.7
+    },
+    {
+      "word": "a",
+      "start": 6.7,
+      "end": 6.8
+    },
+    {
+      "word": "dense,",
+      "start": 6.8,
+      "end": 7.4
+    },
+    {
+      "word": "hazy",
+      "start": 7.4,
+      "end": 8.1
+    },
+    {
+      "word": "golden",
+      "start": 8.1,
+      "end": 8.6
+    },
+    {
+      "word": "atmosphere,",
+      "start": 8.6,
+      "end": 9.4
+    },
+    {
+      "word": "thicker",
+      "start": 9.5,
+      "end": 9.8
+    },
+    {
+      "word": "than",
+      "start": 9.8,
+      "end": 10.0
+    },
+    {
+      "word": "Earth's,",
+      "start": 10.0,
+      "end": 10.5
+    },
+    {
+      "word": "where",
+      "start": 10.8,
+      "end": 11.0
+    },
+    {
+      "word": "methane",
+      "start": 11.0,
+      "end": 11.6
+    },
+    {
+      "word": "rain",
+      "start": 11.6,
+      "end": 11.9
+    },
+    {
+      "word": "falls",
+      "start": 11.9,
+      "end": 12.4
+    },
+    {
+      "word": "from",
+      "start": 12.4,
+      "end": 12.7
+    },
+    {
+      "word": "orange",
+      "start": 12.8,
+      "end": 13.2
+    },
+    {
+      "word": "clouds",
+      "start": 13.2,
+      "end": 13.7
+    },
+    {
+      "word": "to",
+      "start": 13.7,
+      "end": 13.8
+    },
+    {
+      "word": "carve",
+      "start": 13.8,
+      "end": 14.3
+    },
+    {
+      "word": "rivers",
+      "start": 14.3,
+      "end": 14.8
+    },
+    {
+      "word": "and",
+      "start": 14.9,
+      "end": 15.1
+    },
+    {
+      "word": "fill",
+      "start": 15.1,
+      "end": 15.5
+    },
+    {
+      "word": "dark",
+      "start": 15.5,
+      "end": 16.0
+    },
+    {
+      "word": "hydrocarbon",
+      "start": 16.0,
+      "end": 16.9
+    },
+    {
+      "word": "seas.",
+      "start": 16.9,
+      "end": 17.4
+    },
+    {
+      "word": "Closer",
+      "start": 18.3,
+      "end": 18.6
+    },
+    {
+      "word": "in",
+      "start": 18.6,
+      "end": 19.0
+    },
+    {
+      "word": "orbits",
+      "start": 19.1,
+      "end": 19.5
+    },
+    {
+      "word": "tiny",
+      "start": 19.5,
+      "end": 20.0
+    },
+    {
+      "word": "Enceladus,",
+      "start": 20.0,
+      "end": 20.7
+    },
+    {
+      "word": "just",
+      "start": 20.8,
+      "end": 21.0
+    },
+    {
+      "word": "five",
+      "start": 21.0,
+      "end": 21.255
+    },
+    {
+      "word": "hundred",
+      "start": 21.255,
+      "end": 21.7
+    },
+    {
+      "word": "kilometers",
+      "start": 21.7,
+      "end": 22.3
+    },
+    {
+      "word": "wide.",
+      "start": 22.3,
+      "end": 22.6
+    },
+    {
+      "word": "Covered",
+      "start": 23.4,
+      "end": 23.8
+    },
+    {
+      "word": "in",
+      "start": 23.8,
+      "end": 24.0
+    },
+    {
+      "word": "brilliant",
+      "start": 24.0,
+      "end": 24.5
+    },
+    {
+      "word": "white",
+      "start": 24.5,
+      "end": 24.7
+    },
+    {
+      "word": "snow,",
+      "start": 24.7,
+      "end": 25.1
+    },
+    {
+      "word": "its",
+      "start": 25.2,
+      "end": 25.5
+    },
+    {
+      "word": "south",
+      "start": 25.5,
+      "end": 25.8
+    },
+    {
+      "word": "pole",
+      "start": 25.8,
+      "end": 26.1
+    },
+    {
+      "word": "fractures",
+      "start": 26.1,
+      "end": 26.8
+    },
+    {
+      "word": "open",
+      "start": 26.8,
+      "end": 27.2
+    },
+    {
+      "word": "to",
+      "start": 27.2,
+      "end": 27.3
+    },
+    {
+      "word": "blast",
+      "start": 27.3,
+      "end": 27.9
+    },
+    {
+      "word": "towering",
+      "start": 27.9,
+      "end": 28.6
+    },
+    {
+      "word": "geysers",
+      "start": 28.6,
+      "end": 29.2
+    },
+    {
+      "word": "of",
+      "start": 29.2,
+      "end": 29.3
+    },
+    {
+      "word": "water",
+      "start": 29.3,
+      "end": 29.6
+    },
+    {
+      "word": "vapor",
+      "start": 29.6,
+      "end": 30.0
+    },
+    {
+      "word": "and",
+      "start": 30.0,
+      "end": 30.3
+    },
+    {
+      "word": "organic",
+      "start": 30.3,
+      "end": 30.8
+    },
+    {
+      "word": "molecules",
+      "start": 30.8,
+      "end": 31.6
+    },
+    {
+      "word": "hundreds",
+      "start": 31.7,
+      "end": 32.2
+    },
+    {
+      "word": "of",
+      "start": 32.2,
+      "end": 32.4
+    },
+    {
+      "word": "kilometers",
+      "start": 32.4,
+      "end": 33.0
+    },
+    {
+      "word": "into",
+      "start": 33.0,
+      "end": 33.3
+    },
+    {
+      "word": "space,",
+      "start": 33.3,
+      "end": 33.6
+    },
+    {
+      "word": "feeding",
+      "start": 34.3,
+      "end": 34.6
+    },
+    {
+      "word": "Saturn's",
+      "start": 34.6,
+      "end": 35.1
+    },
+    {
+      "word": "outer",
+      "start": 35.1,
+      "end": 35.5
+    },
+    {
+      "word": "E-ring",
+      "start": 35.5,
+      "end": 36.1
+    },
+    {
+      "word": "and",
+      "start": 36.2,
+      "end": 36.4
+    },
+    {
+      "word": "proving",
+      "start": 36.4,
+      "end": 36.9
+    },
+    {
+      "word": "that",
+      "start": 37.0,
+      "end": 37.1
+    },
+    {
+      "word": "a",
+      "start": 37.1,
+      "end": 37.15
+    },
+    {
+      "word": "warm,",
+      "start": 37.1,
+      "end": 37.7
+    },
+    {
+      "word": "hidden",
+      "start": 37.7,
+      "end": 38.1
+    },
+    {
+      "word": "ocean",
+      "start": 38.2,
+      "end": 38.6
+    },
+    {
+      "word": "churns",
+      "start": 38.6,
+      "end": 39.2
+    },
+    {
+      "word": "beneath",
+      "start": 39.2,
+      "end": 39.6
+    },
+    {
+      "word": "its",
+      "start": 39.6,
+      "end": 39.8
+    },
+    {
+      "word": "frozen",
+      "start": 39.8,
+      "end": 40.2
+    },
+    {
+      "word": "crust.",
+      "start": 40.2,
+      "end": 40.5
+    },
+    {
+      "word": "Double",
+      "start": 41.7,
+      "end": 42.1
+    },
+    {
+      "word": "your",
+      "start": 42.1,
+      "end": 42.2
+    },
+    {
+      "word": "distance",
+      "start": 42.2,
+      "end": 42.8
+    },
+    {
+      "word": "from",
+      "start": 42.8,
+      "end": 42.9
+    },
+    {
+      "word": "the",
+      "start": 42.9,
+      "end": 43.0
+    },
+    {
+      "word": "Sun",
+      "start": 43.1,
+      "end": 43.3
+    },
+    {
+      "word": "again,",
+      "start": 43.3,
+      "end": 43.8
+    },
+    {
+      "word": "to",
+      "start": 44.0,
+      "end": 44.1
+    },
+    {
+      "word": "nineteen",
+      "start": 44.1,
+      "end": 44.784
+    },
+    {
+      "word": "point",
+      "start": 44.784,
+      "end": 45.211
+    },
+    {
+      "word": "two",
+      "start": 45.211,
+      "end": 45.467
+    },
+    {
+      "word": "Astronomical",
+      "start": 45.467,
+      "end": 46.2
+    },
+    {
+      "word": "Units,",
+      "start": 46.28,
+      "end": 46.6
+    },
+    {
+      "word": "and",
+      "start": 47.0,
+      "end": 47.1
+    },
+    {
+      "word": "sunlight",
+      "start": 47.1,
+      "end": 47.6
+    },
+    {
+      "word": "fades",
+      "start": 47.6,
+      "end": 48.0
+    },
+    {
+      "word": "to",
+      "start": 48.0,
+      "end": 48.1
+    },
+    {
+      "word": "a",
+      "start": 48.1,
+      "end": 48.2
+    },
+    {
+      "word": "pale",
+      "start": 48.2,
+      "end": 48.6
+    },
+    {
+      "word": "four",
+      "start": 48.6,
+      "end": 49.529
+    },
+    {
+      "word": "hundredth",
+      "start": 49.529,
+      "end": 49.9
+    },
+    {
+      "word": "of",
+      "start": 49.9,
+      "end": 50.0
+    },
+    {
+      "word": "what",
+      "start": 50.0,
+      "end": 50.2
+    },
+    {
+      "word": "Earth",
+      "start": 50.2,
+      "end": 50.5
+    },
+    {
+      "word": "receives.",
+      "start": 50.5,
+      "end": 51.0
+    },
+    {
+      "word": "Here",
+      "start": 51.8,
+      "end": 52.3
+    },
+    {
+      "word": "drifts",
+      "start": 52.4,
+      "end": 52.7
+    },
+    {
+      "word": "Uranus,",
+      "start": 52.7,
+      "end": 53.4
+    },
+    {
+      "word": "the",
+      "start": 53.6,
+      "end": 53.7
+    },
+    {
+      "word": "first",
+      "start": 53.7,
+      "end": 54.2
+    },
+    {
+      "word": "of",
+      "start": 54.2,
+      "end": 54.3
+    },
+    {
+      "word": "the",
+      "start": 54.3,
+      "end": 54.4
+    },
+    {
+      "word": "Ice",
+      "start": 54.467,
+      "end": 54.6
+    },
+    {
+      "word": "Giants.",
+      "start": 54.667,
+      "end": 55.0
+    },
+    {
+      "word": "Unlike",
+      "start": 55.8,
+      "end": 56.2
+    },
+    {
+      "word": "Jupiter",
+      "start": 56.2,
+      "end": 56.6
+    },
+    {
+      "word": "and",
+      "start": 56.6,
+      "end": 56.8
+    },
+    {
+      "word": "Saturn,",
+      "start": 56.8,
+      "end": 57.2
+    },
+    {
+      "word": "most",
+      "start": 57.4,
+      "end": 57.6
+    },
+    {
+      "word": "of",
+      "start": 57.6,
+      "end": 57.7
+    },
+    {
+      "word": "its",
+      "start": 57.7,
+      "end": 57.8
+    },
+    {
+      "word": "mass",
+      "start": 57.8,
+      "end": 58.2
+    },
+    {
+      "word": "is",
+      "start": 58.2,
+      "end": 58.3
+    },
+    {
+      "word": "not",
+      "start": 58.3,
+      "end": 58.6
+    },
+    {
+      "word": "hydrogen",
+      "start": 58.6,
+      "end": 59.1
+    },
+    {
+      "word": "gas,",
+      "start": 59.1,
+      "end": 59.7
+    },
+    {
+      "word": "but",
+      "start": 59.8,
+      "end": 59.9
+    },
+    {
+      "word": "a",
+      "start": 59.9,
+      "end": 60.0
+    },
+    {
+      "word": "dense,",
+      "start": 60.0,
+      "end": 60.5
+    },
+    {
+      "word": "slushy",
+      "start": 60.5,
+      "end": 61.1
+    },
+    {
+      "word": "mantle",
+      "start": 61.1,
+      "end": 61.6
+    },
+    {
+      "word": "of",
+      "start": 61.6,
+      "end": 61.8
+    },
+    {
+      "word": "water,",
+      "start": 61.8,
+      "end": 62.4
+    },
+    {
+      "word": "ammonia,",
+      "start": 62.4,
+      "end": 63.0
+    },
+    {
+      "word": "and",
+      "start": 63.0,
+      "end": 63.2
+    },
+    {
+      "word": "methane",
+      "start": 63.2,
+      "end": 63.7
+    },
+    {
+      "word": "ices,",
+      "start": 63.7,
+      "end": 64.2
+    },
+    {
+      "word": "topped",
+      "start": 64.5,
+      "end": 64.9
+    },
+    {
+      "word": "by",
+      "start": 64.9,
+      "end": 65.1
+    },
+    {
+      "word": "a",
+      "start": 65.1,
+      "end": 65.15
+    },
+    {
+      "word": "serene",
+      "start": 65.1,
+      "end": 65.8
+    },
+    {
+      "word": "cyan",
+      "start": 65.8,
+      "end": 66.4
+    },
+    {
+      "word": "haze.",
+      "start": 66.4,
+      "end": 66.8
+    },
+    {
+      "word": "Stranger",
+      "start": 67.7,
+      "end": 68.1
+    },
+    {
+      "word": "still",
+      "start": 68.1,
+      "end": 68.5
+    },
+    {
+      "word": "is",
+      "start": 68.5,
+      "end": 68.6
+    },
+    {
+      "word": "its",
+      "start": 68.6,
+      "end": 68.8
+    },
+    {
+      "word": "posture:",
+      "start": 68.8,
+      "end": 69.3
+    },
+    {
+      "word": "Uranus",
+      "start": 70.0,
+      "end": 70.5
+    },
+    {
+      "word": "is",
+      "start": 70.5,
+      "end": 70.7
+    },
+    {
+      "word": "knocked",
+      "start": 70.7,
+      "end": 71.0
+    },
+    {
+      "word": "completely",
+      "start": 71.0,
+      "end": 71.7
+    },
+    {
+      "word": "onto",
+      "start": 71.7,
+      "end": 72.0
+    },
+    {
+      "word": "its",
+      "start": 72.0,
+      "end": 72.2
+    },
+    {
+      "word": "side,",
+      "start": 72.2,
+      "end": 72.7
+    },
+    {
+      "word": "tilted",
+      "start": 72.8,
+      "end": 73.2
+    },
+    {
+      "word": "at",
+      "start": 73.2,
+      "end": 73.4
+    },
+    {
+      "word": "ninety-seven",
+      "start": 73.4,
+      "end": 74.133
+    },
+    {
+      "word": "point",
+      "start": 74.133,
+      "end": 74.467
+    },
+    {
+      "word": "eight",
+      "start": 74.467,
+      "end": 74.8
+    },
+    {
+      "word": "degrees,",
+      "start": 74.8,
+      "end": 75.4
+    },
+    {
+      "word": "encircled",
+      "start": 75.6,
+      "end": 76.1
+    },
+    {
+      "word": "by",
+      "start": 76.1,
+      "end": 76.3
+    },
+    {
+      "word": "thirteen",
+      "start": 76.3,
+      "end": 77.0
+    },
+    {
+      "word": "faint",
+      "start": 77.0,
+      "end": 77.5
+    },
+    {
+      "word": "vertical",
+      "start": 77.5,
+      "end": 78.1
+    },
+    {
+      "word": "rings.",
+      "start": 78.1,
+      "end": 78.4
+    },
+    {
+      "word": "Likely",
+      "start": 79.3,
+      "end": 79.6
+    },
+    {
+      "word": "struck",
+      "start": 79.6,
+      "end": 80.1
+    },
+    {
+      "word": "by",
+      "start": 80.1,
+      "end": 80.3
+    },
+    {
+      "word": "an",
+      "start": 80.3,
+      "end": 80.5
+    },
+    {
+      "word": "Earth-sized",
+      "start": 80.5,
+      "end": 81.1
+    },
+    {
+      "word": "world",
+      "start": 81.1,
+      "end": 81.5
+    },
+    {
+      "word": "in",
+      "start": 81.5,
+      "end": 81.6
+    },
+    {
+      "word": "its",
+      "start": 81.6,
+      "end": 81.7
+    },
+    {
+      "word": "youth,",
+      "start": 81.7,
+      "end": 82.1
+    },
+    {
+      "word": "it",
+      "start": 82.3,
+      "end": 82.5
+    },
+    {
+      "word": "rolls",
+      "start": 82.5,
+      "end": 83.0
+    },
+    {
+      "word": "around",
+      "start": 83.0,
+      "end": 83.3
+    },
+    {
+      "word": "the",
+      "start": 83.3,
+      "end": 83.35
+    },
+    {
+      "word": "Sun,",
+      "start": 83.467,
+      "end": 83.8
+    },
+    {
+      "word": "giving",
+      "start": 83.9,
+      "end": 84.2
+    },
+    {
+      "word": "each",
+      "start": 84.2,
+      "end": 84.4
+    },
+    {
+      "word": "pole",
+      "start": 84.4,
+      "end": 84.7
+    },
+    {
+      "word": "forty-two",
+      "start": 84.7,
+      "end": 85.4
+    },
+    {
+      "word": "continuous",
+      "start": 85.4,
+      "end": 86.1
+    },
+    {
+      "word": "years",
+      "start": 86.1,
+      "end": 86.5
+    },
+    {
+      "word": "of",
+      "start": 86.5,
+      "end": 86.6
+    },
+    {
+      "word": "dim",
+      "start": 86.6,
+      "end": 86.8
+    },
+    {
+      "word": "sunlight,",
+      "start": 86.8,
+      "end": 87.5
+    },
+    {
+      "word": "followed",
+      "start": 87.6,
+      "end": 87.9
+    },
+    {
+      "word": "by",
+      "start": 87.9,
+      "end": 88.1
+    },
+    {
+      "word": "forty-two",
+      "start": 88.1,
+      "end": 88.7
+    },
+    {
+      "word": "years",
+      "start": 88.7,
+      "end": 89.1
+    },
+    {
+      "word": "of",
+      "start": 89.1,
+      "end": 89.3
+    },
+    {
+      "word": "unbroken",
+      "start": 89.3,
+      "end": 90.1
+    },
+    {
+      "word": "frozen",
+      "start": 90.1,
+      "end": 90.7
+    },
+    {
+      "word": "night.",
+      "start": 90.7,
+      "end": 90.9
+    },
+    {
+      "word": "Thirty",
+      "start": 90.9,
+      "end": 92.658
+    },
+    {
+      "word": "Astronomical",
+      "start": 92.658,
+      "end": 93.3
+    },
+    {
+      "word": "Units",
+      "start": 93.38,
+      "end": 93.7
+    },
+    {
+      "word": "out,",
+      "start": 93.7,
+      "end": 94.1
+    },
+    {
+      "word": "four",
+      "start": 94.1,
+      "end": 94.469
+    },
+    {
+      "word": "point",
+      "start": 94.469,
+      "end": 94.931
+    },
+    {
+      "word": "five",
+      "start": 94.931,
+      "end": 95.3
+    },
+    {
+      "word": "billion",
+      "start": 95.3,
+      "end": 95.8
+    },
+    {
+      "word": "kilometers",
+      "start": 95.8,
+      "end": 96.5
+    },
+    {
+      "word": "from",
+      "start": 96.5,
+      "end": 96.6
+    },
+    {
+      "word": "the",
+      "start": 96.6,
+      "end": 96.7
+    },
+    {
+      "word": "Sun,",
+      "start": 96.833,
+      "end": 97.1
+    },
+    {
+      "word": "turns",
+      "start": 97.3,
+      "end": 97.6
+    },
+    {
+      "word": "Neptune,",
+      "start": 97.6,
+      "end": 98.2
+    },
+    {
+      "word": "the",
+      "start": 98.5,
+      "end": 98.6
+    },
+    {
+      "word": "farthest",
+      "start": 98.6,
+      "end": 99.2
+    },
+    {
+      "word": "major",
+      "start": 99.2,
+      "end": 99.5
+    },
+    {
+      "word": "planet.",
+      "start": 99.5,
+      "end": 99.8
+    },
+    {
+      "word": "It",
+      "start": 100.7,
+      "end": 100.8
+    },
+    {
+      "word": "is",
+      "start": 100.8,
+      "end": 100.85
+    },
+    {
+      "word": "the",
+      "start": 100.8,
+      "end": 101.0
+    },
+    {
+      "word": "only",
+      "start": 101.0,
+      "end": 101.3
+    },
+    {
+      "word": "planet",
+      "start": 101.3,
+      "end": 101.8
+    },
+    {
+      "word": "found",
+      "start": 101.8,
+      "end": 102.2
+    },
+    {
+      "word": "not",
+      "start": 102.2,
+      "end": 102.4
+    },
+    {
+      "word": "by",
+      "start": 102.4,
+      "end": 102.5
+    },
+    {
+      "word": "chance",
+      "start": 102.5,
+      "end": 102.9
+    },
+    {
+      "word": "through",
+      "start": 102.9,
+      "end": 103.0
+    },
+    {
+      "word": "a",
+      "start": 103.0,
+      "end": 103.1
+    },
+    {
+      "word": "telescope,",
+      "start": 103.1,
+      "end": 103.9
+    },
+    {
+      "word": "but",
+      "start": 104.0,
+      "end": 104.1
+    },
+    {
+      "word": "by",
+      "start": 104.1,
+      "end": 104.3
+    },
+    {
+      "word": "pure",
+      "start": 104.3,
+      "end": 104.7
+    },
+    {
+      "word": "mathematics,",
+      "start": 104.7,
+      "end": 105.4
+    },
+    {
+      "word": "predicted",
+      "start": 105.6,
+      "end": 106.2
+    },
+    {
+      "word": "on",
+      "start": 106.2,
+      "end": 106.4
+    },
+    {
+      "word": "paper",
+      "start": 106.4,
+      "end": 106.9
+    },
+    {
+      "word": "from",
+      "start": 106.9,
+      "end": 107.1
+    },
+    {
+      "word": "the",
+      "start": 107.1,
+      "end": 107.2
+    },
+    {
+      "word": "subtle",
+      "start": 107.2,
+      "end": 107.6
+    },
+    {
+      "word": "gravitational",
+      "start": 107.6,
+      "end": 108.4
+    },
+    {
+      "word": "tugs",
+      "start": 108.4,
+      "end": 108.7
+    },
+    {
+      "word": "it",
+      "start": 108.7,
+      "end": 108.8
+    },
+    {
+      "word": "exerted",
+      "start": 108.8,
+      "end": 109.4
+    },
+    {
+      "word": "on",
+      "start": 109.4,
+      "end": 109.6
+    },
+    {
+      "word": "Uranus.",
+      "start": 109.6,
+      "end": 110.0
+    },
+    {
+      "word": "Despite",
+      "start": 110.9,
+      "end": 111.3
+    },
+    {
+      "word": "receiving",
+      "start": 111.3,
+      "end": 111.7
+    },
+    {
+      "word": "nine",
+      "start": 111.7,
+      "end": 111.955
+    },
+    {
+      "word": "hundred",
+      "start": 111.955,
+      "end": 112.4
+    },
+    {
+      "word": "times",
+      "start": 112.4,
+      "end": 112.8
+    },
+    {
+      "word": "less",
+      "start": 112.8,
+      "end": 113.1
+    },
+    {
+      "word": "sunlight",
+      "start": 113.1,
+      "end": 113.5
+    },
+    {
+      "word": "than",
+      "start": 113.5,
+      "end": 113.7
+    },
+    {
+      "word": "Earth,",
+      "start": 113.7,
+      "end": 114.1
+    },
+    {
+      "word": "Neptune",
+      "start": 114.3,
+      "end": 114.8
+    },
+    {
+      "word": "radiates",
+      "start": 114.8,
+      "end": 115.2
+    },
+    {
+      "word": "more",
+      "start": 115.2,
+      "end": 115.4
+    },
+    {
+      "word": "than",
+      "start": 115.4,
+      "end": 115.6
+    },
+    {
+      "word": "twice",
+      "start": 115.6,
+      "end": 116.1
+    },
+    {
+      "word": "the",
+      "start": 116.1,
+      "end": 116.2
+    },
+    {
+      "word": "internal",
+      "start": 116.2,
+      "end": 116.6
+    },
+    {
+      "word": "heat",
+      "start": 116.6,
+      "end": 116.9
+    },
+    {
+      "word": "it",
+      "start": 116.9,
+      "end": 117.0
+    },
+    {
+      "word": "absorbs,",
+      "start": 117.0,
+      "end": 117.6
+    },
+    {
+      "word": "powering",
+      "start": 117.9,
+      "end": 118.4
+    },
+    {
+      "word": "the",
+      "start": 118.4,
+      "end": 118.5
+    },
+    {
+      "word": "most",
+      "start": 118.5,
+      "end": 118.8
+    },
+    {
+      "word": "violent",
+      "start": 118.8,
+      "end": 119.3
+    },
+    {
+      "word": "weather",
+      "start": 119.3,
+      "end": 119.8
+    },
+    {
+      "word": "in",
+      "start": 119.8,
+      "end": 119.9
+    },
+    {
+      "word": "the",
+      "start": 119.9,
+      "end": 120.0
+    },
+    {
+      "word": "Solar",
+      "start": 120.08,
+      "end": 120.4
+    },
+    {
+      "word": "System:",
+      "start": 120.45,
+      "end": 120.7
+    },
+    {
+      "word": "supersonic",
+      "start": 121.49,
+      "end": 122.3
+    },
+    {
+      "word": "azure",
+      "start": 122.3,
+      "end": 122.9
+    },
+    {
+      "word": "winds",
+      "start": 122.9,
+      "end": 123.3
+    },
+    {
+      "word": "screaming",
+      "start": 123.4,
+      "end": 124.2
+    },
+    {
+      "word": "at",
+      "start": 124.2,
+      "end": 124.4
+    },
+    {
+      "word": "over",
+      "start": 124.4,
+      "end": 124.6
+    },
+    {
+      "word": "two",
+      "start": 124.6,
+      "end": 124.814
+    },
+    {
+      "word": "thousand",
+      "start": 124.814,
+      "end": 125.386
+    },
+    {
+      "word": "one",
+      "start": 125.386,
+      "end": 125.6
+    },
+    {
+      "word": "hundred",
+      "start": 125.6,
+      "end": 126.1
+    },
+    {
+      "word": "kilometers",
+      "start": 126.1,
+      "end": 126.7
+    },
+    {
+      "word": "per",
+      "start": 126.7,
+      "end": 126.9
+    },
+    {
+      "word": "hour.",
+      "start": 126.9,
+      "end": 127.2
+    },
+    {
+      "word": "Orbiting",
+      "start": 127.6,
+      "end": 128.0
+    },
+    {
+      "word": "it",
+      "start": 128.0,
+      "end": 128.1
+    },
+    {
+      "word": "backward",
+      "start": 128.1,
+      "end": 128.6
+    },
+    {
+      "word": "is",
+      "start": 128.6,
+      "end": 128.8
+    },
+    {
+      "word": "Triton,",
+      "start": 128.8,
+      "end": 129.4
+    },
+    {
+      "word": "a",
+      "start": 129.7,
+      "end": 129.8
+    },
+    {
+      "word": "captured",
+      "start": 129.8,
+      "end": 130.4
+    },
+    {
+      "word": "frozen",
+      "start": 130.4,
+      "end": 130.8
+    },
+    {
+      "word": "world",
+      "start": 130.8,
+      "end": 131.1
+    },
+    {
+      "word": "from",
+      "start": 131.1,
+      "end": 131.2
+    },
+    {
+      "word": "the",
+      "start": 131.2,
+      "end": 131.3
+    },
+    {
+      "word": "Kuiper",
+      "start": 131.3,
+      "end": 131.7
+    },
+    {
+      "word": "Belt",
+      "start": 131.8,
+      "end": 132.1
+    },
+    {
+      "word": "that",
+      "start": 132.1,
+      "end": 132.2
+    },
+    {
+      "word": "erupts",
+      "start": 132.2,
+      "end": 132.7
+    },
+    {
+      "word": "with",
+      "start": 132.7,
+      "end": 132.9
+    },
+    {
+      "word": "dark",
+      "start": 132.9,
+      "end": 133.2
+    },
+    {
+      "word": "nitrogen",
+      "start": 133.2,
+      "end": 133.7
+    },
+    {
+      "word": "geysers.",
+      "start": 133.7,
+      "end": 134.2
+    },
+    {
+      "word": "Dive",
+      "start": 135.0,
+      "end": 135.2
+    },
+    {
+      "word": "thousands",
+      "start": 135.2,
+      "end": 135.7
+    },
+    {
+      "word": "of",
+      "start": 135.7,
+      "end": 135.8
+    },
+    {
+      "word": "kilometers",
+      "start": 135.8,
+      "end": 136.3
+    },
+    {
+      "word": "beneath",
+      "start": 136.3,
+      "end": 136.6
+    },
+    {
+      "word": "the",
+      "start": 136.6,
+      "end": 136.7
+    },
+    {
+      "word": "cloud",
+      "start": 136.7,
+      "end": 137.0
+    },
+    {
+      "word": "tops",
+      "start": 137.0,
+      "end": 137.3
+    },
+    {
+      "word": "of",
+      "start": 137.3,
+      "end": 137.4
+    },
+    {
+      "word": "Uranus",
+      "start": 137.4,
+      "end": 137.9
+    },
+    {
+      "word": "or",
+      "start": 137.9,
+      "end": 138.0
+    },
+    {
+      "word": "Neptune,",
+      "start": 138.0,
+      "end": 138.5
+    },
+    {
+      "word": "and",
+      "start": 138.5,
+      "end": 138.7
+    },
+    {
+      "word": "physics",
+      "start": 138.7,
+      "end": 139.2
+    },
+    {
+      "word": "enters",
+      "start": 139.2,
+      "end": 139.5
+    },
+    {
+      "word": "territory",
+      "start": 139.5,
+      "end": 140.1
+    },
+    {
+      "word": "almost",
+      "start": 140.1,
+      "end": 140.5
+    },
+    {
+      "word": "impossible",
+      "start": 140.5,
+      "end": 141.2
+    },
+    {
+      "word": "to",
+      "start": 141.2,
+      "end": 141.4
+    },
+    {
+      "word": "imagine.",
+      "start": 141.4,
+      "end": 141.7
+    },
+    {
+      "word": "Pressures",
+      "start": 142.4,
+      "end": 142.8
+    },
+    {
+      "word": "climb",
+      "start": 142.8,
+      "end": 143.1
+    },
+    {
+      "word": "to",
+      "start": 143.1,
+      "end": 143.3
+    },
+    {
+      "word": "millions",
+      "start": 143.3,
+      "end": 143.9
+    },
+    {
+      "word": "of",
+      "start": 143.9,
+      "end": 144.0
+    },
+    {
+      "word": "times",
+      "start": 144.0,
+      "end": 144.4
+    },
+    {
+      "word": "Earth's",
+      "start": 144.4,
+      "end": 144.8
+    },
+    {
+      "word": "atmosphere",
+      "start": 144.8,
+      "end": 145.4
+    },
+    {
+      "word": "while",
+      "start": 145.6,
+      "end": 145.7
+    },
+    {
+      "word": "temperatures",
+      "start": 145.7,
+      "end": 146.2
+    },
+    {
+      "word": "soar",
+      "start": 146.2,
+      "end": 146.5
+    },
+    {
+      "word": "past",
+      "start": 146.5,
+      "end": 146.8
+    },
+    {
+      "word": "five",
+      "start": 146.8,
+      "end": 147.0
+    },
+    {
+      "word": "thousand",
+      "start": 147.0,
+      "end": 147.4
+    },
+    {
+      "word": "degrees.",
+      "start": 147.4,
+      "end": 147.9
+    },
+    {
+      "word": "Down",
+      "start": 148.6,
+      "end": 148.7
+    },
+    {
+      "word": "here,",
+      "start": 148.7,
+      "end": 149.2
+    },
+    {
+      "word": "methane",
+      "start": 149.3,
+      "end": 149.6
+    },
+    {
+      "word": "molecules",
+      "start": 149.6,
+      "end": 150.2
+    },
+    {
+      "word": "are",
+      "start": 150.2,
+      "end": 150.4
+    },
+    {
+      "word": "ripped",
+      "start": 150.4,
+      "end": 150.8
+    },
+    {
+      "word": "apart.",
+      "start": 150.8,
+      "end": 151.3
+    },
+    {
+      "word": "Stripped",
+      "start": 151.65,
+      "end": 152.0
+    },
+    {
+      "word": "of",
+      "start": 152.0,
+      "end": 152.1
+    },
+    {
+      "word": "their",
+      "start": 152.1,
+      "end": 152.2
+    },
+    {
+      "word": "hydrogen,",
+      "start": 152.2,
+      "end": 152.8
+    },
+    {
+      "word": "pure",
+      "start": 153.0,
+      "end": 153.3
+    },
+    {
+      "word": "carbon",
+      "start": 153.3,
+      "end": 153.8
+    },
+    {
+      "word": "atoms",
+      "start": 153.8,
+      "end": 154.2
+    },
+    {
+      "word": "crush",
+      "start": 154.2,
+      "end": 154.557
+    },
+    {
+      "word": "together",
+      "start": 154.7,
+      "end": 155.0
+    },
+    {
+      "word": "into",
+      "start": 155.0,
+      "end": 155.3
+    },
+    {
+      "word": "solid",
+      "start": 155.3,
+      "end": 155.8
+    },
+    {
+      "word": "crystal",
+      "start": 155.8,
+      "end": 156.3
+    },
+    {
+      "word": "lattices,",
+      "start": 156.3,
+      "end": 156.9
+    },
+    {
+      "word": "forming",
+      "start": 157.2,
+      "end": 157.6
+    },
+    {
+      "word": "gleaming",
+      "start": 157.6,
+      "end": 158.2
+    },
+    {
+      "word": "diamonds",
+      "start": 158.2,
+      "end": 158.6
+    },
+    {
+      "word": "that",
+      "start": 158.6,
+      "end": 158.8
+    },
+    {
+      "word": "grow",
+      "start": 158.8,
+      "end": 159.0
+    },
+    {
+      "word": "heavier",
+      "start": 159.0,
+      "end": 159.6
+    },
+    {
+      "word": "and",
+      "start": 159.8,
+      "end": 160.0
+    },
+    {
+      "word": "sink",
+      "start": 160.0,
+      "end": 160.2
+    },
+    {
+      "word": "steadily",
+      "start": 160.2,
+      "end": 160.7
+    },
+    {
+      "word": "through",
+      "start": 160.7,
+      "end": 161.0
+    },
+    {
+      "word": "a",
+      "start": 161.0,
+      "end": 161.1
+    },
+    {
+      "word": "hot,",
+      "start": 161.1,
+      "end": 161.8
+    },
+    {
+      "word": "electrically",
+      "start": 161.8,
+      "end": 162.4
+    },
+    {
+      "word": "conducting",
+      "start": 162.4,
+      "end": 163.0
+    },
+    {
+      "word": "ocean",
+      "start": 163.0,
+      "end": 163.4
+    },
+    {
+      "word": "of",
+      "start": 163.4,
+      "end": 163.6
+    },
+    {
+      "word": "superionic",
+      "start": 163.6,
+      "end": 164.4
+    },
+    {
+      "word": "water.",
+      "start": 164.4,
+      "end": 164.8
+    },
+    {
+      "word": "Deep",
+      "start": 165.6,
+      "end": 165.7
+    },
+    {
+      "word": "inside",
+      "start": 165.7,
+      "end": 166.1
+    },
+    {
+      "word": "the",
+      "start": 166.1,
+      "end": 166.2
+    },
+    {
+      "word": "coldest",
+      "start": 166.2,
+      "end": 166.8
+    },
+    {
+      "word": "outer",
+      "start": 166.8,
+      "end": 167.1
+    },
+    {
+      "word": "planets",
+      "start": 167.1,
+      "end": 167.5
+    },
+    {
+      "word": "of",
+      "start": 167.5,
+      "end": 167.6
+    },
+    {
+      "word": "our",
+      "start": 167.6,
+      "end": 167.7
+    },
+    {
+      "word": "Solar",
+      "start": 167.76,
+      "end": 168.0
+    },
+    {
+      "word": "System,",
+      "start": 168.067,
+      "end": 168.4
+    },
+    {
+      "word": "it",
+      "start": 168.6,
+      "end": 168.7
+    },
+    {
+      "word": "is",
+      "start": 168.7,
+      "end": 168.9
+    },
+    {
+      "word": "literally",
+      "start": 169.0,
+      "end": 169.7
+    },
+    {
+      "word": "raining",
+      "start": 169.8,
+      "end": 170.3
+    },
+    {
+      "word": "diamonds.",
+      "start": 170.4,
+      "end": 170.8
+    },
+    {
+      "word": "Beyond",
+      "start": 171.6,
+      "end": 172.0
+    },
+    {
+      "word": "Neptune's",
+      "start": 172.0,
+      "end": 172.4
+    },
+    {
+      "word": "orbit",
+      "start": 172.4,
+      "end": 172.7
+    },
+    {
+      "word": "lies",
+      "start": 172.7,
+      "end": 172.9
+    },
+    {
+      "word": "a",
+      "start": 172.9,
+      "end": 173.0
+    },
+    {
+      "word": "vast,",
+      "start": 173.0,
+      "end": 173.6
+    },
+    {
+      "word": "doughnut-shaped",
+      "start": 173.6,
+      "end": 174.4
+    },
+    {
+      "word": "frontier",
+      "start": 174.4,
+      "end": 174.8
+    },
+    {
+      "word": "of",
+      "start": 174.8,
+      "end": 175.0
+    },
+    {
+      "word": "frozen",
+      "start": 175.0,
+      "end": 175.5
+    },
+    {
+      "word": "fossils:",
+      "start": 175.5,
+      "end": 176.2
+    },
+    {
+      "word": "the",
+      "start": 176.5,
+      "end": 176.6
+    },
+    {
+      "word": "Kuiper",
+      "start": 176.6,
+      "end": 176.8
+    },
+    {
+      "word": "Belt.",
+      "start": 176.8,
+      "end": 177.0
+    },
+    {
+      "word": "Stretching",
+      "start": 177.6,
+      "end": 178.0
+    },
+    {
+      "word": "from",
+      "start": 178.0,
+      "end": 178.2
+    },
+    {
+      "word": "thirty",
+      "start": 178.2,
+      "end": 178.7
+    },
+    {
+      "word": "to",
+      "start": 178.7,
+      "end": 178.8
+    },
+    {
+      "word": "fifty",
+      "start": 178.8,
+      "end": 179.35
+    },
+    {
+      "word": "Astronomical",
+      "start": 179.35,
+      "end": 179.9
+    },
+    {
+      "word": "Units,",
+      "start": 180.0,
+      "end": 180.4
+    },
+    {
+      "word": "it",
+      "start": 180.4,
+      "end": 180.6
+    },
+    {
+      "word": "holds",
+      "start": 180.6,
+      "end": 180.8
+    },
+    {
+      "word": "hundreds",
+      "start": 180.8,
+      "end": 181.4
+    },
+    {
+      "word": "of",
+      "start": 181.4,
+      "end": 181.6
+    },
+    {
+      "word": "thousands",
+      "start": 181.6,
+      "end": 182.1
+    },
+    {
+      "word": "of",
+      "start": 182.1,
+      "end": 182.3
+    },
+    {
+      "word": "icy",
+      "start": 182.3,
+      "end": 182.6
+    },
+    {
+      "word": "remnants",
+      "start": 182.6,
+      "end": 183.0
+    },
+    {
+      "word": "left",
+      "start": 183.0,
+      "end": 183.2
+    },
+    {
+      "word": "over",
+      "start": 183.2,
+      "end": 183.4
+    },
+    {
+      "word": "from",
+      "start": 183.4,
+      "end": 183.6
+    },
+    {
+      "word": "the",
+      "start": 183.6,
+      "end": 183.7
+    },
+    {
+      "word": "birth",
+      "start": 183.7,
+      "end": 184.1
+    },
+    {
+      "word": "of",
+      "start": 184.1,
+      "end": 184.2
+    },
+    {
+      "word": "the",
+      "start": 184.2,
+      "end": 184.3
+    },
+    {
+      "word": "Solar",
+      "start": 184.36,
+      "end": 184.6
+    },
+    {
+      "word": "System.",
+      "start": 184.633,
+      "end": 184.8
+    },
+    {
+      "word": "Its",
+      "start": 185.6,
+      "end": 185.8
+    },
+    {
+      "word": "most",
+      "start": 185.8,
+      "end": 186.0
+    },
+    {
+      "word": "famous",
+      "start": 186.0,
+      "end": 186.3
+    },
+    {
+      "word": "citizen",
+      "start": 186.3,
+      "end": 186.8
+    },
+    {
+      "word": "is",
+      "start": 186.9,
+      "end": 187.0
+    },
+    {
+      "word": "Pluto,",
+      "start": 187.0,
+      "end": 187.4
+    },
+    {
+      "word": "reclassified",
+      "start": 187.9,
+      "end": 188.5
+    },
+    {
+      "word": "as",
+      "start": 188.5,
+      "end": 188.6
+    },
+    {
+      "word": "a",
+      "start": 188.6,
+      "end": 188.7
+    },
+    {
+      "word": "dwarf",
+      "start": 188.7,
+      "end": 189.1
+    },
+    {
+      "word": "planet",
+      "start": 189.1,
+      "end": 189.4
+    },
+    {
+      "word": "in",
+      "start": 189.4,
+      "end": 189.6
+    },
+    {
+      "word": "two",
+      "start": 189.6,
+      "end": 189.814
+    },
+    {
+      "word": "thousand",
+      "start": 189.814,
+      "end": 190.386
+    },
+    {
+      "word": "six,",
+      "start": 190.386,
+      "end": 190.6
+    },
+    {
+      "word": "yet",
+      "start": 190.6,
+      "end": 190.8
+    },
+    {
+      "word": "revealed",
+      "start": 190.8,
+      "end": 191.3
+    },
+    {
+      "word": "in",
+      "start": 191.3,
+      "end": 191.5
+    },
+    {
+      "word": "breathtaking",
+      "start": 191.5,
+      "end": 192.1
+    },
+    {
+      "word": "detail",
+      "start": 192.1,
+      "end": 192.4
+    },
+    {
+      "word": "by",
+      "start": 192.4,
+      "end": 192.6
+    },
+    {
+      "word": "the",
+      "start": 192.6,
+      "end": 192.7
+    },
+    {
+      "word": "New",
+      "start": 192.7,
+      "end": 193.0
+    },
+    {
+      "word": "Horizons",
+      "start": 193.0,
+      "end": 193.5
+    },
+    {
+      "word": "flyby",
+      "start": 193.5,
+      "end": 194.0
+    },
+    {
+      "word": "in",
+      "start": 194.0,
+      "end": 194.1
+    },
+    {
+      "word": "two",
+      "start": 194.1,
+      "end": 194.35
+    },
+    {
+      "word": "thousand",
+      "start": 194.35,
+      "end": 195.017
+    },
+    {
+      "word": "fifteen.",
+      "start": 195.017,
+      "end": 195.6
+    },
+    {
+      "word": "Far",
+      "start": 195.6,
+      "end": 195.9
+    },
+    {
+      "word": "from",
+      "start": 195.9,
+      "end": 196.1
+    },
+    {
+      "word": "a",
+      "start": 196.1,
+      "end": 196.15
+    },
+    {
+      "word": "dead",
+      "start": 196.1,
+      "end": 196.4
+    },
+    {
+      "word": "iceball,",
+      "start": 196.4,
+      "end": 196.9
+    },
+    {
+      "word": "Pluto",
+      "start": 197.2,
+      "end": 197.6
+    },
+    {
+      "word": "boasts",
+      "start": 197.6,
+      "end": 198.0
+    },
+    {
+      "word": "towering",
+      "start": 198.0,
+      "end": 198.5
+    },
+    {
+      "word": "mountains",
+      "start": 198.5,
+      "end": 198.9
+    },
+    {
+      "word": "of",
+      "start": 198.9,
+      "end": 199.1
+    },
+    {
+      "word": "water",
+      "start": 199.1,
+      "end": 199.4
+    },
+    {
+      "word": "ice,",
+      "start": 199.4,
+      "end": 199.8
+    },
+    {
+      "word": "tenuous",
+      "start": 200.1,
+      "end": 200.6
+    },
+    {
+      "word": "blue",
+      "start": 200.6,
+      "end": 201.0
+    },
+    {
+      "word": "atmospheric",
+      "start": 201.0,
+      "end": 201.5
+    },
+    {
+      "word": "haze,",
+      "start": 201.5,
+      "end": 202.0
+    },
+    {
+      "word": "and",
+      "start": 202.2,
+      "end": 202.4
+    },
+    {
+      "word": "a",
+      "start": 202.4,
+      "end": 202.5
+    },
+    {
+      "word": "vast",
+      "start": 202.5,
+      "end": 202.9
+    },
+    {
+      "word": "heart-shaped",
+      "start": 202.9,
+      "end": 203.6
+    },
+    {
+      "word": "glacier",
+      "start": 203.6,
+      "end": 204.0
+    },
+    {
+      "word": "of",
+      "start": 204.0,
+      "end": 204.2
+    },
+    {
+      "word": "convecting",
+      "start": 204.2,
+      "end": 204.7
+    },
+    {
+      "word": "nitrogen",
+      "start": 204.7,
+      "end": 205.3
+    },
+    {
+      "word": "ice",
+      "start": 205.3,
+      "end": 205.6
+    },
+    {
+      "word": "named",
+      "start": 205.8,
+      "end": 206.2
+    },
+    {
+      "word": "Tombaugh",
+      "start": 206.2,
+      "end": 206.7
+    },
+    {
+      "word": "Regio,",
+      "start": 206.7,
+      "end": 207.1
+    },
+    {
+      "word": "locked",
+      "start": 207.75,
+      "end": 208.0
+    },
+    {
+      "word": "in",
+      "start": 208.0,
+      "end": 208.2
+    },
+    {
+      "word": "a",
+      "start": 208.2,
+      "end": 208.25
+    },
+    {
+      "word": "binary",
+      "start": 208.2,
+      "end": 208.7
+    },
+    {
+      "word": "dance",
+      "start": 208.7,
+      "end": 209.0
+    },
+    {
+      "word": "with",
+      "start": 209.0,
+      "end": 209.2
+    },
+    {
+      "word": "its",
+      "start": 209.2,
+      "end": 209.3
+    },
+    {
+      "word": "oversized",
+      "start": 209.3,
+      "end": 209.8
+    },
+    {
+      "word": "moon",
+      "start": 209.8,
+      "end": 210.2
+    },
+    {
+      "word": "Charon.",
+      "start": 210.2,
+      "end": 210.6
+    }
+  ],
+  "exact_ts": true
+}

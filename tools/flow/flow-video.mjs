@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { FLOW_URL, SELECTORS as S } from './selectors.mjs';
-import { ensureCredits, readAccountList } from './flow-accounts.mjs';
+import { ensureAccount, ensureCredits, readAccountList } from './flow-accounts.mjs';
 import { PRO_UPSCALE_ACCOUNTS } from './flow-settings.mjs';
 import { attachCharactersToPrompt, ensureCharactersInFlow } from './flow-characters.mjs';
 import { ensureFlowProject } from './flow-project.mjs';
@@ -66,14 +66,14 @@ async function setRadio(page, locator, label) {
 }
 
 async function ensureDirectPromptMode(page) {
-  const agentClose = page.locator('flow-agent-panel button[aria-label="Close"]').first();
+  const agentClose = page.locator('flow-agent-panel button[aria-label="Close"], flow-agent-panel button[aria-label*="Close" i], flow-agent-panel button[aria-label*="Collapse" i], flow-agent-panel button:has-text("right_panel_close")').first();
   if (await agentClose.isVisible().catch(() => false)) {
     await agentClose.click().catch(() => {});
     await page.waitForTimeout(300);
   }
   const trigger = page.locator(`flow-prompt-box ${S.settingsTrigger}`).first();
   if (!(await trigger.isVisible().catch(() => false))) {
-    const agentChip = page.locator('flow-prompt-box flow-agent-mode-toggle-chip button, flow-prompt-box button.agent-mode-chip').first();
+    const agentChip = page.locator('flow-prompt-box flow-agent-mode-toggle-chip button, flow-prompt-box button.agent-mode-chip, button[aria-label="Flow Agent"]').first();
     if (await agentChip.isVisible().catch(() => false)) {
       await agentChip.click().catch(() => {});
       await page.waitForTimeout(300);
@@ -92,16 +92,95 @@ async function openSettingsPanel(page) {
   return modelButton;
 }
 
-async function selectModel(page, modelButton, model) {
+function normalizeModelLabel(text) {
+  return String(text || '')
+    .split(/\r?\n/)[0]
+    .replace(/^[^\p{L}\p{N}]+/u, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function selectModel(page, modelButton, model, { fallbackPattern = null, log = console.log } = {}) {
   if (!model) return;
-  if (!((await modelButton.innerText()).trim().startsWith(model))) {
-    await modelButton.click();
-    const item = page.getByRole('menuitem', { name: S.modelMenuItem(model) }).first();
-    await item.waitFor({ state: 'visible', timeout: 10000 });
-    await item.click();
+  const targetLower = model.trim().toLowerCase();
+  const effectiveFallback = fallbackPattern || (/nano\s*banana/i.test(model) ? /nano\s*banana/i : null);
+  const matchesTarget = label => normalizeModelLabel(label).toLowerCase().startsWith(targetLower);
+  const matchesAny = label => matchesTarget(label) || (effectiveFallback ? effectiveFallback.test(normalizeModelLabel(label)) : false);
+
+  const currentLabel = await modelButton.innerText().catch(() => '');
+  if (matchesTarget(currentLabel)) return;
+
+  await modelButton.click();
+  const preferredItem = page.getByRole('menuitem', { name: S.modelMenuItem(model) }).first();
+  if (await preferredItem.isVisible({ timeout: 2500 }).catch(() => false)) {
+    await preferredItem.click();
     await page.waitForTimeout(500);
+    if (matchesTarget(await modelButton.innerText().catch(() => ''))) return;
   }
-  if (!((await modelButton.innerText()).trim().startsWith(model))) throw new Error(`Flow did not select model ${model}.`);
+
+  if (effectiveFallback) {
+    const items = page.getByRole('menuitem');
+    await items.first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    const count = await items.count().catch(() => 0);
+    const candidates = [];
+    for (let i = 0; i < count; i++) {
+      const loc = items.nth(i);
+      if (!(await loc.isVisible().catch(() => false))) continue;
+      const ariaDisabled = (await loc.getAttribute('aria-disabled').catch(() => null)) === 'true';
+      if (ariaDisabled) continue;
+      const text = await loc.innerText().catch(() => '');
+      const clean = normalizeModelLabel(text);
+      if (effectiveFallback.test(clean)) candidates.push({ loc, clean });
+    }
+    if (candidates.length) {
+      // Prefer the last matching item (Flow lists newer Nano Banana versions last, e.g. 2 Lite -> 2.1 -> 3).
+      const chosen = candidates.find(c => c.clean.toLowerCase().startsWith(targetLower)) || candidates[candidates.length - 1];
+      log(`Selecting Flow model "${chosen.clean}" (preferred: ${model})...`);
+      await chosen.loc.click();
+      await page.waitForTimeout(500);
+      if (matchesAny(await modelButton.innerText().catch(() => ''))) return;
+    }
+  }
+
+  await page.keyboard.press('Escape').catch(() => {});
+  throw new Error(`Flow did not select model ${model}.`);
+}
+
+async function setAspect(page, aspect, log = console.log) {
+  const escaped = String(aspect || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const exactRe = new RegExp(`\\b${escaped}\\b`);
+
+  // New Flow UI (Dec 2026+): <flow-aspect-ratio-menu> dropdown button opening [role="menuitemradio"] items.
+  const trigger = page.locator(S.aspectMenuTrigger).filter({ visible: true }).first();
+  if (await trigger.isVisible({ timeout: 1500 }).catch(() => false)) {
+    const readCurrent = async () => {
+      const aria = (await trigger.getAttribute('aria-label').catch(() => '')) || '';
+      const txt = (await trigger.innerText().catch(() => '')) || '';
+      return `${aria} ${txt}`;
+    };
+    if (exactRe.test(await readCurrent())) {
+      log(`Flow aspect ratio already ${aspect}.`);
+      return;
+    }
+    await trigger.click();
+    const menuItem = page.locator('.cdk-overlay-container [role="menuitemradio"], .cdk-overlay-container [role="menuitem"]')
+      .filter({ hasText: S.aspectMenuItem(aspect) })
+      .filter({ visible: true })
+      .first();
+    await menuItem.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {
+      throw new Error(`Flow setting not found: aspect ${aspect}.`);
+    });
+    await menuItem.click();
+    await page.waitForTimeout(350);
+    if (!exactRe.test(await readCurrent())) {
+      throw new Error(`Flow did not select aspect ${aspect}.`);
+    }
+    log(`Flow aspect ratio set to ${aspect}.`);
+    return;
+  }
+
+  // Legacy Flow UI: inline [role="radio"] buttons for 16:9 / 9:16.
+  await setRadio(page, page.getByRole('radio', { name: S.aspectRadio(aspect) }), `aspect ${aspect}`);
 }
 
 async function setDuration(page, duration, log = console.log) {
@@ -230,8 +309,8 @@ async function setResolution(page, resolution, log = console.log) {
 async function configure(page, { model, aspect, duration, resolution }, log = console.log) {
   const modelButton = await openSettingsPanel(page);
   await setRadio(page, page.getByRole('radio', { name: S.videoModeRadio }), 'Video mode');
-  await selectModel(page, modelButton, model);
-  await setRadio(page, page.getByRole('radio', { name: S.aspectRadio(aspect) }), `aspect ${aspect}`);
+  await selectModel(page, modelButton, model, { log });
+  await setAspect(page, aspect, log);
   await setResolution(page, resolution, log);
   await setDuration(page, duration, log);
   await setRadio(page, page.getByRole('radio', { name: S.singleRadio }), 'x1 output count');
@@ -239,11 +318,11 @@ async function configure(page, { model, aspect, duration, resolution }, log = co
   await page.waitForTimeout(200);
 }
 
-async function configureImage(page, { model, aspect }) {
+async function configureImage(page, { model, aspect }, log = console.log) {
   const modelButton = await openSettingsPanel(page);
   await setRadio(page, page.getByRole('radio', { name: S.imageModeRadio }), 'Image mode');
-  await selectModel(page, modelButton, model);
-  await setRadio(page, page.getByRole('radio', { name: S.aspectRadio(aspect) }), `aspect ${aspect}`);
+  await selectModel(page, modelButton, model, { log });
+  await setAspect(page, aspect, log);
   await setRadio(page, page.getByRole('radio', { name: S.singleRadio }), 'x1 output count');
   await page.keyboard.press('Escape').catch(() => {});
   await page.waitForTimeout(200);
@@ -460,7 +539,14 @@ export async function saveOpenedVideo(page, outFile, aspect, log = console.log, 
   // When upscaling is requested and Download media button is visible, use the Download menu so Flow upscales first!
   if (wantUpscale && await downloadBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
     const dims = await readElementDims(page, S.editorCanvas, 'width', 'height');
-    return downloadViaMenu(page, outFile, aspect, dims, 'Flow returned an empty video.', log, { wantUpscale: true, resolution });
+    try {
+      return await downloadViaMenu(page, outFile, aspect, dims, 'Flow returned an empty video.', log, { wantUpscale: true, resolution });
+    } catch (upErr) {
+      log(`Upscale download failed (${upErr.message}); falling back to direct video save...`);
+      await page.keyboard.press('Escape').catch(() => {});
+      if (await player.count() > 0) return saveViaVideoElement(page, outFile, aspect, log);
+      throw upErr;
+    }
   }
 
   if (await player.count() > 0) return saveViaVideoElement(page, outFile, aspect, log);
@@ -526,15 +612,49 @@ async function diagnose(page, label, error) {
   return base;
 }
 
-async function runGeneration({ checkCredits, preferredAccount = '', minCredits, configurePage, thumbnailSelector, waitOpen, saveOpened, summary, prompt, flowProject, project = '', charProject = '', characterConsistency = false, requiredCharacters = [], log }) {
+async function findExistingMatchingMedia(page, thumbnailSelector, prompt, log) {
+  const target = normalizePrompt(prompt);
+  if (!target) return false;
+  const thumbs = page.locator(thumbnailSelector).filter({ visible: true });
+  const count = Math.min(15, await thumbs.count().catch(() => 0));
+  if (!count) return false;
+  log(`Checking ${count} existing clip(s) in this Flow project before regenerating...`);
+  for (let i = 0; i < count; i++) {
+    const clicked = await thumbs.nth(i).click({ timeout: 5000 }).then(() => true, () => false);
+    if (!clicked) continue;
+    const promptEl = page.locator(S.videoPrompt).first();
+    const visible = await promptEl.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false);
+    if (visible) {
+      const txt = normalizePrompt(await promptEl.innerText().catch(() => ''));
+      if (txt === target) {
+        log('Found already-generated matching clip in Flow — downloading without regenerating ✓');
+        return true;
+      }
+    }
+    await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => {});
+    await page.waitForTimeout(400);
+  }
+  return false;
+}
+
+async function runGeneration({ checkCredits, preferredAccount = '', minCredits, configurePage, thumbnailSelector, waitOpen, saveOpened, summary, prompt, flowProject, project = '', charProject = '', characterConsistency = false, requiredCharacters = [], reuseExisting = false, log }) {
   const browser = await connect(log);
   let page;
   try {
     page = await findFlowPage(browser);
     let activeAccount = null;
     if (checkCredits) activeAccount = await ensureCredits(page, { accounts: readAccountList(), preferredAccount, ...(minCredits ? { minCredits } : {}), log });
+    else if (preferredAccount) activeAccount = await ensureAccount(page, { preferredAccount, log });
     await ensureFlowProject(page, flowProject, { log });
     await ensureDirectPromptMode(page);
+    if (reuseExisting) {
+      const reused = await findExistingMatchingMedia(page, thumbnailSelector, prompt, log);
+      if (reused) {
+        const result = await saveOpened(page, activeAccount);
+        await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => {});
+        return result;
+      }
+    }
     await configurePage(page);
     if (characterConsistency && requiredCharacters.length) {
       await ensureCharactersInFlow(page, { root: ROOT, project: charProject || project, characters: requiredCharacters, log });
@@ -575,7 +695,7 @@ async function runGeneration({ checkCredits, preferredAccount = '', minCredits, 
  * Generates one video in Flow (or directly via Gemini Pro Veo in debug Chrome when selected
  * or when all Google Flow accounts are out of daily credits) and saves it to outFile.
  */
-export async function generateVideo({ prompt, outFile, model, aspect, duration, resolution = '360p', upscale = 'auto', flowProject, project = '', characterConsistency = false, requiredCharacters = [], preferredAccount = '', log = console.log }) {
+export async function generateVideo({ prompt, outFile, model, aspect, duration, resolution = '360p', upscale = 'auto', flowProject, project = '', characterConsistency = false, requiredCharacters = [], preferredAccount = '', reuseExisting = false, log = console.log }) {
   if (model === 'Gemini Pro (Browser Veo)') {
     const { generateVideoInGeminiBrowser } = await import('./gemini-browser.mjs');
     return generateVideoInGeminiBrowser({ prompt, outFile, aspect, preferredAccount, log });
@@ -592,7 +712,7 @@ export async function generateVideo({ prompt, outFile, model, aspect, duration, 
         return saveOpenedVideo(page, outFile, aspect, log, { wantUpscale, resolution });
       },
       summary: `${model}, ${aspect}, ${duration}, ${resolution}${upscale !== 'off' ? ` (upscale:${upscale})` : ''}`,
-      prompt, flowProject, project, characterConsistency, requiredCharacters, log
+      prompt, flowProject, project, characterConsistency, requiredCharacters, reuseExisting, log
     });
   } catch (err) {
     if (/No Flow account has at least \d+ credits/i.test(err.message)) {
@@ -607,10 +727,11 @@ export async function generateVideo({ prompt, outFile, model, aspect, duration, 
 /**
  * Generates one image in Flow and saves it to outFile without checking credits or switching accounts.
  */
-export function generateImage({ prompt, outFile, model = '', aspect = '9:16', flowProject, project = '', charProject = '', characterConsistency = false, requiredCharacters = [], log = console.log }) {
+export function generateImage({ prompt, outFile, model = '', aspect = '9:16', flowProject, project = '', charProject = '', characterConsistency = false, requiredCharacters = [], preferredAccount = '', log = console.log }) {
   return runGeneration({
     checkCredits: false,
-    configurePage: page => configureImage(page, { model, aspect }),
+    preferredAccount,
+    configurePage: page => configureImage(page, { model, aspect }, log),
     thumbnailSelector: S.imageThumbnail,
     waitOpen: (page, before) => openNewImage(page, before, prompt),
     saveOpened: page => saveOpenedImage(page, outFile, aspect, log),
@@ -652,6 +773,7 @@ export async function generateImageBatch({
   model = '',
   aspect = '16:9',
   flowProject,
+  preferredAccount = '',
   charProject = '',
   characters = [],
   concurrency = 10,
@@ -672,13 +794,16 @@ export async function generateImageBatch({
 
   try {
     page = await findFlowPage(browser);
+    if (preferredAccount) {
+      await ensureAccount(page, { preferredAccount, log });
+    }
     await ensureFlowProject(page, flowProject, { log });
     await ensureDirectPromptMode(page);
-    await configureImage(page, { model, aspect });
+    await configureImage(page, { model, aspect }, log);
     if (characters.length && charProject) {
       onProgress({ phase: 'characters', inFlight: 0, remaining: pending.length, savedCount: 0 });
       await ensureCharactersInFlow(page, { root: ROOT, project: charProject, characters, log });
-      await configureImage(page, { model, aspect });
+      await configureImage(page, { model, aspect }, log);
     }
 
     const before = await page.locator(S.imageThumbnail).evaluateAll(imgs => imgs.map(i => i.src).filter(Boolean));
@@ -786,6 +911,181 @@ export async function generateImageBatch({
   }
 }
 
+/**
+ * Generates multiple Flow video clips in parallel by keeping up to `concurrency` (default 5, max 6)
+ * video prompts in flight simultaneously and downloading/saving each clip as soon as its tile finishes.
+ */
+export async function generateVideoBatch({
+  items = [],
+  model = 'Omni 1.2 Flash',
+  aspect = '9:16',
+  duration = '3s',
+  resolution = '360p',
+  upscale = 'auto',
+  flowProject,
+  preferredAccount = '',
+  concurrency = 5,
+  shouldStop = () => false,
+  onItemSaved = () => {},
+  log = console.log
+}) {
+  const pending = (Array.isArray(items) ? items : []).filter(it =>
+    it && it.prompt && it.outFile && !(fs.existsSync(it.outFile) && fs.statSync(it.outFile).size > 16384)
+  );
+  if (!pending.length) {
+    return { saved: [], skipped: items.length, file: items[0]?.outFile || '' };
+  }
+
+  const maxParallel = Math.max(1, Math.min(6, Number(concurrency) || 5));
+  const browser = await connect(log);
+  let page;
+  const saved = [];
+
+  try {
+    page = await findFlowPage(browser);
+    const activeAccount = await ensureCredits(page, { accounts: readAccountList(), preferredAccount, log });
+    await ensureFlowProject(page, flowProject, { log });
+    await ensureDirectPromptMode(page);
+
+    const firstDur = String(pending[0].duration || duration || '3s');
+    let configuredDur = firstDur;
+    await configure(page, { model, aspect, duration: firstDur, resolution }, log);
+
+    const before = await page.locator(S.videoThumbnail).evaluateAll(els => els.map(el => el.src).filter(Boolean));
+    const seen = new Set(before);
+    const inFlight = new Map(); // normPrompt -> Array<item>
+    const inFlightCount = () => {
+      let n = 0;
+      for (const arr of inFlight.values()) n += arr.length;
+      return n;
+    };
+
+    const matchInFlight = (normText) => {
+      const exact = inFlight.get(normText);
+      if (exact && exact.length > 0) {
+        const hit = exact.shift();
+        if (exact.length === 0) inFlight.delete(normText);
+        return hit;
+      }
+      // Prefix fallback if Flow truncates or slightly reformats long prompts
+      const pref = normText.slice(0, 48);
+      if (pref.length >= 20) {
+        for (const [k, arr] of inFlight.entries()) {
+          if (arr.length > 0 && (k.startsWith(pref) || normText.startsWith(k.slice(0, 48)))) {
+            const hit = arr.shift();
+            if (arr.length === 0) inFlight.delete(k);
+            return hit;
+          }
+        }
+      }
+      return null;
+    };
+
+    const wantUpscale = shouldUpscaleForAccount(upscale, activeAccount?.email || '');
+    let deadline = Date.now() + 420_000;
+
+    while ((pending.length > 0 && !shouldStop()) || inFlightCount() > 0) {
+      // 1. Top up Flow's active video queue up to `maxParallel` (default 5) simultaneous prompts.
+      while (!shouldStop() && pending.length > 0 && inFlightCount() < maxParallel) {
+        const next = pending[0];
+        const nextDur = String(next.duration || duration || '3s');
+        if (nextDur !== configuredDur) {
+          await configure(page, { model, aspect, duration: nextDur, resolution }, log);
+          configuredDur = nextDur;
+        }
+
+        const box = page.locator(S.promptBox).first();
+        await box.waitFor({ state: 'visible', timeout: 15000 });
+        await box.fill(next.prompt);
+
+        const submit = page.locator(S.submitButton).first();
+        await submit.waitFor({ state: 'visible', timeout: 10000 });
+        if (await submit.isDisabled()) {
+          await sleep(1200);
+          if (await submit.isDisabled()) {
+            // Flow's own concurrent-video slot limit reached — wait for one to finish first!
+            if (inFlightCount() > 0) {
+              log(`Flow active queue full at ${inFlightCount()} parallel videos — waiting for a clip to finish...`);
+              break;
+            }
+            throw new Error('Start generation is disabled after filling the video prompt. Check Flow settings/credits.');
+          }
+        }
+
+        pending.shift();
+        const key = normalizePrompt(next.prompt);
+        if (!inFlight.has(key)) inFlight.set(key, []);
+        inFlight.get(key).push(next);
+
+        const label = next.label || next.id || path.basename(next.outFile);
+        log(`🎬 Queued ${label} (${nextDur}, ${model}) — ${inFlightCount()}/${maxParallel} running in parallel, ${pending.length} waiting...`);
+        await submit.click();
+        deadline = Date.now() + 420_000;
+        // Wait 3.5–4.3s between video prompt submissions to avoid Google Flow burst-detection failures
+        await sleep(3500 + Math.floor(Math.random() * 800));
+      }
+
+      if (inFlightCount() === 0) break;
+
+      // 2. Wait for the next newly finished video tile, match its prompt, and save immediately!
+      while (inFlightCount() > 0) {
+        if (Date.now() >= deadline) {
+          throw new Error(`Timed out waiting for ${inFlightCount()} in-flight Flow video(s).`);
+        }
+
+        const handle = await page.waitForFunction(({ selector, seenList }) => {
+          const tile = [...document.querySelectorAll(selector)].find(el =>
+            el.src && !seenList.includes(el.src) && el.getClientRects().length > 0
+          );
+          return tile ? tile.src : false;
+        }, { selector: S.videoThumbnail, seenList: [...seen] }, { timeout: Math.max(1500, deadline - Date.now()), polling: 2000 });
+
+        const src = await handle.jsonValue();
+        await handle.dispose();
+        seen.add(src);
+
+        const thumbnail = page.locator(S.videoThumbnail).filter({ visible: true });
+        const idx = await thumbnail.evaluateAll((els, target) => els.findIndex(el => el.src === target), src).catch(() => -1);
+        if (idx < 0) continue;
+
+        const clicked = await thumbnail.nth(idx).click({ timeout: 6000 }).then(() => true, () => false);
+        if (!clicked) continue;
+
+        const promptElement = page.locator(S.videoPrompt).first();
+        await promptElement.waitFor({ state: 'visible', timeout: 30000 });
+        const norm = normalizePrompt(await promptElement.innerText());
+        const matched = matchInFlight(norm);
+
+        if (matched) {
+          const result = await saveOpenedVideo(page, matched.outFile, aspect, log, { wantUpscale, resolution });
+          const entry = { ...matched, ...result };
+          saved.push(entry);
+          deadline = Date.now() + 420_000;
+          const label = matched.label || matched.id || path.basename(matched.outFile);
+          log(`✓ Saved ${label} (${saved.length} done, ${inFlightCount()} still running, ${pending.length} queued)`);
+          onItemSaved(entry);
+        }
+
+        await page.goBack({ waitUntil: 'domcontentloaded' });
+        await page.locator(S.promptBox).first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+
+        // Immediately top up the parallel video queue if more clips are waiting!
+        if (!shouldStop() && pending.length > 0 && inFlightCount() < maxParallel) break;
+      }
+    }
+
+    return { saved, file: saved[saved.length - 1]?.file || items[0]?.outFile || '' };
+  } catch (err) {
+    if (page) {
+      const base = await diagnose(page, 'video-batch-failure', err);
+      err.message += ` Diagnostics: ${base}`;
+    }
+    throw err;
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
 
 /* ---------- Frames mode (Start frame + End frame -> video) ---------- */
 
@@ -855,9 +1155,9 @@ async function attachFrame(page, label, file, log) {
 async function configureFrames(page, { model, aspect, duration, resolution = '360p', startFile, endFile, log }) {
   const modelButton = await openSettingsPanel(page);
   await setRadio(page, page.getByRole('radio', { name: S.videoModeRadio }), 'Video mode');
-  await selectModel(page, modelButton, model);
+  await selectModel(page, modelButton, model, { log });
   await setRadio(page, page.getByRole('radio', { name: S.framesRadio }), 'Frames mode');
-  await setRadio(page, page.getByRole('radio', { name: S.aspectRadio(aspect) }), `aspect ${aspect}`);
+  await setAspect(page, aspect, log);
   await setResolution(page, resolution, log);
   await setDuration(page, duration, log);
   await setRadio(page, page.getByRole('radio', { name: S.singleRadio }), 'x1 output count');

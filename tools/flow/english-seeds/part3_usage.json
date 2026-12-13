@@ -1,0 +1,1682 @@
+[
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "If you heat ice to zero degrees Celsius, it _______.",
+    "options": [
+      "would melt",
+      "melted",
+      "will melt",
+      "melts"
+    ],
+    "answer": "melts",
+    "explanation": "Zero conditionals express scientific facts using the simple present tense in both clauses."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "If it _______ tomorrow, we will cancel the outdoor parade.",
+    "options": [
+      "rained",
+      "would rain",
+      "rains",
+      "will rain"
+    ],
+    "answer": "rains",
+    "explanation": "First conditionals use the simple present tense in the 'if' clause, never 'will'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "If I _______ you, I would accept the embassy posting immediately.",
+    "options": [
+      "am",
+      "have been",
+      "were",
+      "will be"
+    ],
+    "answer": "were",
+    "explanation": "Formal second conditionals use the subjunctive 'were' for all subjects to express hypothetical situations."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "If she _______ harder for the exam, she would have passed easily.",
+    "options": [
+      "had studied",
+      "would have studied",
+      "studied",
+      "has studied"
+    ],
+    "answer": "had studied",
+    "explanation": "Third conditionals require the past perfect ('had + V3') in the 'if' clause, never 'would have'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "They would have caught the early train if they _______ five minutes sooner.",
+    "options": [
+      "would leave",
+      "have left",
+      "left",
+      "had left"
+    ],
+    "answer": "had left",
+    "explanation": "When the main clause uses 'would have + V3', the 'if' clause must use the past perfect."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "If I had accepted that scholarship in 2018, I _______ a surgeon today.",
+    "options": [
+      "will be",
+      "had been",
+      "would be",
+      "would have been"
+    ],
+    "answer": "would be",
+    "explanation": "Mixed conditionals pair a past unreal condition ('had + V3') with a present result ('would + V1')."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "If he weren't so stubborn, he _______ for help yesterday.",
+    "options": [
+      "would ask",
+      "would have asked",
+      "will have asked",
+      "asked"
+    ],
+    "answer": "would have asked",
+    "explanation": "A present unreal condition ('weren't') combined with a past result ('yesterday') requires 'would have + V3'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "_______ you require further assistance, please contact the duty officer.",
+    "options": [
+      "Should",
+      "Might",
+      "Would",
+      "Were"
+    ],
+    "answer": "Should",
+    "explanation": "Inverted first conditionals drop 'if' and place 'Should' before the subject and bare infinitive."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "_______ I in your shoes, I would double-check every witness statement.",
+    "options": [
+      "Was",
+      "Had",
+      "Should",
+      "Were"
+    ],
+    "answer": "Were",
+    "explanation": "Inverted second conditionals omit 'if' and front 'Were' directly before the subject."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "_______ she known about the ambush, she would have rerouted the convoy.",
+    "options": [
+      "Had",
+      "Should",
+      "Were",
+      "If had"
+    ],
+    "answer": "Had",
+    "explanation": "Inverted third conditionals replace 'If she had known' with 'Had she known'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Were the bridge _______, the entire valley would be cut off.",
+    "options": [
+      "collapse",
+      "to collapse",
+      "collapsed",
+      "collapsing"
+    ],
+    "answer": "to collapse",
+    "explanation": "Inverted 'Were + subject' takes a full infinitive ('to + V1') to express an unlikely future event."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "You will not be admitted to the hall unless you _______ your pass.",
+    "options": [
+      "will show",
+      "do not show",
+      "show",
+      "would show"
+    ],
+    "answer": "show",
+    "explanation": "'Unless' already means 'if not', so it takes a positive simple present verb without 'not' or 'will'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "_______ the pilot's quick thinking, the passengers would have perished.",
+    "options": [
+      "Unless",
+      "Provided",
+      "In case",
+      "But for"
+    ],
+    "answer": "But for",
+    "explanation": "'But for' means 'without' and is followed by a noun phrase in unreal conditional sentences."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Had it not _______ for her timely intervention, the treaty would have collapsed.",
+    "options": [
+      "been",
+      "was",
+      "being",
+      "be"
+    ],
+    "answer": "been",
+    "explanation": "The inverted past conditional phrase 'Had it not been for' expresses 'without' in the past."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Take an extra flashlight in case the power _______ during the storm.",
+    "options": [
+      "had failed",
+      "fails",
+      "will fail",
+      "would fail"
+    ],
+    "answer": "fails",
+    "explanation": "'In case' introduces a precaution using the simple present tense for future possibilities, never 'will'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She packed warm blankets in case the mountain temperature _______ overnight.",
+    "options": [
+      "will drop",
+      "would drop",
+      "dropped",
+      "drops"
+    ],
+    "answer": "dropped",
+    "explanation": "When the main clause is in the past tense, 'in case' is followed by the simple past tense."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "You may borrow my car provided that you _______ it before dusk.",
+    "options": [
+      "will return",
+      "would return",
+      "returned",
+      "return"
+    ],
+    "answer": "return",
+    "explanation": "Conditional conjunctions like 'provided that' take the simple present tense for future conditions."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "I wish I _______ the warning signs before signing that contract.",
+    "options": [
+      "had noticed",
+      "would notice",
+      "have noticed",
+      "noticed"
+    ],
+    "answer": "had noticed",
+    "explanation": "Regrets about the past after 'I wish' or 'If only' require the past perfect tense."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "If only he _______ taller, he could qualify for the honor guard.",
+    "options": [
+      "is",
+      "has been",
+      "were",
+      "will be"
+    ],
+    "answer": "were",
+    "explanation": "'If only' takes the past subjunctive 'were' to express an unreal present wish."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "If anyone _______ while I am out, please take a detailed message.",
+    "options": [
+      "calls",
+      "will call",
+      "called",
+      "would call"
+    ],
+    "answer": "calls",
+    "explanation": "A first conditional with an imperative main clause uses the simple present in the 'if' clause."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Supposing you _______ a wallet full of cash, what would you do?",
+    "options": [
+      "will find",
+      "had found",
+      "find",
+      "found"
+    ],
+    "answer": "found",
+    "explanation": "'Supposing' acts like 'if' in a second conditional, pairing the simple past with 'would + V1'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "If he _______ to arrive early, tell him to wait in the briefing room.",
+    "options": [
+      "happened",
+      "will happen",
+      "should happen",
+      "would happen"
+    ],
+    "answer": "should happen",
+    "explanation": "'If + subject + should happen to + V1' expresses a slight future chance paired with an imperative."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The strict commander made the recruits _______ five miles before sunrise.",
+    "options": [
+      "to run",
+      "run",
+      "ran",
+      "running"
+    ],
+    "answer": "run",
+    "explanation": "Active causative 'make + person' is always followed by the bare infinitive (V1)."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The suspects were made _______ their pockets at the checkpoint.",
+    "options": [
+      "to empty",
+      "emptying",
+      "empty",
+      "emptied"
+    ],
+    "answer": "to empty",
+    "explanation": "In the passive voice, 'be made' must be followed by the full infinitive ('to + V1')."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "I had the tailor _______ my dress uniform before the ceremony.",
+    "options": [
+      "altered",
+      "altering",
+      "to alter",
+      "alter"
+    ],
+    "answer": "alter",
+    "explanation": "Active causative 'have + agent (person)' takes the bare infinitive (V1)."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "She had her passport _______ at the embassy last Tuesday.",
+    "options": [
+      "to renew",
+      "renewing",
+      "renewed",
+      "renew"
+    ],
+    "answer": "renewed",
+    "explanation": "Passive causative 'have + object (thing)' requires the past participle (V3)."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "We finally got the electrician _______ the faulty circuit breaker.",
+    "options": [
+      "replace",
+      "to replace",
+      "replacing",
+      "replaced"
+    ],
+    "answer": "to replace",
+    "explanation": "Active causative 'get + person' requires the full infinitive ('to + V1')."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "You should get your brake pads _______ before driving through the mountains.",
+    "options": [
+      "inspected",
+      "to inspect",
+      "inspect",
+      "inspecting"
+    ],
+    "answer": "inspected",
+    "explanation": "Passive causative 'get + thing' takes the past participle (V3)."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "The security guard refused to let the reporters _______ the courtroom.",
+    "options": [
+      "to enter",
+      "entered",
+      "entering",
+      "enter"
+    ],
+    "answer": "enter",
+    "explanation": "The causative verb 'let + object' is followed by the bare infinitive (V1)."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "He had his laptop _______ while he was sleeping on the overnight bus.",
+    "options": [
+      "stolen",
+      "stealing",
+      "to steal",
+      "steal"
+    ],
+    "answer": "stolen",
+    "explanation": "'Have + object + V3' is also used to describe an unfortunate event that happened to someone."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The sudden power outage caused the laboratory servers _______ immediately.",
+    "options": [
+      "shutted down",
+      "to shut down",
+      "shut down",
+      "shutting down"
+    ],
+    "answer": "to shut down",
+    "explanation": "The verb 'cause + object' always takes a full infinitive ('to + V1')."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Could you help me _______ these heavy archives to the vault?",
+    "options": [
+      "carried",
+      "carrying",
+      "carry",
+      "carries"
+    ],
+    "answer": "carry",
+    "explanation": "The causative verb 'help + object' takes either a bare infinitive ('carry') or 'to + V1'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Her poignant speech made the entire audience _______ in silence.",
+    "options": [
+      "to weep",
+      "weeping",
+      "wept",
+      "weep"
+    ],
+    "answer": "weep",
+    "explanation": "Active 'make + object' always requires a bare infinitive without 'to'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "The diplomat had all confidential cables _______ into French before noon.",
+    "options": [
+      "translated",
+      "to translate",
+      "translating",
+      "translate"
+    ],
+    "answer": "translated",
+    "explanation": "Since 'confidential cables' receive the action, passive causative 'have + thing + V3' is required."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Don't let yourself _______ by their flattering promises.",
+    "options": [
+      "deceive",
+      "deceived",
+      "be deceived",
+      "to be deceived"
+    ],
+    "answer": "be deceived",
+    "explanation": "The passive infinitive after 'let + reflexive pronoun' uses 'be + V3' without 'to'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "He couldn't make himself _______ over the roar of the helicopter blades.",
+    "options": [
+      "to hear",
+      "hear",
+      "heard",
+      "hearing"
+    ],
+    "answer": "heard",
+    "explanation": "In the reflexive passive pattern 'make oneself + V3', the past participle ('heard') is required."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The director had his assistant _______ all appointments for the rest of Friday.",
+    "options": [
+      "to reschedule",
+      "rescheduling",
+      "rescheduled",
+      "reschedule"
+    ],
+    "answer": "reschedule",
+    "explanation": "Because 'his assistant' performs the action, active causative 'have + person + V1' applies."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "No one was allowed to leave until they got the ledger _______.",
+    "options": [
+      "balanced",
+      "to balance",
+      "balancing",
+      "balance"
+    ],
+    "answer": "balanced",
+    "explanation": "Passive causative 'get + object + V3' shows the ledger received the action of balancing."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Even if you _______ all night, you will not finish this audit alone.",
+    "options": [
+      "will work",
+      "had worked",
+      "work",
+      "worked"
+    ],
+    "answer": "work",
+    "explanation": "'Even if' follows first-conditional rules, taking the simple present when the main clause uses 'will'."
+  },
+  {
+    "topicId": "conditionals-causative",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Without your timely guarantee, the bank _______ the startup loan last month.",
+    "options": [
+      "would not have approved",
+      "would not approve",
+      "will not approve",
+      "did not approve"
+    ],
+    "answer": "would not have approved",
+    "explanation": "'Without + noun phrase' implies a past unreal condition here ('last month'), requiring 'would not have + V3'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'The committee is reviewing the new security protocol.'",
+    "options": [
+      "The new security protocol has been reviewed by the committee.",
+      "The new security protocol was being reviewed by the committee.",
+      "The new security protocol is reviewed by the committee.",
+      "The new security protocol is being reviewed by the committee."
+    ],
+    "answer": "The new security protocol is being reviewed by the committee.",
+    "explanation": "Present continuous active ('is reviewing') changes to 'is/are being + V3' in the passive."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Every officer must follow these regulations strictly.'",
+    "options": [
+      "These regulations must have been followed strictly by every officer.",
+      "These regulations are followed strictly by every officer.",
+      "These regulations must be followed strictly by every officer.",
+      "These regulations must followed strictly by every officer."
+    ],
+    "answer": "These regulations must be followed strictly by every officer.",
+    "explanation": "Modal verbs form the passive with 'modal + be + V3'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'The senior engineers have already upgraded the radar system.'",
+    "options": [
+      "The radar system have already been upgraded by the senior engineers.",
+      "The radar system has already been upgraded by the senior engineers.",
+      "The radar system is already being upgraded by the senior engineers.",
+      "The radar system was already upgraded by the senior engineers."
+    ],
+    "answer": "The radar system has already been upgraded by the senior engineers.",
+    "explanation": "Present perfect passive uses 'has/have + been + V3', agreeing with the singular subject 'radar system'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'The crowd laughed at the nervous speaker.'",
+    "options": [
+      "The nervous speaker was laughed at by the crowd.",
+      "The nervous speaker is laughed at by the crowd.",
+      "The nervous speaker was laughed by the crowd.",
+      "The nervous speaker had been laughed at by the crowd."
+    ],
+    "answer": "The nervous speaker was laughed at by the crowd.",
+    "explanation": "Prepositions belonging to phrasal or prepositional verbs ('laughed at') must remain attached to the verb in passive voice."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Who broke the antique porcelain vase?'",
+    "options": [
+      "Who was the antique porcelain vase broken?",
+      "By who was the antique porcelain vase broken?",
+      "By whom the antique porcelain vase was broken?",
+      "By whom was the antique porcelain vase broken?"
+    ],
+    "answer": "By whom was the antique porcelain vase broken?",
+    "explanation": "Active questions starting with 'Who' convert to 'By whom + auxiliary + subject + V3?' in formal passive."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Whom did the minister appoint as chief advisor?'",
+    "options": [
+      "By whom was the minister appointed as chief advisor?",
+      "Who did the minister appoint as chief advisor?",
+      "Who was appointed as chief advisor by the minister?",
+      "Whom was appointed as chief advisor by the minister?"
+    ],
+    "answer": "Who was appointed as chief advisor by the minister?",
+    "explanation": "The active object 'Whom' becomes the passive subject 'Who' followed by 'was + V3'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Submit the signed affidavit before Friday.'",
+    "options": [
+      "Let the signed affidavit submitted before Friday.",
+      "Let the signed affidavit be submitted before Friday.",
+      "Let be submitted the signed affidavit before Friday.",
+      "The signed affidavit is submitted before Friday."
+    ],
+    "answer": "Let the signed affidavit be submitted before Friday.",
+    "explanation": "Transitive imperative commands convert to passive using 'Let + object + be + V3'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Please keep your mobile phones switched off.'",
+    "options": [
+      "You are requested to keep your mobile phones switched off.",
+      "You are ordered to keep your mobile phones switched off.",
+      "Let your mobile phones please be switched off.",
+      "Your mobile phones are requested to keep switched off."
+    ],
+    "answer": "You are requested to keep your mobile phones switched off.",
+    "explanation": "Polite imperatives beginning with 'Please' transform into 'You are requested to + V1'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Honey tastes sweet.'",
+    "options": [
+      "Honey is tasted sweet.",
+      "Sweet is tasted by honey.",
+      "Honey was sweet when tasted.",
+      "Honey is sweet when it is tasted."
+    ],
+    "answer": "Honey is sweet when it is tasted.",
+    "explanation": "Quasi-passive verbs with adjective complements convert to 'subject + be + adjective + when it is + V3'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'It is time to lock the armory gates.'",
+    "options": [
+      "It is time for the armory gates to be locked.",
+      "It is time to be locked the armory gates.",
+      "The armory gates are time to be locked.",
+      "It is time that the armory gates locked."
+    ],
+    "answer": "It is time for the armory gates to be locked.",
+    "explanation": "'It is time + to + V1 + object' becomes 'It is time + for + object + to be + V3' in the passive."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correct passive form: 'I know his entire family well.'",
+    "options": [
+      "His entire family has been known by me.",
+      "His entire family is well known to me.",
+      "His entire family is well known by me.",
+      "His entire family is well known with me."
+    ],
+    "answer": "His entire family is well known to me.",
+    "explanation": "The stative passive 'known' takes the fixed preposition 'to', never 'by'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Choose the correct passive form: 'His reckless behavior annoyed the judge.'",
+    "options": [
+      "The judge was annoyed with his reckless behavior.",
+      "The judge was annoyed by his reckless behavior.",
+      "The judge was annoyed at his reckless behavior.",
+      "The judge is annoyed at his reckless behavior."
+    ],
+    "answer": "The judge was annoyed at his reckless behavior.",
+    "explanation": "In passive voice, we are annoyed 'at' a thing or behavior, and annoyed 'with' a person."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'The general awarded the captain a medal.'",
+    "options": [
+      "A medal was awarded the captain by the general.",
+      "The captain is awarded a medal by the general.",
+      "The captain had been awarded a medal by the general.",
+      "The captain was awarded a medal by the general."
+    ],
+    "answer": "The captain was awarded a medal by the general.",
+    "explanation": "Ditransitive verbs can make the indirect object the passive subject while keeping the direct object intact."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'People believe that he fled the country.'",
+    "options": [
+      "He is believed to have fled the country.",
+      "He was believed to have fled the country.",
+      "It is believed that he is fleeing the country.",
+      "He is believed to flee the country."
+    ],
+    "answer": "He is believed to have fled the country.",
+    "explanation": "A present reporting verb with a past embedded action converts to 'is believed + perfect infinitive (to have + V3)'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'There is no time to waste.'",
+    "options": [
+      "No time is there to waste.",
+      "There was no time to be wasted.",
+      "There is no time to be wasted.",
+      "There is no time being wasted."
+    ],
+    "answer": "There is no time to be wasted.",
+    "explanation": "'There + be + noun + to + V1' changes to 'There + be + noun + to be + V3' in passive voice."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'They will have completed the highway by December.'",
+    "options": [
+      "The highway will have been completed by December.",
+      "The highway will be completed by December.",
+      "The highway would have been completed by December.",
+      "The highway has been completed by December."
+    ],
+    "answer": "The highway will have been completed by December.",
+    "explanation": "Future perfect active ('will have + V3') converts to 'will have been + V3' in the passive."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'The guards saw him scale the perimeter wall.'",
+    "options": [
+      "He was seen scale the perimeter wall by the guards.",
+      "He had been seen scaling the perimeter wall by the guards.",
+      "He is seen to scale the perimeter wall by the guards.",
+      "He was seen to scale the perimeter wall by the guards."
+    ],
+    "answer": "He was seen to scale the perimeter wall by the guards.",
+    "explanation": "Verbs of perception ('see', 'hear') take a bare infinitive in active voice but require 'to + V1' in passive voice."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Active of: 'The emergency drill was called off by the mayor.'",
+    "options": [
+      "The mayor called off the emergency drill.",
+      "The mayor calls off the emergency drill.",
+      "The mayor was calling off the emergency drill.",
+      "The mayor had called off the emergency drill."
+    ],
+    "answer": "The mayor called off the emergency drill.",
+    "explanation": "Simple past passive ('was + V3') reverts to simple past active ('V2') while keeping the phrasal particle 'off'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'This wooden crate contains fragile medical instruments.'",
+    "options": [
+      "Fragile medical instruments are contained by this wooden crate.",
+      "Fragile medical instruments are contained with this wooden crate.",
+      "Fragile medical instruments are contained in this wooden crate.",
+      "Fragile medical instruments were contained in this wooden crate."
+    ],
+    "answer": "Fragile medical instruments are contained in this wooden crate.",
+    "explanation": "The verb 'contain' uses the fixed preposition 'in' rather than 'by' in passive constructions."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Passive of: 'Someone should have informed the regional director earlier.'",
+    "options": [
+      "The regional director should have been informed earlier.",
+      "The regional director should be informed earlier.",
+      "The regional director would have been informed earlier.",
+      "The regional director should have informed earlier."
+    ],
+    "answer": "The regional director should have been informed earlier.",
+    "explanation": "Past modals ('should have + V3') change to 'should have been + V3' in the passive voice."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: She said, 'I am preparing the quarterly report now.'",
+    "options": [
+      "She said that she was preparing the quarterly report now.",
+      "She said that she had prepared the quarterly report then.",
+      "She said that she is preparing the quarterly report now.",
+      "She said that she was preparing the quarterly report then."
+    ],
+    "answer": "She said that she was preparing the quarterly report then.",
+    "explanation": "Present continuous shifts to past continuous, and the time adverb 'now' changes to 'then'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The teacher said, 'Water boils at 100 degrees Celsius.'",
+    "options": [
+      "The teacher said that water had boiled at 100 degrees Celsius.",
+      "The teacher said that water would boil at 100 degrees Celsius.",
+      "The teacher said that water boils at 100 degrees Celsius.",
+      "The teacher said that water boiled at 100 degrees Celsius."
+    ],
+    "answer": "The teacher said that water boils at 100 degrees Celsius.",
+    "explanation": "Universal truths and scientific laws never change tense in indirect speech."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: He says, 'I have finished my assignment.'",
+    "options": [
+      "He says that he had finished his assignment.",
+      "He says that he has finished his assignment.",
+      "He says that he finished his assignment.",
+      "He said that he had finished his assignment."
+    ],
+    "answer": "He says that he has finished his assignment.",
+    "explanation": "When the reporting verb is in the present tense ('says'), the tense inside the reported clause does not shift."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: He asked me, 'Did you verify the passport yesterday?'",
+    "options": [
+      "He asked me whether I had verified the passport the previous day.",
+      "He asked me if did I verify the passport the previous day.",
+      "He asked me that whether I verified the passport yesterday.",
+      "He asked me if I verified the passport yesterday."
+    ],
+    "answer": "He asked me whether I had verified the passport the previous day.",
+    "explanation": "Yes/No questions use 'if/whether' with assertive order, backshift simple past to past perfect, and change 'yesterday' to 'the previous day'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The inspector asked, 'Where do you keep the spare keys?'",
+    "options": [
+      "The inspector asked where did I keep the spare keys.",
+      "The inspector asked that where I kept the spare keys.",
+      "The inspector asked where I keep the spare keys.",
+      "The inspector asked where I kept the spare keys."
+    ],
+    "answer": "The inspector asked where I kept the spare keys.",
+    "explanation": "Indirect Wh-questions drop 'do/did', omit 'that', and follow normal subject-before-verb statement order."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The doctor said to him, 'Do not smoke anymore.'",
+    "options": [
+      "The doctor forbade him to smoke anymore.",
+      "The doctor advised him to not smoking anymore.",
+      "The doctor forbade him that he should not smoke anymore.",
+      "The doctor forbade him not to smoke anymore."
+    ],
+    "answer": "The doctor forbade him to smoke anymore.",
+    "explanation": "'Forbade' already carries a negative meaning, so it takes a positive infinitive ('to smoke') without 'not'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The captain said, 'Let's review the map before dawn.'",
+    "options": [
+      "The captain said that let us review the map before dawn.",
+      "The captain proposed that they should review the map before dawn.",
+      "The captain ordered them to let review the map before dawn.",
+      "The captain requested that they would review the map before dawn."
+    ],
+    "answer": "The captain proposed that they should review the map before dawn.",
+    "explanation": "Suggestions beginning with 'Let's' convert to 'suggested/proposed that + subject + should + V1'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The elder said to me, 'May you prosper in life!'",
+    "options": [
+      "The elder wished that I might prosper in life.",
+      "The elder asked if I might prosper in life.",
+      "The elder told me that I may prosper in life.",
+      "The elder ordered that I should prosper in life."
+    ],
+    "answer": "The elder wished that I might prosper in life.",
+    "explanation": "Optative sentences with 'May' use reporting verbs like 'wished' or 'prayed' and backshift 'may' to 'might'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: She said, 'What a brilliant strategy you have devised!'",
+    "options": [
+      "She exclaimed what a brilliant strategy I had devised.",
+      "She asked that what a brilliant strategy I devised.",
+      "She exclaimed that I have devised a very brilliant strategy.",
+      "She exclaimed that I had devised a very brilliant strategy."
+    ],
+    "answer": "She exclaimed that I had devised a very brilliant strategy.",
+    "explanation": "Exclamations with 'What a' turn into statements using 'exclaimed that', 'very', and backshifted tense."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The soldiers shouted, 'Hurrah! We have secured the ridge!'",
+    "options": [
+      "The soldiers exclaimed with joy that they had secured the ridge.",
+      "The soldiers said with joy that they have secured the ridge.",
+      "The soldiers exclaimed with joy that we had secured the ridge.",
+      "The soldiers shouted hurrah that they had secured the ridge."
+    ],
+    "answer": "The soldiers exclaimed with joy that they had secured the ridge.",
+    "explanation": "'Hurrah!' is replaced by 'exclaimed with joy', 'we' shifts to 'they', and present perfect becomes past perfect."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: He said, 'Alas! My mentor passed away two years ago.'",
+    "options": [
+      "He exclaimed with sorrow that my mentor had passed away two years earlier.",
+      "He exclaimed with sorrow that his mentor had passed away two years before.",
+      "He exclaimed with sorrow that his mentor passed away two years ago.",
+      "He said alas that his mentor had passed away two years before."
+    ],
+    "answer": "He exclaimed with sorrow that his mentor had passed away two years before.",
+    "explanation": "'Alas!' becomes 'exclaimed with sorrow', simple past shifts to past perfect, and 'ago' changes to 'before'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The colonel said to the sentry, 'Stay alert at your post.'",
+    "options": [
+      "The colonel ordered the sentry staying alert at his post.",
+      "The colonel told the sentry that stay alert at his post.",
+      "The colonel ordered the sentry to stay alert at his post.",
+      "The colonel asked the sentry if he stayed alert at his post."
+    ],
+    "answer": "The colonel ordered the sentry to stay alert at his post.",
+    "explanation": "Imperative commands change into 'reporting verb + object + to-infinitive'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The coach said to us, 'Bravo! You played magnificently.'",
+    "options": [
+      "The coach told us bravo that we had played magnificently.",
+      "The coach exclaimed with sorrow that we had played magnificently.",
+      "The coach applauded us, saying that you played magnificently.",
+      "The coach applauded us, saying that we had played magnificently."
+    ],
+    "answer": "The coach applauded us, saying that we had played magnificently.",
+    "explanation": "'Bravo!' is reported with 'applauded + object, saying that...' and backshifted past perfect tense."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: She said, 'I must leave for Geneva tomorrow.'",
+    "options": [
+      "She said that she had to leave for Geneva the next day.",
+      "She said that she had to leave for Geneva tomorrow.",
+      "She said that she has to leave for Geneva the next day.",
+      "She said that she must left for Geneva tomorrow."
+    ],
+    "answer": "She said that she had to leave for Geneva the next day.",
+    "explanation": "Obligatory 'must' typically shifts to 'had to' in indirect speech, and 'tomorrow' becomes 'the next day'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: He said, 'If I were rich, I would build a library.'",
+    "options": [
+      "He said that if he was rich, he will build a library.",
+      "He said that if he is rich, he would build a library.",
+      "He said that if he were rich, he would build a library.",
+      "He said that if he had been rich, he would build a library."
+    ],
+    "answer": "He said that if he were rich, he would build a library.",
+    "explanation": "Unreal second conditionals ('were', 'would') remain unchanged in tense when converted to indirect speech."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The visitor asked, 'Could you tell me the way here?'",
+    "options": [
+      "The visitor asked if I could tell him the way there.",
+      "The visitor asked if I can tell him the way here.",
+      "The visitor asked that could I tell him the way there.",
+      "The visitor asked whether could I tell him the way there."
+    ],
+    "answer": "The visitor asked if I could tell him the way there.",
+    "explanation": "'Could' stays 'could', yes/no questions take 'if' with statement order, and 'here' changes to 'there'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: The prisoner said to the warden, 'Let me see my lawyer.'",
+    "options": [
+      "The prisoner asked the warden if let him see his lawyer.",
+      "The prisoner told the warden that let him see my lawyer.",
+      "The prisoner proposed the warden that he should see his lawyer.",
+      "The prisoner requested the warden to let him see his lawyer."
+    ],
+    "answer": "The prisoner requested the warden to let him see his lawyer.",
+    "explanation": "When 'Let me' expresses a request for permission, it changes to 'requested + object + to let + pronoun + V1'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Direct speech of: 'He told me that he had seen that film the previous night.'",
+    "options": [
+      "He said to me, 'I saw this film last night.'",
+      "He said to me, 'I had seen this film the previous night.'",
+      "He said to me, 'I see this film last night.'",
+      "He said to me, 'I have seen that film last night.'"
+    ],
+    "answer": "He said to me, 'I saw this film last night.'",
+    "explanation": "Reversing indirect speech changes 'had seen' back to 'saw', 'that' to 'this', and 'the previous night' to 'last night'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: She said, 'How foolish I was to trust him!'",
+    "options": [
+      "She exclaimed how foolish she was to trust him.",
+      "She exclaimed that she was very foolish to trust him.",
+      "She exclaimed that she had been very foolish to trust him.",
+      "She asked how foolish she had been to trust him."
+    ],
+    "answer": "She exclaimed that she had been very foolish to trust him.",
+    "explanation": "'How + adjective' converts to 'very + adjective', and simple past 'was' backshifts to past perfect 'had been'."
+  },
+  {
+    "topicId": "voice-narration",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Indirect speech: He said, 'Good morning, sir! Are you ready for the briefing?'",
+    "options": [
+      "He respectfully wished him good morning and asked if he was ready for the briefing.",
+      "He said good morning sir and asked if he is ready for the briefing.",
+      "He wished him good morning and asked that whether he was ready for the briefing.",
+      "He respectfully told him good morning and asked was he ready for the briefing."
+    ],
+    "answer": "He respectfully wished him good morning and asked if he was ready for the briefing.",
+    "explanation": "'Sir' becomes 'respectfully', greetings use 'wished', and the follow-up question takes 'asked if + S + past verb'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "I am right about the dispatch schedule, _______?",
+    "options": [
+      "ain't I",
+      "isn't I",
+      "amn't I",
+      "aren't I"
+    ],
+    "answer": "aren't I",
+    "explanation": "Positive statements starting with 'I am' always take the irregular question tag 'aren't I?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "I am not interrupting your confidential meeting, _______?",
+    "options": [
+      "are I",
+      "am not I",
+      "am I",
+      "aren't I"
+    ],
+    "answer": "am I",
+    "explanation": "Negative statements with 'I am not' follow the regular rule and take the positive tag 'am I?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Let's finalize the budget proposal before lunch, _______?",
+    "options": [
+      "will you",
+      "shall we",
+      "do we",
+      "shan't we"
+    ],
+    "answer": "shall we",
+    "explanation": "Suggestions beginning with 'Let's' always take the question tag 'shall we?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Let us enter the restricted archive, sir, _______?",
+    "options": [
+      "will you",
+      "won't we",
+      "shall we",
+      "shall you"
+    ],
+    "answer": "will you",
+    "explanation": "When 'Let us' asks for permission rather than making a joint suggestion, the tag is 'will you?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Close the heavy vault door securely, _______?",
+    "options": [
+      "do you",
+      "shall you",
+      "aren't you",
+      "will you"
+    ],
+    "answer": "will you",
+    "explanation": "Standard imperative commands take the tag 'will you?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Don't disclose the encryption key to anyone, _______?",
+    "options": [
+      "will you",
+      "don't you",
+      "do you",
+      "won't you"
+    ],
+    "answer": "will you",
+    "explanation": "Negative imperatives always take the positive tag 'will you?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She seldom misses a morning inspection, _______?",
+    "options": [
+      "did she",
+      "does she",
+      "doesn't she",
+      "is she"
+    ],
+    "answer": "does she",
+    "explanation": "Adverbs like 'seldom' make the statement negative in meaning, requiring a positive question tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "He rarely speaks about his military service, _______?",
+    "options": [
+      "did he",
+      "doesn't he",
+      "does he",
+      "isn't he"
+    ],
+    "answer": "does he",
+    "explanation": "'Rarely' is a semi-negative adverb, so the question tag must be positive ('does he?')."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "The patrol barely escaped the landslide, _______?",
+    "options": [
+      "didn't it",
+      "was it",
+      "wasn't it",
+      "did it"
+    ],
+    "answer": "did it",
+    "explanation": "'Barely' makes the clause negative in sense, requiring the positive past tag 'did it?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "They had hardly reached the summit when snow fell, _______?",
+    "options": [
+      "had they",
+      "didn't they",
+      "did they",
+      "hadn't they"
+    ],
+    "answer": "had they",
+    "explanation": "'Hardly' renders the main clause negative, so it takes the positive auxiliary tag 'had they?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Few candidates passed the physical endurance test, _______?",
+    "options": [
+      "weren't they",
+      "did they",
+      "didn't they",
+      "were they"
+    ],
+    "answer": "did they",
+    "explanation": "'Few' (without 'a') has a negative meaning ('almost none'), so it takes a positive tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "A few officers volunteered for the night shift, _______?",
+    "options": [
+      "haven't they",
+      "did they",
+      "didn't they",
+      "don't they"
+    ],
+    "answer": "didn't they",
+    "explanation": "'A few' carries a positive meaning ('some'), so it requires a negative question tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "Little progress was made during the truce talks, _______?",
+    "options": [
+      "wasn't it",
+      "didn't it",
+      "did it",
+      "was it"
+    ],
+    "answer": "was it",
+    "explanation": "'Little' (without 'a') is negative in meaning, so it requires the positive tag 'was it?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "A little patience goes a long way in diplomacy, _______?",
+    "options": [
+      "doesn't it",
+      "isn't it",
+      "is it",
+      "does it"
+    ],
+    "answer": "doesn't it",
+    "explanation": "'A little' is positive in meaning, so the statement requires the negative tag 'doesn't it?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Everyone has submitted their biometric forms, _______?",
+    "options": [
+      "hasn't he",
+      "have they",
+      "haven't they",
+      "hasn't they"
+    ],
+    "answer": "haven't they",
+    "explanation": "'Everyone' takes the plural pronoun 'they' in the tag, which requires the plural verb 'haven't'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Someone left a sealed envelope on my desk, _______?",
+    "options": [
+      "didn't they",
+      "didn't he",
+      "did they",
+      "haven't they"
+    ],
+    "answer": "didn't they",
+    "explanation": "Indefinite pronouns referring to people ('someone') use 'they' in question tags."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Nobody knows the exact location of the bunker, _______?",
+    "options": [
+      "does he",
+      "doesn't he",
+      "don't they",
+      "do they"
+    ],
+    "answer": "do they",
+    "explanation": "'Nobody' is negative and maps to the plural pronoun 'they', requiring the positive tag 'do they?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "No one was injured in the minor tremor, _______?",
+    "options": [
+      "was he",
+      "wasn't they",
+      "were they",
+      "weren't they"
+    ],
+    "answer": "were they",
+    "explanation": "'No one' is negative and takes 'they', so the singular verb 'was' shifts to plural 'were they?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Everything in the evidence locker is accounted for, _______?",
+    "options": [
+      "aren't they",
+      "isn't it",
+      "doesn't it",
+      "is it"
+    ],
+    "answer": "isn't it",
+    "explanation": "Indefinite pronouns referring to things ('everything') always take the singular pronoun 'it' in tags."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Nothing can stop a determined reformer, _______?",
+    "options": [
+      "can it",
+      "can't it",
+      "can they",
+      "does it"
+    ],
+    "answer": "can it",
+    "explanation": "'Nothing' is negative and refers to a thing, requiring the positive singular tag 'can it?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Something smells strange in the chemistry lab, _______?",
+    "options": [
+      "isn't it",
+      "don't they",
+      "does it",
+      "doesn't it"
+    ],
+    "answer": "doesn't it",
+    "explanation": "'Something' is positive and maps to 'it', requiring the negative simple present tag 'doesn't it?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "This is your final warning before suspension, _______?",
+    "options": [
+      "is it",
+      "aren't they",
+      "isn't it",
+      "isn't this"
+    ],
+    "answer": "isn't it",
+    "explanation": "Singular demonstrative subjects 'this' and 'that' are replaced by 'it' in question tags."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "Those are the newly printed ballots, _______?",
+    "options": [
+      "aren't those",
+      "aren't they",
+      "are they",
+      "isn't it"
+    ],
+    "answer": "aren't they",
+    "explanation": "Plural demonstrative subjects 'these' and 'those' are replaced by 'they' in question tags."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "easy",
+    "provenance": "US & Officer Bank",
+    "question": "There isn't enough fuel for the return flight, _______?",
+    "options": [
+      "is there",
+      "is it",
+      "isn't there",
+      "are there"
+    ],
+    "answer": "is there",
+    "explanation": "Sentences starting with existential 'There' always retain 'there' as the subject of the tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "There used to be a watchtower on this hill, _______?",
+    "options": [
+      "usedn't it",
+      "wasn't there",
+      "didn't it",
+      "didn't there"
+    ],
+    "answer": "didn't there",
+    "explanation": "'Used to' takes 'didn't' in standard modern tags, and existential 'there' stays 'there'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She used to live near the northern border, _______?",
+    "options": [
+      "didn't she",
+      "hadn't she",
+      "doesn't she",
+      "wasn't she"
+    ],
+    "answer": "didn't she",
+    "explanation": "Past habitual 'used to' takes the auxiliary 'didn't' in standard question tags."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "He'd rather resign than compromise his integrity, _______?",
+    "options": [
+      "shouldn't he",
+      "wouldn't he",
+      "hadn't he",
+      "didn't he"
+    ],
+    "answer": "wouldn't he",
+    "explanation": "Before 'rather', the contraction ''d' stands for 'would', so the tag must be 'wouldn't he?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "He'd better apologize to the ambassador right away, _______?",
+    "options": [
+      "didn't he",
+      "wouldn't he",
+      "hadn't he",
+      "doesn't he"
+    ],
+    "answer": "hadn't he",
+    "explanation": "Before 'better', the contraction ''d' stands for 'had', so the tag must be 'hadn't he?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "She'd already left the embassy before the sirens sounded, _______?",
+    "options": [
+      "wouldn't she",
+      "hasn't she",
+      "didn't she",
+      "hadn't she"
+    ],
+    "answer": "hadn't she",
+    "explanation": "Before a past participle ('left'), ''d' is a contraction of 'had', taking the tag 'hadn't she?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "We ought to notify the regional headquarters immediately, _______?",
+    "options": [
+      "oughtn't we",
+      "mustn't we",
+      "didn't we",
+      "don't we"
+    ],
+    "answer": "oughtn't we",
+    "explanation": "In formal exam grammar, 'ought to' forms its question tag with 'oughtn't'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "You needn't wait for the courier tonight, _______?",
+    "options": [
+      "don't you",
+      "need you",
+      "do you",
+      "needn't you"
+    ],
+    "answer": "need you",
+    "explanation": "When 'needn't' functions as a modal auxiliary, the matching positive tag is 'need you?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "She needs to renew her security clearance soon, _______?",
+    "options": [
+      "isn't she",
+      "needn't she",
+      "doesn't she",
+      "does she"
+    ],
+    "answer": "doesn't she",
+    "explanation": "When 'need' is used as a main verb ('needs to'), it requires the auxiliary 'doesn't' in the tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "He daren't challenge the chief justice's ruling, _______?",
+    "options": [
+      "does he",
+      "didn't he",
+      "daren't he",
+      "dare he"
+    ],
+    "answer": "dare he",
+    "explanation": "When 'daren't' acts as a negative modal auxiliary, it takes the positive tag 'dare he?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Neither of the witnesses recognized the suspect, _______?",
+    "options": [
+      "did they",
+      "did he",
+      "didn't he",
+      "didn't they"
+    ],
+    "answer": "did they",
+    "explanation": "'Neither of + plural noun' is negative and uses 'they' in the question tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "None of us expected such a sudden ceasefire, _______?",
+    "options": [
+      "didn't we",
+      "didn't they",
+      "did we",
+      "did they"
+    ],
+    "answer": "did we",
+    "explanation": "'None of us' is negative and takes 'we' as the tag pronoun, yielding 'did we?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "One must always honor one's sworn oath, _______?",
+    "options": [
+      "mustn't one",
+      "mustn't he",
+      "must one",
+      "don't they"
+    ],
+    "answer": "mustn't one",
+    "explanation": "When the indefinite pronoun 'one' is the subject, formal grammar repeats 'one' in the tag."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "I don't think the envoy will sign today, _______?",
+    "options": [
+      "do I",
+      "don't I",
+      "won't he",
+      "will he"
+    ],
+    "answer": "will he",
+    "explanation": "With 'I don't think + clause', the tag mirrors the subordinate clause and turns positive due to transferred negation."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "He usually has breakfast at six sharp, _______?",
+    "options": [
+      "does he",
+      "isn't he",
+      "doesn't he",
+      "hasn't he"
+    ],
+    "answer": "doesn't he",
+    "explanation": "When 'have' is a dynamic main verb (meaning 'eat'), the question tag must use 'do/does/did'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "hard",
+    "provenance": "US & Officer Bank",
+    "question": "She's been guarding the perimeter since midnight, _______?",
+    "options": [
+      "isn't she",
+      "hasn't she",
+      "doesn't she",
+      "wasn't she"
+    ],
+    "answer": "hasn't she",
+    "explanation": "Before 'been', the contraction ''s' stands for 'has', so the tag must be 'hasn't she?'."
+  },
+  {
+    "topicId": "question-tags",
+    "difficulty": "medium",
+    "provenance": "US & Officer Bank",
+    "question": "Most of you have attended the first-aid workshop, _______?",
+    "options": [
+      "haven't you",
+      "have you",
+      "haven't they",
+      "don't you"
+    ],
+    "answer": "haven't you",
+    "explanation": "In 'quantifier + of + pronoun' subjects ('Most of you'), the tag matches that pronoun ('you')."
+  }
+]

@@ -17,15 +17,34 @@ async function bringPageToFront(page) {
   await page.bringToFront().catch(() => {});
 }
 
-async function findOrOpenClaudePage(browser) {
+async function findOrOpenClaudePage(browser, { reuseSession = false, sessionUrl = '' } = {}) {
   const ctx = browser.contexts()[0];
-  let page = ctx.pages().find(p => /claude\.ai/i.test(p.url()));
+  let page = null;
+  if (sessionUrl) {
+    page = ctx.pages().find(p => p.url() === sessionUrl || p.url().startsWith(sessionUrl));
+  }
+  if (!page) {
+    page = ctx.pages().find(p => /claude\.ai/i.test(p.url()));
+  }
+  const created = !page;
   if (!page) {
     page = await ctx.newPage();
   }
   await bringPageToFront(page);
-  await page.goto(CLAUDE_NEW_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.waitForTimeout(2500);
+  const curUrl = page.url();
+  if (reuseSession) {
+    if (sessionUrl && curUrl !== sessionUrl) {
+      await page.goto(sessionUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(2000);
+    } else if (created || !/claude\.ai/i.test(curUrl)) {
+      await page.goto(CLAUDE_NEW_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(2500);
+    }
+    // Otherwise stay right in the open Claude chat session without refreshing!
+  } else {
+    await page.goto(CLAUDE_NEW_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(2500);
+  }
   return page;
 }
 
@@ -147,9 +166,9 @@ async function logoutClaude(page, log) {
   }
 }
 
-async function extractAssistantResponse(page) {
-  return page.evaluate(() => {
-    const msgs = [...document.querySelectorAll('[data-testid="assistant-message"]')];
+async function extractAssistantResponse(page, { preserveCodeBlocks = false } = {}) {
+  return page.evaluate((keepAll) => {
+    const msgs = [...document.querySelectorAll('[data-testid="assistant-message"], .font-claude-response, [class*="font-claude-message"]')];
     const last = msgs[msgs.length - 1];
     if (!last) return '';
 
@@ -160,6 +179,33 @@ async function extractAssistantResponse(page) {
       }
       return s;
     };
+
+    if (keepAll) {
+      const pres = [...last.querySelectorAll('pre')];
+      const parts = pres.map(pre => {
+        const code = pre.querySelector('code') || pre;
+        const cls = (code.className || '') + ' ' + (pre.className || '');
+        let lang = (cls.match(/language-([a-z0-9]+)/i)?.[1] || '').toLowerCase();
+        const body = cleanAndNormalize(code.innerText || code.textContent || '');
+        if (!lang) {
+          if (/^\s*\{[\s\S]*\}\s*$/.test(body)) lang = 'json';
+          else if (/__BESPOKE_SCENES__|THREE\.|function\s+|const\s+/.test(body)) lang = 'javascript';
+          else if (/^\s*import\s+|def\s+/.test(body)) lang = 'python';
+        }
+        return body ? '```' + lang + '\n' + body + '\n```' : '';
+      }).filter(Boolean);
+      const artCodes = [...document.querySelectorAll('[data-testid="artifact-content"] pre code, [class*="artifact"] pre code')]
+        .map(c => cleanAndNormalize(c.innerText || c.textContent || ''))
+        .filter(Boolean);
+      for (const ac of artCodes) {
+        if (!parts.some(p => p.includes(ac.slice(0, 80)))) {
+          const lang = /^\s*\{[\s\S]*\}\s*$/.test(ac) ? 'json' : 'javascript';
+          parts.push('```' + lang + '\n' + ac + '\n```');
+        }
+      }
+      if (parts.length) return parts.join('\n\n');
+      return cleanAndNormalize(last.innerText || last.textContent || '');
+    }
 
     // 1. Prefer a JSON code block if Claude fenced its JSON response (check both pre code and pre)
     const codeBlocks = [...last.querySelectorAll('pre code, pre')]
@@ -183,11 +229,11 @@ async function extractAssistantResponse(page) {
     if (fullText) return fullText;
 
     return '';
-  });
+  }, preserveCodeBlocks);
 }
 
-async function submitAndWaitClaudeResponse(page, prompt, log) {
-  if (!/claude\.ai\/new/i.test(page.url())) {
+async function submitAndWaitClaudeResponse(page, prompt, log, { reuseSession = false, preserveCodeBlocks = false } = {}) {
+  if (!reuseSession && !/claude\.ai\/new/i.test(page.url())) {
     await page.goto(CLAUDE_NEW_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForTimeout(2000);
   }
@@ -221,8 +267,8 @@ async function submitAndWaitClaudeResponse(page, prompt, log) {
   log('Submitting episode prompt to Claude AI in Chrome...');
   await sendBtn.click();
 
-  // Wait for assistant-message to appear and finish streaming
-  const deadline = Date.now() + 240_000;
+  // Wait for assistant-message to appear and finish streaming (up to 8 min for long 3D/GLSL notebook builds)
+  const deadline = Date.now() + 480_000;
   let sawAssistant = false;
   let stableText = '';
   let stableSince = 0;
@@ -262,7 +308,7 @@ async function submitAndWaitClaudeResponse(page, prompt, log) {
         throw err;
       }
       if (!status.streaming) {
-        const text = await extractAssistantResponse(page);
+        const text = await extractAssistantResponse(page, { preserveCodeBlocks });
         if (text && (status.hasCopy || (text === stableText && Date.now() - stableSince >= 2000))) {
           log(`Claude response received (${text.length} chars).`);
           return text;
@@ -283,14 +329,14 @@ async function submitAndWaitClaudeResponse(page, prompt, log) {
  * Automatically logs in with Google if signed out, and rotates through accounts in
  * tools/flow/flow-accounts.json if the active Claude account hits its usage limit.
  */
-export async function callClaudeInBrowser({ prompt, log = console.log }) {
+export async function callClaudeInBrowser({ prompt, reuseSession = false, sessionUrl = '', preserveCodeBlocks = false, log = console.log }) {
   if (!prompt || !String(prompt).trim()) throw new Error('prompt is required.');
   const accounts = readAccountList().map(a => a.toLowerCase());
   const triedEmails = new Set();
   const browser = await connect(log);
 
   try {
-    const page = await findOrOpenClaudePage(browser);
+    const page = await findOrOpenClaudePage(browser, { reuseSession, sessionUrl });
 
     if (await isOnClaudeLogin(page)) {
       await loginWithGoogle(page, accounts[0] || '', log);
@@ -301,12 +347,12 @@ export async function callClaudeInBrowser({ prompt, log = console.log }) {
       const currentEmail = await readCurrentClaudeEmail(page);
       if (currentEmail) {
         triedEmails.add(currentEmail);
-        log(`Using Claude account: ${currentEmail}`);
+        log(`Using Claude account: ${currentEmail}${reuseSession && /\/chat\//i.test(page.url()) ? ' (continuing open chat)' : ''}`);
       }
 
       try {
-        const text = await submitAndWaitClaudeResponse(page, prompt, log);
-        return { text, account: currentEmail };
+        const text = await submitAndWaitClaudeResponse(page, prompt, log, { reuseSession, preserveCodeBlocks });
+        return { text, account: currentEmail, url: page.url() };
       } catch (err) {
         if (err.code !== 'CLAUDE_RATE_LIMIT') throw err;
         const nextEmail = accounts.find(e => !triedEmails.has(e));
@@ -320,6 +366,28 @@ export async function callClaudeInBrowser({ prompt, log = console.log }) {
     }
 
     throw new Error('All configured Claude accounts hit their usage limit.');
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+/**
+ * Relook: reads the latest assistant response already visible in the open Claude Chrome tab
+ * without refreshing or submitting a new prompt.
+ */
+export async function readLatestClaudeResponse({ sessionUrl = '', preserveCodeBlocks = true, log = console.log } = {}) {
+  const browser = await connect(log);
+  try {
+    const ctx = browser.contexts()[0];
+    let page = sessionUrl ? ctx.pages().find(p => p.url() === sessionUrl || p.url().startsWith(sessionUrl)) : null;
+    if (!page) page = ctx.pages().find(p => /claude\.ai/i.test(p.url()));
+    if (!page) throw new Error('No open claude.ai tab found in Debug Chrome.');
+    await bringPageToFront(page);
+    await page.waitForTimeout(300);
+    const text = await extractAssistantResponse(page, { preserveCodeBlocks });
+    if (!text) throw new Error('No Claude assistant response found on the open tab.');
+    log(`Relooked open Claude tab (${text.length} chars read).`);
+    return { text, url: page.url() };
   } finally {
     await browser.close().catch(() => {});
   }

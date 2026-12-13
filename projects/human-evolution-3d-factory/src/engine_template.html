@@ -1,0 +1,2191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Evolution 3D Diorama Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090d16;
+      font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #f8fafc;
+      user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #gl-canvas, #hud-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #hud-canvas { pointer-events: none; z-index: 5; }
+    .hud { display: none !important; }
+
+    /* Diegetic Game-Style Minimalist HUD */
+    .hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(22px, 3.6vmin, 48px);
+      z-index: 10;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hud-card {
+      background: rgba(9, 14, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: clamp(12px, 1.8vmin, 22px) clamp(16px, 2.4vmin, 28px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .era-badge {
+      display: inline-block;
+      font-size: clamp(11px, 1.45vmin, 16px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent, #38bdf8);
+      margin-bottom: 4px;
+    }
+    .year-counter {
+      font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      font-size: clamp(22px, 3.6vmin, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+    .tech-card {
+      text-align: right;
+      max-width: 48%;
+    }
+    .tech-kicker {
+      font-size: clamp(10px, 1.25vmin, 14px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.72);
+      margin-bottom: 4px;
+    }
+    .tech-name {
+      font-size: clamp(18px, 2.9vmin, 36px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Efficiency / Output Bar */
+    .hud-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(100%, 860px);
+      margin: 0 auto;
+    }
+    .era-pips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .era-pip {
+      height: 6px;
+      width: clamp(24px, 4.5vmin, 56px);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .era-pip > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent, #38bdf8);
+      border-radius: 99px;
+    }
+    .metric-card {
+      background: rgba(9, 14, 26, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: clamp(12px, 1.8vmin, 20px) clamp(16px, 2.6vmin, 28px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .metric-label {
+      font-size: clamp(12px, 1.6vmin, 18px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.85);
+    }
+    .metric-value {
+      font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      font-size: clamp(20px, 3.1vmin, 38px);
+      font-weight: 800;
+      color: var(--accent, #38bdf8);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .metric-track {
+      height: clamp(12px, 1.7vmin, 20px);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .metric-fill {
+      height: 100%;
+      width: 5%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent, #38bdf8), #f8fafc);
+      box-shadow: 0 0 16px var(--accent, #38bdf8);
+    }
+
+    /* Portrait 9:16 tuning so HUD never overlaps the floating diorama */
+    body.portrait .hud {
+      padding: 64px 36px 96px;
+    }
+    body.portrait .hud-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+    body.portrait .tech-card {
+      text-align: left;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="hud-canvas"></canvas>
+  </div>
+
+  <div class="hud" id="hud">
+    <div class="hud-top">
+      <div class="hud-card">
+        <div class="era-badge" id="hud-era">PRE-STONE AGE</div>
+        <div class="year-counter" id="hud-year">3,000,000 BCE</div>
+      </div>
+      <div class="hud-card tech-card">
+        <div class="tech-kicker" id="hud-ep-title">EVOLUTION</div>
+        <div class="tech-name" id="hud-tech">NATURAL PUDDLE</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="era-pips" id="hud-pips"></div>
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-label" id="hud-metric-label">WATER ACCESS &amp; PURITY</div>
+          <div class="metric-value" id="hud-metric-val">5%</div>
+        </div>
+        <div class="metric-track">
+          <div class="metric-fill" id="hud-metric-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    let THREE;
+    try {
+      THREE = await import('./vendor/three.module.min.js');
+    } catch {
+      THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js');
+    }
+
+    // -------------------------------------------------------------------------
+    // Deterministic PRNG & Easing Helpers
+    // -------------------------------------------------------------------------
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smoothstep(t) { t = clamp01(t); return t * t * (3 - 2 * t); }
+    function easeOutBack(x) {
+      const t = clamp01(x);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+    function easeInBack(x) {
+      const t = clamp01(x);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return c3 * t * t * t - c1 * t * t;
+    }
+
+    // Material Factory (Low-Poly PBR with Flat Shading)
+    function mat(color, opts = {}) {
+      return new THREE.MeshStandardMaterial({
+        color,
+        roughness: opts.roughness ?? 0.68,
+        metalness: opts.metalness ?? 0.08,
+        flatShading: opts.flatShading ?? true,
+        emissive: opts.emissive ?? 0x000000,
+        emissiveIntensity: opts.emissiveIntensity ?? 0.0,
+        transparent: opts.transparent ?? false,
+        opacity: opts.opacity ?? 1.0,
+        side: opts.side ?? THREE.FrontSide,
+      });
+    }
+
+    function addMesh(parent, geo, material, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], castShadow = true) {
+      const m = new THREE.Mesh(geo, material);
+      m.position.set(pos[0], pos[1], pos[2]);
+      m.rotation.set(rot[0], rot[1], rot[2]);
+      m.scale.set(scale[0], scale[1], scale[2]);
+      m.castShadow = castShadow;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    // -------------------------------------------------------------------------
+    // Floating Hexagonal Diorama Island
+    // -------------------------------------------------------------------------
+    function createFloatingIsland() {
+      const island = new THREE.Group();
+
+      // Top soil/grass hexagonal cap (radius ~5.6 -> ~10x10 footprint)
+      const topMat = mat(0x6b543b, { roughness: 0.85, metalness: 0.02 });
+      const topMesh = addMesh(island, new THREE.CylinderGeometry(5.55, 5.35, 0.65, 6), topMat, [0, -0.325, 0]);
+
+      // Mid stone crust
+      const midMat = mat(0x524b45, { roughness: 0.9 });
+      addMesh(island, new THREE.CylinderGeometry(5.32, 4.15, 1.35, 6), midMat, [0, -1.32, 0]);
+
+      // Tapered rocky underside
+      const underMat = mat(0x37343a, { roughness: 0.95 });
+      addMesh(island, new THREE.CylinderGeometry(4.12, 1.25, 2.2, 6), underMat, [0, -3.05, 0]);
+      addMesh(island, new THREE.ConeGeometry(1.25, 1.35, 6), underMat, [0, -4.82, 0], [Math.PI, 0, 0]);
+
+      // Floating rocky motes underneath
+      const rng = mulberry32(42);
+      const motes = [];
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2 + rng() * 0.4;
+        const r = 3.2 + rng() * 2.8;
+        const y = -1.6 - rng() * 3.1;
+        const s = 0.16 + rng() * 0.24;
+        const mote = addMesh(island, new THREE.DodecahedronGeometry(s, 0), underMat, [Math.cos(ang) * r, y, Math.sin(ang) * r]);
+        motes.push({ mesh: mote, baseY: y, phase: rng() * Math.PI * 2, speed: 0.9 + rng() * 0.8 });
+      }
+
+      return { group: island, topMat, topMesh, motes };
+    }
+
+    // -------------------------------------------------------------------------
+    // Shockwave Upgrade Particle Ring (triggered deterministically on era swap)
+    // -------------------------------------------------------------------------
+    function createUpgradeBurst() {
+      const count = 48;
+      const geo = new THREE.OctahedronGeometry(0.16, 0);
+      const m = mat(0xffffff, { emissive: 0x38bdf8, emissiveIntensity: 1.4, roughness: 0.2 });
+      const inst = new THREE.InstancedMesh(geo, m, count);
+      const rng = mulberry32(9001);
+      const seeds = Array.from({ length: count }, (_, i) => ({
+        ang: (i / count) * Math.PI * 2 + (rng() - 0.5) * 0.25,
+        speed: 3.0 + rng() * 4.5,
+        lift: 1.4 + rng() * 3.4,
+        rot: rng() * Math.PI * 2,
+      }));
+      const dummy = new THREE.Object3D();
+
+      function update(localT, accentHex) {
+        const dur = 0.85;
+        if (localT < 0 || localT > dur) {
+          inst.visible = false;
+          return;
+        }
+        inst.visible = true;
+        m.emissive.set(accentHex);
+        const p = localT / dur;
+        const ease = 1 - Math.pow(1 - p, 3);
+        const scale = Math.sin(p * Math.PI) * 1.15;
+        for (let i = 0; i < count; i++) {
+          const s = seeds[i];
+          const r = 0.6 + ease * s.speed;
+          const y = 0.2 + Math.sin(p * Math.PI) * s.lift;
+          dummy.position.set(Math.cos(s.ang) * r, y, Math.sin(s.ang) * r);
+          dummy.rotation.set(s.rot + p * 6, s.rot + p * 4, 0);
+          dummy.scale.setScalar(Math.max(0.001, scale));
+          dummy.updateMatrix();
+          inst.setMatrixAt(i, dummy.matrix);
+        }
+        inst.instanceMatrix.needsUpdate = true;
+      }
+
+      return { mesh: inst, update };
+    }
+
+    // -------------------------------------------------------------------------
+    // PROCEDURAL BUILDERS — EPISODE 1: EVOLUTION OF DRINKING WATER
+    // -------------------------------------------------------------------------
+    const BUILDERS = {};
+
+    BUILDERS.water_puddle = () => {
+      const g = new THREE.Group();
+      const mudMat = mat(0x543f2a, { roughness: 0.95 });
+      const puddleMat = mat(0x556b45, { roughness: 0.22, metalness: 0.15, transparent: true, opacity: 0.88 });
+      const rockMat = mat(0x6b6761, { roughness: 0.9 });
+      const woodMat = mat(0x6b4423);
+      const leafMat = mat(0x4b7a34);
+
+      // Muddy rim & puddle
+      addMesh(g, new THREE.TorusGeometry(2.3, 0.35, 6, 12), mudMat, [0, 0.05, 0], [Math.PI / 2, 0, 0]);
+      addMesh(g, new THREE.CylinderGeometry(2.25, 2.25, 0.12, 12), puddleMat, [0, 0.06, 0]);
+
+      // Scattered mossy rocks
+      [[-2.8, 0.35, -1.5, 0.7], [2.6, 0.3, 1.4, 0.55], [-2.1, 0.25, 2.3, 0.45], [2.8, 0.45, -1.9, 0.8]].forEach(([x, y, z, s]) => {
+        addMesh(g, new THREE.DodecahedronGeometry(s, 0), rockMat, [x, y, z]);
+      });
+
+      // Dipping stick + cupped wet leaf
+      const dipGroup = new THREE.Group();
+      dipGroup.position.set(1.7, 1.2, 0.4);
+      addMesh(dipGroup, new THREE.CylinderGeometry(0.06, 0.08, 2.4, 6), woodMat, [-0.5, 0, 0], [0, 0, 1.15]);
+      addMesh(dipGroup, new THREE.SphereGeometry(0.42, 7, 5, 0, Math.PI * 2, 0, Math.PI * 0.55), leafMat, [-1.55, -0.45, 0], [Math.PI, 0, 0.3]);
+      g.add(dipGroup);
+
+      // Ripple ring
+      const rippleMat = mat(0x9ec48f, { transparent: true, opacity: 0.7, emissive: 0x5d7a52, emissiveIntensity: 0.3 });
+      const ripple = addMesh(g, new THREE.RingGeometry(0.25, 0.38, 18), rippleMat, [0, 0.14, 0], [-Math.PI / 2, 0, 0], [1, 1, 1], false);
+
+      // Rain streaks
+      const rainMat = mat(0x9ec5e8, { transparent: true, opacity: 0.65, emissive: 0x60a5fa, emissiveIntensity: 0.3 });
+      const drops = [];
+      const rng = mulberry32(101);
+      for (let i = 0; i < 36; i++) {
+        const drop = addMesh(g, new THREE.CylinderGeometry(0.018, 0.018, 0.55, 4), rainMat, [(rng() - 0.5) * 7.5, 0, (rng() - 0.5) * 7.5], [0, 0, 0.12], [1, 1, 1], false);
+        drops.push({ mesh: drop, x: drop.position.x, z: drop.position.z, phase: rng(), speed: 1.5 + rng() * 0.8 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          dipGroup.rotation.z = Math.sin(t * 2.2) * 0.28 - 0.1;
+          const rp = (t * 0.9) % 1;
+          ripple.scale.setScalar(0.5 + rp * 4.2);
+          rippleMat.opacity = (1 - rp) * 0.75;
+          for (const d of drops) {
+            const p = (t * d.speed + d.phase) % 1;
+            d.mesh.position.y = lerp(5.2, 0.15, p);
+          }
+        },
+      };
+    };
+
+    BUILDERS.water_pottery = () => {
+      const g = new THREE.Group();
+      const streamMat = mat(0x38bdf8, { roughness: 0.15, metalness: 0.1, emissive: 0x0284c7, emissiveIntensity: 0.35 });
+      const clayMat = mat(0xc86d44, { roughness: 0.75 });
+      const clayDark = mat(0x9e4c2a, { roughness: 0.8 });
+      const rockMat = mat(0x7c746a);
+
+      // Clear blue stream curving across tile
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-4.5, 0.08, -1.6),
+        new THREE.Vector3(-1.4, 0.08, -0.5),
+        new THREE.Vector3(1.5, 0.08, 0.7),
+        new THREE.Vector3(4.5, 0.08, 1.5),
+      ]);
+      addMesh(g, new THREE.TubeGeometry(curve, 24, 0.72, 6, false), streamMat, [0, -0.35, 0], [0, 0, 0], [1, 0.25, 1]);
+
+      // Helper for terracotta amphora
+      function addAmphora(x, z, sc = 1, tilt = 0) {
+        const pot = new THREE.Group();
+        pot.position.set(x, 0, z);
+        pot.rotation.z = tilt;
+        pot.scale.setScalar(sc);
+        addMesh(pot, new THREE.SphereGeometry(0.68, 10, 8), clayMat, [0, 0.75, 0], [0, 0, 0], [1, 1.25, 1]);
+        addMesh(pot, new THREE.CylinderGeometry(0.32, 0.26, 0.55, 10), clayMat, [0, 1.65, 0]);
+        addMesh(pot, new THREE.TorusGeometry(0.34, 0.07, 6, 12), clayDark, [0, 1.92, 0], [Math.PI / 2, 0, 0]);
+        addMesh(pot, new THREE.TorusGeometry(0.28, 0.05, 6, 10), clayDark, [0.48, 1.35, 0]);
+        addMesh(pot, new THREE.TorusGeometry(0.28, 0.05, 6, 10), clayDark, [-0.48, 1.35, 0]);
+        g.add(pot);
+        return pot;
+      }
+
+      addAmphora(1.6, -1.4, 1.15, 0);
+      addAmphora(2.9, -0.5, 0.85, 0.12);
+      addAmphora(-2.4, 1.8, 0.95, -0.08);
+      [[-3.2, 0.3, -2.2], [3.3, 0.25, 2.1]].forEach(([x, y, z]) => addMesh(g, new THREE.DodecahedronGeometry(0.5, 0), rockMat, [x, y, z]));
+
+      // Arcing water droplets from stream into main amphora
+      const dropMat = mat(0x7dd3fc, { emissive: 0x38bdf8, emissiveIntensity: 0.7, roughness: 0.1 });
+      const droplets = [];
+      for (let i = 0; i < 14; i++) {
+        const d = addMesh(g, new THREE.SphereGeometry(0.11, 6, 6), dropMat, [0, 0, 0]);
+        droplets.push({ mesh: d, offset: i / 14 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          for (const d of droplets) {
+            const p = (t * 0.95 + d.offset) % 1;
+            const x = lerp(-0.2, 1.6, p);
+            const z = lerp(0.1, -1.4, p);
+            const y = 0.2 + Math.sin(p * Math.PI) * 2.55 + p * 1.65;
+            d.mesh.position.set(x, y, z);
+            d.mesh.scale.setScalar(0.75 + Math.sin(p * Math.PI) * 0.45);
+          }
+        },
+      };
+    };
+
+    BUILDERS.water_shaduf = () => {
+      const g = new THREE.Group();
+      const stoneMat = mat(0x9a8f7e, { roughness: 0.88 });
+      const woodMat = mat(0x7c4f2b, { roughness: 0.8 });
+      const waterMat = mat(0x38bdf8, { emissive: 0x0284c7, emissiveIntensity: 0.4, roughness: 0.15 });
+      const ropeMat = mat(0xd4b483);
+
+      // Circular stone well
+      addMesh(g, new THREE.CylinderGeometry(1.45, 1.55, 1.05, 12, 1, true), stoneMat, [-1.5, 0.52, 0]);
+      addMesh(g, new THREE.TorusGeometry(1.45, 0.2, 6, 12), stoneMat, [-1.5, 1.05, 0], [Math.PI / 2, 0, 0]);
+      addMesh(g, new THREE.CylinderGeometry(1.28, 1.28, 0.15, 12), waterMat, [-1.5, 0.72, 0]);
+
+      // Irrigation trough
+      addMesh(g, new THREE.BoxGeometry(3.4, 0.42, 0.95), stoneMat, [2.1, 0.22, 0]);
+      const troughWater = addMesh(g, new THREE.BoxGeometry(3.1, 0.2, 0.65), waterMat, [2.1, 0.38, 0]);
+
+      // Vertical fulcrum posts
+      addMesh(g, new THREE.CylinderGeometry(0.14, 0.16, 2.9, 6), woodMat, [0.4, 1.45, 0.55]);
+      addMesh(g, new THREE.CylinderGeometry(0.14, 0.16, 2.9, 6), woodMat, [0.4, 1.45, -0.55]);
+      addMesh(g, new THREE.CylinderGeometry(0.1, 0.1, 1.3, 6), woodMat, [0.4, 2.75, 0], [Math.PI / 2, 0, 0]);
+
+      // Animated shaduf lever arm
+      const arm = new THREE.Group();
+      arm.position.set(0.4, 2.75, 0);
+      addMesh(arm, new THREE.CylinderGeometry(0.08, 0.11, 4.6, 6), woodMat, [-0.5, 0, 0], [0, 0, Math.PI / 2]);
+      // Counterweight stone on right end
+      addMesh(arm, new THREE.DodecahedronGeometry(0.45, 0), stoneMat, [1.75, -0.15, 0]);
+      // Hanging rope + bucket on left end
+      const bucketPivot = new THREE.Group();
+      bucketPivot.position.set(-2.2, 0, 0);
+      addMesh(bucketPivot, new THREE.CylinderGeometry(0.03, 0.03, 1.5, 4), ropeMat, [0, -0.75, 0]);
+      addMesh(bucketPivot, new THREE.CylinderGeometry(0.32, 0.24, 0.52, 8), woodMat, [0, -1.65, 0]);
+      addMesh(bucketPivot, new THREE.CylinderGeometry(0.28, 0.28, 0.08, 8), waterMat, [0, -1.45, 0]);
+      arm.add(bucketPivot);
+      g.add(arm);
+
+      // Pouring stream particles into trough
+      const pourDrops = [];
+      for (let i = 0; i < 10; i++) {
+        pourDrops.push(addMesh(g, new THREE.SphereGeometry(0.09, 6, 6), waterMat, [0.8, 0.5, 0]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const swing = Math.sin(t * 2.1);
+          arm.rotation.z = swing * 0.42;
+          bucketPivot.rotation.z = -arm.rotation.z;
+          troughWater.position.y = 0.34 + 0.05 * Math.sin(t * 3.0);
+          const pouring = swing > 0.2;
+          for (let i = 0; i < pourDrops.length; i++) {
+            const p = (t * 2.4 + i / pourDrops.length) % 1;
+            pourDrops[i].visible = pouring;
+            pourDrops[i].position.set(lerp(0.6, 2.8, p), 0.45 + Math.sin(p * Math.PI) * 0.45, Math.sin(i * 1.7) * 0.15);
+          }
+        },
+      };
+    };
+
+    BUILDERS.water_aqueduct = () => {
+      const g = new THREE.Group();
+      const stoneMat = mat(0xd6cbb8, { roughness: 0.78 });
+      const stoneDark = mat(0xb3a58e, { roughness: 0.85 });
+      const waterMat = mat(0x38bdf8, { emissive: 0x0ea5e9, emissiveIntensity: 0.55, roughness: 0.12 });
+
+      // Two-tier Roman aqueduct spanning tile
+      const pierXs = [-3.6, -1.8, 0.0, 1.8, 3.6];
+      for (const x of pierXs) {
+        addMesh(g, new THREE.BoxGeometry(0.55, 2.3, 0.85), stoneMat, [x, 1.15, -0.6]);
+        addMesh(g, new THREE.BoxGeometry(0.7, 0.2, 1.0), stoneDark, [x, 0.1, -0.6]);
+      }
+      // Lower arches
+      for (let i = 0; i < pierXs.length - 1; i++) {
+        const cx = (pierXs[i] + pierXs[i + 1]) / 2;
+        addMesh(g, new THREE.TorusGeometry(0.72, 0.22, 6, 10, Math.PI), stoneDark, [cx, 1.85, -0.6]);
+      }
+      // Mid cornice
+      addMesh(g, new THREE.BoxGeometry(8.2, 0.28, 1.05), stoneDark, [0, 2.45, -0.6]);
+
+      // Upper smaller arcade
+      for (let x = -3.6; x <= 3.61; x += 1.2) {
+        addMesh(g, new THREE.BoxGeometry(0.32, 1.1, 0.75), stoneMat, [x, 3.1, -0.6]);
+      }
+      for (let x = -3.0; x <= 3.01; x += 1.2) {
+        addMesh(g, new THREE.TorusGeometry(0.45, 0.14, 6, 8, Math.PI), stoneDark, [x, 3.35, -0.6]);
+      }
+      // Top water channel walls
+      addMesh(g, new THREE.BoxGeometry(8.4, 0.22, 0.95), stoneMat, [0, 3.72, -0.6]);
+      addMesh(g, new THREE.BoxGeometry(8.4, 0.35, 0.15), stoneDark, [0, 3.95, -0.2]);
+      addMesh(g, new THREE.BoxGeometry(8.4, 0.35, 0.15), stoneDark, [0, 3.95, -1.0]);
+
+      // Glowing flowing water ribbon on top
+      addMesh(g, new THREE.BoxGeometry(8.3, 0.22, 0.62), waterMat, [0, 3.9, -0.6]);
+
+      // Fountain basin in front
+      addMesh(g, new THREE.CylinderGeometry(1.45, 1.6, 0.65, 10), stoneMat, [0, 0.32, 2.1]);
+      addMesh(g, new THREE.CylinderGeometry(1.22, 1.22, 0.18, 10), waterMat, [0, 0.58, 2.1]);
+
+      // Animated flowing beads along aqueduct + fountain spout
+      const beads = [];
+      for (let i = 0; i < 18; i++) {
+        beads.push(addMesh(g, new THREE.SphereGeometry(0.14, 6, 6), mat(0xe0f2fe, { emissive: 0x38bdf8, emissiveIntensity: 0.9 }), [0, 4.02, -0.6]));
+      }
+      const spout = [];
+      for (let i = 0; i < 10; i++) {
+        spout.push(addMesh(g, new THREE.SphereGeometry(0.1, 6, 6), waterMat, [0, 1, 1]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          for (let i = 0; i < beads.length; i++) {
+            const p = (t * 0.45 + i / beads.length) % 1;
+            beads[i].position.x = lerp(-4.0, 4.0, p);
+            beads[i].position.y = 4.03 + Math.sin(p * Math.PI * 6 + t * 5) * 0.04;
+          }
+          for (let i = 0; i < spout.length; i++) {
+            const p = (t * 1.4 + i / spout.length) % 1;
+            spout[i].position.set(0, lerp(3.8, 0.65, p * p), lerp(-0.2, 2.1, p));
+          }
+        },
+      };
+    };
+
+    BUILDERS.water_filtration = () => {
+      const g = new THREE.Group();
+      const copperMat = mat(0xc2703d, { metalness: 0.65, roughness: 0.32 });
+      const ironMat = mat(0x475569, { metalness: 0.6, roughness: 0.4 });
+      const glassMat = mat(0xdbeafe, { transparent: true, opacity: 0.35, roughness: 0.1, metalness: 0.1 });
+      const dirtyMat = mat(0x7c6a43, { roughness: 0.4 });
+      const sandMat = mat(0xd9be8c, { roughness: 0.9 });
+      const cleanMat = mat(0x38bdf8, { emissive: 0x0ea5e9, emissiveIntensity: 0.55, roughness: 0.1 });
+      const brassMat = mat(0xeab308, { metalness: 0.75, roughness: 0.25 });
+
+      // Cutaway glass sand-filtration tank
+      addMesh(g, new THREE.CylinderGeometry(1.35, 1.35, 0.25, 14), ironMat, [0, 0.12, 0]);
+      addMesh(g, new THREE.CylinderGeometry(1.15, 1.15, 0.8, 14), cleanMat, [0, 0.65, 0]);
+      addMesh(g, new THREE.CylinderGeometry(1.18, 1.18, 0.75, 14), sandMat, [0, 1.42, 0]);
+      addMesh(g, new THREE.CylinderGeometry(1.15, 1.15, 0.75, 14), dirtyMat, [0, 2.18, 0]);
+      addMesh(g, new THREE.CylinderGeometry(1.28, 1.28, 2.6, 14), glassMat, [0, 1.52, 0], [0, 0, 0], [1, 1, 1], false);
+      addMesh(g, new THREE.CylinderGeometry(1.38, 1.38, 0.2, 14), ironMat, [0, 2.9, 0]);
+
+      // Intake copper pipe (left) & clean output pipe (right)
+      addMesh(g, new THREE.CylinderGeometry(0.18, 0.18, 2.4, 8), copperMat, [-2.2, 2.4, 0], [0, 0, Math.PI / 2]);
+      addMesh(g, new THREE.CylinderGeometry(0.18, 0.18, 2.4, 8), copperMat, [-3.3, 1.2, 0]);
+      addMesh(g, new THREE.CylinderGeometry(0.18, 0.18, 2.3, 8), copperMat, [2.1, 0.95, 0], [0, 0, Math.PI / 2]);
+      // Brass faucet spout
+      addMesh(g, new THREE.CylinderGeometry(0.14, 0.14, 0.6, 8), brassMat, [3.15, 0.72, 0]);
+      // Clean catch basin
+      addMesh(g, new THREE.CylinderGeometry(0.85, 0.75, 0.45, 10), ironMat, [3.15, 0.22, 0]);
+      addMesh(g, new THREE.CylinderGeometry(0.7, 0.7, 0.12, 10), cleanMat, [3.15, 0.4, 0]);
+
+      // Spinning pressure valves
+      const valve1 = new THREE.Group();
+      valve1.position.set(-2.1, 2.75, 0);
+      addMesh(valve1, new THREE.TorusGeometry(0.36, 0.06, 6, 12), mat(0xef4444, { metalness: 0.4 }), [0, 0, 0], [Math.PI / 2, 0, 0]);
+      addMesh(valve1, new THREE.BoxGeometry(0.7, 0.06, 0.08), mat(0xef4444), [0, 0, 0]);
+      g.add(valve1);
+
+      const valve2 = valve1.clone();
+      valve2.position.set(2.1, 1.32, 0);
+      g.add(valve2);
+
+      // Pouring clean water stream
+      const streamDrops = [];
+      for (let i = 0; i < 8; i++) {
+        streamDrops.push(addMesh(g, new THREE.SphereGeometry(0.1, 6, 6), cleanMat, [3.15, 0.5, 0]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          valve1.rotation.y = t * 2.8;
+          valve2.rotation.y = -t * 3.4;
+          for (let i = 0; i < streamDrops.length; i++) {
+            const p = (t * 2.5 + i / streamDrops.length) % 1;
+            streamDrops[i].position.y = lerp(0.65, 0.42, p);
+          }
+        },
+      };
+    };
+
+    BUILDERS.water_harvester = () => {
+      const g = new THREE.Group();
+      const whiteMat = mat(0xf1f5f9, { roughness: 0.25, metalness: 0.2 });
+      const glassMat = mat(0xbae6fd, { transparent: true, opacity: 0.35, roughness: 0.08 });
+      const cyanMat = mat(0x22d3ee, { emissive: 0x06b6d4, emissiveIntensity: 1.1, roughness: 0.1 });
+      const solarMat = mat(0x1d4ed8, { metalness: 0.55, roughness: 0.2 });
+
+      // Pristine illuminated reservoir base
+      addMesh(g, new THREE.CylinderGeometry(2.5, 2.7, 0.55, 16), whiteMat, [0, 0.27, 0]);
+      addMesh(g, new THREE.CylinderGeometry(2.15, 2.15, 0.18, 16), cyanMat, [0, 0.52, 0]);
+
+      // Central sleek white & glass condenser tower
+      addMesh(g, new THREE.CylinderGeometry(0.85, 1.15, 3.2, 12), glassMat, [0, 2.15, 0], [0, 0, 0], [1, 1, 1], false);
+      addMesh(g, new THREE.CylinderGeometry(0.32, 0.45, 3.1, 10), cyanMat, [0, 2.1, 0]);
+      // Structural ribs
+      for (let i = 0; i < 4; i++) {
+        const ang = (i / 4) * Math.PI * 2;
+        addMesh(g, new THREE.BoxGeometry(0.14, 3.3, 0.22), whiteMat, [Math.cos(ang) * 1.0, 2.15, Math.sin(ang) * 1.0], [0, -ang, 0]);
+      }
+
+      // Top solar halo & rotating intake ring
+      const halo = new THREE.Group();
+      halo.position.set(0, 3.85, 0);
+      addMesh(halo, new THREE.TorusGeometry(1.45, 0.12, 8, 24), whiteMat, [0, 0, 0], [Math.PI / 2, 0, 0]);
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        addMesh(halo, new THREE.BoxGeometry(0.75, 0.06, 0.42), solarMat, [Math.cos(ang) * 1.45, 0.1, Math.sin(ang) * 1.45], [0.2, -ang, 0]);
+      }
+      g.add(halo);
+
+      // Spiraling condensation particles pulled from air into reservoir
+      const orbs = [];
+      for (let i = 0; i < 24; i++) {
+        orbs.push({
+          mesh: addMesh(g, new THREE.OctahedronGeometry(0.11, 0), cyanMat, [0, 0, 0]),
+          offset: i / 24,
+          arm: (i % 3) * ((Math.PI * 2) / 3),
+        });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          halo.rotation.y = t * 0.85;
+          for (const o of orbs) {
+            const p = (t * 0.55 + o.offset) % 1;
+            const radius = lerp(3.4, 0.65, p);
+            const angle = o.arm + p * Math.PI * 3.5 + t * 0.6;
+            const y = lerp(4.6, 0.65, p);
+            o.mesh.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+            o.mesh.scale.setScalar(0.6 + Math.sin(p * Math.PI) * 0.7);
+          }
+        },
+      };
+    };
+
+    // -------------------------------------------------------------------------
+    // PROCEDURAL BUILDERS — EPISODE 2: EVOLUTION OF HUNTING & PROJECTILES
+    // -------------------------------------------------------------------------
+    BUILDERS.hunt_stone = () => {
+      const g = new THREE.Group();
+      const woodMat = mat(0x7a5230);
+      const stoneMat = mat(0x8a857e, { roughness: 0.9 });
+      const dotMat = mat(0xfbbf24, { emissive: 0xf59e0b, emissiveIntensity: 0.8 });
+
+      // Launcher mound (left)
+      addMesh(g, new THREE.DodecahedronGeometry(0.75, 0), stoneMat, [-3.0, 0.35, 0]);
+
+      // Wooden target dummy (right)
+      const target = new THREE.Group();
+      target.position.set(2.8, 0, 0);
+      addMesh(target, new THREE.CylinderGeometry(0.12, 0.14, 2.2, 6), woodMat, [0, 1.1, 0]);
+      addMesh(target, new THREE.BoxGeometry(0.18, 0.25, 1.4), woodMat, [0, 1.65, 0]);
+      addMesh(target, new THREE.CylinderGeometry(0.55, 0.55, 0.18, 10), mat(0xd4a373), [-0.12, 1.55, 0], [0, 0, Math.PI / 2]);
+      addMesh(target, new THREE.CylinderGeometry(0.24, 0.24, 0.21, 10), mat(0xef4444), [-0.14, 1.55, 0], [0, 0, Math.PI / 2]);
+      g.add(target);
+
+      // Dotted parabolic arc
+      for (let i = 1; i < 12; i++) {
+        const p = i / 12;
+        addMesh(g, new THREE.SphereGeometry(0.06, 5, 5), dotMat, [lerp(-2.8, 2.65, p), 0.9 + Math.sin(p * Math.PI) * 2.1, 0], [0, 0, 0], [1, 1, 1], false);
+      }
+
+      // Thrown stone
+      const stone = addMesh(g, new THREE.DodecahedronGeometry(0.28, 0), stoneMat, [-2.8, 1, 0]);
+
+      return {
+        group: g,
+        update(t) {
+          const cycle = (t * 0.85) % 1;
+          const p = Math.min(1, cycle / 0.72);
+          stone.position.set(lerp(-2.8, 2.65, p), 0.9 + Math.sin(p * Math.PI) * 2.1, 0);
+          stone.rotation.set(t * 7, t * 5, 0);
+          const hit = cycle > 0.72 ? Math.sin(((cycle - 0.72) / 0.28) * Math.PI * 3) * (1 - (cycle - 0.72) / 0.28) : 0;
+          target.rotation.z = -hit * 0.22;
+        },
+      };
+    };
+
+    BUILDERS.hunt_spear = () => {
+      const g = new THREE.Group();
+      const woodMat = mat(0x8c5a32);
+      const flintMat = mat(0xcbd5e1, { roughness: 0.4, metalness: 0.2 });
+      const dustMat = mat(0xe2c799, { transparent: true, opacity: 0.7 });
+
+      // Target post
+      addMesh(g, new THREE.CylinderGeometry(0.65, 0.7, 1.9, 8), mat(0x9e7b56), [3.1, 0.95, 0]);
+      addMesh(g, new THREE.TorusGeometry(0.45, 0.08, 6, 12), mat(0xdc2626), [2.45, 1.35, 0], [0, Math.PI / 2, 0]);
+
+      // Atlatl base stand
+      addMesh(g, new THREE.BoxGeometry(0.6, 1.1, 0.6), woodMat, [-3.3, 0.55, 0]);
+
+      // Flying flint spear
+      const spear = new THREE.Group();
+      addMesh(spear, new THREE.CylinderGeometry(0.05, 0.06, 2.3, 6), woodMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+      addMesh(spear, new THREE.ConeGeometry(0.14, 0.55, 4), flintMat, [1.35, 0, 0], [0, 0, -Math.PI / 2]);
+      g.add(spear);
+
+      // Impact dust ring
+      const ring = addMesh(g, new THREE.TorusGeometry(0.35, 0.09, 6, 14), dustMat, [2.4, 1.35, 0], [0, Math.PI / 2, 0]);
+
+      return {
+        group: g,
+        update(t) {
+          const cyc = (t * 1.1) % 1;
+          const p = Math.min(1, cyc / 0.55);
+          const x = lerp(-3.1, 1.85, p);
+          const y = 1.35 + Math.sin(p * Math.PI) * 0.95;
+          spear.position.set(x, y, 0);
+          spear.rotation.z = (0.5 - p) * 0.45;
+          if (cyc > 0.55) {
+            const ip = (cyc - 0.55) / 0.45;
+            ring.visible = true;
+            ring.scale.setScalar(0.4 + ip * 2.4);
+            dustMat.opacity = (1 - ip) * 0.75;
+          } else {
+            ring.visible = false;
+          }
+        },
+      };
+    };
+
+    BUILDERS.hunt_bow = () => {
+      const g = new THREE.Group();
+      const woodMat = mat(0x7c4a21);
+      const stringMat = mat(0xfef3c7);
+      const arrowMat = mat(0xfbbf24, { emissive: 0xf59e0b, emissiveIntensity: 0.7 });
+
+      // Curved flexing bow
+      const bow = new THREE.Group();
+      bow.position.set(-3.1, 1.65, 0);
+      addMesh(bow, new THREE.TorusGeometry(1.1, 0.08, 6, 14, Math.PI), woodMat, [0, 0, 0], [0, 0, -Math.PI / 2]);
+      const bowString = addMesh(bow, new THREE.CylinderGeometry(0.02, 0.02, 2.2, 4), stringMat, [0, 0, 0]);
+      g.add(bow);
+
+      // Target shield
+      addMesh(g, new THREE.CylinderGeometry(0.85, 0.85, 0.16, 12), mat(0xd97706), [3.3, 1.65, 0], [0, 0, Math.PI / 2]);
+      addMesh(g, new THREE.CylinderGeometry(0.35, 0.35, 0.2, 12), mat(0xef4444), [3.26, 1.65, 0], [0, 0, Math.PI / 2]);
+
+      // Volley of 5 feathered arrows with glowing trails
+      const arrows = [];
+      for (let i = 0; i < 5; i++) {
+        const a = new THREE.Group();
+        addMesh(a, new THREE.CylinderGeometry(0.035, 0.035, 1.35, 5), woodMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+        addMesh(a, new THREE.ConeGeometry(0.09, 0.28, 4), mat(0xe2e8f0, { metalness: 0.5 }), [0.75, 0, 0], [0, 0, -Math.PI / 2]);
+        addMesh(a, new THREE.BoxGeometry(0.35, 0.14, 0.04), arrowMat, [-0.65, 0, 0]);
+        g.add(a);
+        arrows.push({ group: a, offset: i / 5, zOff: (i - 2) * 0.22 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const flex = Math.sin(t * 7.5) * 0.08;
+          bow.scale.set(1 - flex, 1 + flex * 0.5, 1);
+          bowString.position.x = -0.15 - Math.abs(flex) * 2.5;
+          for (const ar of arrows) {
+            const p = (t * 1.55 + ar.offset) % 1;
+            ar.group.position.set(lerp(-2.6, 3.0, p), 1.65 + Math.sin(p * Math.PI) * 0.75, ar.zOff);
+            ar.group.rotation.z = (0.5 - p) * 0.35;
+          }
+        },
+      };
+    };
+
+    BUILDERS.hunt_trebuchet = () => {
+      const g = new THREE.Group();
+      const timber = mat(0x6e4726, { roughness: 0.85 });
+      const stone = mat(0x64748b, { roughness: 0.85 });
+      const fireMat = mat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 1.3 });
+      const smokeMat = mat(0x94a3b8, { transparent: true, opacity: 0.65 });
+
+      // A-frame base
+      addMesh(g, new THREE.BoxGeometry(2.6, 0.22, 1.7), timber, [-1.9, 0.11, 0]);
+      addMesh(g, new THREE.BoxGeometry(0.22, 2.4, 0.22), timber, [-1.9, 1.25, 0.65], [0.22, 0, 0]);
+      addMesh(g, new THREE.BoxGeometry(0.22, 2.4, 0.22), timber, [-1.9, 1.25, -0.65], [-0.22, 0, 0]);
+
+      // Swinging throwing arm
+      const arm = new THREE.Group();
+      arm.position.set(-1.9, 2.25, 0);
+      addMesh(arm, new THREE.BoxGeometry(3.4, 0.16, 0.16), timber, [-0.55, 0, 0]);
+      addMesh(arm, new THREE.BoxGeometry(0.7, 0.75, 0.7), stone, [1.05, -0.55, 0]);
+      g.add(arm);
+
+      // Castle target wall (right)
+      addMesh(g, new THREE.BoxGeometry(0.9, 1.8, 2.4), stone, [3.3, 0.9, 0]);
+      for (let z = -0.9; z <= 0.91; z += 0.6) {
+        addMesh(g, new THREE.BoxGeometry(0.95, 0.35, 0.35), stone, [3.3, 1.95, z]);
+      }
+
+      // Flaming boulder + smoke trail
+      const boulder = addMesh(g, new THREE.DodecahedronGeometry(0.28, 0), fireMat, [0, 2, 0]);
+      const puffs = [];
+      for (let i = 0; i < 8; i++) {
+        puffs.push(addMesh(g, new THREE.SphereGeometry(0.18, 6, 6), smokeMat, [0, 0, 0]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const cyc = (t * 0.75) % 1;
+          if (cyc < 0.25) {
+            const p = cyc / 0.25;
+            arm.rotation.z = lerp(0.85, -1.15, smoothstep(p));
+          } else {
+            const p = (cyc - 0.25) / 0.75;
+            arm.rotation.z = lerp(-1.15, 0.85, smoothstep(p));
+          }
+          const fp = clamp01((cyc - 0.18) / 0.68);
+          boulder.visible = cyc >= 0.18 && cyc <= 0.88;
+          const bx = lerp(-2.2, 3.1, fp);
+          const by = 2.6 + Math.sin(fp * Math.PI) * 2.5 - fp * 1.1;
+          boulder.position.set(bx, by, 0);
+          for (let i = 0; i < puffs.length; i++) {
+            const sp = clamp01(fp - i * 0.045);
+            puffs[i].visible = boulder.visible && sp > 0.02;
+            puffs[i].position.set(lerp(-2.2, 3.1, sp), 2.6 + Math.sin(sp * Math.PI) * 2.5 - sp * 1.1 + i * 0.05, 0);
+            puffs[i].scale.setScalar(0.5 + i * 0.12);
+          }
+        },
+      };
+    };
+
+    BUILDERS.hunt_rifle = () => {
+      const g = new THREE.Group();
+      const steelMat = mat(0x64748b, { metalness: 0.8, roughness: 0.25 });
+      const brassMat = mat(0xd97706, { metalness: 0.75, roughness: 0.28 });
+      const tracerMat = mat(0xfef08a, { emissive: 0xfacc15, emissiveIntensity: 1.6 });
+
+      // Rotating mechanical turret/breech mount
+      addMesh(g, new THREE.CylinderGeometry(0.95, 1.1, 0.8, 10), steelMat, [-2.5, 0.4, 0]);
+      const barrelGroup = new THREE.Group();
+      barrelGroup.position.set(-2.5, 1.25, 0);
+      addMesh(barrelGroup, new THREE.BoxGeometry(1.1, 0.45, 0.55), brassMat, [0, 0, 0]);
+      addMesh(barrelGroup, new THREE.CylinderGeometry(0.12, 0.16, 2.4, 10), steelMat, [1.55, 0.05, 0], [0, 0, Math.PI / 2]);
+      // Muzzle flash star
+      const flash = addMesh(barrelGroup, new THREE.OctahedronGeometry(0.42, 0), tracerMat, [2.95, 0.05, 0], [0, 0, 0], [1.4, 0.7, 0.7]);
+      g.add(barrelGroup);
+
+      // Distant armored target
+      addMesh(g, new THREE.BoxGeometry(0.4, 1.7, 1.5), steelMat, [3.6, 0.85, 0]);
+      addMesh(g, new THREE.CylinderGeometry(0.42, 0.42, 0.45, 12), mat(0xef4444), [3.55, 1.25, 0], [0, 0, Math.PI / 2]);
+
+      // Supersonic golden tracer streak
+      const tracer = addMesh(g, new THREE.CylinderGeometry(0.045, 0.045, 1.9, 6), tracerMat, [0, 1.3, 0], [0, 0, Math.PI / 2]);
+
+      return {
+        group: g,
+        update(t) {
+          const cyc = (t * 1.9) % 1;
+          barrelGroup.position.x = -2.5 - (cyc < 0.15 ? (1 - cyc / 0.15) * 0.28 : 0);
+          flash.visible = cyc < 0.12;
+          flash.scale.setScalar(0.7 + (1 - cyc / 0.12) * 0.8);
+          const p = clamp01(cyc / 0.45);
+          tracer.visible = cyc < 0.48;
+          tracer.position.set(lerp(0.6, 3.3, p), 1.3, 0);
+        },
+      };
+    };
+
+    BUILDERS.hunt_drone = () => {
+      const g = new THREE.Group();
+      const bodyMat = mat(0xe2e8f0, { metalness: 0.4, roughness: 0.25 });
+      const darkMat = mat(0x1e293b, { metalness: 0.6, roughness: 0.3 });
+      const cyanMat = mat(0x22d3ee, { emissive: 0x06b6d4, emissiveIntensity: 1.4 });
+      const coneMat = mat(0x22d3ee, { transparent: true, opacity: 0.22, emissive: 0x06b6d4, emissiveIntensity: 0.6, side: THREE.DoubleSide });
+
+      // Ground target markers
+      const markers = [];
+      [[-2.2, 0.08, -1.6], [2.1, 0.08, 1.4], [0.5, 0.08, -2.3]].forEach(([x, y, z]) => {
+        const mk = addMesh(g, new THREE.TorusGeometry(0.45, 0.06, 6, 16), cyanMat, [x, y, z], [Math.PI / 2, 0, 0]);
+        markers.push(mk);
+      });
+
+      // Quad-rotor drone
+      const drone = new THREE.Group();
+      addMesh(drone, new THREE.BoxGeometry(0.9, 0.22, 0.65), bodyMat, [0, 0, 0]);
+      addMesh(drone, new THREE.SphereGeometry(0.18, 8, 8), cyanMat, [0, -0.14, 0.2]);
+      const rotors = [];
+      [[-0.8, 0.08, -0.7], [0.8, 0.08, -0.7], [-0.8, 0.08, 0.7], [0.8, 0.08, 0.7]].forEach(([x, y, z]) => {
+        addMesh(drone, new THREE.BoxGeometry(0.95, 0.06, 0.08), darkMat, [x * 0.5, 0, z * 0.5], [0, Math.atan2(x, z), 0]);
+        addMesh(drone, new THREE.CylinderGeometry(0.1, 0.1, 0.16, 8), darkMat, [x, y, z]);
+        const blade = addMesh(drone, new THREE.BoxGeometry(0.85, 0.025, 0.1), cyanMat, [x, y + 0.1, z]);
+        rotors.push(blade);
+      });
+      // Sweeping LIDAR cone
+      const lidar = addMesh(drone, new THREE.ConeGeometry(1.5, 3.2, 16, 1, true), coneMat, [0, -1.75, 0], [0, 0, 0], [1, 1, 1], false);
+      g.add(drone);
+
+      return {
+        group: g,
+        update(t) {
+          drone.position.set(Math.sin(t * 1.15) * 2.2, 3.1 + Math.sin(t * 2.4) * 0.22, Math.sin(t * 2.3) * 1.25);
+          drone.rotation.y = Math.cos(t * 1.15) * 0.45;
+          drone.rotation.z = -Math.cos(t * 1.15) * 0.14;
+          for (const r of rotors) r.rotation.y = t * 28.0;
+          lidar.rotation.z = Math.sin(t * 2.5) * 0.18;
+          markers.forEach((m, i) => m.scale.setScalar(0.85 + 0.22 * Math.sin(t * 4.5 + i * 2.0)));
+        },
+      };
+    };
+
+    // -------------------------------------------------------------------------
+    // PROCEDURAL BUILDERS — EPISODE 3: EVOLUTION OF TRAVEL & TRANSPORT
+    // -------------------------------------------------------------------------
+    BUILDERS.travel_foot = () => {
+      const g = new THREE.Group();
+      const hillMat = mat(0x6e7b47, { roughness: 0.9 });
+      const pathMat = mat(0xa68966, { roughness: 0.95 });
+      const glowMat = mat(0xfde047, { emissive: 0xf59e0b, emissiveIntensity: 1.1 });
+
+      // Rugged rolling hills
+      [[-2.5, 0.55, -2.0, 1.4], [2.4, 0.65, -1.8, 1.5], [-2.2, 0.45, 2.2, 1.2], [2.6, 0.5, 2.0, 1.3]].forEach(([x, y, z, r]) => {
+        addMesh(g, new THREE.ConeGeometry(r, r * 1.1, 6), hillMat, [x, y, z]);
+      });
+
+      // Winding dirt footpath
+      const trail = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-4.0, 0.06, 1.6),
+        new THREE.Vector3(-1.4, 0.06, 0.2),
+        new THREE.Vector3(1.2, 0.06, -0.8),
+        new THREE.Vector3(3.9, 0.06, 0.4),
+      ]);
+      addMesh(g, new THREE.TubeGeometry(trail, 28, 0.42, 5, false), pathMat, [0, -0.18, 0], [0, 0, 0], [1, 0.2, 1]);
+
+      // Glowing footsteps animating along trail
+      const steps = [];
+      for (let i = 0; i < 14; i++) {
+        const p = i / 13;
+        const pt = trail.getPoint(p);
+        const side = i % 2 === 0 ? 0.16 : -0.16;
+        const m = addMesh(g, new THREE.BoxGeometry(0.28, 0.06, 0.15), glowMat.clone(), [pt.x, 0.12, pt.z + side]);
+        steps.push({ mesh: m, p });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const head = (t * 0.42) % 1;
+          for (const s of steps) {
+            const dist = (head - s.p + 1) % 1;
+            const bright = dist < 0.35 ? 1 - dist / 0.35 : 0.08;
+            s.mesh.material.emissiveIntensity = bright * 1.4;
+            s.mesh.scale.setScalar(0.8 + bright * 0.45);
+          }
+        },
+      };
+    };
+
+    BUILDERS.travel_canoe = () => {
+      const g = new THREE.Group();
+      const riverMat = mat(0x0ea5e9, { roughness: 0.15, emissive: 0x0369a1, emissiveIntensity: 0.35 });
+      const woodMat = mat(0x7c4a21, { roughness: 0.8 });
+      const wakeMat = mat(0xe0f2fe, { transparent: true, opacity: 0.75 });
+
+      // River cutting across island
+      addMesh(g, new THREE.BoxGeometry(9.6, 0.14, 2.3), riverMat, [0, 0.05, 0]);
+      // Riverbank reeds/trees
+      [[-3.2, 0.6, -2.1], [2.5, 0.7, -2.0], [-1.8, 0.65, 2.1], [3.1, 0.6, 2.0]].forEach(([x, y, z]) => {
+        addMesh(g, new THREE.ConeGeometry(0.55, 1.3, 6), mat(0x3f7a38), [x, y + 0.3, z]);
+        addMesh(g, new THREE.CylinderGeometry(0.1, 0.12, 0.5, 5), woodMat, [x, 0.25, z]);
+      });
+
+      // Carved wooden dugout canoe
+      const canoe = new THREE.Group();
+      addMesh(canoe, new THREE.CylinderGeometry(0.32, 0.42, 2.4, 8), woodMat, [0, 0.28, 0], [0, 0, Math.PI / 2], [1, 1, 0.75]);
+      addMesh(canoe, new THREE.ConeGeometry(0.32, 0.55, 8), woodMat, [1.45, 0.32, 0], [0, 0, -Math.PI / 2]);
+      addMesh(canoe, new THREE.ConeGeometry(0.32, 0.55, 8), woodMat, [-1.45, 0.32, 0], [0, 0, Math.PI / 2]);
+      const paddleL = addMesh(canoe, new THREE.BoxGeometry(0.08, 1.25, 0.22), mat(0xa16207), [0.1, 0.55, 0.48]);
+      const paddleR = addMesh(canoe, new THREE.BoxGeometry(0.08, 1.25, 0.22), mat(0xa16207), [0.1, 0.55, -0.48]);
+      g.add(canoe);
+
+      // V-shaped water wake particles
+      const wakes = [];
+      for (let i = 0; i < 12; i++) {
+        wakes.push({ mesh: addMesh(g, new THREE.SphereGeometry(0.11, 5, 5), wakeMat, [0, 0.14, 0]), side: i % 2 === 0 ? 1 : -1, off: (i / 12) });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const cx = Math.sin(t * 0.7) * 2.4;
+          const dir = Math.cos(t * 0.7) >= 0 ? 1 : -1;
+          canoe.position.set(cx, 0.08 + Math.sin(t * 3.5) * 0.04, Math.sin(t * 1.4) * 0.25);
+          canoe.rotation.y = dir > 0 ? 0 : Math.PI;
+          paddleL.rotation.z = Math.sin(t * 4.5) * 0.55;
+          paddleR.rotation.z = -Math.sin(t * 4.5) * 0.55;
+          for (const w of wakes) {
+            const p = (t * 1.4 + w.off) % 1;
+            w.mesh.position.set(cx - dir * (1.2 + p * 1.9), 0.14, canoe.position.z + w.side * (0.25 + p * 0.85));
+            w.mesh.scale.setScalar((1 - p) * 1.2);
+          }
+        },
+      };
+    };
+
+    BUILDERS.travel_chariot = () => {
+      const g = new THREE.Group();
+      const bronzeMat = mat(0xd97706, { metalness: 0.65, roughness: 0.32 });
+      const woodMat = mat(0x7c4a21);
+      const dustMat = mat(0xe7c896, { transparent: true, opacity: 0.65 });
+
+      // Circular packed arena road
+      addMesh(g, new THREE.RingGeometry(2.0, 3.6, 24), mat(0xb89b6a, { roughness: 0.95 }), [0, 0.03, 0], [-Math.PI / 2, 0, 0]);
+
+      // Chariot rig orbiting track
+      const pivot = new THREE.Group();
+      const chariot = new THREE.Group();
+      chariot.position.set(2.8, 0.58, 0);
+      // Body cab
+      addMesh(chariot, new THREE.CylinderGeometry(0.55, 0.52, 0.95, 8, 1, false, 0, Math.PI), bronzeMat, [0, 0.45, 0], [0, -Math.PI / 2, 0]);
+      addMesh(chariot, new THREE.BoxGeometry(0.95, 0.14, 1.05), woodMat, [0, 0, 0]);
+      // Front pull pole
+      addMesh(chariot, new THREE.CylinderGeometry(0.05, 0.06, 1.8, 6), woodMat, [0, 0.15, 1.15], [Math.PI / 2, 0, 0]);
+
+      // Two spoked wheels
+      function makeWheel(x) {
+        const w = new THREE.Group();
+        w.position.set(x, 0.0, 0);
+        addMesh(w, new THREE.TorusGeometry(0.58, 0.08, 6, 14), bronzeMat, [0, 0, 0], [0, Math.PI / 2, 0]);
+        for (let i = 0; i < 4; i++) {
+          addMesh(w, new THREE.BoxGeometry(0.05, 1.12, 0.06), woodMat, [0, 0, 0], [(i * Math.PI) / 4, 0, 0]);
+        }
+        chariot.add(w);
+        return w;
+      }
+      const wL = makeWheel(-0.68);
+      const wR = makeWheel(0.68);
+      pivot.add(chariot);
+      g.add(pivot);
+
+      // Golden dust clouds kicked up behind wheels
+      const dusts = [];
+      for (let i = 0; i < 12; i++) {
+        dusts.push(addMesh(g, new THREE.DodecahedronGeometry(0.22, 0), dustMat, [0, 0.2, 0]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const ang = t * 1.15;
+          pivot.rotation.y = ang;
+          wL.rotation.x = t * 8.5;
+          wR.rotation.x = t * 8.5;
+          for (let i = 0; i < dusts.length; i++) {
+            const p = (t * 1.5 + i / dusts.length) % 1;
+            const lag = ang - p * 0.75;
+            const r = 2.8 + (i % 2 === 0 ? 0.55 : -0.55);
+            dusts[i].position.set(Math.cos(lag) * r, 0.18 + p * 0.65, -Math.sin(lag) * r);
+            dusts[i].scale.setScalar((1 - p) * 1.1);
+          }
+        },
+      };
+    };
+
+    BUILDERS.travel_caravel = () => {
+      const g = new THREE.Group();
+      const oceanGeo = new THREE.PlaneGeometry(8.8, 8.8, 18, 18);
+      oceanGeo.rotateX(-Math.PI / 2);
+      const oceanMat = mat(0x0284c7, { roughness: 0.18, metalness: 0.1, emissive: 0x075985, emissiveIntensity: 0.25 });
+      const ocean = addMesh(g, oceanGeo, oceanMat, [0, 0.15, 0]);
+      const basePos = oceanGeo.attributes.position.array.slice();
+
+      // Caravel ship
+      const ship = new THREE.Group();
+      const hullMat = mat(0x7c4a21, { roughness: 0.75 });
+      const sailMat = mat(0xf8fafc, { roughness: 0.6, side: THREE.DoubleSide });
+      addMesh(ship, new THREE.BoxGeometry(1.3, 0.75, 2.8), hullMat, [0, 0.45, 0]);
+      addMesh(ship, new THREE.ConeGeometry(0.75, 1.1, 4), hullMat, [0, 0.45, 1.9], [Math.PI / 2, Math.PI / 4, 0]);
+      addMesh(ship, new THREE.BoxGeometry(1.25, 0.55, 0.9), mat(0x5c3415), [0, 0.95, -1.0]);
+      // Main mast & curved billowing sail
+      addMesh(ship, new THREE.CylinderGeometry(0.06, 0.08, 3.3, 6), hullMat, [0, 2.2, 0.1]);
+      const sail = addMesh(ship, new THREE.CylinderGeometry(1.3, 1.3, 1.85, 10, 1, true, -0.6, 1.2), sailMat, [0, 2.25, -0.55], [0, 0, 0]);
+      // Red cross pennant
+      const flag = addMesh(ship, new THREE.BoxGeometry(0.05, 0.28, 0.75), mat(0xef4444), [0, 3.7, -0.25]);
+      g.add(ship);
+
+      return {
+        group: g,
+        update(t) {
+          const pos = oceanGeo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = basePos[i * 3];
+            const z = basePos[i * 3 + 2];
+            const r = Math.hypot(x, z);
+            const mask = clamp01(1 - Math.max(0, r - 3.6) / 1.2);
+            const y = (Math.sin(x * 1.1 + t * 2.4) * 0.16 + Math.cos(z * 1.0 - t * 2.0) * 0.14) * mask;
+            pos.setY(i, y);
+          }
+          pos.needsUpdate = true;
+          oceanGeo.computeVertexNormals();
+          ship.position.y = 0.22 + Math.sin(t * 2.4) * 0.16;
+          ship.rotation.z = Math.sin(t * 1.9) * 0.08;
+          ship.rotation.x = Math.cos(t * 2.2) * 0.07;
+          sail.scale.z = 1.0 + Math.sin(t * 3.1) * 0.08;
+          flag.rotation.y = Math.sin(t * 6.0) * 0.25;
+        },
+      };
+    };
+
+    BUILDERS.travel_locomotive = () => {
+      const g = new THREE.Group();
+      const railMat = mat(0x94a3b8, { metalness: 0.75, roughness: 0.3 });
+      const tieMat = mat(0x5c3d22);
+      const blackMat = mat(0x1e293b, { metalness: 0.55, roughness: 0.35 });
+      const brassMat = mat(0xeab308, { metalness: 0.8, roughness: 0.25 });
+      const smokeMat = mat(0xf1f5f9, { transparent: true, opacity: 0.82 });
+
+      // Looping circular railroad track
+      const R = 3.0;
+      addMesh(g, new THREE.TorusGeometry(R + 0.26, 0.05, 6, 36), railMat, [0, 0.08, 0], [Math.PI / 2, 0, 0]);
+      addMesh(g, new THREE.TorusGeometry(R - 0.26, 0.05, 6, 36), railMat, [0, 0.08, 0], [Math.PI / 2, 0, 0]);
+      for (let i = 0; i < 32; i++) {
+        const a = (i / 32) * Math.PI * 2;
+        addMesh(g, new THREE.BoxGeometry(0.82, 0.06, 0.14), tieMat, [Math.cos(a) * R, 0.03, Math.sin(a) * R], [0, -a, 0]);
+      }
+
+      // Steam locomotive
+      const pivot = new THREE.Group();
+      const train = new THREE.Group();
+      train.position.set(R, 0.45, 0);
+      addMesh(train, new THREE.CylinderGeometry(0.42, 0.42, 1.65, 10), blackMat, [0, 0.35, 0.25], [Math.PI / 2, 0, 0]);
+      addMesh(train, new THREE.BoxGeometry(0.95, 1.05, 0.85), blackMat, [0, 0.55, -0.75]);
+      addMesh(train, new THREE.BoxGeometry(1.05, 0.1, 0.98), brassMat, [0, 1.1, -0.75]);
+      addMesh(train, new THREE.CylinderGeometry(0.16, 0.12, 0.72, 8), brassMat, [0, 0.95, 0.82]);
+      addMesh(train, new THREE.ConeGeometry(0.35, 0.45, 4), mat(0xdc2626), [0, 0.1, 1.2], [Math.PI / 2, 0, 0]);
+      // Wheels
+      [[-0.48, -0.1, 0.55], [0.48, -0.1, 0.55], [-0.48, -0.05, -0.45], [0.48, -0.05, -0.45]].forEach(([x, y, z]) => {
+        addMesh(train, new THREE.CylinderGeometry(0.28, 0.28, 0.1, 10), mat(0xdc2626), [x, y, z], [0, 0, Math.PI / 2]);
+      });
+      pivot.add(train);
+      g.add(pivot);
+
+      // Rising volumetric white smoke spheres
+      const puffs = [];
+      for (let i = 0; i < 12; i++) {
+        puffs.push(addMesh(g, new THREE.DodecahedronGeometry(0.24, 1), smokeMat, [0, 1.5, 0]));
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const ang = t * 1.1;
+          pivot.rotation.y = ang;
+          for (let i = 0; i < puffs.length; i++) {
+            const p = (t * 1.2 + i / puffs.length) % 1;
+            const lag = ang - p * 0.65;
+            puffs[i].position.set(Math.cos(lag) * R, 1.7 + p * 2.1, -Math.sin(lag) * R);
+            puffs[i].scale.setScalar(0.45 + p * 1.5);
+          }
+        },
+      };
+    };
+
+    BUILDERS.travel_maglev_rocket = () => {
+      const g = new THREE.Group();
+      const neonMat = mat(0x22d3ee, { emissive: 0x06b6d4, emissiveIntensity: 1.4 });
+      const whiteMat = mat(0xf8fafc, { roughness: 0.2, metalness: 0.25 });
+      const darkMat = mat(0x1e293b, { metalness: 0.6, roughness: 0.3 });
+      const flameMat = mat(0xf97316, { emissive: 0xfacc15, emissiveIntensity: 1.8 });
+
+      // Glowing neon maglev ring track
+      const R = 3.5;
+      addMesh(g, new THREE.TorusGeometry(R, 0.12, 8, 40), darkMat, [0, 0.65, 0], [Math.PI / 2, 0, 0]);
+      addMesh(g, new THREE.TorusGeometry(R, 0.05, 6, 40), neonMat, [0, 0.76, 0], [Math.PI / 2, 0, 0]);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        addMesh(g, new THREE.CylinderGeometry(0.1, 0.14, 0.65, 6), darkMat, [Math.cos(a) * R, 0.32, Math.sin(a) * R]);
+      }
+
+      // Sleek maglev train gliding on neon track
+      const magPivot = new THREE.Group();
+      const mag = new THREE.Group();
+      mag.position.set(R, 0.98, 0);
+      addMesh(mag, new THREE.CylinderGeometry(0.24, 0.26, 2.1, 10), whiteMat, [0, 0, 0], [Math.PI / 2, 0, 0]);
+      addMesh(mag, new THREE.ConeGeometry(0.24, 0.75, 10), neonMat, [0, 0, 1.42], [Math.PI / 2, 0, 0]);
+      addMesh(mag, new THREE.ConeGeometry(0.24, 0.75, 10), neonMat, [0, 0, -1.42], [-Math.PI / 2, 0, 0]);
+      magPivot.add(mag);
+      g.add(magPivot);
+
+      // Central orbital launchpad + reusable rocket
+      addMesh(g, new THREE.CylinderGeometry(1.5, 1.75, 0.35, 12), darkMat, [0, 0.18, 0]);
+      addMesh(g, new THREE.TorusGeometry(1.35, 0.06, 6, 24), neonMat, [0, 0.38, 0], [Math.PI / 2, 0, 0]);
+      // Launch tower
+      addMesh(g, new THREE.BoxGeometry(0.28, 3.6, 0.28), darkMat, [-1.05, 1.9, 0]);
+
+      const rocket = new THREE.Group();
+      addMesh(rocket, new THREE.CylinderGeometry(0.36, 0.4, 2.8, 12), whiteMat, [0, 1.8, 0]);
+      addMesh(rocket, new THREE.ConeGeometry(0.36, 0.95, 12), whiteMat, [0, 3.65, 0]);
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        addMesh(rocket, new THREE.BoxGeometry(0.08, 0.7, 0.38), darkMat, [Math.cos(a) * 0.42, 0.65, Math.sin(a) * 0.42], [0, -a, 0]);
+      }
+      const flame = addMesh(rocket, new THREE.ConeGeometry(0.32, 1.5, 10), flameMat, [0, -0.25, 0], [Math.PI, 0, 0]);
+      g.add(rocket);
+
+      return {
+        group: g,
+        update(t) {
+          magPivot.rotation.y = t * 2.6;
+          // Rocket ignites and lifts off repeatedly
+          const cyc = (t * 0.28) % 1;
+          const lift = cyc < 0.25 ? 0 : Math.pow((cyc - 0.25) / 0.75, 2.2) * 5.5;
+          rocket.position.y = 0.2 + lift;
+          flame.visible = cyc > 0.12;
+          flame.scale.set(0.85 + Math.sin(t * 40) * 0.2, 0.7 + Math.min(1.4, cyc * 2.2), 0.85 + Math.cos(t * 36) * 0.2);
+        },
+      };
+    };
+
+    // -------------------------------------------------------------------------
+    // PROCEDURAL BUILDERS — EPISODE 4: EVOLUTION OF FOOD & COOKING
+    // -------------------------------------------------------------------------
+    BUILDERS.food_foraging = () => {
+      const g = new THREE.Group();
+      const trunkMat = mat(0x6b4423);
+      const leafMat = mat(0x3f8f3d);
+      const berryMat = mat(0xef4444, { emissive: 0xdc2626, emissiveIntensity: 0.45 });
+      const basketMat = mat(0xb88b4a);
+
+      // Fruit trees & berry bushes
+      [[-2.2, -1.4, 1.2], [2.3, -1.2, 1.05], [-2.5, 1.6, 0.9]].forEach(([x, z, sc]) => {
+        addMesh(g, new THREE.CylinderGeometry(0.18 * sc, 0.26 * sc, 1.9 * sc, 6), trunkMat, [x, 0.95 * sc, z]);
+        addMesh(g, new THREE.DodecahedronGeometry(1.15 * sc, 0), leafMat, [x, 2.2 * sc, z]);
+      });
+      [[2.1, 0.55, 1.6], [0.2, 0.45, -2.5]].forEach(([x, y, z]) => {
+        addMesh(g, new THREE.DodecahedronGeometry(0.85, 0), mat(0x2e7d32), [x, y, z]);
+      });
+
+      // Woven gathering basket
+      addMesh(g, new THREE.CylinderGeometry(0.8, 0.55, 0.65, 10), basketMat, [0.3, 0.32, 0.5]);
+
+      // Falling & gathering glowing fruit orbs
+      const fruits = [];
+      const origins = [[-2.0, 2.4, -1.2], [2.1, 2.2, -1.0], [-2.2, 1.9, 1.4], [2.0, 0.9, 1.5]];
+      for (let i = 0; i < 12; i++) {
+        fruits.push({
+          mesh: addMesh(g, new THREE.SphereGeometry(0.16, 7, 7), berryMat, [0, 1, 0]),
+          origin: origins[i % origins.length],
+          off: i / 12,
+        });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          for (const f of fruits) {
+            const p = (t * 0.65 + f.off) % 1;
+            const x = lerp(f.origin[0], 0.3, smoothstep(p));
+            const z = lerp(f.origin[2], 0.5, smoothstep(p));
+            const y = lerp(f.origin[1], 0.58, p * p) + Math.sin(p * Math.PI) * 0.9;
+            f.mesh.position.set(x, y, z);
+          }
+        },
+      };
+    };
+
+    BUILDERS.food_campfire = () => {
+      const g = new THREE.Group();
+      const stoneMat = mat(0x78716c);
+      const woodMat = mat(0x5c3a21);
+      const flameOut = mat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 1.5 });
+      const flameIn = mat(0xfef08a, { emissive: 0xfacc15, emissiveIntensity: 1.8 });
+
+      // Stone fire ring
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        addMesh(g, new THREE.DodecahedronGeometry(0.32, 0), stoneMat, [Math.cos(a) * 1.45, 0.22, Math.sin(a) * 1.45]);
+      }
+      // Crossed logs
+      for (let i = 0; i < 4; i++) {
+        addMesh(g, new THREE.CylinderGeometry(0.12, 0.14, 1.8, 6), woodMat, [0, 0.18, 0], [0, (i * Math.PI) / 4, Math.PI / 2 - 0.15]);
+      }
+
+      // Multi-layered flickering geometric fire cones
+      const f1 = addMesh(g, new THREE.ConeGeometry(0.75, 1.8, 6), flameOut, [0, 1.0, 0]);
+      const f2 = addMesh(g, new THREE.ConeGeometry(0.45, 1.25, 6), flameIn, [0, 0.8, 0]);
+
+      // Wooden roasting spit slowly rotating
+      addMesh(g, new THREE.CylinderGeometry(0.08, 0.08, 2.3, 6), woodMat, [-1.95, 1.15, 0]);
+      addMesh(g, new THREE.CylinderGeometry(0.08, 0.08, 2.3, 6), woodMat, [1.95, 1.15, 0]);
+      const spit = new THREE.Group();
+      spit.position.set(0, 2.05, 0);
+      addMesh(spit, new THREE.CylinderGeometry(0.05, 0.05, 4.3, 6), woodMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+      addMesh(spit, new THREE.DodecahedronGeometry(0.48, 0), mat(0xa85532), [0, 0, 0], [0, 0, 0], [1.4, 0.9, 0.9]);
+      g.add(spit);
+
+      // Rising ember particles
+      const embers = [];
+      for (let i = 0; i < 18; i++) {
+        embers.push({ mesh: addMesh(g, new THREE.OctahedronGeometry(0.07, 0), flameIn, [0, 1, 0]), off: i / 18, ang: i * 2.1 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          f1.scale.set(1 + Math.sin(t * 11) * 0.12, 0.92 + Math.cos(t * 14) * 0.18, 1 + Math.cos(t * 9) * 0.12);
+          f2.scale.set(1 + Math.cos(t * 13) * 0.15, 0.9 + Math.sin(t * 17) * 0.2, 1);
+          spit.rotation.x = t * 1.4;
+          for (const e of embers) {
+            const p = (t * 0.75 + e.off) % 1;
+            const r = 0.25 + p * 0.75;
+            e.mesh.position.set(Math.cos(e.ang + t * 2) * r, 0.8 + p * 3.4, Math.sin(e.ang + t * 2) * r);
+            e.mesh.scale.setScalar(1 - p);
+          }
+        },
+      };
+    };
+
+    BUILDERS.food_agriculture = () => {
+      const g = new THREE.Group();
+      const wheatMat = mat(0xeab308, { roughness: 0.75 });
+      const stoneMat = mat(0x94a3b8, { roughness: 0.88 });
+      const clayMat = mat(0xc27046, { roughness: 0.8 });
+      const glowMat = mat(0xf97316, { emissive: 0xf97316, emissiveIntensity: 1.4 });
+
+      // Rows of swaying golden wheat
+      const stalks = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 6; c++) {
+          const s = addMesh(g, new THREE.CylinderGeometry(0.03, 0.05, 1.05, 5), wheatMat, [-3.2 + c * 0.52, 0.52, -2.1 + r * 0.58]);
+          stalks.push({ mesh: s, phase: r * 0.5 + c * 0.35 });
+        }
+      }
+
+      // Rotating stone quern grinding mill
+      addMesh(g, new THREE.CylinderGeometry(0.9, 0.95, 0.35, 12), stoneMat, [2.0, 0.18, -1.2]);
+      const topStone = new THREE.Group();
+      topStone.position.set(2.0, 0.52, -1.2);
+      addMesh(topStone, new THREE.CylinderGeometry(0.85, 0.85, 0.3, 12), stoneMat, [0, 0, 0]);
+      addMesh(topStone, new THREE.CylinderGeometry(0.06, 0.06, 0.55, 6), mat(0x7c4a21), [0.55, 0.35, 0]);
+      g.add(topStone);
+
+      // Glowing clay bread oven
+      addMesh(g, new THREE.SphereGeometry(1.1, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), clayMat, [1.5, 0.05, 1.8]);
+      const ovenGlow = addMesh(g, new THREE.CylinderGeometry(0.42, 0.42, 0.35, 8), glowMat, [1.5, 0.35, 2.7], [Math.PI / 2, 0, 0]);
+
+      return {
+        group: g,
+        update(t) {
+          for (const s of stalks) {
+            s.mesh.rotation.z = Math.sin(t * 2.5 + s.phase) * 0.16;
+          }
+          topStone.rotation.y = t * 1.9;
+          ovenGlow.material.emissiveIntensity = 1.1 + Math.sin(t * 6.0) * 0.35;
+        },
+      };
+    };
+
+    BUILDERS.food_windmill = () => {
+      const g = new THREE.Group();
+      const wallMat = mat(0xe2d8c5, { roughness: 0.85 });
+      const roofMat = mat(0x8c3b2b, { roughness: 0.8 });
+      const woodMat = mat(0x6b4423);
+      const ironMat = mat(0x334155, { metalness: 0.65, roughness: 0.35 });
+      const steamMat = mat(0xf8fafc, { transparent: true, opacity: 0.7 });
+
+      // Windmill tower
+      addMesh(g, new THREE.CylinderGeometry(0.85, 1.35, 3.1, 8), wallMat, [-1.5, 1.55, -0.5]);
+      addMesh(g, new THREE.ConeGeometry(1.02, 0.95, 8), roofMat, [-1.5, 3.55, -0.5]);
+
+      // Rotating 4-blade sails
+      const sails = new THREE.Group();
+      sails.position.set(-1.5, 2.85, 0.48);
+      addMesh(sails, new THREE.CylinderGeometry(0.16, 0.16, 0.3, 8), woodMat, [0, 0, 0], [Math.PI / 2, 0, 0]);
+      for (let i = 0; i < 4; i++) {
+        const blade = new THREE.Group();
+        blade.rotation.z = (i * Math.PI) / 2;
+        addMesh(blade, new THREE.BoxGeometry(0.1, 2.2, 0.08), woodMat, [0, 1.1, 0]);
+        addMesh(blade, new THREE.BoxGeometry(0.52, 1.75, 0.04), mat(0xfef3c7), [0.24, 1.25, 0.02]);
+        sails.add(blade);
+      }
+      g.add(sails);
+
+      // Bubbling cast-iron cauldron over hearth
+      addMesh(g, new THREE.SphereGeometry(0.85, 10, 8), ironMat, [2.1, 0.82, 0.9]);
+      addMesh(g, new THREE.CylinderGeometry(0.75, 0.75, 0.15, 10), mat(0x84cc16, { emissive: 0x4d7c0f, emissiveIntensity: 0.5 }), [2.1, 1.32, 0.9]);
+      addMesh(g, new THREE.ConeGeometry(0.55, 0.6, 6), mat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 1.5 }), [2.1, 0.25, 0.9]);
+
+      // Rising steam puffs
+      const steams = [];
+      for (let i = 0; i < 10; i++) {
+        steams.push({ mesh: addMesh(g, new THREE.DodecahedronGeometry(0.22, 0), steamMat, [2.1, 1.5, 0.9]), off: i / 10 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          sails.rotation.z = -t * 1.45;
+          for (const st of steams) {
+            const p = (t * 0.8 + st.off) % 1;
+            st.mesh.position.set(2.1 + Math.sin(p * 6 + st.off * 10) * 0.25, 1.45 + p * 2.2, 0.9);
+            st.mesh.scale.setScalar(0.5 + p * 1.1);
+          }
+        },
+      };
+    };
+
+    BUILDERS.food_tractor = () => {
+      const g = new THREE.Group();
+      const redMat = mat(0xdc2626, { roughness: 0.35, metalness: 0.35 });
+      const steelMat = mat(0x94a3b8, { metalness: 0.75, roughness: 0.28 });
+      const tireMat = mat(0x1e293b, { roughness: 0.85 });
+
+      // Crop rows
+      for (let z = -2.4; z <= 0.1; z += 0.65) {
+        addMesh(g, new THREE.BoxGeometry(6.4, 0.22, 0.26), mat(0x65a30d), [0, 0.11, z]);
+      }
+
+      // Red/steel tractor moving across crop rows
+      const tractor = new THREE.Group();
+      addMesh(tractor, new THREE.BoxGeometry(1.5, 0.65, 0.85), redMat, [0, 0.72, 0]);
+      addMesh(tractor, new THREE.BoxGeometry(0.75, 0.75, 0.82), redMat, [-0.35, 1.32, 0]);
+      addMesh(tractor, new THREE.CylinderGeometry(0.08, 0.08, 0.65, 6), steelMat, [0.5, 1.25, 0]);
+      const rearL = addMesh(tractor, new THREE.CylinderGeometry(0.48, 0.48, 0.24, 12), tireMat, [-0.45, 0.48, 0.52], [Math.PI / 2, 0, 0]);
+      const rearR = addMesh(tractor, new THREE.CylinderGeometry(0.48, 0.48, 0.24, 12), tireMat, [-0.45, 0.48, -0.52], [Math.PI / 2, 0, 0]);
+      const frontL = addMesh(tractor, new THREE.CylinderGeometry(0.3, 0.3, 0.18, 10), tireMat, [0.55, 0.3, 0.48], [Math.PI / 2, 0, 0]);
+      const frontR = addMesh(tractor, new THREE.CylinderGeometry(0.3, 0.3, 0.18, 10), tireMat, [0.55, 0.3, -0.48], [Math.PI / 2, 0, 0]);
+      g.add(tractor);
+
+      // Conveyor belt + neat silver tin cans
+      addMesh(g, new THREE.BoxGeometry(5.6, 0.24, 0.9), mat(0x334155), [0, 0.55, 2.0]);
+      const cans = [];
+      for (let i = 0; i < 8; i++) {
+        cans.push({ mesh: addMesh(g, new THREE.CylinderGeometry(0.18, 0.18, 0.34, 10), steelMat, [0, 0.85, 2.0]), off: i / 8 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          const tx = Math.sin(t * 0.75) * 2.2;
+          tractor.position.set(tx, 0, -1.2);
+          const spin = t * 5.5;
+          rearL.rotation.y = spin;
+          rearR.rotation.y = spin;
+          frontL.rotation.y = spin * 1.4;
+          frontR.rotation.y = spin * 1.4;
+          for (const c of cans) {
+            const p = (t * 0.38 + c.off) % 1;
+            c.mesh.position.x = lerp(-2.5, 2.5, p);
+          }
+        },
+      };
+    };
+
+    BUILDERS.food_hydroponics = () => {
+      const g = new THREE.Group();
+      const glassMat = mat(0xe2e8f0, { transparent: true, opacity: 0.24, roughness: 0.08 });
+      const frameMat = mat(0xf1f5f9, { metalness: 0.3, roughness: 0.25 });
+      const ledMat = mat(0xe879f9, { emissive: 0xd946ef, emissiveIntensity: 1.5 });
+      const leafMat = mat(0x22c55e, { emissive: 0x15803d, emissiveIntensity: 0.35 });
+      const mistMat = mat(0x7dd3fc, { transparent: true, opacity: 0.65, emissive: 0x38bdf8, emissiveIntensity: 0.6 });
+
+      // Glass vertical farming tower
+      addMesh(g, new THREE.BoxGeometry(2.8, 0.32, 2.8), frameMat, [0, 0.16, 0]);
+      addMesh(g, new THREE.BoxGeometry(2.6, 4.1, 2.6), glassMat, [0, 2.35, 0], [0, 0, 0], [1, 1, 1], false);
+      // 4 corner pillars
+      [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]].forEach(([x, z]) => {
+        addMesh(g, new THREE.BoxGeometry(0.14, 4.2, 0.14), frameMat, [x, 2.35, z]);
+      });
+
+      // 4 stacked lush green hydroponic trays + magenta LED bars
+      const leds = [];
+      for (let lv = 0; lv < 4; lv++) {
+        const y = 0.75 + lv * 0.95;
+        addMesh(g, new THREE.BoxGeometry(2.2, 0.12, 2.2), frameMat, [0, y, 0]);
+        for (let i = -2; i <= 2; i++) {
+          for (let j = -1; j <= 1; j++) {
+            addMesh(g, new THREE.DodecahedronGeometry(0.18, 0), leafMat, [i * 0.4, y + 0.18, j * 0.55]);
+          }
+        }
+        const bar = addMesh(g, new THREE.BoxGeometry(2.1, 0.06, 0.22), ledMat.clone(), [0, y + 0.68, 0]);
+        leds.push(bar);
+      }
+
+      // Misting water particles
+      const mists = [];
+      for (let i = 0; i < 20; i++) {
+        mists.push({ mesh: addMesh(g, new THREE.SphereGeometry(0.06, 5, 5), mistMat, [0, 1, 0]), off: i / 20, x: ((i * 7) % 10 - 4.5) * 0.22, z: ((i * 13) % 10 - 4.5) * 0.22 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          leds.forEach((b, idx) => {
+            b.material.emissiveIntensity = 1.15 + Math.sin(t * 3.5 + idx) * 0.45;
+          });
+          for (const m of mists) {
+            const p = (t * 0.7 + m.off) % 1;
+            m.mesh.position.set(m.x, lerp(4.1, 0.5, p), m.z);
+          }
+        },
+      };
+    };
+
+    // -------------------------------------------------------------------------
+    // PROCEDURAL BUILDERS — EPISODE 5: EVOLUTION OF SHELTER & ENERGY
+    // -------------------------------------------------------------------------
+    BUILDERS.shelter_cave = () => {
+      const g = new THREE.Group();
+      const rockMat = mat(0x57534e, { roughness: 0.95 });
+      const rockDark = mat(0x3f3a36, { roughness: 0.95 });
+      const fireMat = mat(0xf97316, { emissive: 0xf97316, emissiveIntensity: 1.6 });
+      const rainMat = mat(0x93c5fd, { transparent: true, opacity: 0.6 });
+
+      // Rocky cliff overhang
+      addMesh(g, new THREE.DodecahedronGeometry(2.2, 0), rockMat, [-1.4, 1.5, -1.2], [0, 0.4, 0], [1.3, 1.0, 1.0]);
+      addMesh(g, new THREE.DodecahedronGeometry(1.9, 0), rockDark, [0.9, 1.35, -1.6], [0, -0.3, 0], [1.1, 1.0, 0.9]);
+      addMesh(g, new THREE.DodecahedronGeometry(2.1, 0), rockMat, [-0.1, 2.75, -0.4], [0.2, 0.1, 0], [1.5, 0.65, 1.1]);
+
+      // Warm sheltered hearth glow inside
+      const glow = addMesh(g, new THREE.ConeGeometry(0.45, 0.95, 6), fireMat, [-0.1, 0.5, -0.3]);
+
+      // Slanting wind/rain streaks outside
+      const streaks = [];
+      const rng = mulberry32(501);
+      for (let i = 0; i < 30; i++) {
+        const s = addMesh(g, new THREE.CylinderGeometry(0.018, 0.018, 0.65, 4), rainMat, [(rng() - 0.5) * 7.5, 0, 1.1 + rng() * 2.8], [0, 0, 0.35], [1, 1, 1], false);
+        streaks.push({ mesh: s, x0: s.position.x, phase: rng(), speed: 1.7 + rng() * 0.7 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          glow.scale.set(1 + Math.sin(t * 10) * 0.14, 0.9 + Math.cos(t * 13) * 0.2, 1);
+          for (const s of streaks) {
+            const p = (t * s.speed + s.phase) % 1;
+            s.mesh.position.set(s.x0 - p * 1.4, lerp(5.0, 0.1, p), s.mesh.position.z);
+          }
+        },
+      };
+    };
+
+    BUILDERS.shelter_mammoth = () => {
+      const g = new THREE.Group();
+      const ivoryMat = mat(0xf5f0e1, { roughness: 0.45 });
+      const hideMat = mat(0x9c6b43, { roughness: 0.9 });
+      const smokeMat = mat(0xe2e8f0, { transparent: true, opacity: 0.72 });
+
+      // Domed stretched-hide shelter
+      addMesh(g, new THREE.SphereGeometry(2.05, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.52), hideMat, [0, 0.02, 0]);
+      // Curved mammoth-ivory ribs
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        addMesh(g, new THREE.TorusGeometry(2.15, 0.12, 6, 12, Math.PI * 0.52), ivoryMat, [0, 0.02, 0], [0, a, 0]);
+      }
+      // Entrance arch + warm interior glow
+      addMesh(g, new THREE.TorusGeometry(0.68, 0.12, 6, 10, Math.PI), ivoryMat, [0, 0.05, 1.95]);
+      addMesh(g, new THREE.SphereGeometry(0.55, 8, 6), mat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 1.2 }), [0, 0.4, 1.55]);
+
+      // Smoke plume from top vent
+      const puffs = [];
+      for (let i = 0; i < 10; i++) {
+        puffs.push({ mesh: addMesh(g, new THREE.DodecahedronGeometry(0.22, 0), smokeMat, [0, 2.2, 0]), off: i / 10 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          for (const pf of puffs) {
+            const p = (t * 0.65 + pf.off) % 1;
+            pf.mesh.position.set(Math.sin(p * 5 + t) * 0.35, 2.15 + p * 2.5, Math.cos(p * 4) * 0.25);
+            pf.mesh.scale.setScalar(0.45 + p * 1.25);
+          }
+        },
+      };
+    };
+
+    BUILDERS.shelter_mudbrick = () => {
+      const g = new THREE.Group();
+      const mudMat = mat(0xd4a373, { roughness: 0.88 });
+      const mudDark = mat(0xb07d4f, { roughness: 0.9 });
+      const flameMat = mat(0xfbbf24, { emissive: 0xf97316, emissiveIntensity: 1.6 });
+
+      // Terraced mudbrick courtyard house
+      addMesh(g, new THREE.BoxGeometry(4.2, 1.35, 3.4), mudMat, [0, 0.68, -0.3]);
+      addMesh(g, new THREE.BoxGeometry(2.3, 1.15, 2.1), mudDark, [-0.85, 1.9, -0.7]);
+      addMesh(g, new THREE.BoxGeometry(0.85, 0.95, 0.18), mat(0x452b17), [0.8, 0.48, 1.42]);
+      // Exterior wooden ladder
+      addMesh(g, new THREE.BoxGeometry(0.08, 1.75, 0.08), mat(0x6b4423), [0.55, 1.5, 0.7], [-0.25, 0, 0]);
+      addMesh(g, new THREE.BoxGeometry(0.08, 1.75, 0.08), mat(0x6b4423), [1.05, 1.5, 0.7], [-0.25, 0, 0]);
+
+      // Flickering entrance torches
+      const t1 = addMesh(g, new THREE.ConeGeometry(0.18, 0.48, 6), flameMat, [0.15, 1.15, 1.65]);
+      const t2 = addMesh(g, new THREE.ConeGeometry(0.18, 0.48, 6), flameMat, [1.45, 1.15, 1.65]);
+      addMesh(g, new THREE.CylinderGeometry(0.05, 0.06, 0.95, 6), mat(0x5c3a21), [0.15, 0.48, 1.65]);
+      addMesh(g, new THREE.CylinderGeometry(0.05, 0.06, 0.95, 6), mat(0x5c3a21), [1.45, 0.48, 1.65]);
+
+      return {
+        group: g,
+        update(t) {
+          t1.scale.set(1, 0.85 + Math.sin(t * 14) * 0.22, 1);
+          t2.scale.set(1, 0.85 + Math.cos(t * 12) * 0.22, 1);
+        },
+      };
+    };
+
+    BUILDERS.shelter_waterwheel = () => {
+      const g = new THREE.Group();
+      const stoneMat = mat(0x94a3b8, { roughness: 0.85 });
+      const timber = mat(0x6b4423);
+      const roofMat = mat(0x7f1d1d);
+      const waterMat = mat(0x38bdf8, { emissive: 0x0284c7, emissiveIntensity: 0.4, roughness: 0.15 });
+
+      // Rushing stream
+      addMesh(g, new THREE.BoxGeometry(2.1, 0.16, 8.6), waterMat, [2.1, 0.06, 0]);
+
+      // Half-timbered millhouse
+      addMesh(g, new THREE.BoxGeometry(2.9, 2.2, 2.6), mat(0xe7e0d3), [-0.6, 1.1, 0]);
+      addMesh(g, new THREE.BoxGeometry(3.05, 0.75, 2.75), stoneMat, [-0.6, 0.38, 0]);
+      addMesh(g, new THREE.ConeGeometry(2.25, 1.4, 4), roofMat, [-0.6, 2.9, 0], [0, Math.PI / 4, 0]);
+
+      // Spinning wooden waterwheel
+      const wheel = new THREE.Group();
+      wheel.position.set(1.25, 1.2, 0);
+      addMesh(wheel, new THREE.TorusGeometry(1.15, 0.11, 6, 16), timber, [0, 0, 0], [0, Math.PI / 2, 0]);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        addMesh(wheel, new THREE.BoxGeometry(0.45, 0.12, 0.28), timber, [0, Math.cos(a) * 1.15, Math.sin(a) * 1.15], [a, 0, 0]);
+        addMesh(wheel, new THREE.BoxGeometry(0.08, 2.25, 0.08), timber, [0, 0, 0], [a, 0, 0]);
+      }
+      g.add(wheel);
+
+      // Visible rotating brass gear on opposite side
+      const gear = new THREE.Group();
+      gear.position.set(-2.15, 1.2, 0);
+      addMesh(gear, new THREE.CylinderGeometry(0.65, 0.65, 0.16, 10), mat(0xd97706, { metalness: 0.7 }), [0, 0, 0], [0, 0, Math.PI / 2]);
+      g.add(gear);
+
+      return {
+        group: g,
+        update(t) {
+          wheel.rotation.x = t * 1.85;
+          gear.rotation.x = -t * 3.7;
+        },
+      };
+    };
+
+    BUILDERS.shelter_coal_grid = () => {
+      const g = new THREE.Group();
+      const brickMat = mat(0x9a3412, { roughness: 0.85 });
+      const steelMat = mat(0x475569, { metalness: 0.7, roughness: 0.32 });
+      const sparkMat = mat(0xfef08a, { emissive: 0xfacc15, emissiveIntensity: 1.8 });
+      const smokeMat = mat(0x64748b, { transparent: true, opacity: 0.7 });
+
+      // Brick power plant + twin smokestacks
+      addMesh(g, new THREE.BoxGeometry(3.2, 1.9, 2.2), brickMat, [-1.4, 0.95, -0.5]);
+      addMesh(g, new THREE.CylinderGeometry(0.28, 0.42, 3.6, 10), steelMat, [-2.2, 1.8, -1.0]);
+      addMesh(g, new THREE.CylinderGeometry(0.28, 0.42, 3.6, 10), steelMat, [-0.8, 1.8, -1.0]);
+
+      // Spinning copper turbine coil
+      const turbine = addMesh(g, new THREE.CylinderGeometry(0.55, 0.55, 1.25, 8), mat(0xd97706, { metalness: 0.8 }), [-1.4, 1.15, 1.25], [0, 0, Math.PI / 2]);
+
+      // Two miniature lattice transmission towers
+      [[1.7, -1.1], [3.1, 1.4]].forEach(([x, z]) => {
+        addMesh(g, new THREE.CylinderGeometry(0.14, 0.5, 3.2, 4), steelMat, [x, 1.6, z]);
+        addMesh(g, new THREE.BoxGeometry(1.3, 0.1, 0.1), steelMat, [x, 2.7, z]);
+        addMesh(g, new THREE.BoxGeometry(0.95, 0.1, 0.1), steelMat, [x, 2.1, z]);
+      });
+
+      // Pulsing electric spark orbs traveling along grid line
+      const sparks = [];
+      for (let i = 0; i < 8; i++) {
+        sparks.push({ mesh: addMesh(g, new THREE.OctahedronGeometry(0.14, 0), sparkMat, [0, 2.7, 0]), off: i / 8 });
+      }
+      // Smokestack puffs
+      const puffs = [];
+      for (let i = 0; i < 8; i++) {
+        puffs.push({ mesh: addMesh(g, new THREE.DodecahedronGeometry(0.26, 0), smokeMat, [-2.2, 3.8, -1.0]), stack: i % 2 === 0 ? -2.2 : -0.8, off: i / 8 });
+      }
+
+      return {
+        group: g,
+        update(t) {
+          turbine.rotation.x = t * 7.5;
+          for (const s of sparks) {
+            const p = (t * 1.4 + s.off) % 1;
+            s.mesh.position.set(lerp(-0.4, 3.1, p), 2.7 + Math.sin(p * Math.PI * 3) * 0.12, lerp(-0.8, 1.4, p));
+            s.mesh.scale.setScalar(0.75 + Math.sin(t * 20 + s.off * 12) * 0.35);
+          }
+          for (const pf of puffs) {
+            const p = (t * 0.7 + pf.off) % 1;
+            pf.mesh.position.set(pf.stack + p * 0.8, 3.65 + p * 1.9, -1.0);
+            pf.mesh.scale.setScalar(0.55 + p * 1.35);
+          }
+        },
+      };
+    };
+
+    BUILDERS.shelter_fusion_city = () => {
+      const g = new THREE.Group();
+      const glassMat = mat(0xbae6fd, { metalness: 0.45, roughness: 0.12 });
+      const whiteMat = mat(0xf8fafc, { roughness: 0.25, metalness: 0.2 });
+      const solarMat = mat(0x1d4ed8, { metalness: 0.65, roughness: 0.18 });
+      const cyanMat = mat(0x22d3ee, { emissive: 0x06b6d4, emissiveIntensity: 1.7 });
+
+      // Sleek glass skyscrapers topped with angled solar arrays
+      [[-2.5, 2.8, -1.5, 1.0], [2.4, 3.3, -1.3, 1.05], [-2.1, 2.2, 1.8, 0.9], [2.3, 2.4, 1.7, 0.95]].forEach(([x, h, z, w]) => {
+        addMesh(g, new THREE.BoxGeometry(w, h, w), glassMat, [x, h / 2, z]);
+        addMesh(g, new THREE.BoxGeometry(w * 0.95, 0.08, w * 0.95), solarMat, [x, h + 0.14, z], [0.28, 0, 0]);
+      });
+
+      // Two spinning white wind turbines
+      const turbines = [];
+      [[0, -2.9], [0, 2.9]].forEach(([x, z]) => {
+        addMesh(g, new THREE.CylinderGeometry(0.06, 0.11, 2.7, 8), whiteMat, [x, 1.35, z]);
+        const hub = new THREE.Group();
+        hub.position.set(x, 2.65, z + (z < 0 ? 0.12 : -0.12));
+        for (let i = 0; i < 3; i++) {
+          const a = (i / 3) * Math.PI * 2;
+          addMesh(hub, new THREE.BoxGeometry(0.09, 1.05, 0.03), whiteMat, [Math.sin(a) * 0.5, Math.cos(a) * 0.5, 0], [0, 0, -a]);
+        }
+        g.add(hub);
+        turbines.push(hub);
+      });
+
+      // Central glowing cyan tokamak fusion core
+      addMesh(g, new THREE.CylinderGeometry(1.35, 1.5, 0.45, 16), whiteMat, [0, 0.22, 0]);
+      const torus = addMesh(g, new THREE.TorusGeometry(0.92, 0.28, 12, 28), cyanMat, [0, 1.15, 0], [Math.PI / 2, 0, 0]);
+      const ringOuter = addMesh(g, new THREE.TorusGeometry(1.35, 0.06, 8, 28), whiteMat, [0, 1.15, 0], [Math.PI / 2, 0, 0]);
+
+      return {
+        group: g,
+        update(t) {
+          for (const tb of turbines) tb.rotation.z = t * 3.8;
+          torus.rotation.z = t * 2.2;
+          torus.scale.setScalar(0.95 + Math.sin(t * 4.5) * 0.08);
+          ringOuter.rotation.x = Math.PI / 2 + Math.sin(t * 1.4) * 0.22;
+          ringOuter.rotation.y = t * 0.9;
+        },
+      };
+    };
+
+    // -------------------------------------------------------------------------
+    // DETERMINISTIC ENGINE STATE (NO requestAnimationFrame)
+    // -------------------------------------------------------------------------
+    let renderer, scene, camera, hemiLight, sunLight, rimLight;
+    let islandObj, upgradeBurst;
+    let currentEpisode = null;
+    let eraInstances = [];
+    let durationPerEra = 10.0;
+    let skyCanvas, skyCtx, skyTex;
+
+    const hudEra = document.getElementById('hud-era');
+    const hudYear = document.getElementById('hud-year');
+    const hudEpTitle = document.getElementById('hud-ep-title');
+    const hudTech = document.getElementById('hud-tech');
+    const hudMetricLabel = document.getElementById('hud-metric-label');
+    const hudMetricVal = document.getElementById('hud-metric-val');
+    const hudMetricFill = document.getElementById('hud-metric-fill');
+    const hudPips = document.getElementById('hud-pips');
+
+    const tmpColorA = new THREE.Color();
+    const tmpColorB = new THREE.Color();
+
+    function formatYear(y) {
+      const rounded = Math.round(y);
+      if (rounded < 0) return `${Math.abs(rounded).toLocaleString('en-US')} BCE`;
+      return `${rounded} CE`;
+    }
+
+    function formatMetric(val, unit, decimals) {
+      if (decimals > 0 && val < 100) {
+        return `${val.toFixed(decimals)}${unit}`;
+      }
+      return `${Math.round(val).toLocaleString('en-US')}${unit}`;
+    }
+
+    function updateSkyGradient(topHex, botHex) {
+      const grad = skyCtx.createLinearGradient(0, 0, 0, skyCanvas.height);
+      grad.addColorStop(0, topHex);
+      grad.addColorStop(1, botHex);
+      skyCtx.fillStyle = grad;
+      skyCtx.fillRect(0, 0, skyCanvas.width, skyCanvas.height);
+      skyTex.needsUpdate = true;
+    }
+
+    window.initEpisode = function initEpisode(episodeConfig, width, height, eraSeconds = 10.0) {
+      currentEpisode = episodeConfig;
+      durationPerEra = Number(eraSeconds) || 10.0;
+
+      document.body.classList.toggle('portrait', height > width);
+      document.documentElement.style.setProperty('--accent', episodeConfig.accent_color || '#38bdf8');
+      hudEpTitle.textContent = episodeConfig.short_title || episodeConfig.title || 'EVOLUTION';
+      hudMetricLabel.textContent = episodeConfig.metric_label || 'EFFICIENCY';
+
+      // Build era progress pips
+      hudPips.innerHTML = '';
+      for (let i = 0; i < episodeConfig.eras.length; i++) {
+        const pip = document.createElement('div');
+        pip.className = 'era-pip';
+        pip.innerHTML = '<i></i>';
+        hudPips.appendChild(pip);
+      }
+
+      const canvas = document.getElementById('gl-canvas');
+      if (!renderer) {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+      }
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, height, false);
+
+      // Prepare crisp 2D HUD canvas & fast offscreen composite canvas (zero page.screenshot() overhead!)
+      window.__hudCanvas = document.getElementById('hud-canvas');
+      window.__hudCanvas.width = width;
+      window.__hudCanvas.height = height;
+      window.__hudCtx = window.__hudCanvas.getContext('2d');
+      window.__compCanvas = document.createElement('canvas');
+      window.__compCanvas.width = width;
+      window.__compCanvas.height = height;
+      window.__compCtx = window.__compCanvas.getContext('2d');
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x1e293b, 0.022);
+
+      skyCanvas = document.createElement('canvas');
+      skyCanvas.width = 4;
+      skyCanvas.height = 256;
+      skyCtx = skyCanvas.getContext('2d');
+      skyTex = new THREE.CanvasTexture(skyCanvas);
+      skyTex.colorSpace = THREE.SRGBColorSpace;
+      scene.background = skyTex;
+
+      const aspect = width / height;
+      const fov = height > width ? 42 : 34;
+      camera = new THREE.PerspectiveCamera(fov, aspect, 0.1, 120);
+
+      hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x3b2f2f, 0.95);
+      scene.add(hemiLight);
+
+      sunLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
+      sunLight.position.set(10, 16, 10);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 2;
+      sunLight.shadow.camera.far = 45;
+      sunLight.shadow.camera.left = -8;
+      sunLight.shadow.camera.right = 8;
+      sunLight.shadow.camera.top = 8;
+      sunLight.shadow.camera.bottom = -8;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      rimLight.position.set(-10, 6, -9);
+      scene.add(rimLight);
+
+      islandObj = createFloatingIsland();
+      scene.add(islandObj.group);
+
+      upgradeBurst = createUpgradeBurst();
+      islandObj.group.add(upgradeBurst.mesh);
+
+      // Instantiate all 6 era dioramas upfront (toggle visibility & morph deterministically)
+      eraInstances = episodeConfig.eras.map((era) => {
+        const builder = BUILDERS[era.prop_builder];
+        if (!builder) throw new Error(`Missing Three.js builder: ${era.prop_builder}`);
+        const inst = builder();
+        inst.group.visible = false;
+        islandObj.group.add(inst.group);
+        return { era, inst };
+      });
+
+      // Render frame 0 immediately to verify WebGL pipeline
+      window.renderFrame(0, 60);
+      let webglRenderer = 'unknown';
+      try {
+        const gl = renderer.getContext();
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        webglRenderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      } catch {}
+      return { ok: true, eras: eraInstances.length, width, height, webglRenderer };
+    };
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawHudCanvas(W, H, curEra, eraIdx, eraP, yearStr, metricStr, barPct) {
+      const ctx = window.__hudCtx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
+      const isPortrait = H > W;
+      const accent = currentEpisode.accent_color || '#38bdf8';
+      const padX = isPortrait ? Math.round(W * 0.045) : Math.round(W * 0.03);
+      const padTop = isPortrait ? Math.round(H * 0.045) : Math.round(H * 0.038);
+      const padBot = isPortrait ? Math.round(H * 0.055) : Math.round(H * 0.04);
+      const s = Math.min(W, H) / 1080;
+
+      // Helper for glass card
+      function card(x, y, w, h, r = 18 * s) {
+        drawRoundRect(ctx, x, y, w, h, r);
+        ctx.fillStyle = 'rgba(9, 14, 26, 0.66)';
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.5, 2 * s);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.stroke();
+      }
+
+      const topCardH = Math.round(112 * s);
+      if (isPortrait) {
+        // Top-Left stacked above Tech card in portrait for clean framing
+        const cardW = W - padX * 2;
+        card(padX, padTop, cardW, topCardH);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = accent;
+        ctx.font = `800 ${Math.round(22 * s)}px system-ui, sans-serif`;
+        ctx.fillText(curEra.era_name, padX + 24 * s, padTop + 18 * s);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(46 * s)}px ui-monospace, Consolas, monospace`;
+        ctx.fillText(yearStr, padX + 24 * s, padTop + 48 * s);
+
+        const y2 = padTop + topCardH + Math.round(14 * s);
+        const card2H = Math.round(98 * s);
+        card(padX, y2, cardW, card2H);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+        ctx.font = `700 ${Math.round(18 * s)}px system-ui, sans-serif`;
+        ctx.fillText((currentEpisode.short_title || currentEpisode.title || 'EVOLUTION').toUpperCase(), padX + 24 * s, y2 + 16 * s);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(36 * s)}px system-ui, sans-serif`;
+        ctx.fillText(curEra.tech_name, padX + 24 * s, y2 + 44 * s);
+      } else {
+        // Landscape: Top-Left (Year + Era) and Top-Right (Tech Name)
+        const leftW = Math.round(450 * s);
+        card(padX, padTop, leftW, topCardH);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = accent;
+        ctx.font = `800 ${Math.round(18 * s)}px system-ui, sans-serif`;
+        ctx.fillText(curEra.era_name, padX + 24 * s, padTop + 18 * s);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(42 * s)}px ui-monospace, Consolas, monospace`;
+        ctx.fillText(yearStr, padX + 24 * s, padTop + 46 * s);
+
+        const rightW = Math.round(470 * s);
+        const rx = W - padX - rightW;
+        card(rx, padTop, rightW, topCardH);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+        ctx.font = `700 ${Math.round(16 * s)}px system-ui, sans-serif`;
+        ctx.fillText((currentEpisode.short_title || currentEpisode.title || 'EVOLUTION').toUpperCase(), rx + rightW - 24 * s, padTop + 18 * s);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(34 * s)}px system-ui, sans-serif`;
+        ctx.fillText(curEra.tech_name, rx + rightW - 24 * s, padTop + 48 * s);
+      }
+
+      // Bottom Efficiency / Output Bar + Era Pips
+      const botW = isPortrait ? (W - padX * 2) : Math.min(W - padX * 2, Math.round(920 * s));
+      const botX = Math.round((W - botW) / 2);
+      const botH = Math.round(112 * s);
+      const botY = H - padBot - botH;
+
+      // Era pips centered above bottom card
+      const numEras = currentEpisode.eras.length;
+      const pipW = Math.round(52 * s);
+      const pipH = Math.round(8 * s);
+      const pipGap = Math.round(10 * s);
+      const totalPipW = numEras * pipW + (numEras - 1) * pipGap;
+      let px = Math.round((W - totalPipW) / 2);
+      const py = botY - Math.round(22 * s);
+      for (let i = 0; i < numEras; i++) {
+        drawRoundRect(ctx, px, py, pipW, pipH, pipH / 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.fill();
+        const frac = i < eraIdx ? 1 : (i === eraIdx ? eraP : 0);
+        if (frac > 0.01) {
+          drawRoundRect(ctx, px, py, Math.max(pipH, pipW * frac), pipH, pipH / 2);
+          ctx.fillStyle = accent;
+          ctx.fill();
+        }
+        px += pipW + pipGap;
+      }
+
+      card(botX, botY, botW, botH, 20 * s);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+      ctx.font = `700 ${Math.round(20 * s)}px system-ui, sans-serif`;
+      ctx.fillText(currentEpisode.metric_label || 'EFFICIENCY', botX + 26 * s, botY + 20 * s);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = accent;
+      ctx.font = `800 ${Math.round(34 * s)}px ui-monospace, Consolas, monospace`;
+      ctx.fillText(metricStr, botX + botW - 26 * s, botY + 14 * s);
+
+      const trX = botX + 26 * s;
+      const trY = botY + Math.round(64 * s);
+      const trW = botW - 52 * s;
+      const trH = Math.round(24 * s);
+      drawRoundRect(ctx, trX, trY, trW, trH, trH / 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fill();
+
+      const fillW = Math.max(trH, trW * clamp01(barPct / 100));
+      const grad = ctx.createLinearGradient(trX, trY, trX + fillW, trY);
+      grad.addColorStop(0, accent);
+      grad.addColorStop(1, '#f8fafc');
+      drawRoundRect(ctx, trX, trY, fillW, trH, trH / 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    window.renderFrame = function renderFrame(frameIndex, fps = 60, jpegQuality = 0) {
+      if (!currentEpisode || !renderer) return '';
+      const t = frameIndex / fps;
+      const numEras = currentEpisode.eras.length;
+      const totalDur = numEras * durationPerEra;
+      const clampedT = Math.min(Math.max(0, t), totalDur - 1e-4);
+
+      const eraIdx = Math.min(numEras - 1, Math.floor(clampedT / durationPerEra));
+      const localT = clampedT - eraIdx * durationPerEra;
+      const eraP = clamp01(localT / durationPerEra);
+
+      const curEra = currentEpisode.eras[eraIdx];
+      const prevEra = eraIdx > 0 ? currentEpisode.eras[eraIdx - 1] : curEra;
+
+      // Smooth lighting, sky, fog & ground color blend across the first 1.2s of each era
+      const blendT = eraIdx === 0 ? 1 : smoothstep(localT / 1.2);
+      const topCol = tmpColorA.set(prevEra.sky_top).lerp(tmpColorB.set(curEra.sky_top), blendT).getStyle();
+      const botCol = tmpColorA.set(prevEra.sky_bottom).lerp(tmpColorB.set(curEra.sky_bottom), blendT).getStyle();
+      updateSkyGradient(topCol, botCol);
+
+      scene.fog.color.set(prevEra.fog_color).lerp(tmpColorB.set(curEra.fog_color), blendT);
+      sunLight.color.set(prevEra.sun_color).lerp(tmpColorB.set(curEra.sun_color), blendT);
+      rimLight.color.set(prevEra.rim_color).lerp(tmpColorB.set(curEra.rim_color), blendT);
+      islandObj.topMat.color.set(prevEra.ground_color).lerp(tmpColorB.set(curEra.ground_color), blendT);
+
+      // Gentle island bob & rock motes float
+      islandObj.group.position.y = Math.sin(t * 0.9) * 0.14;
+      for (const m of islandObj.motes) {
+        m.mesh.position.y = m.baseY + Math.sin(t * m.speed + m.phase) * 0.18;
+      }
+
+      // Morphing transitions: outgoing shrinks/sinks (0.45s), incoming rises with easeOutBack (0.85s)
+      const outDur = 0.45;
+      const inDur = 0.85;
+      for (let i = 0; i < eraInstances.length; i++) {
+        const entry = eraInstances[i];
+        if (i === eraIdx) {
+          entry.inst.group.visible = true;
+          const pIn = eraIdx === 0 && t < 0.05 ? 1 : clamp01(localT / inDur);
+          const sc = eraIdx === 0 && localT < inDur ? Math.max(0.01, easeOutBack(localT / inDur)) : Math.max(0.01, easeOutBack(pIn));
+          entry.inst.group.scale.setScalar(sc);
+          entry.inst.group.position.y = (1 - Math.min(1, sc)) * -1.2;
+          entry.inst.update(localT, eraP);
+        } else if (i === eraIdx - 1 && localT < outDur) {
+          entry.inst.group.visible = true;
+          const pOut = clamp01(localT / outDur);
+          const sc = Math.max(0.001, 1 - easeInBack(pOut));
+          entry.inst.group.scale.setScalar(sc);
+          entry.inst.group.position.y = -pOut * 1.4;
+          entry.inst.update(durationPerEra + localT, 1);
+        } else {
+          entry.inst.group.visible = false;
+        }
+      }
+
+      // Upgrade particle shockwave burst on era transitions
+      upgradeBurst.update(eraIdx > 0 ? localT : -1, currentEpisode.accent_color || '#38bdf8');
+
+      // Smooth orbital camera + subtle era-transition zoom punch
+      const W = renderer.domElement.width;
+      const H = renderer.domElement.height;
+      const isPortrait = H > W;
+      const baseDist = isPortrait ? 18.8 : 14.2;
+      const zoomPunch = eraIdx > 0 && localT < 1.1 ? -Math.sin((localT / 1.1) * Math.PI) * 1.35 : 0;
+      const dist = baseDist + zoomPunch;
+      const orbitAng = 0.55 + t * 0.19;
+      const camY = (isPortrait ? 8.8 : 7.4) + Math.sin(t * 0.4) * 0.45;
+      camera.position.set(Math.sin(orbitAng) * dist, camY, Math.cos(orbitAng) * dist);
+      camera.lookAt(0, 1.05, 0);
+
+      renderer.render(scene, camera);
+
+      const yearNow = lerp(curEra.year_start, curEra.year_end, smoothstep(eraP));
+      const metricNow = lerp(curEra.metric_start, curEra.metric_end, smoothstep(eraP));
+      const barPct = lerp(curEra.bar_start, curEra.bar_end, smoothstep(eraP)) * 100;
+      drawHudCanvas(
+        W,
+        H,
+        curEra,
+        eraIdx,
+        eraP,
+        formatYear(yearNow),
+        formatMetric(metricNow, currentEpisode.metric_unit || '', currentEpisode.metric_decimals || 0),
+        barPct
+      );
+
+      if (jpegQuality > 0 && window.__compCtx) {
+        window.__compCtx.drawImage(renderer.domElement, 0, 0);
+        window.__compCtx.drawImage(window.__hudCanvas, 0, 0);
+        return window.__compCanvas.toDataURL('image/jpeg', jpegQuality).slice(23);
+      }
+      return '';
+    };
+
+    window.__ready = true;
+  </script>
+</body>
+</html>

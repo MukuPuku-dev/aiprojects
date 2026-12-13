@@ -65,16 +65,36 @@ function geminiFreshUrl(currentUrl) {
   return m ? `${m[0]}/app` : GEMINI_APP_URL;
 }
 
-async function findOrOpenGeminiPage(browser) {
+async function findOrOpenGeminiPage(browser, { reuseSession = false, sessionUrl = '' } = {}) {
   const ctx = browser.contexts()[0];
-  let page = ctx.pages().find(p => /gemini\.google\.com/i.test(p.url()));
+  let page = null;
+  if (sessionUrl) {
+    page = ctx.pages().find(p => p.url() === sessionUrl || p.url().startsWith(sessionUrl));
+  }
+  if (!page) {
+    page = ctx.pages().find(p => /gemini\.google\.com/i.test(p.url()));
+  }
+  const created = !page;
   if (!page) {
     page = await ctx.newPage();
   }
   await bringPageToFront(page);
-  const targetUrl = geminiFreshUrl(page.url());
-  await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.waitForTimeout(2500);
+  const curUrl = page.url();
+  if (reuseSession) {
+    if (sessionUrl && curUrl !== sessionUrl) {
+      await page.goto(sessionUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(2000);
+    } else if (created || !/gemini\.google\.com/i.test(curUrl)) {
+      const targetUrl = geminiFreshUrl(curUrl);
+      await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForTimeout(2500);
+    }
+    // Otherwise stay right in the open Gemini chat session without refreshing!
+  } else {
+    const targetUrl = geminiFreshUrl(curUrl);
+    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(2500);
+  }
   return page;
 }
 
@@ -116,9 +136,315 @@ async function extractLatestGeminiResponse(page) {
   });
 }
 
-async function submitAndWaitGeminiResponse(page, prompt, log) {
+async function attachFilesToGeminiChat(page, filePaths, log = console.log) {
+  const files = (Array.isArray(filePaths) ? filePaths : [filePaths])
+    .map(p => String(p || '').trim())
+    .filter(p => p && fs.existsSync(p))
+    .map(p => path.resolve(p));
+  if (!files.length) return;
+
+  log(`Attaching ${files.length} file(s) to Gemini Browser: ${files.map(f => path.basename(f)).join(', ')}...`);
+
+  // Try clicking Upload & tools -> Upload files (with filechooser interception)
+  let uploaded = false;
+  const uploadMenuBtn = page.locator(
+    'button[aria-label="Upload & tools"], button[aria-label*="Add files" i], button[aria-label*="Upload" i], button.upload-card-button'
+  ).filter({ visible: true }).first();
+
+  if (await uploadMenuBtn.isVisible({ timeout: 12000 }).catch(() => false)) {
+    await uploadMenuBtn.click({ force: true });
+    await sleep(700);
+    const uploadFilesItem = page.locator(
+      '.cdk-overlay-container gem-menu-item[aria-label*="Upload files" i], .cdk-overlay-container [role="menuitem"], .cdk-overlay-container button'
+    ).filter({ hasText: /Upload files/i }).filter({ visible: true }).first();
+
+    if (await uploadFilesItem.isVisible({ timeout: 6000 }).catch(() => false)) {
+      const [fileChooser] = await Promise.all([
+        page.waitForEvent('filechooser', { timeout: 15000 }),
+        uploadFilesItem.click({ force: true })
+      ]);
+      await fileChooser.setFiles(files);
+      uploaded = true;
+    } else {
+      await page.keyboard.press('Escape').catch(() => {});
+    }
+  }
+
+  if (!uploaded) {
+    // Fallback: direct hidden file input in DOM
+    const fileInput = page.locator('input[type="file"]').first();
+    if (await fileInput.count().catch(() => 0)) {
+      await fileInput.setInputFiles(files);
+      uploaded = true;
+    }
+  }
+
+  if (!uploaded) {
+    throw new Error('Could not locate Gemini "Upload files" button in the chat composer.');
+  }
+
+  // Wait for attachment chip/preview to appear and finish uploading (videos can take 10–45s)
+  const attachDeadline = Date.now() + 90_000;
+  let sawChip = false;
+  while (Date.now() < attachDeadline) {
+    await sleep(1000);
+    const st = await page.evaluate(() => {
+      const chip = Boolean(document.querySelector(
+        'uploader-file-preview, .file-preview, img.gem-attachment-style-img, button[aria-label*="Remove file" i], button[aria-label="close attachment"], button[aria-label*="Cancel upload" i], [data-test-id*="file-preview"]'
+      ));
+      const uploading = Boolean(document.querySelector(
+        'uploader-file-preview mat-progress-spinner, uploader-file-preview .progress, .file-preview mat-progress-spinner, button[aria-label*="Cancel upload" i]'
+      ));
+      return { chip, uploading };
+    }).catch(() => ({ chip: false, uploading: false }));
+
+    if (st.chip) sawChip = true;
+    if (sawChip && !st.uploading) {
+      await sleep(1500);
+      log(`Attached ${files.map(f => path.basename(f)).join(', ')} to Gemini ✓`);
+      return;
+    }
+  }
+  log('Attachment wait reached timeout — proceeding with prompt submission...');
+}
+
+async function tryEnableDeepResearch(page, log) {
+  try {
+    await bringPageToFront(page);
+    await sleep(400);
+
+    const isDeepResearchActive = async () => page.evaluate(() => {
+      const els = [...document.querySelectorAll('button, [role="button"], mat-chip, .toolbox-drawer-item, .selected-tool, .input-area-container button')];
+      return els.some(el => {
+        const txt = (el.innerText || el.getAttribute('aria-label') || '').trim();
+        if (!/deep\s*research/i.test(txt)) return false;
+        const pressed = el.getAttribute('aria-pressed') === 'true'
+          || el.getAttribute('aria-selected') === 'true'
+          || el.classList.contains('selected')
+          || el.classList.contains('active')
+          || Boolean(el.closest('.selected-tool, .active-tool, mat-chip'));
+        // Also detect removable chip ("Deselect Deep Research" / close icon next to Deep Research)
+        const isDeselect = /deselect|remove|clear|close/i.test(el.getAttribute('aria-label') || '')
+          || Boolean(el.querySelector('mat-icon[fonticon="close"], mat-icon[data-mat-icon-name="close"]'));
+        return pressed || isDeselect;
+      });
+    }).catch(() => false);
+
+    if (await isDeepResearchActive()) {
+      log('✓ Deep Research mode already active in Gemini Browser.');
+      return true;
+    }
+
+    // 1. Try clicking a directly visible "Deep Research" button/chip in the composer
+    const directCandidates = [
+      page.locator('button, [role="button"]').filter({ hasText: /deep\s*research/i }).filter({ visible: true }).first(),
+      page.getByRole('button', { name: /deep\s*research/i }).first(),
+    ];
+    for (const loc of directCandidates) {
+      if (await loc.isVisible().catch(() => false)) {
+        await loc.click({ force: true }).catch(() => {});
+        await sleep(700);
+        if (await isDeepResearchActive()) {
+          log('✓ Enabled Deep Research directly in Gemini composer.');
+          return true;
+        }
+      }
+    }
+
+    // 2. Open the "Tools" drawer/menu in the composer (tries multiple current Gemini UI selectors)
+    const toolsSelectors = [
+      'toolbox-drawer button',
+      'button[aria-label*="Tools" i]',
+      'button[aria-label*="Toolbox" i]',
+      'button:has-text("Tools")',
+      'button:has(mat-icon[fonticon="page_info"])',
+      'button:has(mat-icon[fonticon="tune"])',
+      'button:has(mat-icon[fonticon="build"])',
+      'button:has(mat-icon[data-mat-icon-name="page_info"])',
+    ];
+    let openedTools = false;
+    for (const sel of toolsSelectors) {
+      const btn = page.locator(sel).filter({ visible: true }).first();
+      if (await btn.isVisible().catch(() => false)) {
+        await btn.click({ force: true }).catch(() => {});
+        await sleep(850);
+        openedTools = true;
+        log(`Opened Gemini Tools menu via selector: ${sel}`);
+        break;
+      }
+    }
+
+    // 3. Click "Deep Research" inside the opened menu/popover (expanding "More tools" if present!)
+    if (openedTools) {
+      const tryClickDeepResearchItem = async () => {
+        const drMenuLocators = [
+          page.locator('[role="menuitem"], [role="option"], mat-list-item, button, .toolbox-drawer-item-list-button').filter({ hasText: /deep\s*research/i }).filter({ visible: true }).first(),
+          page.getByText(/deep\s*research/i).filter({ visible: true }).first(),
+        ];
+        for (const dr of drMenuLocators) {
+          if (await dr.isVisible().catch(() => false)) {
+            await dr.click({ force: true }).catch(() => {});
+            await sleep(800);
+            log('✓ Selected "Deep Research" from Gemini Tools menu!');
+            return true;
+          }
+        }
+        return false;
+      };
+
+      if (await tryClickDeepResearchItem()) return true;
+
+      // If Gemini tucked Deep Research under "More tools", click "More tools" first!
+      const moreToolsBtn = page.locator('[role="menuitem"], [role="option"], mat-list-item, button').filter({ hasText: /more\s*tools/i }).filter({ visible: true }).first();
+      if (await moreToolsBtn.isVisible().catch(() => false)) {
+        log('Expanding "More tools" in Gemini menu to locate Deep Research...');
+        await moreToolsBtn.click({ force: true }).catch(() => {});
+        await sleep(850);
+        if (await tryClickDeepResearchItem()) return true;
+      }
+
+      // Log visible menu items to help diagnose if Gemini renamed the button
+      const visibleMenuTexts = await page.evaluate(() => {
+        return [...document.querySelectorAll('[role="menuitem"], [role="option"], mat-list-item, .cdk-overlay-container button')]
+          .map(e => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim())
+          .filter(Boolean)
+          .slice(0, 14);
+      }).catch(() => []);
+      log(`⚠️ Tools menu opened but "Deep Research" item not matched. Visible items: ${JSON.stringify(visibleMenuTexts)}`);
+      await page.keyboard.press('Escape').catch(() => {});
+    } else {
+      log('⚠️ Could not locate Gemini Tools button in composer — proceeding with research-directed prompt.');
+    }
+  } catch (err) {
+    log(`Deep Research toggle warning: ${err?.message || err}`);
+  }
+  return false;
+}
+
+async function ensurePreferredGeminiModel(page, log, preferredModel = 'auto') {
+  try {
+    const mode = String(preferredModel || 'auto').trim().toLowerCase();
+    if (mode === 'keep' || mode === 'current' || mode === 'none') {
+      log('ℹ️ Keeping current Gemini Browser model selection.');
+      return;
+    }
+
+    await bringPageToFront(page);
+    await sleep(300);
+
+    // 1. Locate the exact mode picker button ("Open mode picker, currently Hydrogen/Neon")
+    const switcher = page.locator(
+      'button.input-area-switch, button[aria-label*="Open mode picker" i], bard-mode-switcher button'
+    ).filter({ visible: true }).first();
+    if (!(await switcher.isVisible().catch(() => false))) {
+      log('⚠️ Gemini model switcher button not visible on page.');
+      return;
+    }
+
+    const currentAria = (await switcher.getAttribute('aria-label').catch(() => '')) || '';
+    const currentText = (await switcher.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+    const currentLabel = `${currentAria} ${currentText}`.trim();
+
+    if (mode === 'hydrogen' && /\bhydrogen\b|everyday\s*help|\bfast\b/i.test(currentLabel)) {
+      log(`✓ Gemini Browser model already set to Hydrogen (${currentText || currentAria}).`);
+      return;
+    }
+    if ((mode === 'neon' || mode === 'auto') && /\bneon\b|deeper\s*analysis/i.test(currentLabel)) {
+      log(`✓ Gemini Browser model already set to Neon (${currentText || currentAria}).`);
+      return;
+    }
+
+    // 2. Open the mode picker popover (only if not already expanded)
+    if ((await switcher.getAttribute('aria-expanded').catch(() => '')) !== 'true') {
+      await switcher.click().catch(() => {});
+      await sleep(700);
+    }
+    if ((await switcher.getAttribute('aria-expanded').catch(() => '')) !== 'true') {
+      await switcher.click({ force: true }).catch(() => {});
+      await sleep(700);
+    }
+
+    // 3. Inspect gem-menu-item[role="menuitemradio"] items
+    const tryPickModel = async (pattern, labelName) => {
+      const items = page.locator('gem-menu-item[role="menuitemradio"], [role="menuitemradio"], [role="menuitem"]');
+      const count = await items.count().catch(() => 0);
+      for (let i = 0; i < count; i++) {
+        const item = items.nth(i);
+        if (!(await item.isVisible().catch(() => false))) continue;
+        const meta = await item.evaluate(el => {
+          const text = (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+          const disabled = el.getAttribute('aria-disabled') === 'true'
+            || el.hasAttribute('disabled')
+            || el.classList.contains('disabled');
+          const icons = [...el.querySelectorAll('mat-icon')].map(ic =>
+            (ic.getAttribute('fonticon') || ic.getAttribute('data-mat-icon-name') || ic.innerText || '').trim().toLowerCase()
+          );
+          const hasLock = icons.some(n => n.includes('lock'));
+          return { text, disabled, hasLock };
+        }).catch(() => ({ text: '', disabled: true, hasLock: true }));
+
+        if (pattern.test(meta.text)) {
+          if (meta.disabled || meta.hasLock) {
+            log(`ℹ️ Gemini model "${labelName}" is locked/unavailable.`);
+            return false;
+          }
+          await item.click({ force: true }).catch(() => {});
+          await sleep(500);
+          const afterText = (await switcher.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+          log(`✓ Switched Gemini Browser model: "${currentText}" → "${afterText || labelName}"`);
+          return true;
+        }
+      }
+      return false;
+    };
+
+    if (mode === 'hydrogen') {
+      const pickedHyd = await tryPickModel(/\bhydrogen\b|everyday\s*help|\bfast\b/i, 'Hydrogen');
+      if (!pickedHyd) await page.keyboard.press('Escape').catch(() => {});
+      return;
+    }
+
+    // Default ('auto' or 'neon'): prefer Neon if unlocked, else Hydrogen
+    const pickedNeon = await tryPickModel(/\bneon\b|deeper\s*analysis/i, 'Neon');
+    if (!pickedNeon) {
+      if (!/\bhydrogen\b|everyday\s*help|\bfast\b/i.test(currentLabel)) {
+        const pickedHyd = await tryPickModel(/\bhydrogen\b|everyday\s*help|\bfast\b/i, 'Hydrogen');
+        if (!pickedHyd) await page.keyboard.press('Escape').catch(() => {});
+      } else {
+        await page.keyboard.press('Escape').catch(() => {});
+      }
+    }
+  } catch (err) {
+    log(`Model selection check warning: ${err?.message || err}`);
+    await page.keyboard.press('Escape').catch(() => {});
+  }
+}
+
+async function submitAndWaitGeminiResponse(
+  page,
+  prompt,
+  log,
+  {
+    filePaths = [],
+    timeoutMs = 90_000,
+    maxWaitMs = 0,
+    deepResearch = false,
+    preferredModel = 'auto',
+    shouldStop = null,
+  } = {}
+) {
   if (/accounts\.google\./i.test(page.url())) {
     throw new Error('Google sign-in is required on gemini.google.com. Sign in once in the debug Chrome window, then retry.');
+  }
+
+  await ensurePreferredGeminiModel(page, log, preferredModel);
+
+  if (deepResearch) {
+    await tryEnableDeepResearch(page, log);
+  }
+
+  if (filePaths && (Array.isArray(filePaths) ? filePaths.length : String(filePaths).trim())) {
+    await attachFilesToGeminiChat(page, filePaths, log);
   }
 
   const input = await locatePromptInput(page);
@@ -132,7 +458,7 @@ async function submitAndWaitGeminiResponse(page, prompt, log) {
     await page.keyboard.press('Backspace').catch(() => {});
     await page.keyboard.insertText(prompt);
   }
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(550);
 
   const beforeCount = await page.locator('model-response').count().catch(() => 0);
   log('Submitting prompt to Gemini in local debug Chrome...');
@@ -141,38 +467,137 @@ async function submitAndWaitGeminiResponse(page, prompt, log) {
     'button.send-button, button[aria-label="Send message"], button[aria-label*="Send" i][mat-icon-button], button[aria-label*="Submit" i]'
   ).filter({ visible: true }).first();
 
+  // If a large video is still finishing upload, wait briefly for Send button to become enabled
+  const sendReadyDeadline = Date.now() + 45_000;
+  while (Date.now() < sendReadyDeadline) {
+    const disabled = await sendBtn.isDisabled().catch(() => false);
+    if (!disabled) break;
+    await sleep(800);
+  }
+
   if (await sendBtn.isVisible().catch(() => false)) {
     await sendBtn.click();
   } else {
     await page.keyboard.press('Enter');
   }
 
-  const deadline = Date.now() + 240_000;
+  // Activity-based waiting: keep waiting as long as Gemini is visibly thinking or streaming!
+  // Only time out if Gemini becomes completely stalled/idle for idleTimeoutMs, or hits hardCapMs.
+  const idleTimeoutMs = Math.max(deepResearch ? 300_000 : 90_000, Number(timeoutMs) || (deepResearch ? 480_000 : 120_000));
+  const hardCapMs = Math.max(
+    idleTimeoutMs * 2,
+    Number(maxWaitMs) || (deepResearch ? 35 * 60_000 : 25 * 60_000)
+  );
+  const startedAt = Date.now();
+  let lastActivityAt = startedAt;
+  let lastHeartbeatAt = startedAt;
+  let lastRawSignature = '';
   let stableText = '';
   let stableSince = 0;
+  let clickedStartResearch = false;
 
-  while (Date.now() < deadline) {
+  while (Date.now() - startedAt < hardCapMs) {
+    if (typeof shouldStop === 'function' && shouldStop()) {
+      throw new Error('Stopped by user while waiting for Gemini response.');
+    }
     await sleep(1200);
 
+    // If Deep Research displays a "Start research" confirmation button, click it automatically
+    if (deepResearch && !clickedStartResearch) {
+      const startResBtn = page.locator('button, [role="button"]').filter({ hasText: /start research/i }).filter({ visible: true }).first();
+      if (await startResBtn.isVisible().catch(() => false)) {
+        log('Clicking "Start research" in Gemini Deep Research...');
+        await startResBtn.click().catch(() => {});
+        clickedStartResearch = true;
+        lastActivityAt = Date.now();
+        stableText = '';
+        stableSince = 0;
+        await sleep(3000);
+        continue;
+      }
+    }
+
     const state = await page.evaluate(prevCount => {
+      const isVisible = el => {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+
+      const stopBtn = [...document.querySelectorAll('button[aria-label*="Stop" i], button.stop-button, mat-icon[fonticon="stop"]')]
+        .some(isVisible);
+
+      // Detect "Answer now" button shown while Neon/Thinking model is reasoning
+      const answerNowBtn = [...document.querySelectorAll('button, [role="button"]')]
+        .some(el => isVisible(el) && /\banswer\s*now\b/i.test((el.innerText || el.getAttribute('aria-label') || '').trim()));
+
       const responses = [...document.querySelectorAll('model-response')];
       if (responses.length <= prevCount) {
-        return { ready: false, streaming: true, hasActions: false };
+        const globalThinking = [...document.querySelectorAll(
+          'mat-progress-spinner, .thinking-indicator, .loading-indicator, [aria-busy="true"], .pending-response, .response-pending'
+        )].some(isVisible);
+        return {
+          ready: false,
+          streaming: true,
+          thinking: stopBtn || answerNowBtn || globalThinking,
+          hasActions: false,
+          rawLen: 0,
+          thinkingText: '',
+        };
       }
+
       const last = responses[responses.length - 1];
-      const stopBtn = Boolean(
-        document.querySelector('button[aria-label*="Stop" i], button.stop-button, mat-icon[fonticon="stop"]')
+      const spinner = [...last.querySelectorAll(
+        'mat-progress-spinner, .thinking-indicator, .loading-indicator, [aria-busy="true"], [class*="thinking" i], [class*="loading" i], .pending-response'
+      )].some(isVisible);
+
+      const hasActions = [...last.querySelectorAll(
+        'button[aria-label*="Copy" i], button[data-test-id="copy-button"], message-actions, button[aria-label*="Good response" i]'
+      )].some(isVisible);
+
+      // Grab short thinking status line if visible (e.g. "Drafting questions about global superlatives")
+      let thinkingText = '';
+      const thoughtEl = last.querySelector(
+        'model-thoughts, .thoughts-header, .thinking-header, [class*="thought" i] button, [class*="thinking" i]'
       );
-      const spinner = Boolean(last.querySelector('mat-progress-spinner, .thinking-indicator, .loading-indicator'));
-      const hasActions = Boolean(
-        last.querySelector('button[aria-label*="Copy" i], button[data-test-id="copy-button"], message-actions')
-      );
+      if (thoughtEl && isVisible(thoughtEl)) {
+        thinkingText = (thoughtEl.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+      }
+
+      const rawLen = (last.innerText || '').trim().length;
+      const isThinking = (stopBtn || answerNowBtn || spinner) && !hasActions;
       return {
         ready: true,
-        streaming: stopBtn || spinner,
-        hasActions
+        streaming: isThinking,
+        thinking: isThinking,
+        answerNowBtn,
+        hasActions,
+        rawLen,
+        thinkingText,
       };
     }, beforeCount);
+
+    const sig = `${state.rawLen}|${state.thinkingText}`;
+    if (sig !== lastRawSignature) {
+      lastRawSignature = sig;
+      lastActivityAt = Date.now();
+    }
+    if (state.thinking || state.streaming || state.answerNowBtn) {
+      lastActivityAt = Date.now();
+    }
+
+    // Periodic heartbeat every 30s so user sees Gemini is still actively thinking/generating
+    const now = Date.now();
+    if ((state.thinking || state.streaming) && now - lastHeartbeatAt >= 30_000) {
+      lastHeartbeatAt = now;
+      const elapsedSec = Math.round((now - startedAt) / 1000);
+      const statusDetail = state.thinkingText
+        ? `"${state.thinkingText}"`
+        : (state.answerNowBtn ? 'reasoning ("Answer now" visible)' : `${state.rawLen} chars streamed`);
+      log(`⏳ Gemini is still thinking/generating (${elapsedSec}s elapsed · ${statusDetail})...`);
+    }
 
     if (state.ready && !state.streaming) {
       const text = await extractLatestGeminiResponse(page);
@@ -184,24 +609,119 @@ async function submitAndWaitGeminiResponse(page, prompt, log) {
         if (text !== stableText) {
           stableText = text;
           stableSince = Date.now();
+          lastActivityAt = Date.now();
         }
       }
     }
+
+    if (Date.now() - lastActivityAt >= idleTimeoutMs) {
+      throw new Error(`Timed out: Gemini showed no thinking or streaming activity for ${Math.round(idleTimeoutMs / 1000)}s.`);
+    }
   }
 
-  throw new Error('Timed out waiting for Gemini response in local debug Chrome.');
+  throw new Error(`Timed out after reaching max wait cap (${Math.round(hardCapMs / 60_000)} min) in local debug Chrome.`);
 }
 
 /**
  * Runs a prompt through gemini.google.com in the Flow debug Chrome browser.
  */
-export async function callGeminiInBrowser({ prompt, log = console.log }) {
+export async function callGeminiInBrowser({
+  prompt,
+  filePaths = [],
+  reuseSession = false,
+  sessionUrl = '',
+  deepResearch = false,
+  preferredModel = 'auto',
+  preferredAccount = 'mukesh.inaruwa@gmail.com',
+  timeoutMs = 90_000,
+  maxWaitMs = 0,
+  shouldStop = null,
+  log = console.log
+}) {
   if (!prompt || !String(prompt).trim()) throw new Error('prompt is required.');
   const browser = await connect(log);
   try {
-    const page = await findOrOpenGeminiPage(browser);
-    const text = await submitAndWaitGeminiResponse(page, prompt, log);
-    return { text, account: 'gemini.google.com' };
+    const page = await findOrOpenGeminiPage(browser, { reuseSession, sessionUrl });
+    const targetEmail = String(preferredAccount || 'mukesh.inaruwa@gmail.com').trim().toLowerCase();
+    let meta = await readGeminiAccountMeta(page);
+    if (meta.email !== targetEmail) {
+      log(`Gemini tab is on "${meta.email || 'unknown'}" — switching to required account ${targetEmail}...`);
+      const st = readGeminiProState();
+      const slots = [...new Set([Number.isInteger(st.lastProIndex) ? st.lastProIndex : 6, 6, 0, 1, 2, 3, 4, 5, 7, 8])];
+      let switched = false;
+      for (const idx of slots) {
+        await page.goto(`https://gemini.google.com/u/${idx}/app`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await sleep(2500);
+        if (/accounts\.google\./i.test(page.url())) continue;
+        meta = await readGeminiAccountMeta(page);
+        if (meta.email === targetEmail) {
+          st.lastProIndex = idx;
+          st.lastProEmail = targetEmail;
+          saveGeminiProState(st);
+          log(`✓ Switched Gemini Browser to ${targetEmail} (/u/${idx})`);
+          switched = true;
+          break;
+        }
+      }
+      if (!switched) {
+        throw new Error(`Could not find signed-in Gemini account ${targetEmail} in Debug Chrome. Sign into ${targetEmail} on gemini.google.com and retry.`);
+      }
+    } else {
+      log(`Verified Gemini Browser account: ${meta.email}`);
+    }
+    const text = await submitAndWaitGeminiResponse(page, prompt, log, {
+      filePaths,
+      timeoutMs,
+      maxWaitMs,
+      deepResearch,
+      preferredModel,
+      shouldStop,
+    });
+    return { text, account: meta.email || targetEmail, url: page.url() };
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+/**
+ * Relook: reads the latest Gemini response already visible in the open Gemini Chrome tab
+ * without refreshing or submitting a new prompt.
+ */
+export async function readLatestGeminiResponse({ sessionUrl = '', preserveCodeBlocks = true, log = console.log } = {}) {
+  const browser = await connect(log);
+  try {
+    const ctx = browser.contexts()[0];
+    let page = sessionUrl ? ctx.pages().find(p => p.url() === sessionUrl || p.url().startsWith(sessionUrl)) : null;
+    if (!page) page = ctx.pages().find(p => /gemini\.google\.com/i.test(p.url()));
+    if (!page) throw new Error('No open gemini.google.com tab found in Debug Chrome.');
+    await bringPageToFront(page);
+    await page.waitForTimeout(300);
+    const text = preserveCodeBlocks
+      ? await page.evaluate(() => {
+          const nodes = [...document.querySelectorAll('model-response message-content, model-response .markdown, model-response')];
+          const last = nodes[nodes.length - 1];
+          if (!last) return '';
+          const pres = [...last.querySelectorAll('pre')];
+          if (pres.length) {
+            const parts = pres.map(pre => {
+              const code = pre.querySelector('code') || pre;
+              const cls = (code.className || '') + ' ' + (pre.className || '');
+              let lang = (cls.match(/language-([a-z0-9]+)/i)?.[1] || '').toLowerCase();
+              const body = (code.innerText || code.textContent || '').trim().replace(/[\u201C\u201D]/g, '"');
+              if (!lang) {
+                if (/^\s*\{[\s\S]*\}\s*$/.test(body)) lang = 'json';
+                else if (/__BESPOKE_SCENES__|THREE\.|function\s+|const\s+/.test(body)) lang = 'javascript';
+              }
+              return body ? '```' + lang + '\n' + body + '\n```' : '';
+            }).filter(Boolean);
+            if (parts.length) return parts.join('\n\n');
+          }
+          return (last.innerText || '').trim().replace(/[\u201C\u201D]/g, '"');
+        })
+      : await extractLatestGeminiResponse(page);
+    if (!text) throw new Error('No Gemini response found on the open tab.');
+    log(`Relooked open Gemini tab (${text.length} chars read).`);
+    return { text, url: page.url() };
   } finally {
     await browser.close().catch(() => {});
   }

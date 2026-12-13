@@ -1,0 +1,446 @@
+{
+  "episode": 5,
+  "id": "ep05_saarc_bimstec_asean",
+  "title_ne": "सार्क, बिमस्टेक र आसियान",
+  "title_en": "SAARC, BIMSTEC & ASEAN Countries",
+  "brand_pill": "नेपाल चिनौं • लोकसेवा",
+  "voice": "Charon",
+  "playback_speed": 1.05,
+  "fps": 24,
+  "show_fact_chip": false,
+  "show_captions": true,
+  "zoom_out_between_beats": true,
+  "motion": {
+    "zoom_out_hop": true,
+    "hop_zoom": 2.9,
+    "hop_pitch": 28,
+    "hop_center_pull": 0.35,
+    "fly_duration_sec": 1.25,
+    "fly_duration_direct_sec": 1.05,
+    "fly_ratio": 0.38,
+    "hold_zoom_delta": 0.14,
+    "hold_pitch_delta": 2.2,
+    "hold_bearing_delta": 4.0,
+    "hook_lon_drift": 0.35,
+    "hook_zoom_drift": 0.18,
+    "hook_pitch_drift": 3.5,
+    "hook_bearing_drift": 4.5,
+    "terrain_exaggeration": 1.4,
+    "show_nepal_border": true,
+    "border_color": "#FDE047",
+    "border_glow_color": "#FACC15",
+    "border_width": 2.6,
+    "card_anim_style": "pop",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.16,
+    "spoken_district_spotlight": true,
+    "spotlight_color": "#FF2D55",
+    "number_pop": false,
+    "top_hud_y": null,
+    "card_top_y": null,
+    "caption_bottom_y": null
+  },
+  "beats": [
+    {
+      "id": "00_hook",
+      "kind": "hook",
+      "badge": "लोकसेवा विशेष • एपिसोड ५",
+      "headline": "सार्क, बिमस्टेक र आसियानको पूरा ज्ञान!",
+      "subline": "स्थापना, सदस्य र परीक्षा सूत्र नक्सामै",
+      "narration": "लोकसेवा परीक्षामा सधैँ सोधिने सार्क, बिमस्टेक र आसियानका सम्पूर्ण तथ्यहरू आज नक्सामै सजिलै याद गरौँ!",
+      "camera": {
+        "lon": 93.0,
+        "lat": 16.5,
+        "zoom": 2.55,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "highlight_countries": [
+        "nepal", "india", "pakistan", "bangladesh", "sri_lanka", "bhutan", "maldives", "afghanistan",
+        "thailand", "myanmar", "indonesia", "malaysia", "singapore", "philippines", "vietnam", "laos", "cambodia", "brunei", "timor_leste"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "सार्क (दक्षिण एसिया)", "lon": 78.5, "lat": 23.0 },
+        { "ne": "बिमस्टेक", "lon": 91.5, "lat": 18.0 },
+        { "ne": "आसियान", "lon": 110.5, "lat": 6.5 }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 5
+    },
+    {
+      "id": "01_saarc_intro",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "सार्क • स्थापना र सचिवालय",
+      "nickname": "सार्कको स्थापना कहिले भयो?",
+      "target": "सन् १९८५ डिसेम्बर ८ (ढाका)",
+      "fact_chip": "सचिवालय: काठमाडौँ (सन् १९८७ जनवरी १६)",
+      "narration": "पहिलो, सार्कको स्थापना सन् उन्नाइस सय पचासी डिसेम्बर आठमा ढाकामा भएको हो, जसको सचिवालय काठमाडौँमा छ।",
+      "camera": {
+        "lon": 87.9,
+        "lat": 25.8,
+        "zoom": 5.35,
+        "pitch": 40,
+        "bearing": -10
+      },
+      "highlight_countries": ["bangladesh", "nepal"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "ढाका (स्थापना १९८५)", "lon": 90.412, "lat": 23.810 },
+        { "ne": "सार्क सचिवालय, काठमाडौँ", "lon": 85.324, "lat": 27.717 }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.8
+    },
+    {
+      "id": "02_saarc_members",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "सार्क • ८ सदस्य राष्ट्र",
+      "nickname": "सार्कमा कति सदस्य देश छन्?",
+      "target": "८ राष्ट्र (नेपाल, भारत, पाक, बंगला, श्रीलंका, भुटान, माल्दिभ्स, अफगान)",
+      "fact_chip": "आठौँ सदस्य: अफगानिस्तान (सन् २००७ अप्रिल ३)",
+      "narration": "दोस्रो, सार्कमा जम्मा आठ सदस्य राष्ट्र छन्, जसमा सन् दुई हजार सातमा अफगानिस्तान आठौँ सदस्य बनेको हो।",
+      "camera": {
+        "lon": 79.0,
+        "lat": 21.5,
+        "zoom": 3.1,
+        "pitch": 30,
+        "bearing": 6
+      },
+      "highlight_countries": [
+        "nepal", "india", "pakistan", "bangladesh", "sri_lanka", "bhutan", "maldives", "afghanistan"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "अफगानिस्तान (८औँ)", "lon": 67.71, "lat": 33.94 },
+        { "ne": "पाकिस्तान", "lon": 69.35, "lat": 30.38 },
+        { "ne": "भारत", "lon": 78.96, "lat": 21.59 },
+        { "ne": "नेपाल", "lon": 84.12, "lat": 28.39 },
+        { "ne": "भुटान", "lon": 90.43, "lat": 27.51 },
+        { "ne": "बंगलादेश", "lon": 90.35, "lat": 23.68 },
+        { "ne": "श्रीलंका", "lon": 80.77, "lat": 7.87 },
+        { "ne": "माल्दिभ्स", "lon": 73.22, "lat": 3.20 }
+      ],
+      "motion": {
+        "zoom_out_hop": false,
+        "hold_bearing_delta": -5
+      },
+      "accent": "#10B981",
+      "duration_est": 4.8
+    },
+    {
+      "id": "03_saarc_loksewa",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "सार्क • लोकसेवा तथ्य",
+      "nickname": "नेपालमा कतिवटा सार्क शिखर सम्मेलन भए?",
+      "target": "३ वटा (तेस्रो, एघारौँ र अठारौँ)",
+      "fact_chip": "प्रथम महासचिव: अबुल अहसन (बंगलादेश)",
+      "narration": "तेस्रो, नेपालमा तेस्रो, एघारौँ र अठारौँ गरी तीनवटा सार्क शिखर सम्मेलन सम्पन्न भएका छन्।",
+      "camera": {
+        "lon": 85.324,
+        "lat": 27.717,
+        "zoom": 7.4,
+        "pitch": 50,
+        "bearing": -12
+      },
+      "highlight_countries": ["nepal"],
+      "highlight_districts": ["kathmandu"],
+      "pins": [
+        { "ne": "काठमाडौँ (३औँ, ११औँ, १८औँ सम्मेलन)", "lon": 85.324, "lat": 27.717 }
+      ],
+      "motion": {
+        "zoom_out_hop": false,
+        "card_anim_style": "zoom"
+      },
+      "accent": "#F43F5E",
+      "duration_est": 4.6
+    },
+    {
+      "id": "04_bimstec_intro",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "बिमस्टेक • स्थापना मिति",
+      "nickname": "बिमस्टेकको स्थापना कहिले भयो?",
+      "target": "सन् १९९७ जुन ६ (बैंकक घोषणापत्र)",
+      "fact_chip": "सचिवालय: ढाका, बंगलादेश (सन् २०१४)",
+      "narration": "चौथो, बिमस्टेकको स्थापना सन् उन्नाइस सय सन्तानब्बे जुन छ मा थाइल्यान्डको बैंकक घोषणापत्रबाट भएको हो।",
+      "camera": {
+        "lon": 96.2,
+        "lat": 18.2,
+        "zoom": 4.2,
+        "pitch": 36,
+        "bearing": 10
+      },
+      "highlight_countries": ["thailand", "bangladesh"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "बैंकक, थाइल्यान्ड (स्थापना १९९७)", "lon": 100.502, "lat": 13.756 },
+        { "ne": "ढाका (सचिवालय)", "lon": 90.412, "lat": 23.810 }
+      ],
+      "accent": "#A855F7",
+      "duration_est": 4.8
+    },
+    {
+      "id": "05_bimstec_members",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "बिमस्टेक • ७ सदस्य राष्ट्र",
+      "nickname": "बिमस्टेकमा कति सदस्य देश छन्?",
+      "target": "७ राष्ट्र (नेपाल, भारत, बंगला, भुटान, श्रीलंका, थाइल्यान्ड, म्यानमार)",
+      "fact_chip": "दक्षिण एसियाका ५ र दक्षिण-पूर्वी एसियाका २ देश",
+      "narration": "पाँचौँ, बिमस्टेकमा दक्षिण एसियाका पाँच र दक्षिण पूर्वी एसियाका दुई गरी जम्मा सात सदस्य राष्ट्र छन्।",
+      "camera": {
+        "lon": 89.5,
+        "lat": 18.5,
+        "zoom": 3.3,
+        "pitch": 30,
+        "bearing": -6
+      },
+      "highlight_countries": [
+        "nepal", "india", "bangladesh", "bhutan", "sri_lanka", "thailand", "myanmar"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "नेपाल", "lon": 84.12, "lat": 28.39 },
+        { "ne": "भुटान", "lon": 90.43, "lat": 27.51 },
+        { "ne": "भारत", "lon": 79.5, "lat": 21.5 },
+        { "ne": "बंगलादेश", "lon": 90.35, "lat": 23.68 },
+        { "ne": "श्रीलंका", "lon": 80.77, "lat": 7.87 },
+        { "ne": "म्यानमार", "lon": 96.0, "lat": 21.0 },
+        { "ne": "थाइल्यान्ड", "lon": 101.0, "lat": 15.2 }
+      ],
+      "motion": {
+        "zoom_out_hop": false,
+        "hold_bearing_delta": 5
+      },
+      "accent": "#F97316",
+      "duration_est": 4.8
+    },
+    {
+      "id": "06_bimstec_nepal",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "बिमस्टेक • नेपालको आबद्धता",
+      "nickname": "नेपाल बिमस्टेकको सदस्य कहिले बन्यो?",
+      "target": "सन् २००४ फेब्रुअरी ८ (भुटानसँगै)",
+      "fact_chip": "चौथो शिखर सम्मेलन: काठमाडौँ (सन् २०१८ अगस्ट ३०–३१)",
+      "narration": "छैटौँ, नेपाल सन् दुई हजार चार फेब्रुअरी आठमा भुटानसँगै बिमस्टेकको सदस्य राष्ट्र बनेको हो।",
+      "camera": {
+        "lon": 87.3,
+        "lat": 27.8,
+        "zoom": 5.5,
+        "pitch": 44,
+        "bearing": 8
+      },
+      "highlight_countries": ["nepal", "bhutan"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "नेपाल (सन् २००४)", "lon": 84.12, "lat": 28.39 },
+        { "ne": "भुटान (सन् २००४)", "lon": 90.43, "lat": 27.51 }
+      ],
+      "accent": "#06B6D4",
+      "duration_est": 4.7
+    },
+    {
+      "id": "07_asean_intro",
+      "kind": "nickname",
+      "index": 7,
+      "tag": "आसियान • स्थापना मिति",
+      "nickname": "आसियानको स्थापना कहिले भयो?",
+      "target": "सन् १९६७ अगस्ट ८ (बैंकक घोषणापत्र)",
+      "fact_chip": "संस्थापक ५ राष्ट्र: इन्डोनेसिया, मलेसिया, फिलिपिन्स, सिंगापुर, थाइल्यान्ड",
+      "narration": "सातौँ, आसियानको स्थापना सन् उन्नाइस सय सड्सट्ठी अगस्ट आठमा पाँच संस्थापक राष्ट्रद्वारा बैंककमा भएको हो।",
+      "camera": {
+        "lon": 109.5,
+        "lat": 6.5,
+        "zoom": 3.15,
+        "pitch": 30,
+        "bearing": -8
+      },
+      "highlight_countries": ["thailand", "indonesia", "malaysia", "singapore", "philippines"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "बैंकक (१९६७ स्थापना)", "lon": 100.502, "lat": 13.756 },
+        { "ne": "मलेसिया", "lon": 101.97, "lat": 4.21 },
+        { "ne": "सिंगापुर", "lon": 103.82, "lat": 1.35 },
+        { "ne": "इन्डोनेसिया", "lon": 113.92, "lat": -2.5 },
+        { "ne": "फिलिपिन्स", "lon": 121.77, "lat": 12.88 }
+      ],
+      "accent": "#22C55E",
+      "duration_est": 4.9
+    },
+    {
+      "id": "08_asean_members",
+      "kind": "nickname",
+      "index": 8,
+      "tag": "आसियान • ११ सदस्य राष्ट्र",
+      "nickname": "आसियानमा जम्मा कति सदस्य राष्ट्र छन्?",
+      "target": "११ राष्ट्र (१० पुराना + ११औँ टिमोर-लेस्ते)",
+      "fact_chip": "ब्रुनाई, भियतनाम, लाओस, म्यानमार, कम्बोडिया र टिमोर-लेस्ते (सन् २०२५)",
+      "narration": "आठौँ, आसियानमा दश पुराना र सन् दुई हजार पच्चीसमा थपिएको टिमोर लेस्तेसहित एघार सदस्य राष्ट्र छन्।",
+      "camera": {
+        "lon": 112.5,
+        "lat": 5.5,
+        "zoom": 2.9,
+        "pitch": 28,
+        "bearing": 6
+      },
+      "highlight_countries": [
+        "indonesia", "malaysia", "singapore", "thailand", "philippines",
+        "vietnam", "laos", "cambodia", "myanmar", "brunei", "timor_leste"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "टिमोर-लेस्ते (११औँ • २०२५)", "lon": 125.73, "lat": -8.87 },
+        { "ne": "भियतनाम", "lon": 108.28, "lat": 14.06 },
+        { "ne": "थाइल्यान्ड", "lon": 100.99, "lat": 15.87 },
+        { "ne": "म्यानमार", "lon": 95.96, "lat": 21.92 },
+        { "ne": "इन्डोनेसिया", "lon": 113.92, "lat": -2.5 },
+        { "ne": "फिलिपिन्स", "lon": 121.77, "lat": 12.88 }
+      ],
+      "motion": {
+        "zoom_out_hop": false,
+        "hold_bearing_delta": -5
+      },
+      "accent": "#EC4899",
+      "duration_est": 5
+    },
+    {
+      "id": "09_asean_hq",
+      "kind": "nickname",
+      "index": 9,
+      "tag": "आसियान • सचिवालय र नेपाल",
+      "nickname": "आसियानको सचिवालय कहाँ रहेको छ?",
+      "target": "जाकार्ता, इन्डोनेसिया",
+      "fact_chip": "नेपाल आसियानको सदस्य होइन (क्षेत्रीय मञ्च ARF मा आबद्ध)",
+      "narration": "नवौँ, आसियानको सचिवालय इन्डोनेसियाको जाकार्तामा छ, र नेपाल आसियानको सदस्य राष्ट्र होइन।",
+      "camera": {
+        "lon": 106.845,
+        "lat": -6.208,
+        "zoom": 5.6,
+        "pitch": 42,
+        "bearing": -12
+      },
+      "highlight_countries": ["indonesia"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "आसियान सचिवालय, जाकार्ता", "lon": 106.845, "lat": -6.208 }
+      ],
+      "accent": "#EAB308",
+      "duration_est": 4.7
+    },
+    {
+      "id": "10_loksewa_common_1",
+      "kind": "nickname",
+      "index": 10,
+      "tag": "लोकसेवा सूत्र • सार्क र बिमस्टेक",
+      "nickname": "सार्क र बिमस्टेक दुवैमा पर्ने देश कति छन्?",
+      "target": "५ देश (नेपाल, भारत, बंगलादेश, भुटान, श्रीलंका)",
+      "fact_chip": "सार्कमा मात्र पर्ने ३ देश: पाकिस्तान, माल्दिभ्स, अफगानिस्तान",
+      "narration": "दशौँ, नेपाल, भारत, बंगलादेश, भुटान र श्रीलंका गरी पाँच देश सार्क र बिमस्टेक दुवैमा पर्दछन्।",
+      "camera": {
+        "lon": 83.0,
+        "lat": 19.5,
+        "zoom": 3.5,
+        "pitch": 32,
+        "bearing": 8
+      },
+      "highlight_countries": ["nepal", "india", "bangladesh", "bhutan", "sri_lanka"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "नेपाल", "lon": 84.12, "lat": 28.39 },
+        { "ne": "भारत", "lon": 78.96, "lat": 21.59 },
+        { "ne": "बंगलादेश", "lon": 90.35, "lat": 23.68 },
+        { "ne": "भुटान", "lon": 90.43, "lat": 27.51 },
+        { "ne": "श्रीलंका", "lon": 80.77, "lat": 7.87 }
+      ],
+      "accent": "#6366F1",
+      "duration_est": 4.8
+    },
+    {
+      "id": "11_loksewa_common_2",
+      "kind": "nickname",
+      "index": 11,
+      "tag": "लोकसेवा सूत्र • बिमस्टेक र आसियान",
+      "nickname": "बिमस्टेक र आसियान दुवैमा पर्ने देश कुन हुन्?",
+      "target": "२ देश (थाइल्यान्ड र म्यानमार)",
+      "fact_chip": "दक्षिण एसिया र दक्षिण-पूर्वी एसिया जोड्ने सेतु राष्ट्र",
+      "narration": "एघारौँ, थाइल्यान्ड र म्यानमार गरी जम्मा दुईवटा देश बिमस्टेक र आसियान दुवै संगठनमा पर्दछन्।",
+      "camera": {
+        "lon": 98.5,
+        "lat": 17.5,
+        "zoom": 4.5,
+        "pitch": 38,
+        "bearing": -10
+      },
+      "highlight_countries": ["thailand", "myanmar"],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "थाइल्यान्ड", "lon": 100.99, "lat": 15.87 },
+        { "ne": "म्यानमार", "lon": 95.96, "lat": 21.92 }
+      ],
+      "accent": "#14B8A6",
+      "duration_est": 4.7
+    },
+    {
+      "id": "12_loksewa_recap",
+      "kind": "nickname",
+      "index": 12,
+      "tag": "लोकसेवा क्विक रिभिजन",
+      "nickname": "तीनवटै संगठनको स्थापना क्रम के हो?",
+      "target": "आसियान (१९६७) → सार्क (१९८५) → बिमस्टेक (१९९७)",
+      "fact_chip": "सदस्य संख्या क्रम: बिमस्टेक (७), सार्क (८), आसियान (११)",
+      "narration": "बाह्रौँ, स्थापना क्रमअनुसार पहिले आसियान, त्यसपछि सार्क र अन्तिममा बिमस्टेकको स्थापना भएको हो।",
+      "camera": {
+        "lon": 96.0,
+        "lat": 14.5,
+        "zoom": 2.55,
+        "pitch": 28,
+        "bearing": 8
+      },
+      "highlight_countries": [
+        "nepal", "india", "pakistan", "bangladesh", "sri_lanka", "bhutan", "maldives", "afghanistan",
+        "thailand", "myanmar", "indonesia", "malaysia", "singapore", "philippines", "vietnam", "laos", "cambodia", "brunei", "timor_leste"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "१. आसियान (१९६७)", "lon": 112.0, "lat": 4.0 },
+        { "ne": "२. सार्क (१९८५)", "lon": 78.5, "lat": 24.0 },
+        { "ne": "३. बिमस्टेक (१९९७)", "lon": 92.5, "lat": 18.5 }
+      ],
+      "motion": {
+        "card_anim_style": "zoom",
+        "hold_bearing_delta": -5
+      },
+      "accent": "#F59E0B",
+      "duration_est": 4.8
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "कमेन्टमा उत्तर लेख्नुहोस्!",
+      "headline": "बिमस्टेकको सचिवालय कुन सहरमा छ?",
+      "subline": "लोकसेवा तयारीका लागि फलो र सेभ गर्नुहोस् 🇳🇵",
+      "narration": "बिमस्टेकको सचिवालय कुन सहरमा रहेको छ? कमेन्टमा लेख्नुहोला र यस्तै लोकसेवा नक्सा भिडियोको लागि फलो गर्नुहोस्!",
+      "camera": {
+        "lon": 90.4,
+        "lat": 21.5,
+        "zoom": 4.0,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "highlight_countries": [
+        "nepal", "india", "bangladesh", "bhutan", "sri_lanka", "thailand", "myanmar"
+      ],
+      "highlight_districts": [],
+      "pins": [
+        { "ne": "बिमस्टेक सचिवालय (?)", "lon": 90.412, "lat": 23.810 }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 5
+    }
+  ]
+}

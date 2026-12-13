@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Schedule Posts · 24/7 Cloud Auto-Publisher</title>
+  <style>
+    :root {
+      --bg: #0d0d10;
+      --card: #16161d;
+      --card-2: #1d1d27;
+      --ink: #f3f2f5;
+      --mut: #a6a3b0;
+      --gold: #f5c36c;
+      --ok: #5ee39a;
+      --blue: #7ab8ff;
+      --coral: #ff5b57;
+      --warn: #ffb84d;
+      --line: #2d2c38;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); min-height: 100vh; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 13, 16, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 12px 18px;
+    }
+    .head-row { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--gold); }
+    .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 18px 48px; display: flex; flex-direction: column; gap: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .eyebrow { margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+
+    button, input, select {
+      background: #22212c; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 8px 11px; font: inherit;
+    }
+    button { cursor: pointer; transition: 0.15s; }
+    button:hover:not(:disabled) { border-color: #4b495c; background: #2a2936; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--gold); border-color: var(--gold); color: #161108; font-weight: 700; }
+    button.ok-btn { background: rgba(94, 227, 154, 0.16); border-color: rgba(94, 227, 154, 0.5); color: var(--ok); font-weight: 700; }
+    button.blue-btn { background: rgba(122, 184, 255, 0.14); border-color: rgba(122, 184, 255, 0.45); color: var(--blue); font-weight: 700; }
+    button.danger { color: #ff8e8b; border-color: rgba(255, 91, 87, 0.35); background: transparent; }
+    button.danger:hover:not(:disabled) { background: rgba(255, 91, 87, 0.14); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .stat-card { background: #121219; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .stat-val { font-size: 19px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .stat-sub { font-size: 12px; color: var(--mut); margin-top: 2px; }
+
+    .banner {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px;
+      background: rgba(122, 184, 255, 0.1); border: 1px solid rgba(122, 184, 255, 0.35); color: #d8e8ff;
+    }
+    .banner.warn { background: rgba(255, 184, 77, 0.12); border-color: rgba(255, 184, 77, 0.45); color: var(--warn); }
+    .banner.ok { background: rgba(94, 227, 154, 0.12); border-color: rgba(94, 227, 154, 0.4); color: var(--ok); }
+    .banner[hidden] { display: none; }
+
+    .sched-list { display: flex; flex-direction: column; gap: 14px; }
+    .sched-card { background: #13131b; border: 1px solid var(--line); border-radius: 13px; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+    .sched-card.active { border-color: rgba(94, 227, 154, 0.4); }
+    .sched-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .sched-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px;
+      background: #1b1b26; border: 1px solid var(--line); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace;
+    }
+    .pill.ok { border-color: rgba(94, 227, 154, 0.45); color: var(--ok); }
+    .pill.blue { border-color: rgba(122, 184, 255, 0.45); color: var(--blue); }
+    .pill.warn { border-color: rgba(255, 184, 77, 0.45); color: var(--warn); }
+    .pill.err { border-color: rgba(255, 91, 87, 0.45); color: #ff8e8b; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+    .span-2 { grid-column: span 2; }
+    .check-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding-top: 4px; }
+    .check-row label { display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); cursor: pointer; }
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .hist-list { display: flex; flex-direction: column; gap: 7px; }
+    .hist-row {
+      background: #121219; border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;
+    }
+    .hist-row-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .ws-card {
+      background: #121219; border: 1px solid var(--line); border-radius: 13px; padding: 15px;
+      cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 6px;
+      transition: 0.16s; color: var(--ink);
+    }
+    .ws-card:hover { border-color: var(--gold); background: #191924; transform: translateY(-2px); }
+    .ws-card.selected { border-color: var(--ok); box-shadow: 0 0 0 1px rgba(94, 227, 154, 0.35); }
+    .ws-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .ws-desc { font-size: 12px; color: var(--mut); }
+    .q-details {
+      background: #0f0f15; border: 1px solid #262533; border-radius: 9px; padding: 6px 10px;
+    }
+    .q-details summary {
+      cursor: pointer; font-weight: 700; color: var(--blue); font-size: 12.5px;
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .q-details summary::-webkit-details-marker { display: none; }
+    .q-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; border-top: 1px solid #232230; padding-top: 10px; }
+    .q-item { background: #15151e; border: 1px solid #252432; border-radius: 8px; padding: 9px 11px; }
+    .q-stem { font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .q-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .q-opt {
+      padding: 2px 8px; border-radius: 6px; font-size: 12px;
+      background: #1d1d29; border: 1px solid #2e2d3d; color: var(--mut);
+    }
+    .q-opt.ans { background: rgba(94, 227, 154, 0.14); border-color: rgba(94, 227, 154, 0.5); color: var(--ok); font-weight: 700; }
+    @media (max-width: 860px) { .form-grid { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: span 2; } }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .span-2 { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="../../index.html">← Story Studio</a>
+      <h1>⏰ Schedule <span>Posts</span> <span class="pill blue">☁️ 24/7 Cloud</span></h1>
+      <div class="head-actions">
+        <button type="button" id="btn-sync-cloud" class="blue-btn btn-sm">🔄 Sync Now (PC ↔ Cloud)</button>
+        <button type="button" id="btn-toggle-startup" class="btn-sm">🪟 Checking Startup…</button>
+        <button type="button" id="btn-add-schedule" class="primary btn-sm">+ Add Schedule</button>
+        <button type="button" id="btn-refresh" class="btn-sm">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-banner" class="banner" hidden></div>
+
+    <!-- Step 1: Select Workspace First -->
+    <section class="panel" id="workspace-picker-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <p class="eyebrow">STEP 1 · SELECT WORKSPACE</p>
+          <h2 style="margin:0">Choose a Workspace to Schedule &amp; Inspect Posts</h2>
+        </div>
+        <button type="button" id="btn-add-workspace" class="btn-sm blue-btn">+ Add Workspace</button>
+      </div>
+      <div id="workspace-grid" class="ws-grid"></div>
+    </section>
+
+    <!-- Step 2: Selected Workspace Dashboard (hidden until a workspace is picked) -->
+    <div id="workspace-dashboard" hidden style="display:flex;flex-direction:column;gap:16px">
+      <section class="panel" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="button" id="btn-switch-workspace" class="btn-sm">← All Workspaces</button>
+          <strong id="active-ws-title" style="font-size:15.5px">🇬🇧 English MCQ Quiz</strong>
+          <span id="active-ws-pill" class="pill ok">loksewa-english</span>
+        </div>
+        <span class="stat-sub">Manage schedules, run cloud jobs, and inspect posted questions for this workspace</span>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="eyebrow">24/7 CLOUD BRAIN</div>
+          <div id="stat-cloud" class="stat-val">Connecting…</div>
+          <div id="stat-cloud-sub" class="stat-sub">mukeshpokharel-testing.hf.space (/data persistent)</div>
+        </div>
+        <div class="stat-card">
+          <div class="eyebrow">ACTIVE CLOUD JOBS</div>
+          <div id="stat-active" class="stat-val">0</div>
+          <div id="stat-nepal-time" class="stat-sub">Posts automatically even when PC is OFF</div>
+        </div>
+        <div class="stat-card" id="stat-english-card">
+          <div class="eyebrow">CLOUD ENGLISH MCQ BANK</div>
+          <div id="stat-english" class="stat-val">—</div>
+          <div id="stat-sync-sub" class="stat-sub">Unsent questions remaining (2-way synced)</div>
+        </div>
+        <div class="stat-card">
+          <div class="eyebrow">PC AUTO-SYNC ON LOGIN</div>
+          <div id="stat-startup" class="stat-val">—</div>
+          <div class="stat-sub">Syncs PC ↔ Cloud silently on Windows boot</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <p class="eyebrow">24/7 HUGGING FACE CLOUD SCHEDULER · NEPAL TIME (NPT)</p>
+            <h2 style="margin:0">Scheduled Auto-Post Jobs</h2>
+          </div>
+          <span class="pill ok">☁️ Runs on mukeshpokharel-testing.hf.space · 04:00 AM NPT ≈ 6:15 PM US ET</span>
+        </div>
+        <div id="schedules-list" class="sched-list"></div>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">24/7 CLOUD EXECUTION LOG (/data/schedule_posts/history.json)</p>
+        <h2>📜 Recent Cloud Auto-Post History</h2>
+        <div id="history-list" class="hist-list"></div>
+      </section>
+
+      <section class="panel" id="posted-questions-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <p class="eyebrow">POSTED QUESTIONS ARCHIVE (SENT.JSON + BANK.JSON)</p>
+            <h2 style="margin:0">📚 Posted Questions by Date &amp; Part (Click to Expand)</h2>
+          </div>
+          <span id="posted-batches-summary" class="pill blue">0 batches</span>
+        </div>
+        <div id="posted-batches-list" class="hist-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const DEFAULT_WORKSPACES = [
+      { id: 'loksewa-english', icon: '🇬🇧', name: 'English MCQ Quiz', desc: 'Daily 24/7 English Grammar, Vocab & Idioms Shorts/Reels auto-publisher.' },
+      { id: 'topic-world', icon: '🌍', name: 'World GK', desc: 'Twice-daily 24/7 World Geography, History, Science, Space & Awards Shorts/Reels auto-publisher.' },
+      { id: 'nepal-map-studio', icon: '🗺️', name: 'Nepal Map Studio', desc: '2.5D Nepal & World Geography map videos (ready for scheduled posts).' },
+      { id: 'loksewa-nepali', icon: '🇳🇵', name: 'Loksewa GK / Sheet', desc: 'Nepali Loksewa MCQ & Gorkhapatra quiz videos (ready for scheduled posts).' },
+    ];
+    function loadCustomWorkspaces() {
+      try {
+        const raw = localStorage.getItem('schedule_posts_custom_ws_v1');
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function saveCustomWorkspaces(list) {
+      try { localStorage.setItem('schedule_posts_custom_ws_v1', JSON.stringify(list)); } catch {}
+    }
+
+    const state = {
+      selectedWorkspace: '',
+      workspaces: [...DEFAULT_WORKSPACES, ...loadCustomWorkspaces()],
+      cloudOnline: false,
+      cloudError: '',
+      nepalNow: null,
+      schedules: [],
+      history: [],
+      englishPostedBatches: [],
+      topicBankStats: {},
+      localTopicBankStats: {},
+      topicPostedBatches: {},
+      startup: { enabled: false },
+      englishStats: {},
+      localEnglishStats: {},
+      lastCloudSync: {},
+    };
+
+    function getActiveBankStats(wsId) {
+      if (wsId === 'loksewa-english') return state.englishStats || state.localEnglishStats || {};
+      if (String(wsId || '').startsWith('topic-')) {
+        const slug = wsId.slice(6);
+        return (state.topicBankStats && state.topicBankStats[slug]) || (state.localTopicBankStats && state.localTopicBankStats[slug]) || {};
+      }
+      return {};
+    }
+
+    function getActivePostedBatches(wsId) {
+      if (wsId === 'loksewa-english') return state.englishPostedBatches || [];
+      if (String(wsId || '').startsWith('topic-')) {
+        const slug = wsId.slice(6);
+        return (state.topicPostedBatches && state.topicPostedBatches[slug]) || [];
+      }
+      return [];
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function showBanner(msg, cls = '') {
+      const b = $('status-banner');
+      b.hidden = false;
+      b.className = 'banner' + (cls ? ` ${cls}` : '');
+      b.innerHTML = msg;
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return 'Never';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function autoSyncLoksewaTokenIfNeeded() {
+      if (!state.cloudOnline) return;
+      try {
+        const raw = localStorage.getItem('loksewa_sheet_cfg_v1');
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (!cfg?.bearerToken || !String(cfg.bearerToken).trim()) return;
+        const needSync = state.schedules.filter(s => s.workspace === 'loksewa-english' && !s.config?.hasBearerToken);
+        if (!needSync.length) return;
+        for (const s of needSync) {
+          await api('/api/schedule-posts/schedules', {
+            method: 'POST',
+            body: JSON.stringify({
+              id: s.id,
+              config: {
+                spaceUrl: cfg.spaceUrl || s.config.spaceUrl,
+                bearerToken: cfg.bearerToken.trim(),
+              },
+            }),
+          });
+        }
+        showBanner('✓ Automatically synced your Hugging Face Bearer Token from Loksewa Studio to your 24/7 Cloud Scheduler!', 'ok');
+        await loadState(false);
+      } catch {}
+    }
+
+    function getWorkspaceInfo(wsId) {
+      return state.workspaces.find(w => w.id === wsId) || { id: wsId, icon: '📁', name: wsId, desc: 'Scheduled auto-post workspace.' };
+    }
+
+    function selectWorkspace(wsId) {
+      state.selectedWorkspace = wsId || '';
+      const picker = $('workspace-picker-panel');
+      const dash = $('workspace-dashboard');
+      if (!state.selectedWorkspace) {
+        picker.hidden = false;
+        dash.hidden = true;
+        dash.style.display = 'none';
+        renderWorkspacePicker();
+        return;
+      }
+      picker.hidden = true;
+      dash.hidden = false;
+      dash.style.display = 'flex';
+      const ws = getWorkspaceInfo(state.selectedWorkspace);
+      $('active-ws-title').textContent = `${ws.icon || '📁'} ${ws.name}`;
+      $('active-ws-pill').textContent = ws.id;
+      const isBankWs = ws.id === 'loksewa-english' || ws.id.startsWith('topic-');
+      $('stat-english-card').style.display = isBankWs ? '' : 'none';
+      $('posted-questions-panel').style.display = isBankWs ? '' : 'none';
+      renderStats();
+      renderSchedules();
+      renderHistory();
+      renderPostedBatches();
+    }
+
+    function renderWorkspacePicker() {
+      const grid = $('workspace-grid');
+      if (!grid) return;
+      // Ensure any workspace present in schedules also appears in the list
+      const knownIds = new Set(state.workspaces.map(w => w.id));
+      for (const s of state.schedules) {
+        const wid = s.workspace || 'loksewa-english';
+        if (!knownIds.has(wid)) {
+          knownIds.add(wid);
+          state.workspaces.push({ id: wid, icon: '📁', name: wid, desc: 'Custom scheduled workspace.' });
+        }
+      }
+      grid.innerHTML = state.workspaces.map(ws => {
+        const jobs = state.schedules.filter(s => (s.workspace || 'loksewa-english') === ws.id);
+        const activeJobs = jobs.filter(s => s.enabled).length;
+        const bs = getActiveBankStats(ws.id);
+        const batches = getActivePostedBatches(ws.id);
+        const extraPill = bs.total
+          ? `<span class="pill blue">${bs.unsentCount} / ${bs.total} unsent</span>`
+          : '';
+        const postedPill = batches.length
+          ? `<span class="pill">${batches.length} posted batch(es)</span>`
+          : '';
+        return `
+          <button type="button" class="ws-card ${state.selectedWorkspace === ws.id ? 'selected' : ''}" data-ws="${esc(ws.id)}">
+            <div class="ws-title"><span>${esc(ws.icon || '📁')}</span><span>${esc(ws.name)}</span></div>
+            <div class="ws-desc">${esc(ws.desc || '')}</div>
+            <div class="sched-meta" style="margin-top:6px">
+              <span class="pill ${activeJobs ? 'ok' : ''}">${activeJobs} / ${jobs.length} active job(s)</span>
+              ${extraPill}
+              ${postedPill}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.ws-card').forEach(btn => {
+        btn.addEventListener('click', () => selectWorkspace(btn.dataset.ws));
+      });
+    }
+
+    function renderStats() {
+      const cloudEl = $('stat-cloud');
+      if (state.cloudOnline) {
+        cloudEl.textContent = '● Online 24/7';
+        cloudEl.style.color = 'var(--ok)';
+        $('stat-cloud-sub').textContent = `Persistent ${state.storageDir || '/data/schedule_posts'} active`;
+      } else {
+        cloudEl.textContent = '⏳ Rebuilding / Offline';
+        cloudEl.style.color = 'var(--warn)';
+        $('stat-cloud-sub').textContent = state.cloudError || 'Waiting for mukeshpokharel-testing.hf.space…';
+      }
+
+      const wsSchedules = state.selectedWorkspace
+        ? state.schedules.filter(s => (s.workspace || 'loksewa-english') === state.selectedWorkspace)
+        : state.schedules;
+      const active = wsSchedules.filter(s => s.enabled).length;
+      $('stat-active').textContent = `${active} / ${wsSchedules.length}`;
+      $('stat-nepal-time').textContent = state.nepalNow
+        ? `Nepal Time: ${state.nepalNow.replace('T', ' ').slice(0, 16)} NPT`
+        : 'Posts automatically even when PC is OFF';
+
+      const bs = getActiveBankStats(state.selectedWorkspace || 'loksewa-english');
+      const bankTitleEl = $('stat-english-card')?.querySelector('.eyebrow');
+      if (bankTitleEl) {
+        bankTitleEl.textContent = state.selectedWorkspace === 'topic-world'
+          ? 'CLOUD WORLD GK BANK'
+          : (String(state.selectedWorkspace || '').startsWith('topic-') ? 'CLOUD TOPIC GK BANK' : 'CLOUD ENGLISH MCQ BANK');
+      }
+      $('stat-english').textContent = bs.total ? `${bs.unsentCount} / ${bs.total}` : '—';
+      if (state.lastCloudSync?.at) {
+        $('stat-sync-sub').textContent = state.lastCloudSync.message;
+      }
+
+      const up = Boolean(state.startup?.enabled);
+      $('stat-startup').textContent = up ? '✓ Enabled' : 'Disabled';
+      $('stat-startup').style.color = up ? 'var(--ok)' : 'var(--warn)';
+      const btn = $('btn-toggle-startup');
+      btn.textContent = up ? '🪟 Windows Startup: ON' : '🪟 Enable Windows Startup';
+      btn.className = up ? 'ok-btn btn-sm' : 'primary btn-sm';
+    }
+
+    function renderSchedules() {
+      const box = $('schedules-list');
+      if (!state.cloudOnline) {
+        box.innerHTML = `<div class="banner warn">☁️ <strong>mukeshpokharel-testing.hf.space</strong> is currently rebuilding or waking up. Click <strong>↻ Refresh</strong> in 15–30 seconds!</div>`;
+        return;
+      }
+      const wsId = state.selectedWorkspace || 'loksewa-english';
+      const wsSchedules = state.schedules.filter(s => (s.workspace || 'loksewa-english') === wsId);
+      if (!wsSchedules.length) {
+        box.innerHTML = `<div class="stat-sub">No cloud jobs in <strong>${esc(getWorkspaceInfo(wsId).name)}</strong> yet. Click <strong>+ Add Schedule</strong> above to create one!</div>`;
+        return;
+      }
+      const activeBank = getActiveBankStats(wsId);
+      const subjects = activeBank.subjects || [];
+      box.innerHTML = wsSchedules.map(s => {
+        const c = s.config || {};
+        const mode = s.scheduleMode || 'daily_time';
+        const statusCls = s.running ? 'warn' : (s.lastStatus === 'error' ? 'err' : 'ok');
+        const timesArr = Array.isArray(s.dailyTimesNpt) && s.dailyTimesNpt.length ? s.dailyTimesNpt : [s.dailyTimeNpt || '04:00'];
+        const timingLabel = mode === 'daily_times'
+          ? `Daily at ${timesArr.join(' & ')} NPT`
+          : (mode === 'daily_time' ? `Daily at ${s.dailyTimeNpt || '04:00'} NPT` : `Every ${s.intervalHours || 24}h`);
+        const statusTxt = s.running
+          ? '⏳ Running on Cloud…'
+          : (s.enabled ? `● Active · ${timingLabel}` : '⏸ Paused');
+        return `
+          <div class="sched-card ${s.enabled ? 'active' : ''}" data-sid="${esc(s.id)}">
+            <div class="sched-head">
+              <div>
+                <strong style="font-size:15.5px">${esc(s.name)}</strong>
+                <div class="sched-meta">
+                  <span class="pill ${statusCls}">${esc(statusTxt)}</span>
+                  <span class="pill">Next: Part ${s.nextPartNumber}</span>
+                  ${s.nextRunAt ? `<span class="pill blue">Next Run: ${fmtDate(s.nextRunAt)}</span>` : ''}
+                  ${s.lastRunDateNpt ? `<span class="pill">Last NPT Day: ${esc(s.lastRunDateNpt)}</span>` : ''}
+                  <span class="pill">Last Run: ${fmtDate(s.lastRunAt)}</span>
+                  ${c.hasBearerToken ? `<span class="pill ok">🔑 HF Token ${esc(c.bearerTokenPreview)}</span>` : `<span class="pill warn">⚠️ HF Token Needed</span>`}
+                </div>
+                ${s.lastSummary ? `<div class="stat-sub" style="margin-top:5px">${esc(s.lastSummary)}</div>` : ''}
+              </div>
+              <div class="btn-group">
+                <button type="button" class="primary btn-sm btn-save-sched">💾 Save to Cloud</button>
+                <button type="button" class="ok-btn btn-sm btn-run-now" ${s.running ? 'disabled' : ''}>▶ Run Now on Cloud</button>
+                <button type="button" class="danger btn-sm btn-del-sched" title="Delete schedule">✕</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label class="span-2">
+                <span>Schedule Name</span>
+                <input type="text" class="f-name" value="${esc(s.name)}" />
+              </label>
+              <label>
+                <span>Schedule Mode</span>
+                <select class="f-mode">
+                  <option value="daily_times" ${mode === 'daily_times' ? 'selected' : ''}>⏰ Multiple Daily Times (NPT)</option>
+                  <option value="daily_time" ${mode === 'daily_time' ? 'selected' : ''}>⏰ Daily at Exact Nepal Time</option>
+                  <option value="interval" ${mode === 'interval' ? 'selected' : ''}>🔁 Every N Hours</option>
+                </select>
+              </label>
+              <label>
+                <span>Daily Time(s) NPT (e.g. 05:00, 22:00)</span>
+                <input type="text" class="f-daily-times" value="${esc(timesArr.join(', '))}" placeholder="05:00, 22:00" />
+              </label>
+
+              <label>
+                <span>Interval Hours (if Every N Hours)</span>
+                <input type="number" class="f-interval" min="1" max="720" value="${s.intervalHours || 24}" />
+              </label>
+              <label>
+                <span>Questions per Video</span>
+                <input type="number" class="f-qcount" min="3" max="30" value="${c.questionCount || 15}" />
+              </label>
+              <label>
+                <span>English Subject Mix</span>
+                <select class="f-subject">
+                  <option value="all" ${(c.subjectFilter || 'all') === 'all' ? 'selected' : ''}>All 13 Subjects (Balanced Random)</option>
+                  ${subjects.map(sub => `<option value="${esc(sub.id || sub)}" ${c.subjectFilter === (sub.id || sub) ? 'selected' : ''}>${esc(sub.label || sub.name || sub)}</option>`).join('')}
+                </select>
+              </label>
+              <label>
+                <span>Next Part Number</span>
+                <input type="number" class="f-part" min="1" max="9999" value="${s.nextPartNumber || 2}" />
+              </label>
+
+              <label class="span-2">
+                <span>Video Banner Title</span>
+                <input type="text" class="f-title" value="${esc(c.title || 'English GK')}" />
+              </label>
+              <label>
+                <span>Video Style Endpoint</span>
+                <select class="f-endpoint">
+                  <option value="/texttovideo-marker-quiz" ${(c.endpointPath || '') === '/texttovideo-marker-quiz' ? 'selected' : ''}>Marker Underline Quiz</option>
+                  <option value="/texttovideo-loksewa" ${c.endpointPath === '/texttovideo-loksewa' ? 'selected' : ''}>Loksewa Sheet (4-Option)</option>
+                  <option value="/texttovideo-gk-knowledge" ${c.endpointPath === '/texttovideo-gk-knowledge' ? 'selected' : ''}>GK Knowledge Quiz</option>
+                </select>
+              </label>
+              <label>
+                <span>Timer Effect</span>
+                <select class="f-timer">
+                  <option value="chicken_egg" ${(c.timer_effect || 'chicken_egg') === 'chicken_egg' ? 'selected' : ''}>🐔 Chicken Egg Hatch</option>
+                  <option value="brain_hammer" ${c.timer_effect === 'brain_hammer' ? 'selected' : ''}>🔨 3D Brain Hammer</option>
+                  <option value="classic" ${c.timer_effect === 'classic' || c.timer_effect === 'none' ? 'selected' : ''}>⏱️ Classic Timer</option>
+                </select>
+              </label>
+
+              <label>
+                <span>TTS Voice</span>
+                <select class="f-voice">
+                  <option value="Charon" ${(c.voice || 'Charon') === 'Charon' ? 'selected' : ''}>Charon (Deep Male)</option>
+                  <option value="Kore" ${c.voice === 'Kore' ? 'selected' : ''}>Kore (Clear)</option>
+                  <option value="Puck" ${c.voice === 'Puck' ? 'selected' : ''}>Puck (Energetic)</option>
+                  <option value="Fenrir" ${c.voice === 'Fenrir' ? 'selected' : ''}>Fenrir (Dramatic)</option>
+                </select>
+              </label>
+              <label>
+                <span>Countdown (sec)</span>
+                <input type="number" class="f-countdown" min="1" max="10" step="0.5" value="${c.countdown_seconds ?? 3}" />
+              </label>
+              <label>
+                <span>Playback Speed</span>
+                <input type="number" class="f-speed" min="0.8" max="1.6" step="0.05" value="${c.playback_speed ?? 1.2}" />
+              </label>
+              <label>
+                <span>Facebook Page ID (blank = Default)</span>
+                <input type="text" class="f-pageid" value="${esc(c.pageId || '')}" placeholder="Default (Loksewa Automatic)" />
+              </label>
+
+              <label class="span-2">
+                <span>Video Generator Space URL (explanation-demo)</span>
+                <input type="url" class="f-space" value="${esc(c.spaceUrl || 'https://huggingface.co/spaces/mukeshpokharel/explanation-demo')}" />
+              </label>
+              <label class="span-2">
+                <span>HF Bearer Token ${c.hasBearerToken ? `(Saved in Cloud ${esc(c.bearerTokenPreview)})` : '(Auto-synced from Loksewa Studio or paste once)'}</span>
+                <input type="password" class="f-token" placeholder="${c.hasBearerToken ? 'Leave blank to keep saved Cloud token' : 'hf_xxxxxxxxxxxxxxxx'}" autocomplete="off" />
+              </label>
+
+              <label>
+                <span>Min / Max Video Sec (FB 1-Min Sweet Spot)</span>
+                <div style="display:flex;gap:6px">
+                  <input type="number" class="f-tmin" min="30" max="180" value="${c.targetMinSeconds ?? 62}" style="width:50%" title="Min seconds (e.g. 62)" />
+                  <input type="number" class="f-tmax" min="35" max="240" value="${c.targetMaxSeconds ?? 72}" style="width:50%" title="Max seconds (e.g. 72)" />
+                </div>
+              </label>
+              <div class="span-2 check-row">
+                <label><input type="checkbox" class="f-enabled" ${s.enabled ? 'checked' : ''} style="accent-color:var(--ok)" /> Active (24/7 Cloud)</label>
+                <label><input type="checkbox" class="f-smartdur" ${c.smartDurationMode !== false ? 'checked' : ''} style="accent-color:var(--gold)" /> 🎯 Smart 1-Min Lock (62–72s)</label>
+                <label><input type="checkbox" class="f-fb" ${c.uploadToFacebook !== false ? 'checked' : ''} style="accent-color:var(--blue)" /> Facebook</label>
+                <label><input type="checkbox" class="f-yt" ${c.uploadToYoutube !== false ? 'checked' : ''} style="accent-color:var(--coral)" /> YouTube</label>
+                <label><input type="checkbox" class="f-cf" ${c.use_cloudflare_images !== false ? 'checked' : ''} style="accent-color:var(--gold)" /> Cloudflare Art</label>
+                <label><input type="checkbox" class="f-lower-img" ${c.show_lower_images ? 'checked' : ''} style="accent-color:var(--blue)" /> 🖼️ Lower-Half Public Domain Images</label>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.sched-card').forEach(card => {
+        const sid = card.dataset.sid;
+        card.querySelector('.btn-save-sched').addEventListener('click', async () => {
+          try {
+            const rawTimes = card.querySelector('.f-daily-times').value || '04:00';
+            const parsedTimes = rawTimes.split(',').map(x => x.trim()).filter(Boolean);
+            const payload = {
+              id: sid,
+              name: card.querySelector('.f-name').value.trim(),
+              workspace: state.selectedWorkspace || 'loksewa-english',
+              enabled: card.querySelector('.f-enabled').checked,
+              scheduleMode: card.querySelector('.f-mode').value,
+              dailyTimeNpt: parsedTimes[0] || '04:00',
+              dailyTimesNpt: parsedTimes,
+              intervalHours: Number(card.querySelector('.f-interval').value) || 24,
+              nextPartNumber: Number(card.querySelector('.f-part').value) || 1,
+              config: {
+                questionCount: Number(card.querySelector('.f-qcount').value) || 15,
+                subjectFilter: card.querySelector('.f-subject').value,
+                endpointPath: card.querySelector('.f-endpoint').value,
+                title: card.querySelector('.f-title').value.trim(),
+                timer_effect: card.querySelector('.f-timer').value,
+                voice: card.querySelector('.f-voice').value,
+                countdown_seconds: Number(card.querySelector('.f-countdown').value) || 3,
+                playback_speed: Number(card.querySelector('.f-speed').value) || 1.2,
+                pageId: card.querySelector('.f-pageid').value.trim(),
+                spaceUrl: card.querySelector('.f-space').value.trim(),
+                bearerToken: card.querySelector('.f-token').value.trim(),
+                uploadToFacebook: card.querySelector('.f-fb').checked,
+                uploadToYoutube: card.querySelector('.f-yt').checked,
+                use_cloudflare_images: card.querySelector('.f-cf').checked,
+                show_lower_images: Boolean(card.querySelector('.f-lower-img')?.checked),
+                smartDurationMode: card.querySelector('.f-smartdur').checked,
+                targetMinSeconds: Number(card.querySelector('.f-tmin').value) || 62,
+                targetMaxSeconds: Number(card.querySelector('.f-tmax').value) || 72,
+              },
+            };
+            await api('/api/schedule-posts/schedules', { method: 'POST', body: JSON.stringify(payload) });
+            showBanner(`✓ Saved "${payload.name}" directly to 24/7 Cloud Scheduler (/data/schedule_posts)!`, 'ok');
+            await loadState(false);
+          } catch (err) {
+            showBanner(`✕ Save failed: ${err.message}`, 'warn');
+          }
+        });
+
+        card.querySelector('.btn-run-now').addEventListener('click', async () => {
+          if (!confirm('Trigger this job right now on the 24/7 Cloud Scheduler?')) return;
+          try {
+            await api('/api/schedule-posts/run-now', { method: 'POST', body: JSON.stringify({ id: sid }) });
+            showBanner('⏳ Cloud auto-post started on mukeshpokharel-testing.hf.space! Refreshing status every 6s…', '');
+            await loadState(false);
+          } catch (err) {
+            showBanner(`✕ Cloud run failed: ${err.message}`, 'warn');
+          }
+        });
+
+        card.querySelector('.btn-del-sched').addEventListener('click', async () => {
+          if (!confirm('Delete this Cloud scheduled post job?')) return;
+          await api(`/api/schedule-posts/schedules/${encodeURIComponent(sid)}`, { method: 'DELETE' });
+          await loadState(false);
+        });
+      });
+    }
+
+    function renderQuestionListHtml(questions) {
+      if (!Array.isArray(questions) || !questions.length) return '';
+      return `
+        <div class="q-list">
+          ${questions.map((q, idx) => {
+            const ansNorm = String(q.answer || '').trim().toLowerCase();
+            const optsHtml = (q.options || []).map(opt => {
+              const isAns = ansNorm && String(opt).trim().toLowerCase() === ansNorm;
+              return `<span class="q-opt ${isAns ? 'ans' : ''}">${isAns ? '✓ ' : ''}${esc(opt)}</span>`;
+            }).join('');
+            return `
+              <div class="q-item">
+                <div class="q-stem">${idx + 1}. ${esc(q.question || '')}</div>
+                ${optsHtml ? `<div class="q-opts">${optsHtml}</div>` : (q.answer ? `<div class="q-opts"><span class="q-opt ans">✓ ${esc(q.answer)}</span></div>` : '')}
+                <div class="sched-meta" style="margin-top:5px">
+                  ${q.topic ? `<span class="pill">${esc(q.topic)}</span>` : ''}
+                  ${q.id ? `<span class="pill" style="opacity:0.75">${esc(q.id)}</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function findMatchingBatchForHistory(h) {
+      if (Array.isArray(h.questions) && h.questions.length) return h.questions;
+      const partLabel = String(h.partLabel || '').trim().toLowerCase();
+      const dt = String(h.finishedAt || h.startedAt || '').slice(0, 10);
+      for (const b of (state.englishPostedBatches || [])) {
+        if (partLabel && String(b.setName || '').toLowerCase().includes(partLabel)) return b.questions;
+      }
+      if (dt) {
+        const sameDay = (state.englishPostedBatches || []).find(b => b.date === dt);
+        if (sameDay) return sameDay.questions;
+      }
+      return [];
+    }
+
+    function renderHistory() {
+      const box = $('history-list');
+      const wsId = state.selectedWorkspace || 'loksewa-english';
+      const wsSchedIds = new Set(state.schedules.filter(s => (s.workspace || 'loksewa-english') === wsId).map(s => s.id));
+      const filtered = state.history.filter(h => {
+        if (!state.selectedWorkspace) return true;
+        if (h.workspace) return h.workspace === wsId;
+        if (wsSchedIds.has(h.scheduleId)) return true;
+        return wsId === 'loksewa-english';
+      });
+      if (!filtered.length) {
+        box.innerHTML = `<div class="stat-sub">No Cloud runs yet for this workspace. When a scheduled job runs, every auto-posted video will appear here — even if your PC was turned off!</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(h => {
+        const qs = wsId === 'loksewa-english' ? findMatchingBatchForHistory(h) : [];
+        return `
+          <div class="hist-row">
+            <div class="hist-row-top">
+              <div>
+                <span class="pill ${h.status === 'ok' ? 'ok' : 'err'}">${h.status === 'ok' ? '✓ Cloud Posted' : '✕ Error'}</span>
+                <strong style="margin-left:6px">${esc(h.scheduleName || h.scheduleId)}</strong>
+                ${h.partLabel ? `<span class="pill" style="margin-left:6px">${esc(h.partLabel)}</span>` : ''}
+                <div class="stat-sub" style="margin-top:3px">${esc(h.summary || '')}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="stat-sub">${fmtDate(h.finishedAt || h.startedAt)} (${esc(h.trigger || 'auto')})</div>
+              </div>
+            </div>
+            ${qs.length ? `
+              <details class="q-details">
+                <summary><span>👁️ View ${qs.length} Posted Question(s)</span><span style="font-size:11px;color:var(--mut)">Click to expand</span></summary>
+                ${renderQuestionListHtml(qs)}
+              </details>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPostedBatches() {
+      const box = $('posted-batches-list');
+      const sumEl = $('posted-batches-summary');
+      if (!box) return;
+      const batches = getActivePostedBatches(state.selectedWorkspace || 'loksewa-english');
+      const totalPosted = batches.reduce((acc, b) => acc + (b.count || 0), 0);
+      if (sumEl) sumEl.textContent = `${batches.length} batch(es) · ${totalPosted} questions`;
+      if (!batches.length) {
+        box.innerHTML = `<div class="stat-sub">No posted questions recorded yet in <code>sent.json</code> for this workspace.</div>`;
+        return;
+      }
+      box.innerHTML = batches.map(b => `
+        <div class="hist-row">
+          <details class="q-details" style="border:none;background:transparent;padding:0">
+            <summary>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="pill ok">📅 ${esc(b.date)}</span>
+                <strong style="color:var(--ink)">${esc(b.setName)}</strong>
+                <span class="pill blue">${b.count} questions</span>
+                ${b.channel ? `<span class="pill">${esc(b.channel)}</span>` : ''}
+              </div>
+              <span style="font-size:11.5px;color:var(--blue)">👁️ Expand Questions ▾</span>
+            </summary>
+            ${renderQuestionListHtml(b.questions)}
+          </details>
+        </div>
+      `).join('');
+    }
+
+    async function loadState(tryTokenSync = true) {
+      try {
+        const data = await api('/api/schedule-posts/state');
+        state.cloudOnline = Boolean(data.cloudOnline);
+        state.cloudError = data.cloudError || '';
+        state.nepalNow = data.nepalNow || null;
+        state.storageDir = data.storageDir || '/data/schedule_posts';
+        state.schedules = data.schedules || [];
+        state.history = data.history || [];
+        state.englishPostedBatches = data.englishPostedBatches || [];
+        state.topicBankStats = data.topicBankStats || {};
+        state.localTopicBankStats = data.localTopicBankStats || {};
+        state.topicPostedBatches = data.topicPostedBatches || {};
+        state.startup = data.startup || { enabled: false };
+        state.englishStats = data.englishStats || {};
+        state.localEnglishStats = data.localEnglishStats || {};
+        state.lastCloudSync = data.lastCloudSync || {};
+        renderWorkspacePicker();
+        if (state.selectedWorkspace) {
+          renderStats();
+          renderSchedules();
+          renderHistory();
+          renderPostedBatches();
+        }
+        if (tryTokenSync) await autoSyncLoksewaTokenIfNeeded();
+      } catch (err) {
+        showBanner(`✕ Could not connect to Story Studio server: ${err.message}`, 'warn');
+      }
+    }
+
+    $('btn-switch-workspace').addEventListener('click', () => selectWorkspace(''));
+    $('btn-add-workspace').addEventListener('click', () => {
+      const name = prompt('New Workspace Display Name (e.g. Science Quiz, GK Shorts):');
+      if (!name || !name.trim()) return;
+      const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `ws-${Date.now()}`;
+      if (state.workspaces.some(w => w.id === slug)) {
+        selectWorkspace(slug);
+        return;
+      }
+      const wsObj = { id: slug, icon: '🚀', name: name.trim(), desc: 'Custom scheduled workspace.' };
+      state.workspaces.push(wsObj);
+      const custom = loadCustomWorkspaces();
+      custom.push(wsObj);
+      saveCustomWorkspaces(custom);
+      selectWorkspace(slug);
+    });
+
+    $('btn-sync-cloud').addEventListener('click', async () => {
+      const btn = $('btn-sync-cloud');
+      btn.disabled = true;
+      btn.textContent = '🔄 Syncing…';
+      try {
+        const res = await api('/api/schedule-posts/sync-cloud', { method: 'POST', body: '{}' });
+        showBanner(`✓ ${esc(res.sync?.message || 'Synced PC ↔ Cloud!')}`, 'ok');
+        await loadState(false);
+      } catch (err) {
+        showBanner(`✕ Sync failed: ${err.message}`, 'warn');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Sync Now (PC ↔ Cloud)';
+      }
+    });
+
+    $('btn-toggle-startup').addEventListener('click', async () => {
+      try {
+        const next = !state.startup?.enabled;
+        const res = await api('/api/schedule-posts/startup', { method: 'POST', body: JSON.stringify({ enabled: next }) });
+        state.startup = res.startup;
+        renderStats();
+        showBanner(next ? '✓ Story Studio will now start silently on Windows boot and auto-sync PC ↔ Cloud!' : 'Windows auto-start disabled.', 'ok');
+      } catch (err) {
+        showBanner(`✕ Startup toggle failed: ${err.message}`, 'warn');
+      }
+    });
+
+    $('btn-add-schedule').addEventListener('click', async () => {
+      if (!state.selectedWorkspace) {
+        showBanner('👆 Please select a workspace first before adding a schedule.', 'warn');
+        return;
+      }
+      const ws = getWorkspaceInfo(state.selectedWorkspace);
+      const name = prompt(`Cloud Schedule name for ${ws.name}:`, `${ws.icon || '⏰'} ${ws.name} — Evening Slot (20:00 NPT)`);
+      if (!name) return;
+      await api('/api/schedule-posts/schedules', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: name.trim(),
+          workspace: state.selectedWorkspace,
+          scheduleMode: 'daily_time',
+          dailyTimeNpt: '20:00',
+          intervalHours: 24,
+          enabled: false,
+        }),
+      });
+      await loadState(true);
+    });
+
+    $('btn-refresh').addEventListener('click', () => loadState(false));
+
+    loadState(true);
+    setInterval(() => {
+      if (state.schedules.some(s => s.running)) loadState(false);
+    }, 6000);
+  </script>
+</body>
+</html>

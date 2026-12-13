@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0d10">
+  <title>Viral Style &amp; Google Flow Remix Studio · Story Studio</title>
+  <style>
+    :root {
+      --bg: #0d0d10;
+      --card: #17171c;
+      --card-2: #1f1f27;
+      --ink: #f3f2f5;
+      --mut: #a6a3b0;
+      --coral: #ff5b57;
+      --coral-soft: rgba(255, 91, 87, 0.14);
+      --gold: #ead7b7;
+      --ok: #62d99a;
+      --blue: #7ab8ff;
+      --warn: #ffb84d;
+      --line: #2d2c36;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); min-height: 100vh; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 13, 16, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 12px 18px;
+    }
+    .head-row { max-width: 1380px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 13px; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    h1 span { color: var(--blue); }
+    .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button, input, select, textarea {
+      background: #22212a; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 8px 12px; font: inherit;
+    }
+    button { cursor: pointer; transition: 0.15s; }
+    button:hover:not(:disabled) { border-color: #4b495c; background: #292834; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; }
+    button.gold { background: var(--gold); border-color: var(--gold); color: #1b140b; font-weight: 700; }
+    button.danger { color: #ff8e8b; border-color: rgba(255, 91, 87, 0.35); background: transparent; }
+    button.danger:hover:not(:disabled) { background: var(--coral-soft); border-color: var(--coral); }
+    .btn-gemini {
+      background: linear-gradient(135deg, #4f8cff, #8b5cf6); border-color: #6f7cff; color: #fff; font-weight: 700;
+    }
+    .btn-gemini:hover:not(:disabled) { filter: brightness(1.08); background: linear-gradient(135deg, #4f8cff, #8b5cf6); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      background: #22212a; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 7px 11px; font-size: 12.5px;
+    }
+    .btn-link:hover { border-color: #4b495c; background: #292834; }
+
+    .layout {
+      max-width: 1380px; margin: 0 auto; padding: 18px;
+      display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: start;
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 68px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .eyebrow { margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+
+    .side-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .side-list { display: flex; flex-direction: column; gap: 6px; max-height: 36vh; overflow-y: auto; }
+    .side-item {
+      background: #121218; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .side-item:hover { border-color: #4b495c; }
+    .side-item.active { border-color: var(--gold); background: rgba(234, 215, 183, 0.08); }
+    .side-item-title { font-weight: 700; font-size: 13px; color: var(--ink); word-break: break-word; }
+    .side-item-meta { font-size: 11.5px; color: var(--mut); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+      background: #17171f; border: 1px solid var(--line); color: var(--mut);
+    }
+    .tab-btn.active { background: rgba(79, 140, 255, 0.18); border-color: var(--blue); color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .progress-box { margin-bottom: 14px; padding: 11px 13px; border-radius: 10px; background: #121217; border: 1px solid var(--line); }
+    .progress-box[hidden] { display: none; }
+    .stage-text { color: var(--gold); font-weight: 700; font-size: 13px; }
+    .stage-text.ok { color: var(--ok); }
+    .stage-text.err { color: #ff8a87; }
+    pre.log-output {
+      margin: 8px 0 0; padding: 9px; background: #0b0b0e; border: 1px solid var(--line); border-radius: 8px;
+      max-height: 140px; overflow: auto; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: #d6d4df; white-space: pre-wrap;
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px;
+      background: #131318; border: 1px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    }
+    .pill.ok { border-color: rgba(98, 217, 154, 0.45); color: var(--ok); }
+    .swatch-row { display: flex; gap: 4px; align-items: center; }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); display: inline-block; }
+    .btn-group-inline { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .url-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .url-input { flex: 1 1 280px; background: #121217; }
+    .video-meta { font-size: 12px; color: var(--mut); }
+    .empty-lib { text-align: center; padding: 26px 14px; color: var(--mut); border: 1px dashed var(--line); border-radius: 10px; }
+
+    .style-audio-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .style-audio-bar audio { height: 32px; flex: 1; min-width: 0; }
+    .dna-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 9px; margin-top: 10px; }
+    .dna-item { background: #13131b; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; }
+    .dna-item strong { display: block; color: var(--gold); margin-bottom: 3px; font-size: 12px; }
+    .tips-box { margin-top: 10px; background: #13131b; border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; font-size: 12.5px; }
+    .tips-box ul { margin: 6px 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; color: #d8d6e3; }
+
+    .remix-form-grid { display: grid; grid-template-columns: 1.3fr 1.4fr 0.7fr 0.7fr; gap: 10px; margin-bottom: 10px; }
+    .remix-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+
+    .beat-rows, .shots-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .beat-row, .shot-card {
+      background: #14141d; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .beat-row-head { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .shot-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .beat-row-meta { font-size: 12px; color: var(--mut); line-height: 1.45; }
+    .beat-row-meta strong { color: #e6e4f0; }
+    .beat-template { font-size: 12px; color: #c7d7ff; background: #0e0f16; padding: 7px 9px; border-radius: 7px; border: 1px solid rgba(122,184,255,0.2); }
+    .shot-prompt-area {
+      width: 100%; background: #0b0b10; color: #f1f0f7; border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 10px; font: 12.5px/1.45 var(--font); resize: vertical;
+    }
+    .shot-mini-video { width: 100%; max-height: 280px; background: #000; border-radius: 8px; margin-top: 4px; }
+    .final-reel-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(98, 217, 154, 0.08); border: 1px solid rgba(98, 217, 154, 0.35); }
+    .remix-result-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .reuse-bar {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(122, 184, 255, 0.07); border: 1px solid rgba(122, 184, 255, 0.28);
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .vault-picker {
+      margin-top: 8px; padding: 10px; border-radius: 10px; background: #0c0d14;
+      border: 1px solid rgba(122, 184, 255, 0.35);
+    }
+    .vault-picker-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px;
+      margin-top: 8px; max-height: 320px; overflow-y: auto;
+    }
+    .vault-clip-card {
+      background: #151621; border: 1px solid var(--line); border-radius: 9px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .vault-clip-card video { width: 100%; height: 150px; object-fit: cover; background: #000; display: block; }
+    .vault-clip-meta { padding: 6px 8px; font-size: 11px; color: var(--mut); display: flex; flex-direction: column; gap: 4px; }
+    .vault-clip-meta strong { color: var(--ink); font-size: 11.5px; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .remix-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <a class="back" href="index.html">← Download Facebook Videos</a>
+      <a class="back" href="../../index.html" style="color:var(--mut)">Story Studio</a>
+      <h1>🎨 Viral Style &amp; <span>Multi-Engine Remix Studio</span></h1>
+      <div class="head-actions">
+        <button type="button" id="btn-refresh-studio" class="btn-sm">↻ Refresh</button>
+        <a class="btn-link" href="index.html">📥 Download More Reels</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR: SAVED STYLES + SAVED REMIX EPISODES -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="side-head">
+          <div>
+            <p class="eyebrow">EXTRACTED BLUEPRINTS</p>
+            <h2 style="margin:0">Saved Styles (<span id="style-count">0</span>)</h2>
+          </div>
+        </div>
+        <div id="side-styles-list" class="side-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="side-head">
+          <div>
+            <p class="eyebrow">MULTI-EPISODE PRODUCTION</p>
+            <h2 style="margin:0">Remix Episodes (<span id="remix-count">0</span>)</h2>
+          </div>
+          <button type="button" id="btn-new-remix-episode" class="gold btn-sm">+ New</button>
+        </div>
+        <div id="side-remixes-list" class="side-list"></div>
+      </section>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <main>
+      <div id="style-job-box" class="progress-box" hidden>
+        <span id="style-job-stage" class="stage-text">Ready</span>
+        <pre id="style-job-log" class="log-output"></pre>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="remix">🚀 Remix Episode &amp; Production</button>
+        <button type="button" class="tab-btn" data-tab="blueprint">📋 Selected Style DNA &amp; Beat Timing</button>
+        <button type="button" class="tab-btn" data-tab="paste">📥 Paste Gemini JSON (Timeout Fallback)</button>
+      </div>
+
+      <!-- TAB 1: REMIX EPISODE BUILDER & MULTI-ENGINE PRODUCTION -->
+      <section id="pane-remix" class="tab-pane active">
+        <div class="panel" style="margin-bottom:14px">
+          <p class="eyebrow">CREATE A NEW EPISODE IN ANY SAVED STYLE (FLOW / THREE.JS / BLENDER / MANIM / PYTHON / HYBRID)</p>
+          <h2>🚀 New Topic → Exact-Style Production Plan &amp; Template Code</h2>
+          <div class="remix-form-grid" style="grid-template-columns:1.2fr 1.2fr 1.1fr 0.65fr 0.65fr">
+            <label>
+              <span>1. Select Saved Video Style</span>
+              <select id="remix-style-select"></select>
+            </label>
+            <label>
+              <span>2. New Topic / Episode Subject</span>
+              <input type="text" id="remix-topic-input" placeholder="e.g. Nepal Ultra-Photorealistic, Mustang Caves, Quantum Mechanics..." />
+            </label>
+            <label>
+              <span>3. Production Engine</span>
+              <select id="remix-engine-select">
+                <option value="auto" selected>🤖 Auto (Style Best / Let Gemini Decide)</option>
+                <option value="google-flow">🎬 Google Flow (AI Video)</option>
+                <option value="threejs">🌐 Three.js + GLSL (WebGL 3D)</option>
+                <option value="blender">🧊 Blender 3D (Python bpy)</option>
+                <option value="manim">📐 Manim (Python Math/Motion)</option>
+                <option value="python-motion">🐍 Python (Pillow/OpenCV/FFmpeg)</option>
+                <option value="hybrid">🔀 Hybrid (Best Mix per Shot)</option>
+              </select>
+            </label>
+            <label>
+              <span>Aspect Ratio</span>
+              <select id="remix-aspect-select">
+                <option value="">Match Style</option>
+                <option value="9:16">9:16 (Reels/Shorts)</option>
+                <option value="16:9">16:9 (YouTube)</option>
+              </select>
+            </label>
+            <label>
+              <span>Text/Caption Lang</span>
+              <select id="remix-lang-select">
+                <option value="English">English</option>
+                <option value="Nepali (नेपाली)">नेपाली (Nepali)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="url-row">
+            <input type="text" id="remix-extra-notes" class="url-input" placeholder="Visual style twist (e.g. Ultra-photorealistic Sony FX3, or Three.js neon globe, or Blender cutaway, or Manim dark-mode)..." />
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none">
+              <input type="checkbox" id="remix-reuse-audio" checked style="accent-color:var(--ok)" />
+              <span>🎵 Reuse Original Audio</span>
+            </label>
+            <button type="button" id="btn-generate-remix" class="btn-gemini">🚀 Generate Production Plan</button>
+            <button type="button" id="btn-relook-remix" title="Import Remix JSON already standing on open Gemini tab">👁️ Relook Gemini</button>
+            <button type="button" id="btn-open-paste-remix" title="Paste Gemini's Remix JSON directly">📥 Paste JSON</button>
+          </div>
+          <div id="remix-audio-hint" class="video-meta" style="margin-top:6px"></div>
+        </div>
+
+        <div id="remix-output-box" class="panel"></div>
+      </section>
+
+      <!-- TAB 2: STYLE BLUEPRINT & BEAT DNA -->
+      <section id="pane-blueprint" class="tab-pane">
+        <div id="style-inspector-box" class="panel"></div>
+      </section>
+
+      <!-- TAB 3: PASTE GEMINI JSON FALLBACK -->
+      <section id="pane-paste" class="tab-pane">
+        <div class="panel">
+          <p class="eyebrow">TIMEOUT / CLOSED TAB RECOVERY</p>
+          <h2>📥 Paste Gemini JSON Directly (Style Blueprint or Remix Plan)</h2>
+          <p class="video-meta" style="margin-top:0">Automatically detects whether you pasted a <strong>Style Blueprint</strong> (<code>beats[]</code>) or a <strong>Remixed Flow Plan</strong> (<code>shots[]</code>). For Style Blueprints, pick the source downloaded reel to auto-extract its original <code>.mp3</code> audio.</p>
+          <div class="url-row" style="margin-bottom:10px">
+            <label style="font-size:12px;color:var(--mut)">Source Video (for Style Blueprints):</label>
+            <select id="paste-source-video-select" style="flex:1 1 260px"></select>
+            <button type="button" id="btn-paste-clipboard-json" class="btn-sm">📋 Paste from Clipboard</button>
+            <button type="button" id="btn-import-pasted-json" class="gold btn-sm">📥 Save Pasted JSON</button>
+          </div>
+          <textarea id="paste-gemini-json" class="shot-prompt-area" rows="10" placeholder='Paste Gemini response here (raw JSON or ```json ... ``` block)...'></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="styles-studio.js"></script>
+</body>
+</html>

@@ -13,11 +13,12 @@
       <span class="brand-mark">📓</span>
       <div>
         <h1>Notebook Videos</h1>
-        <p class="subtitle">Gemini Browser Notebook Studio · Claude Path Advisor · Three.js / Blender / Manim / Flow Hybrid</p>
+        <p class="subtitle">Claude Browser + Gemini Browser 4K Notebook Studio · Selective References · 3–10s Google Flow AI Video Clips</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="engine-lock-pill" title="Main notebook preparation strictly uses Gemini Browser">⚡ Main Builder: Gemini Browser Only</span>
+      <span class="engine-lock-pill" title="Powered by Claude Browser, Gemini Browser, and Google Flow">🧠 Claude + ⚡ Gemini + 🎬 Flow</span>
+      <button id="btnRestartServer" class="btn btn-secondary" title="Restart the local Studio server to pick up code changes">🔄 Restart Server</button>
       <button id="btnVault" class="btn btn-secondary">🔐 Credentials Vault</button>
       <button id="btnNewProject" class="btn btn-primary">+ New Project</button>
     </div>
@@ -39,10 +40,10 @@
 
     <main class="workspace">
       <nav class="step-tabs">
-        <button class="tab active" data-tab="brief">1. Brief &amp; Claude Path Advisor</button>
-        <button class="tab" data-tab="script">2. Gemini Script &amp; Narration</button>
-        <button class="tab" data-tab="flow">3. Flow Hero Clips (Hybrid)</button>
-        <button class="tab" data-tab="build">4. Build Colab 4K &amp; Publish</button>
+        <button class="tab active" data-tab="brief">1. Topic, References &amp; Path</button>
+        <button class="tab" data-tab="script">2. Script, Chapters &amp; TTS</button>
+        <button class="tab" data-tab="flow">3. Stills (Real + Flow) &amp; Clips</button>
+        <button class="tab" data-tab="build">4. Build Bespoke 4K &amp; Publish</button>
       </nav>
 
       <!-- TAB 1: BRIEF, TEMPLATES, TARGETS & CLAUDE ADVISOR -->
@@ -81,6 +82,13 @@
               </select>
             </label>
             <label>
+              <span>Language (Script, TTS &amp; 4K Captions)</span>
+              <select id="inLanguage">
+                <option value="en">English (en)</option>
+                <option value="ne">नेपाली — Nepali (ne)</option>
+              </select>
+            </label>
+            <label>
               <span>Narrator Voice (Gemini TTS)</span>
               <select id="inVoice"></select>
             </label>
@@ -104,6 +112,48 @@
               <input id="inArchival" type="checkbox" checked />
               <span>Blend real public-domain archival photos / video</span>
             </label>
+            <label class="checkbox-row">
+              <input id="inIncludeFlow" type="checkbox" checked />
+              <span>Integrate 3–10s Google Flow AI video clips in suitable places</span>
+            </label>
+            <label>
+              <span>Target Google Flow AI Clips (3–10s each)</span>
+              <input id="inFlowClipCount" type="number" min="0" max="12" value="4" />
+            </label>
+            <div class="span-2 image-mix-box">
+              <div class="image-mix-head">
+                <div>
+                  <strong>🖼️ Documentary Stills Source (Cinema Kinetics 4K — Real Photos vs. Flow AI)</strong>
+                  <div class="muted">Prefer real archival/public photos whenever available, use Google Flow AI images, or pick an exact custom mix!</div>
+                </div>
+                <span id="imageMixTotalBadge" class="badge">24 stills (14 Real + 10 Flow)</span>
+              </div>
+              <div class="image-mix-grid">
+                <label>
+                  <span>Image Source Mode</span>
+                  <select id="inImageSourceMode">
+                    <option value="mix" selected>Custom Mix (Real Photos + Flow AI)</option>
+                    <option value="real-only">Real Archival Photos Only (Prefer Real)</option>
+                    <option value="flow-only">Google Flow AI Images Only</option>
+                  </select>
+                </label>
+                <label>
+                  <span>🌍 Real Photos Count</span>
+                  <input id="inRealImageCount" type="number" min="0" max="40" value="14" />
+                </label>
+                <label>
+                  <span>🎨 Google Flow AI Images Count</span>
+                  <input id="inFlowImageCount" type="number" min="0" max="40" value="10" />
+                </label>
+              </div>
+              <div class="quick-chips" style="margin-top:8px">
+                <button type="button" class="chip chip-mix" data-real="24" data-flow="0" data-mode="real-only">24 Real Only</button>
+                <button type="button" class="chip chip-mix" data-real="18" data-flow="6" data-mode="mix">18 Real + 6 Flow</button>
+                <button type="button" class="chip chip-mix" data-real="14" data-flow="10" data-mode="mix">14 Real + 10 Flow</button>
+                <button type="button" class="chip chip-mix" data-real="12" data-flow="12" data-mode="mix">12 Real + 12 Flow</button>
+                <button type="button" class="chip chip-mix" data-real="0" data-flow="24" data-mode="flow-only">24 Flow Only</button>
+              </div>
+            </div>
             <label class="span-2">
               <span>Extra Direction / Must-Include Facts</span>
               <textarea id="inNotes" rows="3" placeholder="Optional facts, style cues, or references to emphasize..."></textarea>
@@ -111,14 +161,31 @@
           </div>
         </div>
 
-        <!-- CLAUDE BROWSER ADVISOR CARD -->
+        <!-- SELECTIVE REFERENCE NOTEBOOKS & PLAYBOOKS -->
+        <div class="card ref-card">
+          <div class="card-head">
+            <div>
+              <h2>📚 Selective Reference Notebooks &amp; Style Blueprints</h2>
+              <p class="muted">Check the proven 4K notebooks or playbooks you want Claude Browser &amp; Gemini Browser to model this new notebook after, or add custom local file paths / URLs / notes.</p>
+            </div>
+            <button id="btnAddCustomRef" class="btn btn-secondary">+ Add Custom Reference</button>
+          </div>
+          <div id="referenceGrid" class="ref-grid"></div>
+          <div id="customRefList" class="custom-ref-list"></div>
+        </div>
+
+        <!-- CLAUDE / GEMINI BROWSER ADVISOR CARD -->
         <div class="card claude-card">
           <div class="card-head">
             <div>
-              <h2>🧠 Claude Browser — Best Path Strategist</h2>
-              <p class="muted">Ask Claude Browser which engine/style (Three.js, Blender, Manim, or Flow + 3D Hybrid) will make this topic go viral. Main notebook generation remains strictly on Gemini Browser.</p>
+              <h2>🧠 Claude &amp; Gemini Browser — Best Path Strategist</h2>
+              <p class="muted">Analyzes your topic + selected references to recommend the best 3D engine, title, hook, and suitable 3–10s Google Flow AI video cutaways.</p>
             </div>
-            <button id="btnClaudeAdvise" class="btn btn-claude">🧠 Ask Claude Browser for Best Path</button>
+            <div class="btn-group">
+              <button id="btnClaudeAdvise" class="btn btn-claude">🧠 Ask Claude Browser</button>
+              <button id="btnGeminiAdvise" class="btn btn-primary">⚡ Ask Gemini Browser</button>
+              <button id="btnRelookAdvise" class="btn btn-secondary" title="Read the response already standing on your open Claude tab without re-sending">👁️ Relook Claude</button>
+            </div>
           </div>
           <div id="claudeAdviceBox" class="advice-box hidden"></div>
         </div>
@@ -142,16 +209,18 @@
         </div>
       </section>
 
-      <!-- TAB 2: GEMINI BROWSER SCRIPT & NARRATION -->
+      <!-- TAB 2: SCRIPT, CHAPTERS & NARRATION -->
       <section id="tab-script" class="panel">
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>⚡ Gemini Browser — Research, Script &amp; Chapter Planner</h2>
-              <p class="muted">Exclusively powered by Gemini Browser. Writes factually accurate chapters matched to your desired length (~150 words/min) and plans archival media + Flow hero clips.</p>
+              <h2>⚡ Research, Script, Chapters &amp; 3–10s Flow Clip Planner</h2>
+              <p class="muted">Choose Gemini Browser or Claude Browser to write factually accurate chapters matched to your target length (~150 words/min), using your selected references and planning suitable 3–10s Google Flow AI video cutaways.</p>
             </div>
             <div class="btn-group">
-              <button id="btnGeminiPlan" class="btn btn-primary">⚡ Generate Script in Gemini Browser</button>
+              <button id="btnGeminiPlan" class="btn btn-primary">⚡ Write Script (Gemini Browser)</button>
+              <button id="btnClaudePlan" class="btn btn-claude">🧠 Write Script (Claude Browser)</button>
+              <button id="btnRelookPlan" class="btn btn-secondary" title="Read the script already standing on your open Claude/Gemini tab without re-sending">👁️ Relook Tab</button>
               <button id="btnGenNarration" class="btn btn-gold">🎙️ Generate Gemini TTS + Timestamps</button>
             </div>
           </div>
@@ -161,35 +230,80 @@
         </div>
       </section>
 
-      <!-- TAB 3: GOOGLE FLOW HERO CLIPS (HYBRID) -->
+      <!-- TAB 3: DOCUMENTARY STILLS (REAL + FLOW) & GOOGLE FLOW AI VIDEO CLIPS (3-10s) -->
       <section id="tab-flow" class="panel">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head">
+            <div>
+              <h2>🖼️ Documentary Stills Studio (Real Archival Photos + Google Flow AI)</h2>
+              <p class="muted">Mix real Wikimedia Commons / Wikipedia / Openverse photographs with 16:9 Google Flow AI stills. All saved stills are zipped into <code>&lt;slug&gt;_images.zip</code> for 1-file Google Drive sync &amp; easy cleanup.</p>
+            </div>
+            <div class="btn-group" style="align-items:center;flex-wrap:wrap">
+              <button id="btnFetchAllRealImages" class="btn btn-primary">🌍 Auto-Fetch All Real Photos</button>
+              <button id="btnGenAllFlowImages" class="btn btn-gold">🎨 Generate All Flow Stills</button>
+              <button id="btnZipCinemaImages" class="btn btn-secondary">📦 Zip Images for Drive</button>
+              <button id="btnAddCinemaImage" class="btn btn-secondary">+ Add Still Beat</button>
+            </div>
+          </div>
+          <div id="cinemaImagesStatus" class="status-strip hidden"></div>
+          <div id="cinemaImagesContainer" class="cinema-images-list"></div>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>🎬 Flow Clips + Three.js / Blender Hybrid Studio</h2>
-              <p class="muted">Generate essential short 4–8s cinematic hero clips in Google Flow, then upload them with your project folder to Colab — Cell 3 automatically strips audio (<code>-an</code>) and integrates them into the 3D scene!</p>
+              <h2>🎬 Google Flow AI Video Clips (3–10s) — Smart Cutaway Integrator</h2>
+              <p class="muted">Generate short 3–10s AI video clips via Google Flow and place them at exact timestamps in any chapter (<code>full-bleed</code>, <code>split-left</code>, <code>pip-left</code>, or <code>background-blend</code>). Colab automatically strips Flow audio (<code>-an</code>) and builds crisp 8×8 GPU atlases with smooth crossfades.</p>
             </div>
-            <button id="btnAddFlowClip" class="btn btn-secondary">+ Add Flow Clip</button>
+            <div class="btn-group" style="align-items:center">
+              <select id="inFlowModel" title="Google Flow video model for 3–10s clips">
+                <option value="Omni 1.2 Flash" selected>Omni 1.2 Flash (Default · 3–10s)</option>
+                <option value="Omni 1.1 Flash">Omni 1.1 Flash</option>
+                <option value="Veo 3.1 - Fast">Veo 3.1 - Fast</option>
+                <option value="Veo 3.1 - Lite">Veo 3.1 - Lite</option>
+                <option value="Veo 3.1 - Quality">Veo 3.1 - Quality</option>
+              </select>
+              <button id="btnGenAllFlowClips" class="btn btn-gold">🎬 Generate All Missing Clips</button>
+              <button id="btnAddFlowClip" class="btn btn-secondary">+ Add 3–10s Flow Clip</button>
+            </div>
           </div>
           <div id="flowClipsContainer" class="flow-clips-list"></div>
         </div>
       </section>
 
-      <!-- TAB 4: BUILD COLAB 4K NOTEBOOK & PUBLISHERS -->
+      <!-- TAB 4: BUILD BESPOKE 4K COLAB NOTEBOOK & PUBLISHERS -->
       <section id="tab-build" class="panel">
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>🚀 Build Colab 4K Notebook &amp; Auto-Wired Publishers</h2>
-              <p class="muted">Gemini Browser authors the visual engine spec, wrapped in our AST-validated 4K Colab pipeline (NVIDIA EGL Ubuntu 24.04 safe, BT.709 NVENC, 24-segment Drive cache, auto GPU 1080p Facebook copy) + dedicated YouTube &amp; Facebook uploader notebooks.</p>
+              <h2>🚀 Build Bespoke 4K Colab Notebook &amp; Auto-Wired Publishers</h2>
+              <p class="muted">Use <strong>Claude Browser</strong> and/or <strong>Gemini Browser</strong> with your selected reference notebooks to author bespoke Three.js/GLSL 3D chapter scenes + timed 3–10s Google Flow AI video compositing, wrapped in our AST-validated 4K Colab pipeline + YouTube &amp; Facebook publishers.</p>
             </div>
-            <div class="btn-group">
-              <button id="btnGeminiBuild" class="btn btn-primary">🚀 Build Notebook (Gemini Browser)</button>
-              <button id="btnQuickAssemble" class="btn btn-secondary" title="Assemble immediately from current script without re-opening Gemini Browser">⚙️ Quick Assemble</button>
+            <div class="btn-group" style="align-items:center">
+              <select id="inBuilderEngine" title="Choose which browser AI authors the bespoke 3D notebook">
+                <option value="hybrid">🤝 Hybrid (Gemini Spec → Claude 3D Code)</option>
+                <option value="claude-browser">🧠 Claude Browser Only</option>
+                <option value="gemini-browser">⚡ Gemini Browser Only</option>
+              </select>
+              <button id="btnGeminiBuild" class="btn btn-primary">🚀 Build Bespoke Notebook</button>
+              <button id="btnRelookBuildClaude" class="btn btn-claude" title="Grab the finished response already standing on your open Claude tab &amp; build immediately">👁️ Relook Claude</button>
+              <button id="btnRelookBuildGemini" class="btn btn-secondary" title="Grab the finished response already standing on your open Gemini tab &amp; build immediately">👁️ Relook Gemini</button>
+              <button id="btnQuickAssemble" class="btn btn-secondary" title="Assemble immediately from current script &amp; bespoke code without re-opening browser AI">⚙️ Quick Assemble</button>
             </div>
           </div>
 
           <div id="deliverablesBox" class="deliverables-grid"></div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div>
+                <strong style="font-size:13.5px">📥 Paste Claude / Gemini Response Directly (No AI Re-Run)</strong>
+                <div class="muted">If Claude or Gemini finished in your Chrome tab (e.g. after a timeout), copy-paste the response (JSON spec + optional <code>javascript</code> 3D scene block) here to assemble the 4K notebook immediately.</div>
+              </div>
+              <button id="btnImportVisualResponse" class="btn btn-gold">📥 Import &amp; Build 4K Notebook</button>
+            </div>
+            <textarea id="inPastedVisualResponse" rows="5" style="width:100%" placeholder="Paste Claude or Gemini's response containing ```json ... ``` and/or ```javascript ... ``` here..."></textarea>
+          </div>
         </div>
 
         <!-- COLAB DEBUG BROWSER CONTROLLER -->

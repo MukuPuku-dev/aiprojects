@@ -14,7 +14,7 @@ const RUNTIME_LABELS = {
 };
 
 function runGdrive(args) {
-  return execFileSync('gdrive', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  return execFileSync('gdrive', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }).trim();
 }
 
 function parseDriveId(output) {

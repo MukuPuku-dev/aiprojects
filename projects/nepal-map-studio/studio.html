@@ -65,6 +65,20 @@
       width: 720px;
       height: 1280px;
     }
+    #fxOverlay {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      pointer-events: none;
+      z-index: 14;
+    }
+    body.safe-area-mode .top-hud { top: 92px; }
+    body.safe-area-mode #heroCard { top: 178px; }
+    body.safe-area-mode #nickCard { top: 172px; }
+    body.safe-area-mode #captionBar { bottom: 295px; }
+    body.safe-area-mode #photoCard { bottom: 365px; }
+    body.safe-area-mode .photo-frame { height: 265px; }
     .maplibregl-ctrl-attrib, .maplibregl-ctrl-logo { display: none !important; }
 
     /* Cinematic Vignette + Subtle 2.5D Atmospheric Depth */
@@ -194,8 +208,8 @@
     .nick-glass {
       background: rgba(9, 14, 22, 0.86);
       border: 2.5px solid var(--accent);
-      border-radius: 22px;
-      padding: 18px 22px 20px;
+      border-radius: 20px;
+      padding: 11px 18px 13px;
       box-shadow: 0 18px 48px rgba(0,0,0,0.65), 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
       backdrop-filter: blur(10px);
       text-align: center;
@@ -204,47 +218,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 5px;
     }
     .nick-counter {
       background: var(--accent);
       color: #090E16;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 900;
-      padding: 4px 16px;
+      padding: 3px 13px;
       border-radius: 999px;
     }
     .nick-tag {
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
       color: #CBD5E1;
       letter-spacing: 0.3px;
     }
     .nick-title {
-      font-size: 34px;
-      line-height: 1.25;
+      font-size: 30px;
+      line-height: 1.18;
       font-weight: 900;
       color: #FFFFFF;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       text-shadow: 0 3px 12px rgba(0,0,0,0.7);
     }
     .nick-answer-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #FFFFFF));
       color: #070B12;
-      font-size: 31px;
+      font-size: 27px;
       font-weight: 900;
-      padding: 8px 26px;
-      border-radius: 14px;
+      padding: 6px 22px;
+      border-radius: 13px;
       box-shadow: 0 10px 26px rgba(0,0,0,0.45);
       transform-origin: center;
     }
     .nick-fact {
-      margin-top: 10px;
-      font-size: 19px;
+      margin-top: 7px;
+      font-size: 17px;
       font-weight: 700;
       color: #E2E8F0;
       opacity: 0.92;
@@ -316,6 +330,103 @@
       background: var(--accent);
       border: 3px solid #FFFFFF;
       box-shadow: 0 0 0 6px rgba(245,184,46,0.32), 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    /* Lower-Screen Full-Width Place Photo Showcase (Wikimedia / Local Uploads) */
+    #photoCard {
+      position: absolute;
+      bottom: 186px;
+      left: 24px;
+      right: 24px;
+      width: 672px;
+      z-index: 21;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      will-change: transform, opacity;
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(8, 13, 22, 0.94);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.82), 0 0 28px rgba(245,184,46,0.22);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .photo-count-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #F8FAFC;
+      background: rgba(7, 11, 18, 0.78);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(6px);
+    }
+    .photo-grad {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, rgba(6,10,16,0) 0%, rgba(6,10,16,0.82) 55%, rgba(6,10,16,0.95) 100%);
+    }
+    .photo-cap {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-credit {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.82);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-attached-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .photo-attached-item {
+      display: flex; align-items: center; gap: 8px; padding: 6px;
+      background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+    }
+    .photo-attached-item img {
+      width: 56px; height: 40px; object-fit: cover; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .photo-results-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px;
+      max-height: 240px; overflow-y: auto;
+    }
+    .photo-res-tile {
+      position: relative; border-radius: 8px; overflow: hidden; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.14); background: #0B1220; aspect-ratio: 4 / 3;
+      padding: 0;
+    }
+    .photo-res-tile:hover { border-color: #F5B82E; transform: translateY(-1px); }
+    .photo-res-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-res-badge {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 2px 4px;
+      font-size: 9px; font-weight: 700; color: #F8FAFC; background: rgba(7,11,18,0.78);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* Bottom Word-Synced Karaoke Captions */
@@ -582,6 +693,7 @@
     <div id="map"></div>
     <div class="vignette"></div>
     <div class="parallax-mist" id="parallaxMist"></div>
+    <canvas id="fxOverlay" width="720" height="1280"></canvas>
 
     <div class="top-hud">
       <div class="brand-pill">
@@ -606,6 +718,17 @@
         <div class="nick-title" id="nickTitle"></div>
         <div class="nick-answer-wrap" id="nickAnswer"></div>
         <div class="nick-fact" id="nickFact"></div>
+      </div>
+    </div>
+
+    <div id="photoCard">
+      <div class="photo-frame">
+        <img id="photoCardImg" alt="" />
+        <div class="photo-count-pill" id="photoCountPill"></div>
+        <div class="photo-grad">
+          <div class="photo-cap" id="photoCap"></div>
+          <div class="photo-credit" id="photoCredit"></div>
+        </div>
       </div>
     </div>
 
@@ -676,9 +799,17 @@
       <button class="btn" id="btnGenTts" type="button" title="Makes 1 single Gemini TTS call for the whole episode and syncs word-level timestamps">🎙️ Generate 1-Shot TTS</button>
       <span id="ttsBadge" style="font-size:11.5px;font-weight:700;color:#94A3B8;padding:0 4px;">⏱ Estimated timing</span>
     </div>
+    <div class="btn-row" style="align-items:center;">
+      <button class="btn" id="btnAutoPhotos" type="button" title="1 single Gemini call chooses the best Wikimedia search query for every beat, downloads the 1st matching photo locally, and attaches it automatically">📸 Auto-Fetch AI Photos</button>
+      <span id="photoBatchBadge" style="font-size:11.5px;font-weight:700;color:#94A3B8;padding:0 4px;">1-call AI director</span>
+    </div>
     <details class="motion-box" id="publishBox">
       <summary><span>🚀 Export &amp; Publish (Colab / MP4 / YT / FB)</span><span style="font-size:11px;color:#94A3B8;">Open</span></summary>
       <div class="motion-body">
+        <label class="opt-chk" title="Uncheck to export voiceover only without background music">
+          <input type="checkbox" id="optEnableMusic" checked />
+          <span>Add Background Music (BGM)</span>
+        </label>
         <div class="btn-row">
           <button class="btn primary compact" id="btnRenderMp4" type="button" style="flex:1;" title="Fast real-time browser export (like Ink Explainer) — composites 3D WebGL map + Nepali cards + 1-shot TTS + BGM into MP4">🎬 Export MP4 (Fast)</button>
           <button class="btn compact" id="btnOpenColab" type="button" style="flex:1;" title="Creates this episode's Colab notebook, pushes to GitHub, and opens it directly in Google Colab">📓 Open in Colab</button>
@@ -686,6 +817,19 @@
         <div class="btn-row">
           <button class="btn compact" id="btnPostYouTube" type="button" style="flex:1;">📺 Post YouTube</button>
           <button class="btn compact" id="btnPostFacebook" type="button" style="flex:1;">📘 Post Facebook</button>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:7px;">
+          <div class="ed-label" style="color:#FDE68A;">✍️ Facebook / YouTube Caption (AI)</div>
+          <div class="btn-row">
+            <select class="ed-input" id="captionProvider" style="flex:0 0 135px;padding:6px 8px;font-size:12px;">
+              <option value="gemini-api">Gemini API</option>
+              <option value="gemini-browser">Gemini Browser</option>
+              <option value="claude">Claude Browser</option>
+            </select>
+            <button class="btn compact" id="btnGenCaption" type="button" style="flex:1;">✨ Generate Caption</button>
+            <button class="btn compact" id="btnCopyCaption" type="button" title="Copy caption to clipboard">📋 Copy</button>
+          </div>
+          <textarea class="ed-textarea" id="socialCaptionBox" rows="5" placeholder="Click '✨ Generate Caption' to create a viral Nepali Facebook/YouTube caption with hashtags..."></textarea>
         </div>
         <div class="ed-status" id="publishStatus">Click 🎬 Export MP4 (Fast) for 1x real-time browser export (like Ink Explainer), then post directly to YouTube or Facebook.</div>
       </div>
@@ -696,6 +840,28 @@
         <span id="totTimeTxt">00:00.0</span>
       </div>
       <input type="range" id="scrubber" min="0" max="100" step="0.05" value="0" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(15,23,42,0.65);border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <span style="font-size:11.5px;font-weight:800;color:#FDE68A;">✂️ Trim Audio &amp; Video</span>
+        <span id="trimSummaryTxt" style="font-size:11px;color:#94A3B8;">Full</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div style="display:flex;align-items:center;gap:4px;">
+          <label style="font-size:11px;color:#94A3B8;white-space:nowrap;">Start(s)</label>
+          <input type="number" id="trimStartInput" class="ed-input" step="0.1" min="0" value="0" style="padding:4px 6px;font-size:12px;width:64px;" />
+          <button type="button" class="btn compact" id="btnSetTrimStart" title="Set trim start to current scrubber time" style="padding:4px 6px;font-size:11px;">Here</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <label style="font-size:11px;color:#94A3B8;white-space:nowrap;">End(s)</label>
+          <input type="number" id="trimEndInput" class="ed-input" step="0.1" min="0" value="0" style="padding:4px 6px;font-size:12px;width:64px;" />
+          <button type="button" class="btn compact" id="btnSetTrimEnd" title="Set trim end to current scrubber time" style="padding:4px 6px;font-size:11px;">Here</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn compact" id="btnCutHook" style="flex:1;font-size:11.5px;" title="Skip the hook beat in both visuals and audio">✂️ Cut Hook (Start Beat 1)</button>
+        <button type="button" class="btn compact" id="btnResetTrim" style="font-size:11.5px;" title="Reset trim to full timeline">↺ Full</button>
+      </div>
     </div>
     <div class="opt-row">
       <label class="opt-chk" title="Toggle the Fact Chip subtitle under the answer badge">
@@ -710,6 +876,27 @@
         <input type="checkbox" id="optZoomOutHop" checked />
         <span>Zoom-Out Nepal Hop</span>
       </label>
+      <label class="opt-chk" title="Show attached real place photos (Wikimedia / local uploads) over the map">
+        <input type="checkbox" id="optShowPhotos" checked />
+        <span>Place Photos</span>
+      </label>
+      <label class="opt-chk" title="Uncheck to remove the top title/answer card completely">
+        <input type="checkbox" id="optShowTopCard" checked />
+        <span>Top Title Card</span>
+      </label>
+      <label class="opt-chk" title="Uncheck to remove the top brand pill and progress bar completely">
+        <input type="checkbox" id="optShowTopHud" checked />
+        <span>Top Brand Pill</span>
+      </label>
+      <label class="opt-chk" title="Lock camera to fit the whole map of Nepal on screen without jumping between beats">
+        <input type="checkbox" id="optFixedNepal" />
+        <span>Fixed Whole Nepal</span>
+      </label>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
+      <span style="font-size:11.5px;font-weight:700;color:#CBD5E1;white-space:nowrap;">⬆️ Bottom Text Y</span>
+      <input type="range" id="captionBottomSlider" min="40" max="900" step="5" value="145" style="flex:1;" title="Move bottom text chips up or down" />
+      <span id="captionBottomVal" style="font-size:11.5px;font-weight:800;color:#FDE68A;min-width:44px;text-align:right;">145px</span>
     </div>
 
     <details class="motion-box" id="globalMotionBox">
@@ -774,8 +961,23 @@
       caption_chunk_size: 5,
       mist_opacity: 0.22,
       spoken_district_spotlight: true,
-      spotlight_color: '#FF2D55'
+      spotlight_color: '#FF2D55',
+      number_pop: false,
+      top_hud_y: null,
+      card_top_y: null,
+      caption_bottom_y: null
     };
+
+    function getLayoutPositions(m) {
+      const safe = Boolean(m?.safe_area_mode);
+      const topHudY = (m?.top_hud_y !== null && m?.top_hud_y !== undefined && Number.isFinite(Number(m.top_hud_y)))
+        ? Number(m.top_hud_y) : (safe ? 92 : 36);
+      const cardTopY = (m?.card_top_y !== null && m?.card_top_y !== undefined && Number.isFinite(Number(m.card_top_y)))
+        ? Number(m.card_top_y) : (safe ? 172 : 128);
+      const captionBottomY = (m?.caption_bottom_y !== null && m?.caption_bottom_y !== undefined && Number.isFinite(Number(m.caption_bottom_y)))
+        ? Number(m.caption_bottom_y) : (safe ? 295 : 145);
+      return { topHudY, cardTopY, captionBottomY };
+    }
 
     function getMotion(beat) {
       const sm = (story && story.motion && typeof story.motion === 'object') ? story.motion : {};
@@ -802,6 +1004,8 @@
     let story = null;
     let districtsGeo = null;
     let borderGeo = null;
+    let intlBordersGeo = null;
+    let neighborRegionsGeo = null;
     let placesData = null;
     let timelineBeats = [];
     let totalDuration = 0;
@@ -809,8 +1013,102 @@
     let activeMarkers = [];
     let lastHighlightKey = '';
     let lastSpokenDistrictKey = '';
+    let lastSpokenNeighborKey = '';
     let lastPinKey = '';
     let lastRiverKey = '';
+    let lastOutlinePct = -1;
+    let lastSfxBeatIdx = -1;
+    let lastSfxRevealKey = '';
+    let lastSfxNumberKey = '';
+    let sfxCtx = null;
+
+    const NEP_NUM_WORDS = {
+      'शून्य': '०', 'सुन्ना': '०',
+      'एक': '१', 'दुई': '२', 'दुइ': '२', 'तीन': '३', 'चार': '४', 'पाँच': '५', 'छ': '६', 'सात': '७', 'आठ': '८', 'नौ': '९', 'दस': '१०', 'दश': '१०',
+      'एघार': '११', 'बाह्र': '१२', 'तेह्र': '१३', 'चौध': '१४', 'पन्ध्र': '१५', 'सोह्र': '१६', 'सत्र': '१७', 'अठार': '१८', 'उन्नाइस': '१९', 'बीस': '२०',
+      'एक्काइस': '२१', 'बाइस': '२२', 'तेइस': '२३', 'चौबिस': '२४', 'पच्चीस': '२५', 'पच्चिस': '२५', 'छब्बीस': '२६', 'सत्ताइस': '२७', 'सत्ताईस': '२७', 'अट्ठाइस': '२८', 'उनन्तीस': '२९', 'तीस': '३०',
+      'सैँतीस': '३७', 'सैतीस': '३७', 'सैंतीस': '३७', 'बाउन्न': '५२', 'त्रिपन्न': '५३', 'छयहत्तर': '७६', 'सतहत्तर': '७७'
+    };
+
+    function detectActiveSpokenNumber(beat, t) {
+      const words = beat?.words || [];
+      if (!words.length) return null;
+      for (let i = words.length - 1; i >= 0; i--) {
+        const w = words[i];
+        const clean = normNeWord(w.word);
+        if (!clean) continue;
+        let numDisplay = NEP_NUM_WORDS[clean] || '';
+        if (!numDisplay) {
+          const dm = clean.match(/^([०-९0-9]+)$/);
+          if (dm) numDisplay = toNep(dm[1]);
+        }
+        if (!numDisplay) continue;
+        // Hold from word start until word end + short 0.35s tail (cut early if next number starts!)
+        const holdEnd = Math.min(beat.end, w.end + 0.35);
+        if (t >= w.start && t <= holdEnd) {
+          return {
+            text: numDisplay,
+            wordIdx: i,
+            localT: t - w.start,
+            dur: Math.max(0.25, holdEnd - w.start)
+          };
+        }
+      }
+      return null;
+    }
+
+    function playProceduralSfx(kind) {
+      if (isRenderMode || !isPlaying || isExportingBrowser) return;
+      const m = getMotion(null);
+      if (!m.sfx_enabled) return;
+      try {
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+        const now = sfxCtx.currentTime;
+        if (kind === 'whoosh') {
+          const buf = sfxCtx.createBuffer(1, Math.floor(sfxCtx.sampleRate * 0.24), sfxCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / data.length);
+          const src = sfxCtx.createBufferSource();
+          src.buffer = buf;
+          const flt = sfxCtx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(320, now);
+          flt.frequency.exponentialRampToValueAtTime(1400, now + 0.14);
+          flt.frequency.exponentialRampToValueAtTime(420, now + 0.24);
+          const g = sfxCtx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.09, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          src.connect(flt); flt.connect(g); g.connect(sfxCtx.destination);
+          src.start(now);
+        } else if (kind === 'ding') {
+          const osc = sfxCtx.createOscillator();
+          const g = sfxCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.06);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.08, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(g); g.connect(sfxCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        } else if (kind === 'num_pop') {
+          const osc = sfxCtx.createOscillator();
+          const g = sfxCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(1040, now + 0.07);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(g); g.connect(sfxCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch {}
+    }
     let isPlaying = false;
     let currentT = 0;
     let rafId = null;
@@ -906,12 +1204,54 @@
 
     function applyVisualStyleFromMotion() {
       const m = getMotion(null);
+      const theme = m.map_theme || 'satellite_3d';
+      const isDarkFlat = theme === 'dark_navy_flat';
+      const isSatFlat = theme === 'satellite_flat';
+      document.body.classList.toggle('safe-area-mode', Boolean(m.safe_area_mode));
+      const pos = getLayoutPositions(m);
+      const topHudEl = document.querySelector('.top-hud');
+      const heroEl = document.getElementById('heroCard');
+      const nickEl = document.getElementById('nickCard');
+      const capEl = document.getElementById('captionBar');
+      if (topHudEl) {
+        topHudEl.style.top = `${pos.topHudY}px`;
+        topHudEl.style.display = (!story || story.show_top_hud !== false) ? '' : 'none';
+      }
+      const showTopCard = !story || story.show_top_card !== false;
+      if (heroEl) {
+        heroEl.style.top = `${pos.cardTopY + 6}px`;
+        heroEl.style.display = showTopCard ? '' : 'none';
+      }
+      if (nickEl) {
+        nickEl.style.top = `${pos.cardTopY}px`;
+        nickEl.style.display = showTopCard ? '' : 'none';
+      }
+      if (capEl) capEl.style.bottom = `${pos.captionBottomY}px`;
+      const stage = document.getElementById('stageWrap');
+      const mapEl = document.getElementById('map');
+      if (stage) stage.style.background = isDarkFlat ? '#060D1F' : '#081018';
+      if (mapEl) mapEl.style.background = isDarkFlat ? '#060D1F' : '#081018';
       const mist = document.getElementById('parallaxMist');
       if (mist) mist.style.opacity = String(clamp01(Number(m.mist_opacity ?? 0.22)));
       if (!map || !map.isStyleLoaded()) return;
       try {
-        map.setTerrain({ source: 'terrainDem', exaggeration: Math.max(0.2, Math.min(4.0, Number(m.terrain_exaggeration ?? 2.0))) });
+        if (isDarkFlat || isSatFlat || Number(m.terrain_exaggeration ?? 2.0) <= 0.05) {
+          map.setTerrain(null);
+        } else {
+          map.setTerrain({ source: 'terrainDem', exaggeration: Math.max(0.2, Math.min(4.0, Number(m.terrain_exaggeration ?? 2.0))) });
+        }
       } catch {}
+      if (map.getLayer('sat-bg')) {
+        map.setLayoutProperty('sat-bg', 'visibility', isDarkFlat ? 'none' : 'visible');
+        map.setPaintProperty('sat-bg', 'raster-brightness-max', isSatFlat ? 0.68 : 0.86);
+      }
+      if (map.getLayer('district-base-fill')) {
+        map.setPaintProperty('district-base-fill', 'fill-color', isDarkFlat ? '#101C36' : (isSatFlat ? '#060D1F' : '#0A1412'));
+        map.setPaintProperty('district-base-fill', 'fill-opacity', isDarkFlat ? 0.92 : (isSatFlat ? 0.22 : 0.28));
+      }
+      if (map.getLayer('district-base-line')) {
+        map.setPaintProperty('district-base-line', 'line-color', isDarkFlat ? 'rgba(148,163,184,0.22)' : 'rgba(255,255,255,0.40)');
+      }
       const vis = m.show_nepal_border !== false ? 'visible' : 'none';
       if (map.getLayer('nepal-border-line')) {
         map.setLayoutProperty('nepal-border-line', 'visibility', vis);
@@ -921,6 +1261,562 @@
       if (map.getLayer('nepal-border-glow')) {
         map.setLayoutProperty('nepal-border-glow', 'visibility', vis);
         map.setPaintProperty('nepal-border-glow', 'line-color', m.border_glow_color || '#FACC15');
+      }
+    }
+
+    function updateSelfDrawingOutline(pct) {
+      if (!map || !map.isStyleLoaded() || !borderGeo?.features?.[0]) return;
+      const clamped = clamp01(pct);
+      const q = Math.round(clamped * 100);
+      if (q === lastOutlinePct) return;
+      lastOutlinePct = q;
+      const src = map.getSource('nepalBorder');
+      if (!src) return;
+      if (q >= 100) {
+        src.setData(borderGeo);
+        return;
+      }
+      const geom = borderGeo.features[0].geometry;
+      const coords = geom.type === 'LineString' ? geom.coordinates : (geom.coordinates?.[0] || []);
+      const count = Math.max(2, Math.floor(coords.length * clamped));
+      src.setData({
+        type: 'FeatureCollection',
+        features: [{
+          type: 'Feature',
+          properties: {},
+          geometry: { type: 'LineString', coordinates: coords.slice(0, count) }
+        }]
+      });
+    }
+
+    function renderFxOverlay(ctx, beat, localT, t) {
+      const W = 720, H = 1280;
+      ctx.clearRect(0, 0, W, H);
+      if (!story || !map) return;
+      const fx = beat?.fx || {};
+      const exBox = story.extreme_box || null;
+      const m = getMotion(beat);
+      const fontFamily = "'Noto Sans Devanagari', system-ui, sans-serif";
+
+      // Dim-everything-else vignette when spotlighting an extreme point
+      if (fx.dim_rest) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(4, 9, 20, 0.34)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
+      // 1. Beat 1: Four small colored dots flashing on the borders
+      if (fx.flash_four_dots && exBox) {
+        const keys = ['east', 'south', 'north', 'west'];
+        keys.forEach((k, idx) => {
+          const item = exBox[k];
+          if (!item) return;
+          const pt = map.project([item.lon, item.lat]);
+          const phase = (localT * 2.4 - idx * 0.35);
+          const pulse = 0.5 + 0.5 * Math.sin(phase * Math.PI);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 10 + pulse * 14, 0, Math.PI * 2);
+          ctx.strokeStyle = item.color;
+          ctx.globalAlpha = 0.35 + pulse * 0.5;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 7 + pulse * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = item.color;
+          ctx.globalAlpha = 0.95;
+          ctx.shadowColor = item.color;
+          ctx.shadowBlur = 16;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      // 2. Quiz countdown check (West beat holds reveal until localT >= quiz_countdown_sec)
+      const quizSec = Number(fx.quiz_countdown_sec || 0);
+      const isQuizWaiting = quizSec > 0 && localT < quizSec;
+
+      // 3. Accumulating Parallel Tangent Extreme Lines (exact vertical/horizontal in Web Mercator!)
+      if (exBox && Array.isArray(fx.revealed_lines) && fx.revealed_lines.length) {
+        const activeAnim = fx.animate_line || '';
+        const revealedNow = fx.revealed_lines.filter(k => !(isQuizWaiting && k === activeAnim));
+
+        // Optional Bounding Box light fill + Width/Height arrows on finale!
+        if (fx.show_box_fill && revealedNow.includes('east') && revealedNow.includes('west') && revealedNow.includes('north') && revealedNow.includes('south')) {
+          const pE = map.project([exBox.east.lon, exBox.east.lat]);
+          const pW = map.project([exBox.west.lon, exBox.west.lat]);
+          const pN = map.project([exBox.north.lon, exBox.north.lat]);
+          const pS = map.project([exBox.south.lon, exBox.south.lat]);
+          const rx = pW.x, ry = pN.y, rw = pE.x - pW.x, rh = pS.y - pN.y;
+          const fillAlpha = 0.12 * clamp01(localT / 0.8);
+          ctx.save();
+          ctx.fillStyle = `rgba(244, 63, 94, ${fillAlpha.toFixed(3)})`;
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(rx, ry, rw, rh);
+
+          if (fx.show_dimensions) {
+            const dimU = clamp01((localT - 0.55) / 0.65);
+            ctx.globalAlpha = dimU;
+            // East-West Width Arrow (below South line)
+            const wy = Math.min(H - 310, pS.y + 34);
+            ctx.strokeStyle = '#FDE047';
+            ctx.fillStyle = '#FDE047';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(pW.x + 8, wy);
+            ctx.lineTo(pE.x - 8, wy);
+            ctx.stroke();
+            // Left/Right arrowheads
+            ctx.beginPath(); ctx.moveTo(pW.x + 2, wy); ctx.lineTo(pW.x + 14, wy - 6); ctx.lineTo(pW.x + 14, wy + 6); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(pE.x - 2, wy); ctx.lineTo(pE.x - 14, wy - 6); ctx.lineTo(pE.x - 14, wy + 6); ctx.closePath(); ctx.fill();
+
+            ctx.font = `800 18px ${fontFamily}`;
+            const wLbl = '↔ पूर्व–पश्चिम ~८८५ कि.मी.';
+            const wtw = ctx.measureText(wLbl).width + 24;
+            drawRoundRect(ctx, (pW.x + pE.x - wtw) / 2, wy - 15, wtw, 30, 15);
+            ctx.fillStyle = 'rgba(6, 13, 31, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = '#FDE047';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.fillStyle = '#FDE047';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(wLbl, (pW.x + pE.x) / 2, wy + 1);
+
+            // North-South Height Arrow (left of West line or right of East line)
+            const hx = Math.max(46, pW.x - 26);
+            ctx.strokeStyle = '#38BDF8';
+            ctx.fillStyle = '#38BDF8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(hx, pN.y + 8);
+            ctx.lineTo(hx, pS.y - 8);
+            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(hx, pN.y + 2); ctx.lineTo(hx - 6, pN.y + 14); ctx.lineTo(hx + 6, pN.y + 14); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(hx, pS.y - 2); ctx.lineTo(hx - 6, pS.y - 14); ctx.lineTo(hx + 6, pS.y - 14); ctx.closePath(); ctx.fill();
+
+            const hLbl = '↕ ~१९३ कि.मी.';
+            const htw = ctx.measureText(hLbl).width + 20;
+            drawRoundRect(ctx, Math.max(12, hx - htw / 2 + 34), (pN.y + pS.y) / 2 - 14, htw, 28, 14);
+            ctx.fillStyle = 'rgba(6, 13, 31, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.fillStyle = '#E0F2FE';
+            ctx.fillText(hLbl, Math.max(12, hx - htw / 2 + 34) + htw / 2, (pN.y + pS.y) / 2 + 1);
+          }
+          ctx.restore();
+        }
+
+        for (const k of revealedNow) {
+          const item = exBox[k];
+          if (!item) continue;
+          const pt = map.project([item.lon, item.lat]);
+          const isVertical = (k === 'east' || k === 'west');
+          const isAnimating = (k === activeAnim);
+          const animStart = quizSec > 0 ? quizSec : 1.15;
+          const lineU = isAnimating ? easeInOutCubic(clamp01((localT - animStart) / 0.85)) : 1.0;
+          if (lineU <= 0.01) continue;
+
+          ctx.save();
+          ctx.strokeStyle = item.color;
+          ctx.shadowColor = item.color;
+          ctx.shadowBlur = isAnimating ? 18 : 11;
+          ctx.lineWidth = isAnimating ? 3.2 : 2.2;
+          ctx.globalAlpha = isAnimating ? 0.96 : 0.78;
+          ctx.beginPath();
+          if (isVertical) {
+            const topY = lerp(pt.y, 0, lineU);
+            const botY = lerp(pt.y, H, lineU);
+            ctx.moveTo(pt.x, topY);
+            ctx.lineTo(pt.x, botY);
+          } else {
+            const leftX = lerp(pt.x, 0, lineU);
+            const rightX = lerp(pt.x, W, lineU);
+            ctx.moveTo(leftX, pt.y);
+            ctx.lineTo(rightX, pt.y);
+          }
+          ctx.stroke();
+
+          // Coordinate end-label pill on the line
+          if (lineU > 0.65) {
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = clamp01((lineU - 0.65) / 0.35);
+            ctx.font = `800 15px ${fontFamily}`;
+            const lw = ctx.measureText(item.label).width + 18;
+            const lh = 26;
+            let lx, ly;
+            if (isVertical) {
+              lx = Math.max(10, Math.min(W - lw - 10, pt.x - lw / 2));
+              ly = k === 'east' ? (m.safe_area_mode ? 430 : 390) : (H - 360);
+            } else {
+              lx = k === 'south' ? (W - lw - 18) : 18;
+              ly = Math.max(200, Math.min(H - 320, pt.y - lh - 8));
+            }
+            drawRoundRect(ctx, lx, ly, lw, lh, 13);
+            ctx.fillStyle = 'rgba(6, 13, 31, 0.90)';
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = item.color;
+            ctx.stroke();
+            ctx.fillStyle = item.color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(item.label, lx + lw / 2, ly + lh / 2 + 1);
+          }
+          ctx.restore();
+        }
+      }
+
+      // 4. Pulsing Dot + Expanding Sonar Ring on Active Extreme Point
+      if (fx.extreme && exBox && exBox[fx.extreme] && !isQuizWaiting) {
+        const item = exBox[fx.extreme];
+        const pt = map.project([item.lon, item.lat]);
+        const ringPhase = (localT * 1.15) % 1;
+        const ringPhase2 = ((localT * 1.15) + 0.5) % 1;
+        ctx.save();
+        [ringPhase, ringPhase2].forEach(rp => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 10 + rp * 54, 0, Math.PI * 2);
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 3 * (1 - rp) + 1;
+          ctx.globalAlpha = (1 - rp) * 0.85;
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = item.color;
+        ctx.shadowColor = item.color;
+        ctx.shadowBlur = 22;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Ticking Coordinate Counter Telemetry Pill
+      if (fx.counter && !isQuizWaiting) {
+        const cStart = quizSec > 0 ? quizSec : 0.6;
+        const u = easeInOutCubic(clamp01((localT - cStart) / 1.25));
+        const curDeg = Math.round(fx.counter.deg * u);
+        const curMin = Math.round(fx.counter.min * u);
+        const txt = `${String(curDeg).padStart(2, '0')}°${String(curMin).padStart(2, '0')}′ ${fx.counter.dir}`;
+        ctx.save();
+        ctx.font = `900 28px ${fontFamily}`;
+        const tw = ctx.measureText(txt).width + 44;
+        const th = 46;
+        const cx = (W - tw) / 2;
+        const nickEl = document.getElementById('nickCard');
+        const measuredBottom = (nickEl && nickEl.offsetHeight > 40)
+          ? (nickEl.offsetTop + nickEl.offsetHeight + 12)
+          : (getLayoutPositions(m).cardTopY + 195);
+        const cy = measuredBottom;
+        ctx.globalAlpha = clamp01((localT - cStart + 0.15) / 0.3);
+        drawRoundRect(ctx, cx, cy, tw, th, 14);
+        ctx.fillStyle = 'rgba(6, 13, 31, 0.90)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = fx.counter.color || '#F5B82E';
+        ctx.shadowColor = fx.counter.color || '#F5B82E';
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = fx.counter.color || '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, W / 2, cy + th / 2 + 1);
+        ctx.restore();
+      }
+
+      // 6. West Quiz 3-Second Countdown Overlay
+      if (isQuizWaiting) {
+        const rem = Math.max(1, Math.ceil(quizSec - localT));
+        const frac = 1 - ((quizSec - localT) / quizSec);
+        ctx.save();
+        const qx = W / 2, qy = 690;
+        ctx.beginPath();
+        ctx.arc(qx, qy, 76, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 13, 31, 0.90)';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.28)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(qx, qy, 76, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
+        ctx.strokeStyle = '#22D3EE';
+        ctx.lineWidth = 6;
+        ctx.shadowColor = '#22D3EE';
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.font = `900 58px ${fontFamily}`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`? ${toNep(rem)}`, qx, qy + 3);
+
+        ctx.font = `800 22px ${fontFamily}`;
+        const hint = 'कमेन्टमा अनुमान गर्नुस् 👇';
+        const hw = ctx.measureText(hint).width + 34;
+        drawRoundRect(ctx, qx - hw / 2, qy + 92, hw, 38, 19);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.18)';
+        ctx.fill();
+        ctx.strokeStyle = '#22D3EE';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.fillStyle = '#E0F2FE';
+        ctx.fillText(hint, qx, qy + 112);
+        ctx.restore();
+      }
+
+      // 7. Corner Mini-Map when zoomed in (stays inside safe area!)
+      if (m.show_minimap && map.getZoom() > 6.3 && borderGeo?.features?.[0]) {
+        const mw = 178, mh = 104;
+        const mx = W - mw - 24;
+        const my = m.safe_area_mode ? (H - 395) : (H - 255);
+        ctx.save();
+        drawRoundRect(ctx, mx, my, mw, mh, 14);
+        ctx.fillStyle = 'rgba(6, 13, 31, 0.86)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+        ctx.stroke();
+
+        // Project Nepal outline into mini-map bounds [79.8..88.5] x [26.1..30.7]
+        const geom = borderGeo.features[0].geometry;
+        const coords = geom.type === 'LineString' ? geom.coordinates : (geom.coordinates?.[0] || []);
+        const step = Math.max(1, Math.floor(coords.length / 240));
+        const projMini = (lon, lat) => [
+          mx + 12 + ((lon - 79.8) / (88.5 - 79.8)) * (mw - 24),
+          my + mh - 12 - ((lat - 26.1) / (30.7 - 26.1)) * (mh - 24)
+        ];
+        ctx.beginPath();
+        for (let i = 0; i < coords.length; i += step) {
+          const [px, py] = projMini(coords[i][0], coords[i][1]);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+        ctx.fill();
+        ctx.strokeStyle = '#F43F5E';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Current camera / extreme dot on mini-map
+        const dotLon = (fx.extreme && exBox?.[fx.extreme]) ? exBox[fx.extreme].lon : map.getCenter().lng;
+        const dotLat = (fx.extreme && exBox?.[fx.extreme]) ? exBox[fx.extreme].lat : map.getCenter().lat;
+        const dotColor = (fx.extreme && exBox?.[fx.extreme]) ? exBox[fx.extreme].color : '#FDE047';
+        const [dx, dy] = projMini(dotLon, dotLat);
+        ctx.beginPath();
+        ctx.arc(dx, dy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.shadowColor = dotColor;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8. Clear China (North) & India (South/East/West) Border Labels when show_intl_borders is active
+      if (fx.show_intl_borders || fx.highlight_border_length_yellow) {
+        const activeSide = fx.active_intl_side || 'both';
+        const isYellowLen = Boolean(fx.highlight_border_length_yellow);
+        const pChina = map.project([84.3, 29.65]);
+        const pIndia = map.project([84.3, 26.85]);
+        const pMid = map.project([84.15, 28.35]);
+        const drawBorderBadge = (text, x, y, color, active) => {
+          ctx.save();
+          ctx.globalAlpha = active ? 0.98 : 0.62;
+          ctx.font = `800 18px ${fontFamily}`;
+          const bw = ctx.measureText(text).width + 26;
+          const bh = 32;
+          const bx = Math.max(18, Math.min(W - bw - 18, x - bw / 2));
+          const by = Math.max(380, Math.min(H - 340, y - bh / 2));
+          drawRoundRect(ctx, bx, by, bw, bh, 16);
+          ctx.fillStyle = 'rgba(6, 13, 31, 0.90)';
+          ctx.fill();
+          ctx.lineWidth = active ? 2.2 : 1.4;
+          ctx.strokeStyle = color;
+          if (active) { ctx.shadowColor = color; ctx.shadowBlur = 14; }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bx + bw / 2, by + bh / 2 + 1);
+          ctx.restore();
+        };
+        if (isYellowLen) {
+          // Animated 3-phase moving-dot border tracer synced to narrator's words!
+          // Phase 1: Total Nepal border (Yellow #FDE047)
+          // Phase 2: India border (Cyan #00E5FF) when narrator says "भारततर्फ"
+          // Phase 3: China border (Red #FF3B30) when narrator says "चीनतर्फ"
+          const words = beat.words || [];
+          let tIndia = beat.start + beat.duration * 0.44;
+          let tChina = beat.start + beat.duration * 0.72;
+          for (const w of words) {
+            const cw = normNeWord(w.word);
+            if (cw.startsWith('भारत')) { tIndia = w.start; break; }
+          }
+          for (const w of words) {
+            const cw = normNeWord(w.word);
+            if (cw.startsWith('चीन')) { tChina = w.start; break; }
+          }
+          const drawMovingTrace = (coords, progress, color, glowColor, width) => {
+            if (!coords || coords.length < 2 || progress <= 0.005) return;
+            const p = clamp01(progress);
+            const maxIdx = Math.max(1, Math.min(coords.length - 1, Math.floor(p * (coords.length - 1))));
+            const stride = Math.max(1, Math.floor(coords.length / 260));
+            ctx.save();
+            ctx.beginPath();
+            let headPt = null;
+            for (let i = 0; i <= maxIdx; i += stride) {
+              const pt = map.project(coords[i]);
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+              headPt = pt;
+            }
+            const lastPt = map.project(coords[maxIdx]);
+            ctx.lineTo(lastPt.x, lastPt.y);
+            headPt = lastPt;
+
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = glowColor;
+            ctx.shadowColor = glowColor;
+            ctx.shadowBlur = 18;
+            ctx.lineWidth = width + 5;
+            ctx.globalAlpha = 0.55;
+            ctx.stroke();
+
+            ctx.shadowBlur = 8;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.globalAlpha = 0.98;
+            ctx.stroke();
+
+            // Glowing moving tracer dot at the leading edge while tracing
+            if (headPt && p < 0.995) {
+              ctx.beginPath();
+              ctx.arc(headPt.x, headPt.y, 13, 0, Math.PI * 2);
+              ctx.fillStyle = glowColor;
+              ctx.globalAlpha = 0.42;
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(headPt.x, headPt.y, 7.5, 0, Math.PI * 2);
+              ctx.fillStyle = '#FFFFFF';
+              ctx.shadowColor = color;
+              ctx.shadowBlur = 20;
+              ctx.globalAlpha = 1;
+              ctx.fill();
+              ctx.lineWidth = 2.5;
+              ctx.strokeStyle = color;
+              ctx.stroke();
+            }
+            ctx.restore();
+          };
+
+          const fullCoords = borderGeo?.features?.[0]?.geometry?.coordinates || [];
+          const indiaFeat = (intlBordersGeo?.features || []).find(f => f.properties?.side === 'india');
+          const chinaFeat = (intlBordersGeo?.features || []).find(f => f.properties?.side === 'china');
+          const indiaCoords = indiaFeat?.geometry?.coordinates || [];
+          const chinaCoords = chinaFeat?.geometry?.coordinates || [];
+
+          const totalDurP1 = Math.max(1.2, (tIndia - beat.start) * 0.92);
+          const totalDurP2 = Math.max(1.0, (tChina - tIndia) * 0.90);
+          const totalDurP3 = Math.max(1.0, (beat.end - tChina) * 0.82);
+
+          const p1 = clamp01((t - beat.start) / totalDurP1);
+          const p2 = t >= tIndia ? clamp01((t - tIndia) / totalDurP2) : 0;
+          const p3 = t >= tChina ? clamp01((t - tChina) / totalDurP3) : 0;
+
+          drawMovingTrace(fullCoords, p1, '#FDE047', '#FACC15', 5.2);
+          if (p2 > 0) drawMovingTrace(indiaCoords, p2, '#00E5FF', '#22D3EE', 5.8);
+          if (p3 > 0) drawMovingTrace(chinaCoords, p3, '#FF3B30', '#EF4444', 5.8);
+
+          drawBorderBadge('कुल सिमाना: २,९२६ कि.मी.', pMid.x, pMid.y, '#FDE047', t < tIndia);
+          if (p2 > 0.05) drawBorderBadge('▼ भारत सिमाना: १,६९० कि.मी.', pIndia.x, Math.max(pIndia.y, 825), '#22D3EE', t >= tIndia && t < tChina);
+          if (p3 > 0.05) drawBorderBadge('▲ चीन सिमाना: १,२३६ कि.मी.', pChina.x, Math.min(pChina.y, 495), '#FF4D4D', t >= tChina);
+        } else {
+          drawBorderBadge('▲ चीन सिमाना (उत्तर)', pChina.x, Math.min(pChina.y, 495), '#FF6B6B', activeSide === 'china' || activeSide === 'both');
+          drawBorderBadge('▼ भारत सिमाना (दक्षिण • पूर्व • पश्चिम)', pIndia.x, Math.max(pIndia.y, 825), '#FB923C', activeSide === 'india' || activeSide === 'both');
+        }
+      }
+
+      // 8b. Center-Screen Kinetic Number Focus Pop (survives only while the number is spoken!)
+      if (m.number_pop || fx.number_pop) {
+        const numHit = detectActiveSpokenNumber(beat, t);
+        if (numHit) {
+          const popU = clamp01(numHit.localT / 0.16);
+          const fadeOut = clamp01((numHit.dur - numHit.localT) / 0.16);
+          const alpha = Math.min(1, popU * 1.4) * fadeOut;
+          const sc = 0.65 + 0.35 * easeOutBack(popU);
+          const accent = beat.accent || '#FACC15';
+          const cx = W / 2;
+          const cy = H * 0.50;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(cx, cy);
+          ctx.scale(sc, sc);
+
+          // Expanding soft aura ring
+          ctx.beginPath();
+          ctx.arc(0, 0, 108 + (1 - fadeOut) * 24, 0, Math.PI * 2);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 4;
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.stroke();
+
+          // Solid dark-glass circular badge
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(0, 0, 98, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(6, 13, 31, 0.90)';
+          ctx.shadowColor = accent;
+          ctx.shadowBlur = 32;
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = accent;
+          ctx.stroke();
+
+          // Giant bold Nepali number
+          ctx.shadowColor = 'rgba(0,0,0,0.9)';
+          ctx.shadowBlur = 14;
+          ctx.font = `900 106px ${fontFamily}`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(numHit.text, 0, 8);
+          ctx.restore();
+        }
+      }
+
+      // 9. Soft Fade-Out at end of Closing Card
+      if (fx.fade_out_end) {
+        const rem = Math.max(0, beat.duration - localT);
+        if (rem < 0.75) {
+          ctx.save();
+          ctx.fillStyle = `rgba(6, 13, 31, ${(1 - rem / 0.75).toFixed(3)})`;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
       }
     }
 
@@ -970,6 +1866,32 @@
         wrap.appendChild(inp);
         return wrap;
       };
+
+      // Row 0: Map Background Theme
+      const themeWrap = document.createElement('div');
+      themeWrap.className = 'ed-field';
+      themeWrap.innerHTML = `<label class="ed-label">Map Background</label>`;
+      const themeSel = document.createElement('select');
+      themeSel.className = 'ed-input';
+      [
+        ['satellite_3d', 'Satellite 3D Terrain (Default)'],
+        ['satellite_flat', 'Satellite Flat (Exact Parallel Lines)'],
+        ['dark_navy_flat', 'Dark Navy Flat (Minimal)']
+      ].forEach(([val, txt]) => {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = txt;
+        if ((m.map_theme || 'satellite_3d') === val) o.selected = true;
+        themeSel.appendChild(o);
+      });
+      themeSel.onchange = () => {
+        story.motion.map_theme = themeSel.value;
+        markDirty(true);
+        applyVisualStyleFromMotion();
+        applyStateAt(currentT);
+      };
+      themeWrap.appendChild(themeSel);
+      box.appendChild(themeWrap);
 
       // Row 1: Card Animation Style & Caption Chunk Size
       const r1 = document.createElement('div');
@@ -1042,6 +1964,72 @@
       r5.appendChild(makeColor('Border Line', 'border_color'));
       r5.appendChild(makeColor('Border Glow', 'border_glow_color'));
       box.appendChild(r5);
+
+      // Row 6: Custom Overlay Positioning (Top Pill Y, Card Top Y, Bottom Caption Y)
+      const pos = getLayoutPositions(m);
+      const r6 = document.createElement('div');
+      r6.className = 'ed-grid3';
+      const makePosNum = (label, key, curVal, min, max) => {
+        const w = document.createElement('div');
+        w.className = 'ed-field';
+        w.innerHTML = `<label class="ed-label">${label}</label>`;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'ed-input';
+        inp.min = String(min);
+        inp.max = String(max);
+        inp.step = '4';
+        inp.value = String(curVal);
+        inp.addEventListener('input', () => {
+          const v = parseFloat(inp.value);
+          if (!Number.isFinite(v)) return;
+          story.motion[key] = v;
+          markDirty(true);
+          applyVisualStyleFromMotion();
+          applyStateAt(currentT);
+        });
+        w.appendChild(inp);
+        return w;
+      };
+      r6.appendChild(makePosNum('Top Pill Y', 'top_hud_y', pos.topHudY, 10, 320));
+      r6.appendChild(makePosNum('Card Top Y', 'card_top_y', pos.cardTopY, 60, 480));
+      r6.appendChild(makePosNum('Caption Bot Y', 'caption_bottom_y', pos.captionBottomY, 40, 950));
+      box.appendChild(r6);
+
+      // Row 7: Number Focus Pop + SFX toggles
+      const r7 = document.createElement('div');
+      r7.className = 'opt-row';
+      const numChkWrap = document.createElement('label');
+      numChkWrap.className = 'opt-chk';
+      const numChk = document.createElement('input');
+      numChk.type = 'checkbox';
+      numChk.checked = Boolean(m.number_pop);
+      numChk.onchange = () => {
+        story.motion.number_pop = numChk.checked;
+        markDirty(true);
+        applyStateAt(currentT);
+      };
+      numChkWrap.appendChild(numChk);
+      const numSp = document.createElement('span');
+      numSp.textContent = 'Number Focus Pop';
+      numChkWrap.appendChild(numSp);
+      r7.appendChild(numChkWrap);
+
+      const sfxChkWrap = document.createElement('label');
+      sfxChkWrap.className = 'opt-chk';
+      const sfxChk = document.createElement('input');
+      sfxChk.type = 'checkbox';
+      sfxChk.checked = Boolean(m.sfx_enabled);
+      sfxChk.onchange = () => {
+        story.motion.sfx_enabled = sfxChk.checked;
+        markDirty(true);
+      };
+      sfxChkWrap.appendChild(sfxChk);
+      const sfxSp = document.createElement('span');
+      sfxSp.textContent = 'Pop/Whoosh Tone';
+      sfxChkWrap.appendChild(sfxSp);
+      r7.appendChild(sfxChkWrap);
+      box.appendChild(r7);
     }
 
     function rebuildBeatWords(tlBeat) {
@@ -1551,6 +2539,272 @@
 
       camDet.appendChild(camBody);
       fieldsEl.appendChild(camDet);
+
+      // ── Place Photos Picker (Wikimedia Commons / Optional Pexels & Unsplash / Local Upload) ──
+      const photoDet = document.createElement('details');
+      photoDet.className = 'motion-box';
+      photoDet.open = Array.isArray(sBeat.photos) && sBeat.photos.length > 0;
+      const photoCount = Array.isArray(sBeat.photos) ? sBeat.photos.length : 0;
+      photoDet.innerHTML = `<summary><span>📸 Place Photos (${photoCount})</span><span style="font-size:11px;color:#94A3B8;">Wikimedia / Upload</span></summary>`;
+      const photoBody = document.createElement('div');
+      photoBody.className = 'motion-body';
+
+      const attachedWrap = document.createElement('div');
+      attachedWrap.className = 'photo-attached-list';
+      const renderAttachedPhotos = () => {
+        attachedWrap.innerHTML = '';
+        const list = Array.isArray(sBeat.photos) ? sBeat.photos : [];
+        const sumSpan = photoDet.querySelector('summary span');
+        if (sumSpan) sumSpan.textContent = `📸 Place Photos (${list.length})`;
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:11px;color:#94A3B8;';
+          empty.textContent = 'No photos attached yet. Search Wikimedia Commons below or upload a local image.';
+          attachedWrap.appendChild(empty);
+          return;
+        }
+        list.forEach((ph, pIdx) => {
+          const row = document.createElement('div');
+          row.className = 'photo-attached-item';
+          const img = document.createElement('img');
+          img.src = ph.url || '';
+          img.alt = ph.caption || '';
+          const meta = document.createElement('div');
+          meta.style.cssText = 'flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;';
+          const capIn = document.createElement('input');
+          capIn.className = 'ed-input';
+          capIn.style.cssText = 'padding:4px 6px;font-size:11.5px;';
+          capIn.placeholder = 'Caption (e.g. मुस्ताङ)';
+          capIn.value = ph.caption || '';
+          capIn.oninput = () => {
+            sBeat.photos[pIdx].caption = capIn.value;
+            if (tBeat.photos && tBeat.photos[pIdx]) tBeat.photos[pIdx].caption = capIn.value;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+          const credTxt = document.createElement('div');
+          credTxt.style.cssText = 'font-size:10px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+          credTxt.textContent = ph.credit || ph.source || 'Local photo';
+          meta.appendChild(capIn);
+          meta.appendChild(credTxt);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn compact';
+          delBtn.style.cssText = 'padding:4px 7px;color:#FCA5A5;';
+          delBtn.textContent = '✕';
+          delBtn.title = 'Remove photo';
+          delBtn.onclick = () => {
+            sBeat.photos.splice(pIdx, 1);
+            tBeat.photos = sBeat.photos.map(x => ({ ...x }));
+            markDirty(true);
+            renderAttachedPhotos();
+            applyStateAt(currentT);
+          };
+          row.appendChild(img);
+          row.appendChild(meta);
+          row.appendChild(delBtn);
+          attachedWrap.appendChild(row);
+        });
+      };
+      renderAttachedPhotos();
+      photoBody.appendChild(attachedWrap);
+
+      const inferQuery = () => {
+        if (sBeat.photo_query) return sBeat.photo_query;
+        const dists = sBeat.highlight_districts || [];
+        if (dists.length) {
+          const names = dists.slice(0, 2).map(k => {
+            const info = findDistrictByKey(k);
+            return info?.en || String(k).replace(/_/g, ' ');
+          });
+          return names.join(' ') + ' Nepal';
+        }
+        const p0 = (sBeat.pins || [])[0];
+        if (p0?.en) return `${p0.en} Nepal`;
+        if (p0?.ne) return `${p0.ne} Nepal`;
+        return (sBeat.target || sBeat.headline || 'Nepal').trim();
+      };
+
+      const searchRow = document.createElement('div');
+      searchRow.className = 'btn-row';
+      const qInput = document.createElement('input');
+      qInput.type = 'text';
+      qInput.className = 'ed-input';
+      qInput.style.flex = '1';
+      qInput.placeholder = 'Search place (e.g. Pokhara, Mustang, Rara Lake)...';
+      qInput.value = inferQuery();
+      searchRow.appendChild(qInput);
+      photoBody.appendChild(searchRow);
+
+      const actionRow = document.createElement('div');
+      actionRow.className = 'btn-row';
+      const btnSearchWiki = document.createElement('button');
+      btnSearchWiki.type = 'button';
+      btnSearchWiki.className = 'btn primary compact';
+      btnSearchWiki.style.flex = '1';
+      btnSearchWiki.textContent = '🔍 Search Wikimedia';
+
+      const btnSearchGeo = document.createElement('button');
+      btnSearchGeo.type = 'button';
+      btnSearchGeo.className = 'btn compact';
+      btnSearchGeo.style.flex = '1';
+      btnSearchGeo.textContent = '📍 Nearby GPS';
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.style.display = 'none';
+      const btnUpload = document.createElement('button');
+      btnUpload.type = 'button';
+      btnUpload.className = 'btn compact';
+      btnUpload.textContent = '📁 Upload';
+      btnUpload.onclick = () => fileInput.click();
+
+      actionRow.appendChild(btnSearchWiki);
+      actionRow.appendChild(btnSearchGeo);
+      actionRow.appendChild(btnUpload);
+      actionRow.appendChild(fileInput);
+      photoBody.appendChild(actionRow);
+
+      const photoStatus = document.createElement('div');
+      photoStatus.className = 'ed-status';
+      photoStatus.textContent = 'Free & video-safe: Wikimedia Commons (CC) + optional Pexels/Unsplash + local upload.';
+      photoBody.appendChild(photoStatus);
+
+      const resultsGrid = document.createElement('div');
+      resultsGrid.className = 'photo-results-grid';
+      photoBody.appendChild(resultsGrid);
+
+      const attachPhotoObj = (obj) => {
+        if (!Array.isArray(sBeat.photos)) sBeat.photos = [];
+        sBeat.photos.push(obj);
+        tBeat.photos = sBeat.photos.map(x => ({ ...x }));
+        preloadPhotoUrl(obj.url);
+        markDirty(true);
+        renderAttachedPhotos();
+        applyStateAt(currentT);
+      };
+
+      fileInput.onchange = async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        photoStatus.textContent = '⏳ Saving local photo...';
+        const dataUrl = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(fr.result);
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+        });
+        let localUrl = dataUrl;
+        try {
+          const resp = await fetch('/api/nepal-map-studio/save-photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dataUrl, filenameHint: `${sBeat.id || 'beat'}_${file.name}` }),
+          });
+          const jd = await resp.json();
+          if (resp.ok && jd.ok && jd.localUrl) localUrl = jd.localUrl;
+        } catch {}
+        attachPhotoObj({
+          url: localUrl,
+          caption: sBeat.target || (sBeat.pins?.[0]?.ne || ''),
+          credit: 'Local Photo',
+          source: 'local',
+        });
+        photoStatus.textContent = '✅ Local photo attached! Click Save Changes to keep it.';
+        fileInput.value = '';
+      };
+
+      const runPhotoSearch = async (mode) => {
+        const q = qInput.value.trim();
+        const p0 = (sBeat.pins || [])[0];
+        const lat = typeof p0?.lat === 'number' ? p0.lat : (typeof sBeat.camera?.lat === 'number' ? sBeat.camera.lat : null);
+        const lon = typeof p0?.lon === 'number' ? p0.lon : (typeof sBeat.camera?.lon === 'number' ? sBeat.camera.lon : null);
+        photoStatus.textContent = mode === 'geo' ? '⏳ Searching geotagged photos near this pin...' : `⏳ Searching Wikimedia Commons for "${q}"...`;
+        resultsGrid.innerHTML = '';
+        let photos = [];
+        try {
+          const resp = await fetch('/api/nepal-map-studio/search-photos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: q, lat, lon, mode, limit: 12 }),
+          });
+          if (resp.ok) {
+            const jd = await resp.json();
+            if (jd.ok && Array.isArray(jd.photos)) photos = jd.photos;
+          }
+        } catch {}
+
+        if (!photos.length) {
+          try {
+            const qs = mode === 'geo' && lat !== null && lon !== null
+              ? new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'geosearch', ggscoord: `${lat.toFixed(5)}|${lon.toFixed(5)}`, ggsradius: '10000', ggsnamespace: '6', ggslimit: '18', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1200' })
+              : new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: `filetype:bitmap ${q || 'Nepal'}`, gsrnamespace: '6', gsrlimit: '18', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1200' });
+            const wr = await fetch(`https://commons.wikimedia.org/w/api.php?${qs.toString()}`);
+            if (wr.ok) {
+              const wd = await wr.json();
+              const pages = Object.values(wd?.query?.pages || {});
+              photos = pages.map(p => {
+                const info = (p.imageinfo || [])[0];
+                if (!info || !/^image\/(jpeg|jpg|png|webp)$/i.test(info.mime || '')) return null;
+                if ((info.width || 0) < 450 || (info.height || 0) < 300) return null;
+                const cleanTitle = String(p.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/_/g, ' ');
+                const lic = String(info.extmetadata?.LicenseShortName?.value || 'CC / Wikimedia').replace(/<[^>]+>/g, '');
+                return { title: cleanTitle, thumbUrl: info.thumburl || info.url, url: info.thumburl || info.url, credit: `Wikimedia Commons (${lic})`, license: lic, source: 'wikimedia-direct' };
+              }).filter(Boolean).slice(0, 12);
+            }
+          } catch {}
+        }
+
+        if (!photos.length) {
+          photoStatus.textContent = '⚠️ No photos found. Try a broader English place name (e.g. "Mustang Nepal" or "Pokhara").';
+          return;
+        }
+        photoStatus.textContent = `Found ${photos.length} free photo(s) — click any photo to attach & cache locally:`;
+        photos.forEach(item => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'photo-res-tile';
+          tile.title = `${item.title}\n${item.credit}`;
+          const img = document.createElement('img');
+          img.src = item.thumbUrl || item.url;
+          img.loading = 'lazy';
+          const badge = document.createElement('div');
+          badge.className = 'photo-res-badge';
+          badge.textContent = item.title || item.source;
+          tile.appendChild(img);
+          tile.appendChild(badge);
+          tile.onclick = async () => {
+            photoStatus.textContent = `⏳ Downloading "${(item.title || 'photo').slice(0, 32)}" locally...`;
+            let savedUrl = item.url;
+            try {
+              const sr = await fetch('/api/nepal-map-studio/save-photo', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: item.url, filenameHint: `${sBeat.id || 'beat'}_${q.slice(0, 20)}` }),
+              });
+              const sj = await sr.json();
+              if (sr.ok && sj.ok && sj.localUrl) savedUrl = sj.localUrl;
+            } catch {}
+            attachPhotoObj({
+              url: savedUrl,
+              caption: sBeat.target || (sBeat.pins?.[0]?.ne || '') || (item.title || '').slice(0, 28),
+              credit: item.credit || 'Wikimedia Commons',
+              source: item.source || 'wikimedia',
+            });
+            photoStatus.textContent = `✅ Attached (${savedUrl})! Click Save Changes to persist.`;
+          };
+          resultsGrid.appendChild(tile);
+        });
+      };
+
+      btnSearchWiki.onclick = () => runPhotoSearch('text');
+      btnSearchGeo.onclick = () => runPhotoSearch('geo');
+      qInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); runPhotoSearch('text'); } };
+
+      photoDet.appendChild(photoBody);
+      fieldsEl.appendChild(photoDet);
     }
 
     function buildEstimatedTimeline(st) {
@@ -1646,35 +2900,133 @@
       return '';
     }
 
-    function updateSpokenDistrictSpotlight(spokenKey, beatAccent, spotlightHex) {
+    const NEPAL_PROVINCE_WORDS = [
+      { id: 1, ne: 'कोशी', matches: ['कोशी', 'कोशीप्रदेश'] },
+      { id: 2, ne: 'मधेश', matches: ['मधेश', 'मधेस'] },
+      { id: 3, ne: 'बागमती', matches: ['बागमती', 'वागमती'] },
+      { id: 4, ne: 'गण्डकी', matches: ['गण्डकी'] },
+      { id: 5, ne: 'लुम्बिनी', matches: ['लुम्बिनी'] },
+      { id: 6, ne: 'कर्णाली', matches: ['कर्णाली'] },
+      { id: 7, ne: 'सुदूरपश्चिम', matches: ['सुदूरपश्चिम', 'सुदुरपश्चिम'] },
+    ];
+
+    const NEIGHBOR_REGION_WORDS = [
+      { key: 'sikkim', ne: 'सिक्किम', matches: ['सिक्किम'] },
+      { key: 'west_bengal', ne: 'पश्चिम बङ्गाल', matches: ['पश्चिम बङ्गाल', 'बङ्गाल', 'बंगाल'] },
+      { key: 'bihar', ne: 'बिहार', matches: ['बिहार'] },
+      { key: 'uttar_pradesh', ne: 'उत्तर प्रदेश', matches: ['उत्तर प्रदेश'] },
+      { key: 'uttarakhand', ne: 'उत्तराखण्ड', matches: ['उत्तराखण्ड', 'उत्तराखंड'] },
+      { key: 'tibet', ne: 'तिब्बत (चीन)', matches: ['तिब्बत'] },
+    ];
+
+    function detectSpokenProvince(beat, t) {
+      const words = beat?.words || [];
+      if (!words.length) return null;
+      let activeIdx = -1;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start) activeIdx = i;
+      }
+      if (activeIdx < 0) return null;
+      for (let i = activeIdx; i >= 0; i--) {
+        const w1 = normNeWord(words[i].word);
+        for (const p of NEPAL_PROVINCE_WORDS) {
+          if (p.matches.some(m => w1 === m || w1.startsWith(m))) {
+            const keys = (districtsGeo?.features || [])
+              .filter(f => Number(f.properties?.province_id) === p.id)
+              .map(f => f.properties.key);
+            if (keys.length) return { keys, pinNe: p.ne, id: p.id };
+          }
+        }
+      }
+      return null;
+    }
+
+    function detectSpokenNeighborRegion(beat, t) {
+      const words = beat?.words || [];
+      if (!words.length) return null;
+      let activeIdx = -1;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start) activeIdx = i;
+      }
+      if (activeIdx < 0) return null;
+      for (let i = activeIdx; i >= 0; i--) {
+        const w1 = normNeWord(words[i].word);
+        const w2 = i > 0 ? (normNeWord(words[i - 1].word) + ' ' + w1) : '';
+        for (const r of NEIGHBOR_REGION_WORDS) {
+          if (r.matches.some(m => (w2 && (w2 === m || w2.startsWith(m))) || (w1 && (w1 === m || w1.startsWith(m))))) {
+            return r;
+          }
+        }
+      }
+      return null;
+    }
+
+    function updateSpokenNeighborSpotlight(spokenNeigh) {
       if (!map || !map.isStyleLoaded()) return;
-      // Pick high-contrast spotlight color (vivid crimson-red by default; bright neon cyan if province is already red/pink)
+      const key = spokenNeigh?.key || '';
+      const nKey = `${key}|${activeMarkers.length}`;
+      if (nKey === lastSpokenNeighborKey) return;
+      lastSpokenNeighborKey = nKey;
+
+      const filterExpr = key ? ['==', ['get', 'key'], key] : ['==', ['get', 'key'], '__none__'];
+      if (map.getLayer('neighbor-regions-fill')) {
+        map.setPaintProperty('neighbor-regions-fill', 'fill-opacity', key ? 0.16 : 0.34);
+      }
+      if (map.getLayer('neighbor-spoken-fill')) {
+        map.setFilter('neighbor-spoken-fill', filterExpr);
+      }
+      if (map.getLayer('neighbor-spoken-glow')) {
+        map.setFilter('neighbor-spoken-glow', filterExpr);
+      }
+      if (map.getLayer('neighbor-spoken-line')) {
+        map.setFilter('neighbor-spoken-line', filterExpr);
+      }
+      if (key && spokenNeigh?.ne) {
+        const targetNe = normNeWord(spokenNeigh.ne);
+        for (const m of activeMarkers) {
+          const el = m.getElement();
+          if (!el) continue;
+          const pNe = normNeWord(el.dataset.pinNe || '');
+          if (pNe === targetNe) {
+            el.classList.add('spoken');
+            el.classList.remove('dimmed');
+          } else {
+            el.classList.remove('spoken');
+            el.classList.add('dimmed');
+          }
+        }
+      }
+    }
+
+    function updateSpokenDistrictSpotlight(spokenKeys, beatAccent, spotlightHex, pinLabelOverride = '') {
+      if (!map || !map.isStyleLoaded()) return;
+      const keysArr = Array.isArray(spokenKeys) ? spokenKeys.filter(Boolean) : (spokenKeys ? [spokenKeys] : []);
       const accentLower = String(beatAccent || '').toLowerCase();
       let color = spotlightHex || '#FF2D55';
       const redAccents = ['#f43f5e', '#ef4444', '#ec4899', '#ff2d55', '#dc2626'];
       if (redAccents.includes(accentLower) && redAccents.includes(color.toLowerCase())) {
         color = '#00E5FF';
       }
-      const sKey = `${spokenKey}|${color}|${activeMarkers.length}`;
+      const sKey = `${keysArr.join(',')}|${color}|${pinLabelOverride}|${activeMarkers.length}`;
       if (sKey === lastSpokenDistrictKey) return;
       lastSpokenDistrictKey = sKey;
 
-      const filterExpr = spokenKey
-        ? ['==', ['get', 'key'], spokenKey]
+      const hasSpoken = keysArr.length > 0;
+      const filterExpr = hasSpoken
+        ? ['in', ['get', 'key'], ['literal', keysArr]]
         : ['==', ['get', 'key'], '__none__'];
 
-      // Dim the surrounding province highlight slightly when spotlighting 1 spoken district so it pops dramatically!
       if (map.getLayer('district-hl-fill')) {
-        map.setPaintProperty('district-hl-fill', 'fill-opacity', spokenKey ? 0.24 : 0.54);
+        map.setPaintProperty('district-hl-fill', 'fill-opacity', hasSpoken ? 0.24 : 0.54);
       }
       if (map.getLayer('district-hl-glow')) {
-        map.setPaintProperty('district-hl-glow', 'line-opacity', spokenKey ? 0.28 : 0.82);
+        map.setPaintProperty('district-hl-glow', 'line-opacity', hasSpoken ? 0.28 : 0.82);
       }
 
       if (map.getLayer('district-spoken-fill')) {
         map.setFilter('district-spoken-fill', filterExpr);
         map.setPaintProperty('district-spoken-fill', 'fill-color', color);
-        map.setPaintProperty('district-spoken-fill', 'fill-opacity', 0.88);
+        map.setPaintProperty('district-spoken-fill', 'fill-opacity', 0.84);
       }
       if (map.getLayer('district-spoken-glow')) {
         map.setFilter('district-spoken-glow', filterExpr);
@@ -1684,18 +3036,18 @@
         map.setFilter('district-spoken-line', filterExpr);
       }
 
-      // Keep all district names visible (compact when 4+ pins), pop the spoken one on top
-      const info = spokenKey ? findDistrictByKey(spokenKey) : null;
-      const targetNe = normNeWord(info?.ne || '');
+      // Keep all labels visible, pop the spoken district/province label on top
+      const info = (keysArr.length === 1) ? findDistrictByKey(keysArr[0]) : null;
+      const targetNe = normNeWord(pinLabelOverride || info?.ne || '');
       const isCrowded = activeMarkers.length >= 4;
       for (const m of activeMarkers) {
         const el = m.getElement();
         if (!el) continue;
         el.classList.toggle('crowd-label', isCrowded);
         const pNe = normNeWord(el.dataset.pinNe || '');
-        if (!spokenKey || !targetNe) {
+        if (!hasSpoken || !targetNe) {
           el.classList.remove('spoken', 'dimmed');
-        } else if (pNe === targetNe) {
+        } else if (pNe === targetNe || pNe.startsWith(targetNe)) {
           el.classList.add('spoken');
           el.classList.remove('dimmed');
         } else {
@@ -1756,6 +3108,16 @@
       const c0 = prevBeat.camera;
       const c1 = curBeat.camera;
       const m = getMotion(curBeat);
+      const bottomPad = Number.isFinite(Number(m.map_bottom_padding)) ? Math.max(0, Number(m.map_bottom_padding)) : 400;
+      if (m.fixed_whole_nepal) {
+        return {
+          center: [84.12, 28.38],
+          zoom: 5.72,
+          pitch: 30,
+          bearing: 0,
+          padding: { top: 0, bottom: bottomPad, left: 0, right: 0 },
+        };
+      }
       const wantNepalHop = (m.zoom_out_hop !== false)
         && beatIdx > 0
         && curBeat.kind === 'nickname'
@@ -1809,7 +3171,13 @@
         pitch = c1.pitch + Number(m.hold_pitch_delta ?? 2.5) * holdU;
         bearing = c1.bearing + Number(m.hold_bearing_delta ?? 4.5) * holdU;
       }
-      return { center: [lon, lat], zoom, pitch, bearing };
+      return {
+        center: [lon, lat],
+        zoom,
+        pitch,
+        bearing,
+        padding: { top: 0, bottom: bottomPad, left: 0, right: 0 },
+      };
     }
 
     function applyCardAnim(el, localT, style, isHero) {
@@ -1836,6 +3204,108 @@
       }
     }
 
+    const photoImgCache = new Map();
+    function preloadPhotoUrl(url) {
+      if (!url || photoImgCache.has(url)) return photoImgCache.get(url) || null;
+      const img = new Image();
+      if (/^https?:\/\//i.test(url)) img.crossOrigin = 'anonymous';
+      img.src = url;
+      photoImgCache.set(url, img);
+      return img;
+    }
+    function preloadStoryPhotos(st) {
+      for (const b of (st?.beats || [])) {
+        for (const ph of (b.photos || [])) {
+          if (ph?.url) preloadPhotoUrl(ph.url);
+        }
+      }
+    }
+    function getActiveBeatPhoto(beat, localT, isQuizWaiting) {
+      if (!beat || isQuizWaiting) return null;
+      if (story && story.show_photos === false) return null;
+      const list = Array.isArray(beat.photos) ? beat.photos.filter(p => p && p.url) : [];
+      if (!list.length) return null;
+      const appearAt = 0.36;
+      const u = clamp01((localT - appearAt) / 0.36);
+      if (u <= 0.001) return null;
+      const dur = Math.max(0.8, Number(beat.duration || beat.duration_est || 3.8) - appearAt);
+      const elapsed = Math.max(0, localT - appearAt);
+      const segDur = dur / list.length;
+      const idx = Math.min(list.length - 1, Math.floor(elapsed / Math.max(0.4, segDur)));
+      const segProg = clamp01((elapsed - idx * segDur) / Math.max(0.4, segDur));
+      const easeOut3 = 1 - Math.pow(1 - u, 3);
+      return {
+        photo: list[idx],
+        index: idx,
+        total: list.length,
+        opacity: u,
+        scaleIn: 0.9 + 0.1 * easeOutBack(u),
+        ty: (1 - easeOut3) * 22,
+        kenBurns: 1.0 + 0.09 * segProg,
+      };
+    }
+    function getPhotoPlaceOnlyCaption(beat, photo) {
+      let raw = String(photo?.caption || '').trim();
+      if (raw && raw.includes(',')) raw = raw.split(',')[0].trim();
+      if (!raw) {
+        raw = String((beat?.pins?.[0]?.ne || '') || beat?.nickname || '').trim();
+      }
+      return raw;
+    }
+    function getFirstTopicStartSec() {
+      if (!timelineBeats.length) return 0;
+      const firstTopic = timelineBeats.find(b => b.kind !== 'hook');
+      return (timelineBeats[0]?.kind === 'hook' && firstTopic) ? Number(firstTopic.start || 0) : 0;
+    }
+    function getTrimRange() {
+      const dur = Math.max(0.1, Number(totalDuration || 0));
+      let s = (story && Number.isFinite(Number(story.trim_start))) ? Number(story.trim_start) : getFirstTopicStartSec();
+      let e = (story && Number.isFinite(Number(story.trim_end)) && Number(story.trim_end) > 0) ? Number(story.trim_end) : dur;
+      s = Math.max(0, Math.min(dur - 0.2, s));
+      e = Math.max(s + 0.2, Math.min(dur, e));
+      return { start: s, end: e, duration: Math.max(0.2, e - s) };
+    }
+    function syncTrimControls() {
+      if (isRenderMode) return;
+      const tr = getTrimRange();
+      const inS = document.getElementById('trimStartInput');
+      const inE = document.getElementById('trimEndInput');
+      const sum = document.getElementById('trimSummaryTxt');
+      if (inS) inS.value = tr.start.toFixed(1);
+      if (inE) inE.value = tr.end.toFixed(1);
+      if (sum) {
+        const isTrimmed = tr.start > 0.05 || tr.end < totalDuration - 0.05;
+        sum.textContent = isTrimmed ? `${tr.start.toFixed(1)}s → ${tr.end.toFixed(1)}s (${tr.duration.toFixed(1)}s)` : `Full (${totalDuration.toFixed(1)}s)`;
+        sum.style.color = isTrimmed ? '#34D399' : '#94A3B8';
+      }
+    }
+    function renderPhotoCard(beat, localT, isQuizWaiting) {
+      const card = document.getElementById('photoCard');
+      if (!card) return;
+      const st = getActiveBeatPhoto(beat, localT, isQuizWaiting);
+      if (!st) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px) scale(0.95)';
+        return;
+      }
+      const imgEl = document.getElementById('photoCardImg');
+      if (imgEl && imgEl.getAttribute('data-src') !== st.photo.url) {
+        imgEl.setAttribute('data-src', st.photo.url);
+        imgEl.src = st.photo.url;
+      }
+      if (imgEl) imgEl.style.transform = `scale(${st.kenBurns.toFixed(4)})`;
+      const pillEl = document.getElementById('photoCountPill');
+      if (pillEl) {
+        pillEl.textContent = st.total > 1 ? `📷 ${toNep(st.index + 1)} / ${toNep(st.total)}` : '📷 स्थल तस्वीर';
+      }
+      const capEl = document.getElementById('photoCap');
+      if (capEl) capEl.textContent = getPhotoPlaceOnlyCaption(beat, st.photo);
+      const credEl = document.getElementById('photoCredit');
+      if (credEl) credEl.textContent = st.photo.credit || '';
+      card.style.opacity = String(st.opacity);
+      card.style.transform = `translateY(${st.ty.toFixed(1)}px) scale(${st.scaleIn.toFixed(4)})`;
+    }
+
     function applyStateAt(t) {
       if (!timelineBeats.length) return;
       currentT = Math.max(0, Math.min(totalDuration, t));
@@ -1849,28 +3319,122 @@
       const accent = beat.accent || '#F5B82E';
       setAccent(accent);
 
-      // Progress bar
-      document.getElementById('progressFill').style.width = `${(currentT / Math.max(0.1, totalDuration)) * 100}%`;
+      // Progress bar (respects trim start/end)
+      const trProg = getTrimRange();
+      const progPct = clamp01((currentT - trProg.start) / Math.max(0.1, trProg.duration)) * 100;
+      document.getElementById('progressFill').style.width = `${progPct}%`;
 
       // Subtle 2.5D foreground parallax mist drift
       const mist = document.getElementById('parallaxMist');
       mist.style.opacity = String(clamp01(Number(m.mist_opacity ?? 0.22)));
       mist.style.transform = `translate3d(${Math.sin(currentT * 0.45) * 28}px, ${Math.cos(currentT * 0.32) * 14}px, 0)`;
 
-      // Map camera + highlights + pins + spoken-district spotlight
+      // Map camera + highlights + pins + spoken-district spotlight + FX overlay
+      const fx = beat.fx || {};
+      const quizSec = Number(fx.quiz_countdown_sec || 0);
+      const isQuizWaiting = quizSec > 0 && localT < quizSec;
       const cam = evalCameraAt(bIdx, localT);
       if (map) map.jumpTo(cam);
-      updateMapHighlights(beat.highlight_districts || [], accent, beat.show_river || '');
-      updatePins(beat.pins || [], accent);
-      const spokenKey = (m.spoken_district_spotlight !== false) ? detectSpokenDistrictKey(beat, currentT) : '';
-      updateSpokenDistrictSpotlight(spokenKey, accent, m.spotlight_color || '#FACC15');
+
+      if (bIdx !== lastSfxBeatIdx) {
+        lastSfxBeatIdx = bIdx;
+        if (bIdx > 0) playProceduralSfx('whoosh');
+      }
+      const revealTriggerKey = `${bIdx}:${isQuizWaiting ? 'wait' : 'rev'}`;
+      if (!isQuizWaiting && fx.extreme && revealTriggerKey !== lastSfxRevealKey && localT >= (quizSec > 0 ? quizSec : 0.45)) {
+        lastSfxRevealKey = revealTriggerKey;
+        playProceduralSfx('ding');
+      }
+      if (m.number_pop || fx.number_pop) {
+        const numHit = detectActiveSpokenNumber(beat, currentT);
+        const nKey = numHit ? `${bIdx}:${numHit.wordIdx}:${numHit.text}` : '';
+        if (nKey && nKey !== lastSfxNumberKey) {
+          lastSfxNumberKey = nKey;
+          playProceduralSfx('num_pop');
+        } else if (!nKey) {
+          lastSfxNumberKey = '';
+        }
+      }
+
+      if (fx.draw_outline) {
+        updateSelfDrawingOutline(easeInOutCubic(clamp01(localT / Math.max(0.6, beat.duration * 0.88))));
+      } else {
+        updateSelfDrawingOutline(1);
+      }
+
+      updateMapHighlights(isQuizWaiting ? [] : (beat.highlight_districts || []), accent, beat.show_river || '');
+      if (map && map.isStyleLoaded() && map.getLayer('china-border-line')) {
+        const showIntl = Boolean(fx.show_intl_borders);
+        const side = fx.active_intl_side || 'both';
+        const visIntl = showIntl ? 'visible' : 'none';
+        ['china-border-glow', 'china-border-line', 'india-border-glow', 'india-border-line'].forEach(id => {
+          if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visIntl);
+        });
+        if (showIntl) {
+          const chinaHot = side === 'china' || side === 'both';
+          const indiaHot = side === 'india' || side === 'both';
+          map.setPaintProperty('china-border-line', 'line-width', chinaHot ? 5.2 : 2.6);
+          map.setPaintProperty('china-border-glow', 'line-opacity', chinaHot ? 0.90 : 0.30);
+          map.setPaintProperty('india-border-line', 'line-width', indiaHot ? 5.2 : 2.6);
+          map.setPaintProperty('india-border-glow', 'line-opacity', indiaHot ? 0.90 : 0.30);
+        }
+
+        // Keep base Nepal border subtle on Beat 10 so the animated Yellow/Cyan/Red tracer dots pop cleanly!
+        if (map.getLayer('nepal-border-line') && map.getLayer('nepal-border-glow')) {
+          if (fx.highlight_border_length_yellow) {
+            map.setPaintProperty('nepal-border-line', 'line-color', 'rgba(255,255,255,0.28)');
+            map.setPaintProperty('nepal-border-line', 'line-width', 1.8);
+            map.setPaintProperty('nepal-border-glow', 'line-opacity', 0.0);
+          } else {
+            map.setPaintProperty('nepal-border-line', 'line-color', m.border_color || '#FDE047');
+            map.setPaintProperty('nepal-border-line', 'line-width', Math.max(0.5, Number(m.border_width ?? 3.2)));
+            map.setPaintProperty('nepal-border-glow', 'line-color', m.border_glow_color || '#FACC15');
+            map.setPaintProperty('nepal-border-glow', 'line-width', 9);
+            map.setPaintProperty('nepal-border-glow', 'line-opacity', 0.65);
+          }
+        }
+
+        // Neighboring Indian states & Tibet boundaries (Beat 11)
+        const visNeigh = fx.show_neighbor_regions ? 'visible' : 'none';
+        ['neighbor-regions-fill', 'neighbor-regions-line', 'neighbor-spoken-fill', 'neighbor-spoken-glow', 'neighbor-spoken-line'].forEach(id => {
+          if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visNeigh);
+        });
+      }
+      updatePins(isQuizWaiting ? [] : (beat.pins || []), accent);
+
+      // Spoken Nepal district OR Nepal province spotlight!
+      const spokenProv = (!isQuizWaiting && (beat.highlight_districts || []).length >= 8)
+        ? detectSpokenProvince(beat, currentT)
+        : null;
+      if (spokenProv && !m.spoken_district_spotlight) {
+        updateSpokenDistrictSpotlight(spokenProv.keys, accent, '#FF2D55', spokenProv.pinNe);
+      } else if (m.spoken_district_spotlight !== false) {
+        const spokenKey = detectSpokenDistrictKey(beat, currentT);
+        updateSpokenDistrictSpotlight(spokenKey, accent, m.spotlight_color || '#FF2D55');
+      } else {
+        updateSpokenDistrictSpotlight([], accent, '#FF2D55');
+      }
+
+      // Spoken Indian state / Tibet spotlight on Beat 11!
+      const spokenNeigh = fx.show_neighbor_regions ? detectSpokenNeighborRegion(beat, currentT) : null;
+      updateSpokenNeighborSpotlight(spokenNeigh);
+
+      const fxCanvas = document.getElementById('fxOverlay');
+      if (fxCanvas) {
+        const fctx = fxCanvas.getContext('2d');
+        if (fctx) renderFxOverlay(fctx, beat, localT, currentT);
+      }
 
       // Kinetic UI cards
       const heroEl = document.getElementById('heroCard');
       const nickEl = document.getElementById('nickCard');
       const animStyle = m.card_anim_style || 'pop';
+      const showTopCard = !story || story.show_top_card !== false;
 
-      if (beat.kind === 'hook' || beat.kind === 'outro') {
+      if (!showTopCard) {
+        heroEl.style.opacity = '0';
+        nickEl.style.opacity = '0';
+      } else if (beat.kind === 'hook' || beat.kind === 'outro') {
         nickEl.style.opacity = '0';
         applyCardAnim(heroEl, localT, animStyle, true);
         document.getElementById('heroBadge').textContent = beat.badge || '';
@@ -1879,22 +3443,24 @@
       } else {
         heroEl.style.opacity = '0';
         applyCardAnim(nickEl, localT, animStyle, false);
-        const ansU = clamp01((localT - 0.32) / 0.32);
+        const ansStart = quizSec > 0 ? quizSec : 0.32;
+        const ansU = clamp01((localT - ansStart) / 0.32);
         const ansSc = ansU > 0 ? easeOutBack(ansU) : 0.7;
         document.getElementById('nickCounter').textContent = `#${toNep(beat.index || bIdx)} / ${toNep(totalNickBeats)}`;
         const tagEl = document.getElementById('nickTag');
         if (tagEl) tagEl.textContent = beat.tag || 'भौगोलिक उपनाम';
         document.getElementById('nickTitle').textContent = beat.nickname || '';
         const ansEl = document.getElementById('nickAnswer');
-        ansEl.textContent = `📍 ${beat.target || ''}`;
-        ansEl.style.opacity = String(ansU);
-        ansEl.style.transform = `scale(${ansSc})`;
+        ansEl.textContent = isQuizWaiting ? '❓ अनुमान गर्नुहोस्...' : `📍 ${beat.target || ''}`;
+        ansEl.style.opacity = isQuizWaiting ? '0.92' : String(ansU);
+        ansEl.style.transform = isQuizWaiting ? 'scale(1)' : `scale(${ansSc})`;
         const factEl = document.getElementById('nickFact');
-        const showFact = (!story || story.show_fact_chip !== false) && String(beat.fact_chip || '').trim().length > 0;
+        const showFact = !isQuizWaiting && (!story || story.show_fact_chip !== false) && String(beat.fact_chip || '').trim().length > 0;
         factEl.style.display = showFact ? '' : 'none';
         factEl.textContent = showFact ? beat.fact_chip : '';
       }
 
+      renderPhotoCard(beat, localT, isQuizWaiting);
       renderCaptions(beat, currentT);
 
       // Update editor HUD
@@ -1979,11 +3545,13 @@
       if (!isPlaying) return;
       const dt = Math.min(0.1, (now - lastPerf) / 1000);
       lastPerf = now;
+      const tr = getTrimRange();
       const audioEl = document.getElementById('voiceAudio');
       const nextT = (audioEl && audioEl.src && !audioEl.paused) ? audioEl.currentTime : (currentT + dt);
-      if (nextT >= totalDuration) {
-        applyStateAt(totalDuration);
+      if (nextT >= tr.end) {
+        applyStateAt(tr.end);
         isPlaying = false;
+        if (audioEl && audioEl.src) audioEl.pause();
         document.getElementById('btnPlay').textContent = '▶ Play Preview';
         return;
       }
@@ -2029,14 +3597,21 @@
       activeBeatIdx = -1;
       lastHighlightKey = '';
       lastSpokenDistrictKey = '';
+      lastSpokenNeighborKey = '';
       lastPinKey = '';
       lastRiverKey = '';
+      lastOutlinePct = -1;
+      lastSfxBeatIdx = -1;
+      lastSfxRevealKey = '';
+      lastSfxNumberKey = '';
       markDirty(false);
 
       const stRes = await fetch(storyFile, { cache: 'no-store' }).then(r => r.json());
       story = stRes;
       if (story.show_fact_chip === undefined) story.show_fact_chip = true;
       if (story.show_captions === undefined) story.show_captions = true;
+      if (story.show_photos === undefined) story.show_photos = true;
+      preloadStoryPhotos(story);
       ensureStoryMotion();
       totalNickBeats = Math.max(1, (story.beats || []).filter(b => b.kind === 'nickname').length);
       document.getElementById('brandText').textContent = story.brand_pill || 'नेपाल चिनौं • भूगोल';
@@ -2085,6 +3660,14 @@
         const chkFact = document.getElementById('optShowFactChip');
         const chkCap = document.getElementById('optShowCaptions');
         const chkHop = document.getElementById('optZoomOutHop');
+        const chkMusic = document.getElementById('optEnableMusic');
+        if (chkMusic) {
+          chkMusic.checked = story.enable_music !== false;
+          chkMusic.onchange = () => {
+            story.enable_music = chkMusic.checked;
+            markDirty(true);
+          };
+        }
         if (chkFact) {
           chkFact.checked = story.show_fact_chip !== false;
           chkFact.onchange = () => {
@@ -2107,6 +3690,59 @@
             story.motion.zoom_out_hop = chkHop.checked;
             story.zoom_out_between_beats = chkHop.checked;
             markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        const chkPhotos = document.getElementById('optShowPhotos');
+        if (chkPhotos) {
+          chkPhotos.checked = story.show_photos !== false;
+          chkPhotos.onchange = () => {
+            story.show_photos = chkPhotos.checked;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        const chkTopCard = document.getElementById('optShowTopCard');
+        if (chkTopCard) {
+          chkTopCard.checked = story.show_top_card !== false;
+          chkTopCard.onchange = () => {
+            story.show_top_card = chkTopCard.checked;
+            markDirty(true);
+            applyVisualStyleFromMotion();
+            applyStateAt(currentT);
+          };
+        }
+        const chkTopHud = document.getElementById('optShowTopHud');
+        if (chkTopHud) {
+          chkTopHud.checked = story.show_top_hud !== false;
+          chkTopHud.onchange = () => {
+            story.show_top_hud = chkTopHud.checked;
+            markDirty(true);
+            applyVisualStyleFromMotion();
+            applyStateAt(currentT);
+          };
+        }
+        const chkFixedNepal = document.getElementById('optFixedNepal');
+        if (chkFixedNepal) {
+          chkFixedNepal.checked = Boolean(story.motion?.fixed_whole_nepal);
+          chkFixedNepal.onchange = () => {
+            story.motion.fixed_whole_nepal = chkFixedNepal.checked;
+            markDirty(true);
+            applyStateAt(currentT);
+          };
+        }
+        const capSlider = document.getElementById('captionBottomSlider');
+        const capVal = document.getElementById('captionBottomVal');
+        if (capSlider) {
+          const curY = getLayoutPositions(story.motion || {}).captionBottomY;
+          capSlider.value = String(curY);
+          if (capVal) capVal.textContent = `${curY}px`;
+          capSlider.oninput = () => {
+            const v = Math.max(40, Math.min(950, Number(capSlider.value) || 145));
+            story.motion.caption_bottom_y = v;
+            if (capVal) capVal.textContent = `${v}px`;
+            markDirty(true);
+            applyVisualStyleFromMotion();
             applyStateAt(currentT);
           };
         }
@@ -2143,13 +3779,17 @@
     }
 
     async function initStudio() {
-      const [distRes, borderRes, placesRes] = await Promise.all([
+      const [distRes, borderRes, intlRes, neighRes, placesRes] = await Promise.all([
         fetch('nepal_data/nepal_districts_enriched.geojson', { cache: 'no-store' }).then(r => r.json()),
         fetch('nepal_data/nepal_border.geojson', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('nepal_data/nepal_china_india_borders.geojson', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('nepal_data/neighbor_regions.geojson', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch('nepal_data/nepal_places.json', { cache: 'no-store' }).then(r => r.json()),
       ]);
       districtsGeo = distRes;
       borderGeo = borderRes || { type: 'FeatureCollection', features: [] };
+      intlBordersGeo = intlRes || { type: 'FeatureCollection', features: [] };
+      neighborRegionsGeo = neighRes || { type: 'FeatureCollection', features: [] };
       placesData = placesRes;
 
       await loadStoryData(storyFile, timelineFile);
@@ -2187,16 +3827,27 @@
             },
             districts: { type: 'geojson', data: districtsGeo },
             nepalBorder: { type: 'geojson', data: borderGeo },
+            intlBorders: { type: 'geojson', data: intlBordersGeo },
+            neighborRegions: { type: 'geojson', data: neighborRegionsGeo },
             koshiRiver: { type: 'geojson', data: koshiGeo }
           },
           terrain: { source: 'terrainDem', exaggeration: Number(m.terrain_exaggeration ?? 2.0) },
           layers: [
             { id: 'sat-bg', type: 'raster', source: 'satellite', paint: { 'raster-brightness-max': 0.86, 'raster-contrast': 0.16, 'raster-saturation': 0.12 } },
+            { id: 'neighbor-regions-fill', type: 'fill', source: 'neighborRegions', layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.34 } },
+            { id: 'neighbor-regions-line', type: 'line', source: 'neighborRegions', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 3.0, 'line-opacity': 0.95 } },
+            { id: 'neighbor-spoken-fill', type: 'fill', source: 'neighborRegions', filter: ['==', ['get', 'key'], '__none__'], layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.78 } },
+            { id: 'neighbor-spoken-glow', type: 'line', source: 'neighborRegions', filter: ['==', ['get', 'key'], '__none__'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FDE047', 'line-width': 14, 'line-blur': 8, 'line-opacity': 0.95 } },
+            { id: 'neighbor-spoken-line', type: 'line', source: 'neighborRegions', filter: ['==', ['get', 'key'], '__none__'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 3.8 } },
             { id: 'district-base-fill', type: 'fill', source: 'districts', paint: { 'fill-color': '#0A1412', 'fill-opacity': 0.28 } },
             { id: 'district-base-line', type: 'line', source: 'districts', paint: { 'line-color': 'rgba(255,255,255,0.42)', 'line-width': 1.1 } },
             { id: 'district-hl-fill', type: 'fill', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'fill-color': '#F5B82E', 'fill-opacity': 0.56 } },
             { id: 'nepal-border-glow', type: 'line', source: 'nepalBorder', layout: { visibility: m.show_nepal_border !== false ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': m.border_glow_color || '#FACC15', 'line-width': 9, 'line-blur': 6, 'line-opacity': 0.65 } },
             { id: 'nepal-border-line', type: 'line', source: 'nepalBorder', layout: { visibility: m.show_nepal_border !== false ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': m.border_color || '#FDE047', 'line-width': Number(m.border_width ?? 3.2), 'line-opacity': 0.98 } },
+            { id: 'china-border-glow', type: 'line', source: 'intlBorders', filter: ['==', ['get', 'side'], 'china'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#EF4444', 'line-width': 16, 'line-blur': 8, 'line-opacity': 0.85 } },
+            { id: 'china-border-line', type: 'line', source: 'intlBorders', filter: ['==', ['get', 'side'], 'china'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FF4D4D', 'line-width': 4.8, 'line-opacity': 1.0 } },
+            { id: 'india-border-glow', type: 'line', source: 'intlBorders', filter: ['==', ['get', 'side'], 'india'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#F97316', 'line-width': 16, 'line-blur': 8, 'line-opacity': 0.85 } },
+            { id: 'india-border-line', type: 'line', source: 'intlBorders', filter: ['==', ['get', 'side'], 'india'], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#FB923C', 'line-width': 4.8, 'line-opacity': 1.0 } },
             { id: 'district-hl-glow', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#F5B82E', 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.82 } },
             { id: 'district-hl-line', type: 'line', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'line-color': '#FFFDF0', 'line-width': 2.6 } },
             { id: 'district-spoken-fill', type: 'fill', source: 'districts', filter: ['==', ['get', 'key'], '__none__'], paint: { 'fill-color': '#FACC15', 'fill-opacity': 0.78 } },
@@ -2355,12 +4006,13 @@
 
     document.getElementById('btnPlay').onclick = () => {
       const a = document.getElementById('voiceAudio');
+      const tr = getTrimRange();
       if (isPlaying) {
         isPlaying = false;
         if (a && a.src) a.pause();
         document.getElementById('btnPlay').textContent = '▶ Play Preview';
       } else {
-        if (currentT >= totalDuration - 0.1) currentT = 0;
+        if (currentT < tr.start - 0.05 || currentT >= tr.end - 0.1) currentT = tr.start;
         isPlaying = true;
         lastPerf = performance.now();
         if (a && a.src) { a.currentTime = currentT; a.play().catch(() => {}); }
@@ -2370,11 +4022,52 @@
     };
     document.getElementById('btnRestart').onclick = () => {
       isPlaying = false;
+      const tr = getTrimRange();
       const a = document.getElementById('voiceAudio');
-      if (a && a.src) { a.pause(); a.currentTime = 0; }
+      if (a && a.src) { a.pause(); a.currentTime = tr.start; }
       document.getElementById('btnPlay').textContent = '▶ Play Preview';
-      applyStateAt(0);
+      applyStateAt(tr.start);
     };
+    if (document.getElementById('trimStartInput')) {
+      const applyTrimEdit = (newS, newE, seekToStart = false) => {
+        if (!story) return;
+        const dur = Math.max(0.2, Number(totalDuration || 0));
+        const s = Math.max(0, Math.min(dur - 0.2, Number(newS) || 0));
+        const e = Math.max(s + 0.2, Math.min(dur, (Number(newE) > 0 ? Number(newE) : dur)));
+        story.trim_start = Number(s.toFixed(2));
+        story.trim_end = Number(e.toFixed(2));
+        markDirty(true);
+        syncTrimControls();
+        if (seekToStart) {
+          const a = document.getElementById('voiceAudio');
+          if (a && a.src) { a.pause(); a.currentTime = s; }
+          applyStateAt(s);
+        }
+      };
+      document.getElementById('trimStartInput').onchange = e => applyTrimEdit(e.target.value, document.getElementById('trimEndInput')?.value, true);
+      document.getElementById('trimEndInput').onchange = e => applyTrimEdit(document.getElementById('trimStartInput')?.value, e.target.value, false);
+      document.getElementById('btnSetTrimStart').onclick = () => {
+        applyTrimEdit(currentT, document.getElementById('trimEndInput')?.value, false);
+        setSaveStatus(`✂️ Trim Start set to ${currentT.toFixed(1)}s (audio + video).`, 'ok');
+      };
+      document.getElementById('btnSetTrimEnd').onclick = () => {
+        applyTrimEdit(document.getElementById('trimStartInput')?.value, currentT, false);
+        setSaveStatus(`✂️ Trim End set to ${currentT.toFixed(1)}s (audio + video).`, 'ok');
+      };
+      document.getElementById('btnCutHook').onclick = () => {
+        const hookEnd = getFirstTopicStartSec();
+        if (hookEnd <= 0.05) {
+          setSaveStatus('ℹ️ This episode already starts directly on Beat 1 (no hook beat).', '');
+          return;
+        }
+        applyTrimEdit(hookEnd, document.getElementById('trimEndInput')?.value, true);
+        setSaveStatus(`✂️ Hook cut! Audio & video now start at ${hookEnd.toFixed(1)}s (Beat 1). Click Save Changes to keep it.`, 'ok');
+      };
+      document.getElementById('btnResetTrim').onclick = () => {
+        applyTrimEdit(0, totalDuration, true);
+        setSaveStatus('↺ Trim reset to full episode.', '');
+      };
+    }
 
     document.getElementById('btnGenTts').onclick = async () => {
       if (!story) return;
@@ -2397,6 +4090,54 @@
       } catch (err) {
         if (badge) { badge.textContent = '⚠️ TTS failed'; badge.style.color = '#F87171'; }
         setSaveStatus(`⚠️ 1-Shot TTS failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnAutoPhotos').onclick = async (ev) => {
+      if (!story) return;
+      const btn = document.getElementById('btnAutoPhotos');
+      const badge = document.getElementById('photoBatchBadge');
+      const nonIntroBeats = (story.beats || []).filter(b => b.kind !== 'hook' && b.kind !== 'outro');
+      const alreadyHas = nonIntroBeats.filter(b => Array.isArray(b.photos) && b.photos.length > 0).length;
+      let overwrite = Boolean(ev && ev.shiftKey);
+      if (!overwrite && alreadyHas > 0 && alreadyHas >= nonIntroBeats.length) {
+        if (!confirm(`All ${alreadyHas} beats already have photos. Re-fetch & replace all of them with AI-directed photos?`)) return;
+        overwrite = true;
+      }
+      btn.disabled = true;
+      if (badge) { badge.textContent = '⏳ AI picking & downloading...'; badge.style.color = '#F5B82E'; }
+      setSaveStatus('📸 Running 1 Gemini call to direct place photos & downloading the top Wikimedia photo for each beat...', '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/auto-fetch-photos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, overwrite }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (data.story && Array.isArray(data.story.beats)) {
+          story = data.story;
+          timelineBeats.forEach((tb, idx) => {
+            const sb = story.beats[idx];
+            if (!sb) return;
+            tb.photos = Array.isArray(sb.photos) ? sb.photos.map(x => ({ ...x })) : [];
+            if (sb.photo_query) tb.photo_query = sb.photo_query;
+          });
+          preloadStoryPhotos(story);
+          const chkPhotos = document.getElementById('optShowPhotos');
+          if (chkPhotos) chkPhotos.checked = story.show_photos !== false;
+        }
+        markDirty(false);
+        populateBeatEditor(activeBeatIdx);
+        applyStateAt(currentT);
+        const modeTxt = data.aiUsed ? 'AI-directed' : 'auto-inferred';
+        if (badge) { badge.textContent = `✅ ${data.updatedCount} photos ready`; badge.style.color = '#34D399'; }
+        setSaveStatus(`✅ Downloaded ${data.updatedCount} ${modeTxt} place photo(s) locally & saved! Open any beat's 📸 Place Photos to swap manually.`, 'ok');
+      } catch (err) {
+        if (badge) { badge.textContent = '⚠️ Photo fetch failed'; badge.style.color = '#F87171'; }
+        setSaveStatus(`⚠️ Auto-Fetch AI Photos failed: ${err.message}`, 'err');
       } finally {
         btn.disabled = false;
       }
@@ -2489,6 +4230,10 @@
         ctx.fillStyle = '#081018';
         ctx.fillRect(0, 0, W, H);
       }
+      const fxCanvas = document.getElementById('fxOverlay');
+      if (fxCanvas) {
+        ctx.drawImage(fxCanvas, 0, 0, W, H);
+      }
 
       // Vignette
       const vg = ctx.createLinearGradient(0, 0, 0, H);
@@ -2512,10 +4257,16 @@
       const fontFamily = "'Noto Sans Devanagari', system-ui, sans-serif";
 
       // 1. Floating Map Pins via map.project()
-      const pins = beat.pins || [];
+      const fx = beat.fx || {};
+      const quizSec = Number(fx.quiz_countdown_sec || 0);
+      const isQuizWaiting = quizSec > 0 && localT < quizSec;
+      const pins = isQuizWaiting ? [] : (beat.pins || []);
       const spokenKey = (m.spoken_district_spotlight !== false) ? detectSpokenDistrictKey(beat, t) : '';
       const spokenInfo = spokenKey ? findDistrictByKey(spokenKey) : null;
-      const spokenNe = normNeWord(spokenInfo?.ne || '');
+      const spokenProvExp = (!isQuizWaiting && !m.spoken_district_spotlight && (beat.highlight_districts || []).length >= 8)
+        ? detectSpokenProvince(beat, t) : null;
+      const spokenNeighExp = fx.show_neighbor_regions ? detectSpokenNeighborRegion(beat, t) : null;
+      const spokenNe = normNeWord(spokenNeighExp?.ne || spokenProvExp?.pinNe || spokenInfo?.ne || '');
       const isCrowded = pins.length >= 4;
       if (map && pins.length) {
         const sortedPins = pins.map(p => ({ p, isSpoken: spokenNe && normNeWord(p.ne) === spokenNe }));
@@ -2557,53 +4308,59 @@
       }
 
       // 2. Top Brand Pill + Progress Bar
-      ctx.save();
-      const brandTxt = story?.brand_pill || 'नेपाल चिनौं • भूगोल';
-      ctx.font = `800 21px ${fontFamily}`;
-      const btw = ctx.measureText(brandTxt).width;
-      const pillW = btw + 68;
-      const pillH = 44;
-      const pillX = (W - pillW) / 2;
-      const pillY = 48;
-      drawRoundRect(ctx, pillX, pillY, pillW, pillH, 22);
-      ctx.fillStyle = 'rgba(11,16,24,0.86)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(245,184,46,0.85)';
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(pillX + 24, pillY + pillH / 2, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#EF4444';
-      ctx.fill();
-      ctx.fillStyle = '#F8FAFC';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(brandTxt, pillX + 38, pillY + pillH / 2 + 1);
-
-      // Progress track
-      const trX = 32, trY = 106, trW = W - 64, trH = 6;
-      drawRoundRect(ctx, trX, trY, trW, trH, 3);
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.fill();
-      const pct = clamp01(t / Math.max(0.1, totalDuration));
-      if (pct > 0) {
-        const pg = ctx.createLinearGradient(trX, 0, trX + trW, 0);
-        pg.addColorStop(0, '#F5B82E');
-        pg.addColorStop(1, '#38BDF8');
-        drawRoundRect(ctx, trX, trY, Math.max(6, trW * pct), trH, 3);
-        ctx.fillStyle = pg;
+      const pos = getLayoutPositions(m);
+      if (!story || story.show_top_hud !== false) {
+        ctx.save();
+        const brandTxt = story?.brand_pill || 'नेपाल चिनौं • भूगोल';
+        ctx.font = `800 21px ${fontFamily}`;
+        const btw = ctx.measureText(brandTxt).width;
+        const pillW = btw + 68;
+        const pillH = 44;
+        const pillX = (W - pillW) / 2;
+        const pillY = pos.topHudY;
+        drawRoundRect(ctx, pillX, pillY, pillW, pillH, 22);
+        ctx.fillStyle = 'rgba(11,16,24,0.86)';
         ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(245,184,46,0.85)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(pillX + 24, pillY + pillH / 2, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#EF4444';
+        ctx.fill();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(brandTxt, pillX + 38, pillY + pillH / 2 + 1);
+
+        // Progress track
+        const trX = 32, trY = pillY + 58, trW = W - 64, trH = 6;
+        drawRoundRect(ctx, trX, trY, trW, trH, 3);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fill();
+        const trExp = getTrimRange();
+        const pct = clamp01((t - trExp.start) / Math.max(0.1, trExp.duration));
+        if (pct > 0) {
+          const pg = ctx.createLinearGradient(trX, 0, trX + trW, 0);
+          pg.addColorStop(0, '#F5B82E');
+          pg.addColorStop(1, '#38BDF8');
+          drawRoundRect(ctx, trX, trY, Math.max(6, trW * pct), trH, 3);
+          ctx.fillStyle = pg;
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      ctx.restore();
 
       // 3. Hero Card OR Nickname Card
       ctx.save();
-      if (beat.kind === 'hook' || beat.kind === 'outro') {
+      if (story && story.show_top_card === false) {
+        // Top title/answer card disabled by user
+      } else if (beat.kind === 'hook' || beat.kind === 'outro') {
         const op = clamp01(localT / 0.25);
         const popU = clamp01(localT / 0.38);
         ctx.globalAlpha = op;
         const yOff = (1 - popU) * -20;
-        let cy = 160 + yOff;
+        let cy = (pos.cardTopY + 6) + yOff;
         if (beat.badge) {
           ctx.font = `900 21px ${fontFamily}`;
           const bw = ctx.measureText(beat.badge).width + 44;
@@ -2647,12 +4404,13 @@
       } else {
         const op = clamp01(localT / 0.22);
         const cardU = clamp01(localT / 0.34);
-        const ansU = clamp01((localT - 0.32) / 0.32);
+        const ansStart = quizSec > 0 ? quizSec : 0.32;
+        const ansU = clamp01((localT - ansStart) / 0.32);
         ctx.globalAlpha = op;
-        const cx = 30, cw = W - 60, cy = 146 + (1 - cardU) * -18;
+        const cx = 30, cw = W - 60, cy = pos.cardTopY + (1 - cardU) * -18;
         ctx.font = `900 33px ${fontFamily}`;
         const tLines = wrapCanvasLines(ctx, beat.nickname || '', cw - 44);
-        const showFact = (!story || story.show_fact_chip !== false) && String(beat.fact_chip || '').trim().length > 0;
+        const showFact = !isQuizWaiting && (!story || story.show_fact_chip !== false) && String(beat.fact_chip || '').trim().length > 0;
         ctx.font = `700 18px ${fontFamily}`;
         const fLines = showFact ? wrapCanvasLines(ctx, beat.fact_chip || '', cw - 44) : [];
         const ch = 64 + tLines.length * 42 + 64 + (fLines.length ? fLines.length * 25 + 14 : 0);
@@ -2693,10 +4451,10 @@
         }
 
         // Answer badge
-        if (ansU > 0.01) {
+        if (isQuizWaiting || ansU > 0.01) {
           ctx.save();
-          ctx.globalAlpha = op * ansU;
-          const ansTxt = `📍 ${beat.target || ''}`;
+          ctx.globalAlpha = isQuizWaiting ? op * 0.92 : (op * ansU);
+          const ansTxt = isQuizWaiting ? '❓ अनुमान गर्नुहोस्...' : `📍 ${beat.target || ''}`;
           ctx.font = `900 29px ${fontFamily}`;
           const aw = Math.min(cw - 36, ctx.measureText(ansTxt).width + 48);
           const ah = 50;
@@ -2725,6 +4483,86 @@
       }
       ctx.restore();
 
+      // 3.5 Lower-Screen Full-Width Place Photo Showcase (Wikimedia / Local Uploads)
+      const phSt = getActiveBeatPhoto(beat, localT, isQuizWaiting);
+      if (phSt) {
+        const img = preloadPhotoUrl(phSt.photo.url);
+        if (img && img.complete && img.naturalWidth > 0) {
+          const safeMode = document.body.classList.contains('safe-area-mode');
+          const pw = 672, ph = safeMode ? 265 : 320;
+          const bottomOff = safeMode ? 365 : 186;
+          const px = 24;
+          const py = H - bottomOff - ph + phSt.ty;
+          ctx.save();
+          ctx.globalAlpha = phSt.opacity;
+          ctx.translate(px + pw / 2, py + ph / 2);
+          ctx.scale(phSt.scaleIn, phSt.scaleIn);
+          ctx.translate(-pw / 2, -ph / 2);
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.78)';
+          ctx.shadowBlur = 36;
+          ctx.shadowOffsetY = 16;
+          drawRoundRect(ctx, 0, 0, pw, ph, 22);
+          ctx.fillStyle = 'rgba(8,13,22,0.94)';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          drawRoundRect(ctx, 0, 0, pw, ph, 22);
+          ctx.clip();
+          const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
+          const boxRatio = pw / ph;
+          let dw = pw, dh = ph;
+          if (imgRatio > boxRatio) {
+            dh = ph * phSt.kenBurns;
+            dw = dh * imgRatio;
+          } else {
+            dw = pw * phSt.kenBurns;
+            dh = dw / imgRatio;
+          }
+          ctx.drawImage(img, (pw - dw) / 2, (ph - dh) / 2, dw, dh);
+
+          const pg = ctx.createLinearGradient(0, ph - 88, 0, ph);
+          pg.addColorStop(0, 'rgba(6,10,16,0)');
+          pg.addColorStop(0.55, 'rgba(6,10,16,0.82)');
+          pg.addColorStop(1, 'rgba(6,10,16,0.95)');
+          ctx.fillStyle = pg;
+          ctx.fillRect(0, ph - 88, pw, 88);
+
+          const pillLabel = phSt.total > 1 ? `📷 ${toNep(phSt.index + 1)} / ${toNep(phSt.total)}` : '📷 स्थल तस्वीर';
+          ctx.font = `800 13px ${fontFamily}`;
+          const plw = ctx.measureText(pillLabel).width + 20;
+          drawRoundRect(ctx, 12, 12, plw, 26, 13);
+          ctx.fillStyle = 'rgba(7,11,18,0.78)';
+          ctx.fill();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pillLabel, 22, 25);
+
+          const capText = getPhotoPlaceOnlyCaption(beat, phSt.photo);
+          const credText = phSt.photo.credit || '';
+          ctx.font = `800 20px ${fontFamily}`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(capText, 16, credText ? ph - 26 : ph - 12, pw - 32);
+          if (credText) {
+            ctx.font = `600 11px ${fontFamily}`;
+            ctx.fillStyle = 'rgba(226,232,240,0.82)';
+            ctx.fillText(credText, 16, ph - 10, pw - 32);
+          }
+          ctx.restore();
+
+          drawRoundRect(ctx, 0, 0, pw, ph, 22);
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = accent;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
       // 4. Bottom Word-Synced Karaoke Captions
       if (!story || story.show_captions !== false) {
         const words = beat.words || [];
@@ -2752,7 +4590,7 @@
             rows[rows.length - 1].push({ word: w.word, w: ww, isAct: (chunkStart + k) === activeIdx });
             rowW += ww + gap;
           });
-          const baseY = H - 108 - (rows.length - 1) * 48;
+          const baseY = (H - pos.captionBottomY - 16) - (rows.length - 1) * 48;
           rows.forEach((row, rIdx) => {
             const totalW = row.reduce((s, it) => s + it.w, 0) + gap * Math.max(0, row.length - 1);
             let rx = (W - totalW) / 2;
@@ -2809,7 +4647,8 @@
         rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         const stopped = new Promise(resolve => { rec.onstop = resolve; });
 
-        applyStateAt(0);
+        const tr = getTrimRange();
+        applyStateAt(tr.start);
         await new Promise(r => setTimeout(r, 150));
         rec.start(250);
         const tStart = performance.now();
@@ -2818,12 +4657,12 @@
           function step() {
             if (cancelExportFlag) return resolve();
             const elapsed = (performance.now() - tStart) / 1000;
-            const cur = Math.min(totalDuration, elapsed);
+            const cur = Math.min(tr.end, tr.start + elapsed);
             applyStateAt(cur);
             drawExportOverlayFrame(ctx, cur);
-            const pct = Math.min(100, Math.round((cur / Math.max(0.1, totalDuration)) * 100));
-            setPublishStatus(`🎬 Recording ${pct}% (${cur.toFixed(1)}s / ${totalDuration.toFixed(1)}s)... Keep this tab visible.`, '');
-            if (elapsed >= totalDuration) return resolve();
+            const pct = Math.min(100, Math.round((elapsed / Math.max(0.1, tr.duration)) * 100));
+            setPublishStatus(`🎬 Recording ${pct}% (${elapsed.toFixed(1)}s / ${tr.duration.toFixed(1)}s)... Keep this tab visible.`, '');
+            if (elapsed >= tr.duration) return resolve();
             requestAnimationFrame(step);
           }
           requestAnimationFrame(step);
@@ -2838,9 +4677,10 @@
           return;
         }
 
+        const useBgm = document.getElementById('optEnableMusic')?.checked !== false;
         const blob = new Blob(chunks, { type: fmt.mimeType || 'video/webm' });
-        setPublishStatus(`⏳ Finalizing MP4 + mixing 1-shot TTS & BGM (${(blob.size / (1024 * 1024)).toFixed(1)} MB captured)...`, '');
-        const res = await fetch(`/api/nepal-map-studio/save-export?episodeId=${encodeURIComponent(story.id)}&ext=${fmt.ext}&bgm=1`, {
+        setPublishStatus(`⏳ Finalizing MP4 + ${useBgm ? 'mixing trimmed TTS & BGM' : 'trimmed TTS (no BGM)'} (${(blob.size / (1024 * 1024)).toFixed(1)} MB captured)...`, '');
+        const res = await fetch(`/api/nepal-map-studio/save-export?episodeId=${encodeURIComponent(story.id)}&ext=${fmt.ext}&bgm=${useBgm ? '1' : '0'}&trimStart=${tr.start.toFixed(3)}&trimEnd=${tr.end.toFixed(3)}`, {
           method: 'POST',
           headers: { 'Content-Type': fmt.mimeType || 'video/webm' },
           body: blob,
@@ -2864,6 +4704,7 @@
     async function postToPlatform(platform) {
       if (!story) return;
       const endpoint = platform === 'youtube' ? '/api/nepal-map-studio/upload-youtube' : '/api/nepal-map-studio/upload-facebook';
+      const customCaption = (document.getElementById('socialCaptionBox')?.value || '').trim();
       setPublishStatus(`⏳ Queuing ${platform === 'youtube' ? 'YouTube' : 'Facebook'} upload for ${story.id}...`, '');
       try {
         const res = await fetch(endpoint, {
@@ -2873,7 +4714,7 @@
             storyFile,
             episodeId: story.id,
             title: story.title_ne || story.id,
-            caption: `${story.title_ne || ''}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`
+            caption: customCaption || `${story.title_ne || ''}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -2883,6 +4724,44 @@
         setPublishStatus(`⚠️ ${err.message}`, 'err');
       }
     }
+
+    document.getElementById('btnGenCaption').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnGenCaption');
+      const provider = document.getElementById('captionProvider')?.value || 'gemini-api';
+      btn.disabled = true;
+      setPublishStatus(`⏳ Generating Facebook/YouTube caption via ${provider}...`, '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/generate-caption', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, provider }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const box = document.getElementById('socialCaptionBox');
+        if (box) box.value = data.caption || '';
+        setPublishStatus(`✅ AI caption ready (via ${data.provider})! Click 📋 Copy to paste into Facebook / YouTube.`, 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ Caption failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnCopyCaption').onclick = async () => {
+      const txt = (document.getElementById('socialCaptionBox')?.value || '').trim();
+      if (!txt) {
+        setPublishStatus('Generate or type a caption first.', 'err');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(txt);
+        setPublishStatus('📋 Copied Facebook/YouTube caption to clipboard!', 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ Copy failed: ${err.message}`, 'err');
+      }
+    };
 
     document.getElementById('btnPostYouTube').onclick = () => postToPlatform('youtube');
     document.getElementById('btnPostFacebook').onclick = () => postToPlatform('facebook');

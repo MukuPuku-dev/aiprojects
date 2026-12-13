@@ -1,0 +1,4102 @@
+{
+  "updatedAt": "2026-12-09T02:24:48.680Z",
+  "questions": [
+    {
+      "id": "world-mxfgubp5-2db2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Gobi",
+        "Sahara",
+        "Arabian",
+        "Kalahari"
+      ],
+      "answer": "Sahara",
+      "explanation": "The Sahara spans roughly 9.2 million square kilometers across North Africa."
+    },
+    {
+      "id": "world-mxfgubp7-45ch",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest river in the world?",
+      "options": [
+        "Amazon",
+        "Nile",
+        "Yangtze",
+        "Mississippi"
+      ],
+      "answer": "Nile",
+      "explanation": "The Nile stretches approximately 6,650 kilometers through northeastern Africa."
+    },
+    {
+      "id": "world-mxfgubp7-1zi6",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest river by discharge volume of water?",
+      "options": [
+        "Nile",
+        "Congo",
+        "Amazon",
+        "Ganges"
+      ],
+      "answer": "Amazon",
+      "explanation": "The Amazon discharges more water than the next seven largest rivers combined."
+    },
+    {
+      "id": "world-mxfgubp8-vf1j",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest mountain peak above sea level?",
+      "options": [
+        "K2",
+        "Kangchenjunga",
+        "Mount Everest",
+        "Lhotse"
+      ],
+      "answer": "Mount Everest",
+      "explanation": "Mount Everest stands at 8,848.86 meters above sea level in the Himalayas."
+    },
+    {
+      "id": "world-mxfgubp8-a0w6",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the deepest oceanic trench in the world?",
+      "options": [
+        "Tonga Trench",
+        "Puerto Rico Trench",
+        "Mariana Trench",
+        "Java Trench"
+      ],
+      "answer": "Mariana Trench",
+      "explanation": "Challenger Deep in the Mariana Trench reaches nearly 11,000 meters."
+    },
+    {
+      "id": "world-mxfgubp8-c7fw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest ocean on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean",
+        "Southern Ocean"
+      ],
+      "answer": "Pacific Ocean",
+      "explanation": "The Pacific Ocean covers over 30% of Earth's total surface area."
+    },
+    {
+      "id": "world-mxfgubp8-g2ul",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest island in the world?",
+      "options": [
+        "New Guinea",
+        "Borneo",
+        "Madagascar",
+        "Greenland"
+      ],
+      "answer": "Greenland",
+      "explanation": "Greenland covers about 2.16 million square kilometers."
+    },
+    {
+      "id": "world-mxfgubp8-zkfo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest freshwater lake by surface area?",
+      "options": [
+        "Lake Victoria",
+        "Lake Superior",
+        "Lake Huron",
+        "Lake Baikal"
+      ],
+      "answer": "Lake Superior",
+      "explanation": "Lake Superior is the largest of North America's Great Lakes by area."
+    },
+    {
+      "id": "world-mxfgubp9-ipdg",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the deepest and oldest freshwater lake in the world?",
+      "options": [
+        "Lake Tanganyika",
+        "Lake Baikal",
+        "Caspian Sea",
+        "Lake Vostok"
+      ],
+      "answer": "Lake Baikal",
+      "explanation": "Siberia's Lake Baikal reaches a maximum depth of 1,642 meters."
+    },
+    {
+      "id": "world-mxfgubp9-cxku",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest enclosed inland body of water on Earth?",
+      "options": [
+        "Lake Superior",
+        "Caspian Sea",
+        "Aral Sea",
+        "Black Sea"
+      ],
+      "answer": "Caspian Sea",
+      "explanation": "The Caspian Sea has a surface area of 371,000 square kilometers."
+    },
+    {
+      "id": "world-mxfgubp9-x6dp",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest uninterrupted waterfall in the world?",
+      "options": [
+        "Niagara Falls",
+        "Victoria Falls",
+        "Angel Falls",
+        "Tugela Falls"
+      ],
+      "answer": "Angel Falls",
+      "explanation": "Venezuela's Angel Falls drops 979 meters from Auyán-tepui."
+    },
+    {
+      "id": "world-mxfgubp9-osgd",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest country in the world by land area?",
+      "options": [
+        "Canada",
+        "China",
+        "United States",
+        "Russia"
+      ],
+      "answer": "Russia",
+      "explanation": "Russia spans over 17 million square kilometers across Eurasia."
+    },
+    {
+      "id": "world-mxfgubpa-numy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the smallest independent country in the world by area?",
+      "options": [
+        "Monaco",
+        "Vatican City",
+        "Nauru",
+        "San Marino"
+      ],
+      "answer": "Vatican City",
+      "explanation": "Vatican City occupies just 0.44 square kilometers inside Rome."
+    },
+    {
+      "id": "world-mxfgubpa-goxo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which country has the longest coastline in the world?",
+      "options": [
+        "Indonesia",
+        "Russia",
+        "Australia",
+        "Canada"
+      ],
+      "answer": "Canada",
+      "explanation": "Canada's coastline stretches over 202,080 kilometers along three oceans."
+    },
+    {
+      "id": "world-mxfgubpa-krur",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest continental mountain range in the world?",
+      "options": [
+        "Himalayas",
+        "Rockies",
+        "Andes",
+        "Great Dividing Range"
+      ],
+      "answer": "Andes",
+      "explanation": "The Andes extend roughly 7,000 kilometers along South America's west coast."
+    },
+    {
+      "id": "world-mxfgubpa-rzgw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest plateau in the world, known as the 'Roof of the World'?",
+      "options": [
+        "Colorado Plateau",
+        "Deccan Plateau",
+        "Tibetan Plateau",
+        "Kimberley Plateau"
+      ],
+      "answer": "Tibetan Plateau",
+      "explanation": "The Tibetan Plateau averages over 4,500 meters in elevation."
+    },
+    {
+      "id": "world-mxfgubpa-zqfo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest coral reef system in the world?",
+      "options": [
+        "Belize Barrier Reef",
+        "Great Barrier Reef",
+        "Red Sea Coral Reef",
+        "New Caledonia Barrier Reef"
+      ],
+      "answer": "Great Barrier Reef",
+      "explanation": "Located off Queensland, Australia, it spans over 2,300 kilometers."
+    },
+    {
+      "id": "world-mxfgubpa-z200",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest archipelago by land area and population?",
+      "options": [
+        "Philippines",
+        "Japan",
+        "Indonesia",
+        "Maldives"
+      ],
+      "answer": "Indonesia",
+      "explanation": "Indonesia comprises more than 17,000 islands across Southeast Asia."
+    },
+    {
+      "id": "world-mxfgubpb-eaxy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest peninsula in the world?",
+      "options": [
+        "Iberian Peninsula",
+        "Indian Peninsula",
+        "Arabian Peninsula",
+        "Scandinavian Peninsula"
+      ],
+      "answer": "Arabian Peninsula",
+      "explanation": "The Arabian Peninsula covers roughly 3.2 million square kilometers."
+    },
+    {
+      "id": "world-mxfgubpb-59rc",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest delta in the world?",
+      "options": [
+        "Nile Delta",
+        "Mississippi Delta",
+        "Ganges-Brahmaputra Delta",
+        "Mekong Delta"
+      ],
+      "answer": "Ganges-Brahmaputra Delta",
+      "explanation": "Also called the Sundarbans Delta, it covers over 105,000 square kilometers."
+    },
+    {
+      "id": "world-mxfgubpb-e61r",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the lowest land elevation on Earth's surface?",
+      "options": [
+        "Death Valley",
+        "Dead Sea shore",
+        "Turpan Depression",
+        "Qattara Depression"
+      ],
+      "answer": "Dead Sea shore",
+      "explanation": "The Dead Sea shoreline lies roughly 430 meters below sea level."
+    },
+    {
+      "id": "world-mxfgubpb-mulb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest cold desert in the world?",
+      "options": [
+        "Arctic Desert",
+        "Gobi Desert",
+        "Antarctic Desert",
+        "Patagonian Desert"
+      ],
+      "answer": "Antarctic Desert",
+      "explanation": "Antarctica spans 14.2 million square kilometers with minimal precipitation."
+    },
+    {
+      "id": "world-mxfgubpc-3wjk",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest bay in the world by shoreline length?",
+      "options": [
+        "Bay of Bengal",
+        "Hudson Bay",
+        "Bay of Biscay",
+        "Chesapeake Bay"
+      ],
+      "answer": "Hudson Bay",
+      "explanation": "Hudson Bay in northeastern Canada is the largest inland bay."
+    },
+    {
+      "id": "world-mxfgubpc-3wbc",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest sea in the world by surface area?",
+      "options": [
+        "Mediterranean Sea",
+        "Caribbean Sea",
+        "Philippine Sea",
+        "South China Sea"
+      ],
+      "answer": "Philippine Sea",
+      "explanation": "The Philippine Sea covers roughly 5.69 million square kilometers."
+    },
+    {
+      "id": "world-mxfgubpc-qob9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest strait in the world by width?",
+      "options": [
+        "Strait of Gibraltar",
+        "Bering Strait",
+        "Denmark Strait",
+        "Strait of Malacca"
+      ],
+      "answer": "Denmark Strait",
+      "explanation": "Located between Greenland and Iceland, it is about 290 kilometers wide."
+    },
+    {
+      "id": "world-mxfgubpc-l4vl",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest river in Asia?",
+      "options": [
+        "Yellow River",
+        "Mekong",
+        "Yangtze",
+        "Indus"
+      ],
+      "answer": "Yangtze",
+      "explanation": "China's Yangtze River flows approximately 6,300 kilometers."
+    },
+    {
+      "id": "world-mxfgubpc-j6ue",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest river in Europe?",
+      "options": [
+        "Danube",
+        "Volga",
+        "Rhine",
+        "Dnieper"
+      ],
+      "answer": "Volga",
+      "explanation": "The Volga flows 3,530 kilometers through central Russia to the Caspian Sea."
+    },
+    {
+      "id": "world-mxfgubpc-px1q",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest active volcano in the world?",
+      "options": [
+        "Mount Kilimanjaro",
+        "Mount Etna",
+        "Ojos del Salado",
+        "Mauna Loa"
+      ],
+      "answer": "Ojos del Salado",
+      "explanation": "Ojos del Salado on the Chile-Argentina border reaches 6,893 meters."
+    },
+    {
+      "id": "world-mxfgubpc-i90l",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest active volcano by volume on Earth?",
+      "options": [
+        "Mount Fuji",
+        "Mauna Loa",
+        "Mount Tambora",
+        "Mount Vesuvius"
+      ],
+      "answer": "Mauna Loa",
+      "explanation": "Hawaii's Mauna Loa rises over 9 kilometers from the ocean floor."
+    },
+    {
+      "id": "world-mxfgubpd-8dwk",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest navigable lake in the world?",
+      "options": [
+        "Lake Titicaca",
+        "Lake Baikal",
+        "Crater Lake",
+        "Lake Van"
+      ],
+      "answer": "Lake Titicaca",
+      "explanation": "Straddling Peru and Bolivia, it sits at 3,812 meters elevation."
+    },
+    {
+      "id": "world-mxfgubpd-e545",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first human to journey into outer space?",
+      "options": [
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "Alan Shepard",
+        "John Glenn"
+      ],
+      "answer": "Yuri Gagarin",
+      "explanation": "Soviet cosmonaut Yuri Gagarin orbited Earth aboard Vostok 1 in 1961."
+    },
+    {
+      "id": "world-mxfgubpd-ufhx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first human to walk on the Moon?",
+      "options": [
+        "Buzz Aldrin",
+        "Michael Collins",
+        "Neil Armstrong",
+        "Pete Conrad"
+      ],
+      "answer": "Neil Armstrong",
+      "explanation": "Neil Armstrong stepped onto the lunar surface during Apollo 11 in 1969."
+    },
+    {
+      "id": "world-mxfgubpd-63vv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman to travel into space?",
+      "options": [
+        "Sally Ride",
+        "Valentina Tereshkova",
+        "Svetlana Savitskaya",
+        "Mae Jemison"
+      ],
+      "answer": "Valentina Tereshkova",
+      "explanation": "Valentina Tereshkova flew aboard Vostok 6 in June 1963."
+    },
+    {
+      "id": "world-mxfgubpd-j95s",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first artificial satellite launched into Earth's orbit?",
+      "options": [
+        "Explorer 1",
+        "Sputnik 1",
+        "Vostok 1",
+        "Telstar 1"
+      ],
+      "answer": "Sputnik 1",
+      "explanation": "The Soviet Union launched Sputnik 1 on October 4, 1957."
+    },
+    {
+      "id": "world-mxfgubpd-mriz",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who were the first climbers confirmed to reach the summit of Mount Everest?",
+      "options": [
+        "Reinhold Messner & Peter Habeler",
+        "Edmund Hillary & Tenzing Norgay",
+        "George Mallory & Andrew Irvine",
+        "Junko Tabei & Ang Tsering"
+      ],
+      "answer": "Edmund Hillary & Tenzing Norgay",
+      "explanation": "They reached the summit on May 29, 1953."
+    },
+    {
+      "id": "world-mxfgubpe-qi0f",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman to summit Mount Everest?",
+      "options": [
+        "Bachendri Pal",
+        "Junko Tabei",
+        "Wanda Rutkiewicz",
+        "Lydia Bradey"
+      ],
+      "answer": "Junko Tabei",
+      "explanation": "Japanese mountaineer Junko Tabei summited Everest on May 16, 1975."
+    },
+    {
+      "id": "world-mxfgubpe-bhv0",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first person to reach the South Pole?",
+      "options": [
+        "Robert Falcon Scott",
+        "Ernest Shackleton",
+        "Roald Amundsen",
+        "Richard E. Byrd"
+      ],
+      "answer": "Roald Amundsen",
+      "explanation": "Norwegian explorer Roald Amundsen reached the South Pole in December 1911."
+    },
+    {
+      "id": "world-mxfgubpe-6fmx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which expedition completed the first circumnavigation of the Earth?",
+      "options": [
+        "Christopher Columbus",
+        "Vasco da Gama",
+        "Magellan-Elcano expedition",
+        "Francis Drake"
+      ],
+      "answer": "Magellan-Elcano expedition",
+      "explanation": "Started by Ferdinand Magellan, Juan Sebastián Elcano completed it in 1522."
+    },
+    {
+      "id": "world-mxfgubpe-14jr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman to win a Nobel Prize?",
+      "options": [
+        "Marie Curie",
+        "Irène Joliot-Curie",
+        "Bertha von Suttner",
+        "Mother Teresa"
+      ],
+      "answer": "Marie Curie",
+      "explanation": "Marie Curie won the 1903 Nobel Prize in Physics."
+    },
+    {
+      "id": "world-mxfgubpe-mi5h",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first person to win two Nobel Prizes?",
+      "options": [
+        "Linus Pauling",
+        "Marie Curie",
+        "John Bardeen",
+        "Frederick Sanger"
+      ],
+      "answer": "Marie Curie",
+      "explanation": "She won in Physics (1903) and Chemistry (1911)."
+    },
+    {
+      "id": "world-mxfgubpe-wuqy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first non-European to win a Nobel Prize?",
+      "options": [
+        "C.V. Raman",
+        "Rabindranath Tagore",
+        "Hideki Yukawa",
+        "Theodore Roosevelt"
+      ],
+      "answer": "Rabindranath Tagore",
+      "explanation": "Tagore won the Nobel Prize in Literature in 1913 for Gitanjali."
+    },
+    {
+      "id": "world-mxfgubpf-sc81",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which was the first country to grant women the right to vote in national elections?",
+      "options": [
+        "United States",
+        "New Zealand",
+        "United Kingdom",
+        "Finland"
+      ],
+      "answer": "New Zealand",
+      "explanation": "New Zealand enacted women's suffrage in September 1893."
+    },
+    {
+      "id": "world-mxfgubpf-r8fm",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which was the first country to issue paper currency?",
+      "options": [
+        "India",
+        "China",
+        "Sweden",
+        "Greece"
+      ],
+      "answer": "China",
+      "explanation": "Tang and Song dynasty China introduced paper banknotes."
+    },
+    {
+      "id": "world-mxfgubpf-28s5",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first Secretary-General of the United Nations?",
+      "options": [
+        "Dag Hammarskjöld",
+        "Trygve Lie",
+        "U Thant",
+        "Boutros Boutros-Ghali"
+      ],
+      "answer": "Trygve Lie",
+      "explanation": "Norwegian diplomat Trygve Lie served from 1946 to 1952."
+    },
+    {
+      "id": "world-mxfgubpf-dgvx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman Prime Minister of a country in the modern world?",
+      "options": [
+        "Indira Gandhi",
+        "Golda Meir",
+        "Sirimavo Bandaranaike",
+        "Margaret Thatcher"
+      ],
+      "answer": "Sirimavo Bandaranaike",
+      "explanation": "She became Prime Minister of Ceylon (Sri Lanka) in 1960."
+    },
+    {
+      "id": "world-mxfgubpi-hye5",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman President of the UN General Assembly?",
+      "options": [
+        "Eleanor Roosevelt",
+        "Vijaya Lakshmi Pandit",
+        "Gro Harlem Brundtland",
+        "Angie Brooks"
+      ],
+      "answer": "Vijaya Lakshmi Pandit",
+      "explanation": "Indian diplomat Vijaya Lakshmi Pandit was elected in 1953."
+    },
+    {
+      "id": "world-mxfgubpi-8d40",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who performed the first successful human-to-human heart transplant?",
+      "options": [
+        "Denton Cooley",
+        "Christiaan Barnard",
+        "Norman Shumway",
+        "René Favaloro"
+      ],
+      "answer": "Christiaan Barnard",
+      "explanation": "South African surgeon Christiaan Barnard performed it in December 1967."
+    },
+    {
+      "id": "world-mxfgubpi-fvp1",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first antibiotic discovered?",
+      "options": [
+        "Streptomycin",
+        "Penicillin",
+        "Tetracycline",
+        "Erythromycin"
+      ],
+      "answer": "Penicillin",
+      "explanation": "Alexander Fleming discovered penicillin in 1928."
+    },
+    {
+      "id": "world-mxfgubpj-88xj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first disease eradicated worldwide through vaccination?",
+      "options": [
+        "Polio",
+        "Smallpox",
+        "Rinderpest",
+        "Measles"
+      ],
+      "answer": "Smallpox",
+      "explanation": "The WHO declared smallpox globally eradicated in 1980."
+    },
+    {
+      "id": "world-mxfgubpl-dw04",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first human to perform a spacewalk (EVA)?",
+      "options": [
+        "Ed White",
+        "Alexei Leonov",
+        "Yuri Gagarin",
+        "Buzz Aldrin"
+      ],
+      "answer": "Alexei Leonov",
+      "explanation": "Alexei Leonov exited Voskhod 2 for 12 minutes in March 1965."
+    },
+    {
+      "id": "world-mxfgubpl-ttxh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest planet in our Solar System?",
+      "options": [
+        "Saturn",
+        "Uranus",
+        "Jupiter",
+        "Neptune"
+      ],
+      "answer": "Jupiter",
+      "explanation": "Jupiter's mass is more than twice that of all other planets combined."
+    },
+    {
+      "id": "world-mxfgubpl-5tv5",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the hottest planet in our Solar System?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "answer": "Venus",
+      "explanation": "Venus's dense CO2 atmosphere traps heat, averaging 465°C."
+    },
+    {
+      "id": "world-mxfgubpm-6cu2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest moon in our Solar System?",
+      "options": [
+        "Titan",
+        "Ganymede",
+        "Europa",
+        "Callisto"
+      ],
+      "answer": "Ganymede",
+      "explanation": "Jupiter's moon Ganymede is larger than the planet Mercury."
+    },
+    {
+      "id": "world-mxfgubpm-rx6a",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the tallest known volcano and mountain in our Solar System?",
+      "options": [
+        "Mons Huygens",
+        "Olympus Mons",
+        "Maxwell Montes",
+        "Ascraeus Mons"
+      ],
+      "answer": "Olympus Mons",
+      "explanation": "Mars's Olympus Mons rises nearly 22 kilometers high."
+    },
+    {
+      "id": "world-mxfgubpm-dmx8",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the brightest star in Earth's night sky?",
+      "options": [
+        "Polaris",
+        "Sirius",
+        "Canopus",
+        "Vega"
+      ],
+      "answer": "Sirius",
+      "explanation": "Sirius (the Dog Star) is in the constellation Canis Major."
+    },
+    {
+      "id": "world-mxfgubpm-l3kr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the closest star system to Earth after the Sun?",
+      "options": [
+        "Barnard's Star",
+        "Alpha Centauri",
+        "Sirius",
+        "Wolf 359"
+      ],
+      "answer": "Alpha Centauri",
+      "explanation": "Proxima Centauri in this system is 4.24 light-years away."
+    },
+    {
+      "id": "world-mxfgubpn-xmes",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest known animal ever to have lived on Earth?",
+      "options": [
+        "African Elephant",
+        "Blue Whale",
+        "Argentinosaurus",
+        "Megalodon"
+      ],
+      "answer": "Blue Whale",
+      "explanation": "Blue whales can reach up to 30 meters long and 190 metric tons."
+    },
+    {
+      "id": "world-mxfgubpn-g0g3",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the fastest land animal in the world?",
+      "options": [
+        "Pronghorn",
+        "Cheetah",
+        "Springbok",
+        "Lion"
+      ],
+      "answer": "Cheetah",
+      "explanation": "Cheetahs can reach sprint speeds of up to 112 km/h."
+    },
+    {
+      "id": "world-mxfgubpn-r502",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the smallest living bird in the world?",
+      "options": [
+        "Goldcrest",
+        "Bee Hummingbird",
+        "Verdin",
+        "Weebill"
+      ],
+      "answer": "Bee Hummingbird",
+      "explanation": "Native to Cuba, the bee hummingbird measures about 5.5 centimeters."
+    },
+    {
+      "id": "world-mxfgubr4-lax9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest living bird by height and weight?",
+      "options": [
+        "Emu",
+        "Cassowary",
+        "Common Ostrich",
+        "Emperor Penguin"
+      ],
+      "answer": "Common Ostrich",
+      "explanation": "Flightless ostriches can stand 2.7 meters tall and weigh 150 kg."
+    },
+    {
+      "id": "world-mxfgubr5-hfu9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the hardest naturally occurring mineral on Earth?",
+      "options": [
+        "Quartz",
+        "Corundum",
+        "Diamond",
+        "Topaz"
+      ],
+      "answer": "Diamond",
+      "explanation": "Diamond ranks 10 on the Mohs scale of mineral hardness."
+    },
+    {
+      "id": "world-mxfgubr5-kb21",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which metal has the highest melting point of all pure metals?",
+      "options": [
+        "Titanium",
+        "Platinum",
+        "Tungsten",
+        "Osmium"
+      ],
+      "answer": "Tungsten",
+      "explanation": "Tungsten melts at 3,422°C, ideal for lightbulb filaments."
+    },
+    {
+      "id": "world-mxfgubr6-x42w",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the lightest element on the periodic table?",
+      "options": [
+        "Helium",
+        "Hydrogen",
+        "Lithium",
+        "Beryllium"
+      ],
+      "answer": "Hydrogen",
+      "explanation": "Hydrogen has atomic number 1 and a single proton."
+    },
+    {
+      "id": "world-mxfgubr6-ti5t",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the densest naturally occurring element at room temperature?",
+      "options": [
+        "Lead",
+        "Gold",
+        "Osmium",
+        "Uranium"
+      ],
+      "answer": "Osmium",
+      "explanation": "Osmium has a density of 22.59 grams per cubic centimeter."
+    },
+    {
+      "id": "world-mxfgubr6-8la9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the most abundant gas in Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Argon",
+        "Carbon Dioxide"
+      ],
+      "answer": "Nitrogen",
+      "explanation": "Nitrogen makes up roughly 78% of Earth's dry atmosphere."
+    },
+    {
+      "id": "world-mxfgubr6-3ewf",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the most abundant element in the observable universe?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Hydrogen",
+        "Carbon"
+      ],
+      "answer": "Hydrogen",
+      "explanation": "Hydrogen accounts for roughly 75% of all normal baryonic matter."
+    },
+    {
+      "id": "world-mxfgubr7-pkzb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest organ of the human body?",
+      "options": [
+        "Liver",
+        "Skin",
+        "Lungs",
+        "Small Intestine"
+      ],
+      "answer": "Skin",
+      "explanation": "The skin is the largest external organ by surface area and weight."
+    },
+    {
+      "id": "world-mxfgubr7-yjus",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest internal organ and gland in the human body?",
+      "options": [
+        "Pancreas",
+        "Brain",
+        "Liver",
+        "Spleen"
+      ],
+      "answer": "Liver",
+      "explanation": "The adult human liver weighs roughly 1.5 kilograms."
+    },
+    {
+      "id": "world-mxfgubr8-smfe",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest and strongest bone in the human body?",
+      "options": [
+        "Tibia",
+        "Humerus",
+        "Femur",
+        "Fibula"
+      ],
+      "answer": "Femur",
+      "explanation": "The thigh bone (femur) supports body weight during movement."
+    },
+    {
+      "id": "world-mxfgubr8-2td7",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the smallest bone in the human body?",
+      "options": [
+        "Malleus",
+        "Incus",
+        "Stapes",
+        "Hyoid"
+      ],
+      "answer": "Stapes",
+      "explanation": "Located in the middle ear, the stapes measures about 3 millimeters."
+    },
+    {
+      "id": "world-mxfgubr8-339y",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest living species of reptile?",
+      "options": [
+        "Komodo Dragon",
+        "Saltwater Crocodile",
+        "Green Anaconda",
+        "Leatherback Sea Turtle"
+      ],
+      "answer": "Saltwater Crocodile",
+      "explanation": "Male saltwater crocodiles can exceed 6 meters in length."
+    },
+    {
+      "id": "world-mxfgubr9-p1gh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the tallest living tree species on Earth?",
+      "options": [
+        "Giant Sequoia",
+        "Coast Redwood",
+        "Douglas Fir",
+        "Mountain Ash"
+      ],
+      "answer": "Coast Redwood",
+      "explanation": "Hyperion, a coast redwood in California, exceeds 115 meters tall."
+    },
+    {
+      "id": "world-mxfgubr9-xicu",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest single flower in the world by diameter?",
+      "options": [
+        "Titan Arum",
+        "Rafflesia arnoldii",
+        "Sunflower",
+        "Water Lily"
+      ],
+      "answer": "Rafflesia arnoldii",
+      "explanation": "This Indonesian parasitic plant produces blooms over 1 meter wide."
+    },
+    {
+      "id": "world-mxfgubra-38n4",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the tallest building in the world?",
+      "options": [
+        "Shanghai Tower",
+        "Merdeka 118",
+        "Burj Khalifa",
+        "One World Trade Center"
+      ],
+      "answer": "Burj Khalifa",
+      "explanation": "Dubai's Burj Khalifa stands 828 meters tall."
+    },
+    {
+      "id": "world-mxfgubra-sp4y",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest railway line in the world?",
+      "options": [
+        "Canadian Pacific Railway",
+        "Trans-Siberian Railway",
+        "Indian Pacific",
+        "Qinghai-Tibet Railway"
+      ],
+      "answer": "Trans-Siberian Railway",
+      "explanation": "It runs 9,289 kilometers from Moscow to Vladivostok."
+    },
+    {
+      "id": "world-mxfgubrc-3ont",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest man-made structure ever built?",
+      "options": [
+        "Great Wall of China",
+        "Suez Canal",
+        "Trans-Alaska Pipeline",
+        "Hadrian's Wall"
+      ],
+      "answer": "Great Wall of China",
+      "explanation": "Including all branches, it stretches over 21,196 kilometers."
+    },
+    {
+      "id": "world-mxfgubrc-vwmq",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest stadium in the world by seating capacity?",
+      "options": [
+        "Rungrado 1st of May Stadium",
+        "Narendra Modi Stadium",
+        "Michigan Stadium",
+        "Camp Nou"
+      ],
+      "answer": "Narendra Modi Stadium",
+      "explanation": "Located in Ahmedabad, India, it seats 132,000 spectators."
+    },
+    {
+      "id": "world-mxfgubrc-crrx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest religious monument in the world by land area?",
+      "options": [
+        "Borobudur",
+        "Angkor Wat",
+        "Karnak Temple",
+        "St. Peter's Basilica"
+      ],
+      "answer": "Angkor Wat",
+      "explanation": "Cambodia's Angkor Wat complex spans over 162 hectares."
+    },
+    {
+      "id": "world-mxfgubrd-60q2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest museum in the world by gallery exhibition space?",
+      "options": [
+        "British Museum",
+        "Metropolitan Museum of Art",
+        "The Louvre",
+        "State Hermitage Museum"
+      ],
+      "answer": "The Louvre",
+      "explanation": "Paris's Louvre offers over 72,700 square meters of exhibition space."
+    },
+    {
+      "id": "world-mxfgubre-ssor",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest library in the world by cataloged items?",
+      "options": [
+        "British Library",
+        "Library of Congress",
+        "New York Public Library",
+        "Bibliothèque nationale de France"
+      ],
+      "answer": "Library of Congress",
+      "explanation": "The U.S. Library of Congress holds over 173 million items."
+    },
+    {
+      "id": "world-mxfgubre-niqr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the busiest international airport in the world by international passenger traffic?",
+      "options": [
+        "London Heathrow",
+        "Dubai International",
+        "Tokyo Haneda",
+        "Singapore Changi"
+      ],
+      "answer": "Dubai International",
+      "explanation": "Dubai International (DXB) consistently leads global international passenger volume."
+    },
+    {
+      "id": "world-mxfgubre-qt67",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest sea-crossing bridge-tunnel system in the world?",
+      "options": [
+        "Lake Pontchartrain Causeway",
+        "Hong Kong-Zhuhai-Macau Bridge",
+        "Danyang-Kunshan Grand Bridge",
+        "Chesapeake Bay Bridge-Tunnel"
+      ],
+      "answer": "Hong Kong-Zhuhai-Macau Bridge",
+      "explanation": "This 55-kilometer system spans the Pearl River Delta."
+    },
+    {
+      "id": "world-mxfgubrf-pfkb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest bridge of any kind in the world?",
+      "options": [
+        "Golden Gate Bridge",
+        "Danyang-Kunshan Grand Bridge",
+        "Akashi Kaikyo Bridge",
+        "Vasco da Gama Bridge"
+      ],
+      "answer": "Danyang-Kunshan Grand Bridge",
+      "explanation": "This Chinese high-speed rail viaduct is 164.8 kilometers long."
+    },
+    {
+      "id": "world-mxfgubrf-sox4",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest hydroelectric power station in the world by installed capacity?",
+      "options": [
+        "Itaipu Dam",
+        "Three Gorges Dam",
+        "Xiluodu Dam",
+        "Grand Coulee Dam"
+      ],
+      "answer": "Three Gorges Dam",
+      "explanation": "China's Three Gorges Dam has an installed capacity of 22,500 megawatts."
+    },
+    {
+      "id": "world-mxfgubrf-3yhf",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the tallest dam in the world?",
+      "options": [
+        "Hoover Dam",
+        "Jinping-I Dam",
+        "Nurek Dam",
+        "Three Gorges Dam"
+      ],
+      "answer": "Jinping-I Dam",
+      "explanation": "China's Jinping-I arch dam stands 305 meters high."
+    },
+    {
+      "id": "world-mxfgubrg-ve4g",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest passenger airliner ever built?",
+      "options": [
+        "Boeing 747-8",
+        "Airbus A380",
+        "Antonov An-225",
+        "Boeing 777X"
+      ],
+      "answer": "Airbus A380",
+      "explanation": "The double-deck Airbus A380 can seat up to 853 passengers."
+    },
+    {
+      "id": "world-mxfgubrg-ei1q",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest epic poem in world literature?",
+      "options": [
+        "The Odyssey",
+        "The Iliad",
+        "Mahabharata",
+        "Shahnameh"
+      ],
+      "answer": "Mahabharata",
+      "explanation": "The Sanskrit Mahabharata contains over 200,000 individual verse lines."
+    },
+    {
+      "id": "world-mxfgubri-due0",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the most translated book in the world?",
+      "options": [
+        "Don Quixote",
+        "The Little Prince",
+        "The Bible",
+        "Harry Potter"
+      ],
+      "answer": "The Bible",
+      "explanation": "The Bible has been translated into over 700 full languages."
+    },
+    {
+      "id": "world-mxfgubri-6r9y",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the most spoken language in the world by total number of speakers?",
+      "options": [
+        "Mandarin Chinese",
+        "Spanish",
+        "English",
+        "Hindi"
+      ],
+      "answer": "English",
+      "explanation": "English leads globally with roughly 1.5 billion native and non-native speakers."
+    },
+    {
+      "id": "world-mxfgubrj-g3gg",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which language has the highest number of native speakers in the world?",
+      "options": [
+        "English",
+        "Mandarin Chinese",
+        "Spanish",
+        "Arabic"
+      ],
+      "answer": "Mandarin Chinese",
+      "explanation": "Mandarin Chinese has over 940 million native speakers."
+    },
+    {
+      "id": "world-mxfgubrl-raxz",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest democracy in the world by electorate size?",
+      "options": [
+        "United States",
+        "Indonesia",
+        "India",
+        "Brazil"
+      ],
+      "answer": "India",
+      "explanation": "India has nearly 970 million registered voters."
+    },
+    {
+      "id": "world-mxfgubrm-grd3",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the oldest continuously operating university in the world?",
+      "options": [
+        "University of Oxford",
+        "University of Bologna",
+        "University of al-Qarawiyyin",
+        "Al-Azhar University"
+      ],
+      "answer": "University of al-Qarawiyyin",
+      "explanation": "Founded in Fez, Morocco in 859 CE by Fatima al-Fihri."
+    },
+    {
+      "id": "world-mxfgubrn-a2eu",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first person to reach both the North and South Poles?",
+      "options": [
+        "Roald Amundsen",
+        "Robert Peary",
+        "Ernest Shackleton",
+        "Richard E. Byrd"
+      ],
+      "answer": "Roald Amundsen",
+      "explanation": "Amundsen reached the South Pole in 1911 and flew over the North Pole in 1926."
+    },
+    {
+      "id": "world-mxfgubrn-r9bg",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the longest railway platform in the world?",
+      "options": [
+        "Gorakhpur Junction",
+        "Hubballi Junction",
+        "Kollam Junction",
+        "Grand Central Terminal"
+      ],
+      "answer": "Hubballi Junction",
+      "explanation": "Shree Siddharoodha Swamiji Hubballi Junction platform measures 1,507 meters."
+    },
+    {
+      "id": "world-mxfgubro-jnzv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the highest waterfall in Africa?",
+      "options": [
+        "Victoria Falls",
+        "Tugela Falls",
+        "Kalambo Falls",
+        "Augrabies Falls"
+      ],
+      "answer": "Tugela Falls",
+      "explanation": "South Africa's Tugela Falls drops 948 meters in five tiers."
+    },
+    {
+      "id": "world-mxfgubro-oeu2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest saltwater lake in the world outside the Caspian Sea?",
+      "options": [
+        "Great Salt Lake",
+        "Lake Urmia",
+        "Lake Eyre",
+        "Issyk-Kul"
+      ],
+      "answer": "Lake Urmia",
+      "explanation": "Iran's Lake Urmia is historically the largest inland saltwater lake after the Caspian."
+    },
+    {
+      "id": "world-mxfgubro-11hh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first scientist to win two Nobel Prizes in two different scientific fields?",
+      "options": [
+        "Linus Pauling",
+        "Marie Curie",
+        "Frederick Sanger",
+        "John Bardeen"
+      ],
+      "answer": "Marie Curie",
+      "explanation": "Marie Curie won Nobel Prizes in Physics and Chemistry."
+    },
+    {
+      "id": "world-mxfgubro-7nwt",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first spacecraft to land softly on another planet?",
+      "options": [
+        "Viking 1",
+        "Venera 7",
+        "Mars 3",
+        "Mariner 4"
+      ],
+      "answer": "Venera 7",
+      "explanation": "Soviet probe Venera 7 transmitted data from Venus's surface in 1970."
+    },
+    {
+      "id": "world-mxfgubrp-u0yh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first human-made object to enter interstellar space?",
+      "options": [
+        "Pioneer 10",
+        "Voyager 1",
+        "Voyager 2",
+        "New Horizons"
+      ],
+      "answer": "Voyager 1",
+      "explanation": "NASA's Voyager 1 crossed the heliopause into interstellar space in 2012."
+    },
+    {
+      "id": "world-mxfgubrp-64fe",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest desert in Asia?",
+      "options": [
+        "Thar Desert",
+        "Karakum Desert",
+        "Arabian Desert",
+        "Gobi Desert"
+      ],
+      "answer": "Arabian Desert",
+      "explanation": "Spanning 2.33 million sq km, the Arabian Desert is Asia's largest."
+    },
+    {
+      "id": "world-mxfhfd59-gcxp",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What tectonic process makes the Himalayas the highest mountain range on Earth?",
+      "options": [
+        "Oceanic rifting",
+        "Indian-Eurasian continental collision",
+        "Hotspot volcanism",
+        "Transform faulting"
+      ],
+      "answer": "Indian-Eurasian continental collision",
+      "explanation": "Two buoyant continental plates crumpled upward instead of subducting."
+    },
+    {
+      "id": "world-mxfhfd5a-gu3p",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which geological mechanism makes the Mariana Trench the deepest point on Earth?",
+      "options": [
+        "Seafloor spreading",
+        "Pacific Plate subduction",
+        "Glacial scouring",
+        "Mantle plume collapse"
+      ],
+      "answer": "Pacific Plate subduction",
+      "explanation": "Dense, old Pacific oceanic crust dives steeply beneath the Mariana Plate."
+    },
+    {
+      "id": "world-mxfhfd5b-oyzo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Mount Chimborazo's summit the point farthest from Earth's center?",
+      "options": [
+        "It is taller than Everest",
+        "Earth's equatorial bulge",
+        "Deepest oceanic crust",
+        "Tectonic rebound"
+      ],
+      "answer": "Earth's equatorial bulge",
+      "explanation": "Earth's rotation makes it bulge at the equator, boosting Chimborazo's radius."
+    },
+    {
+      "id": "world-mxfhfd5b-3glb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What causes the Dead Sea to have one of the highest salinities on Earth?",
+      "options": [
+        "Submarine salt volcanoes",
+        "Endorheic basin with intense evaporation",
+        "Glacial salt deposits",
+        "Oceanic tidal inflow"
+      ],
+      "answer": "Endorheic basin with intense evaporation",
+      "explanation": "Water has no outlet, so evaporation leaves dissolved minerals concentrated."
+    },
+    {
+      "id": "world-mxfhfd5b-bvml",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which atmospheric mechanism primarily keeps the Sahara the largest hot desert?",
+      "options": [
+        "Polar vortex",
+        "Descending dry air of Hadley cells",
+        "Oceanic upwelling",
+        "Volcanic ash clouds"
+      ],
+      "answer": "Descending dry air of Hadley cells",
+      "explanation": "Sinking air warms and dries, suppressing cloud formation and rainfall."
+    },
+    {
+      "id": "world-mxfhfd5b-qpr4",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What dual mechanism makes the Atacama the driest non-polar desert on Earth?",
+      "options": [
+        "Andes rain shadow and cold Humboldt Current",
+        "Equatorial heat and flat terrain",
+        "Trade winds and warm Gulf Stream",
+        "High altitude and ozone depletion"
+      ],
+      "answer": "Andes rain shadow and cold Humboldt Current",
+      "explanation": "Mountains block eastern moisture while cold currents suppress coastal evaporation."
+    },
+    {
+      "id": "world-mxfhfd5b-ka1u",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Amazon River have the largest water discharge in the world?",
+      "options": [
+        "Melting Arctic glaciers",
+        "Equatorial rainfall and vast Andes-fed basin",
+        "Underground geysers",
+        "Steepest riverbed slope"
+      ],
+      "answer": "Equatorial rainfall and vast Andes-fed basin",
+      "explanation": "Heavy tropical convection rains drain across South America's widest watershed."
+    },
+    {
+      "id": "world-mxfhfd5c-syle",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What physical mechanism gives Canada's Bay of Fundy the world's highest tides?",
+      "options": [
+        "Strongest lunar gravity",
+        "Funnel-shaped basin causing tidal resonance",
+        "Submarine earthquakes",
+        "Warm ocean currents"
+      ],
+      "answer": "Funnel-shaped basin causing tidal resonance",
+      "explanation": "The bay's natural oscillation period matches the Atlantic tidal cycle."
+    },
+    {
+      "id": "world-mxfhfd5e-zfno",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Mauna Loa the largest volcano by volume on Earth?",
+      "options": [
+        "Explosive ash buildup",
+        "Fluid basaltic lava from a hotspot",
+        "Continental plate collision",
+        "Rapid glacial erosion"
+      ],
+      "answer": "Fluid basaltic lava from a hotspot",
+      "explanation": "Low-viscosity shield lava spreads widely over millions of years."
+    },
+    {
+      "id": "world-mxfhfd5e-ti4h",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why could Olympus Mons on Mars grow taller than any volcano on Earth?",
+      "options": [
+        "Higher Martian gravity",
+        "Lack of moving tectonic plates",
+        "Thicker Martian atmosphere",
+        "Continuous meteorite impacts"
+      ],
+      "answer": "Lack of moving tectonic plates",
+      "explanation": "Stationary crust lets lava pile up over one hotspot for billions of years."
+    },
+    {
+      "id": "world-mxfhfd5f-llad",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What geological process formed Lake Baikal, the world's deepest freshwater lake?",
+      "options": [
+        "Meteorite impact",
+        "Active continental rift zone",
+        "Glacial damming",
+        "Volcanic caldera collapse"
+      ],
+      "answer": "Active continental rift zone",
+      "explanation": "The Siberian crust is slowly pulling apart, deepening the lake basin."
+    },
+    {
+      "id": "world-mxfhfd5f-ny9l",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Nile River flow northward into the Mediterranean Sea?",
+      "options": [
+        "Earth's Coriolis force",
+        "Downward elevation gradient from East Africa",
+        "Prevailing southern winds",
+        "Tidal pull from Europe"
+      ],
+      "answer": "Downward elevation gradient from East Africa",
+      "explanation": "Gravity pulls water downhill from high East African plateaus to sea level."
+    },
+    {
+      "id": "world-mxfhfd5f-yvv9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What ancient process left the Caspian Sea as the world's largest inland water body?",
+      "options": [
+        "Glacial melting",
+        "Tectonic uplift trapping the Paratethys Ocean",
+        "River damming",
+        "Asteroid crater flooding"
+      ],
+      "answer": "Tectonic uplift trapping the Paratethys Ocean",
+      "explanation": "Rising mountains isolated a section of an ancient sea millions of years ago."
+    },
+    {
+      "id": "world-mxfhfd5f-f8kb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What process carved the Grand Canyon into one of Earth's deepest gorges?",
+      "options": [
+        "Glacial carving",
+        "Colorado Plateau uplift and river incision",
+        "Volcanic lava tubes",
+        "Coastal wave erosion"
+      ],
+      "answer": "Colorado Plateau uplift and river incision",
+      "explanation": "As the land rose, the Colorado River cut steadily downward through rock."
+    },
+    {
+      "id": "world-mxfhfd5f-yx0r",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Great Barrier Reef thrive as the world's largest coral system?",
+      "options": [
+        "Freezing nutrient-rich water",
+        "Warm, shallow, sunlit continental shelf",
+        "High volcanic sediment",
+        "Freshwater river discharge"
+      ],
+      "answer": "Warm, shallow, sunlit continental shelf",
+      "explanation": "Clear, warm waters let symbiotic algae photosynthesize and build reefs."
+    },
+    {
+      "id": "world-mxfhfd5g-z6e1",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the Antarctic Circumpolar Current the largest ocean current by volume?",
+      "options": [
+        "Strongest underwater volcanoes",
+        "Unobstructed path around Antarctica",
+        "Melting Arctic ice",
+        "Narrowest ocean strait"
+      ],
+      "answer": "Unobstructed path around Antarctica",
+      "explanation": "No continents block it, allowing fierce westerly winds to drive massive flow."
+    },
+    {
+      "id": "world-mxfhfd5g-6y0c",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What meteorological process makes Mawsynram, India the wettest inhabited place?",
+      "options": [
+        "Tropical cyclones",
+        "Orographic lift of Bay of Bengal monsoons",
+        "Convective desert storms",
+        "Lake-effect snow"
+      ],
+      "answer": "Orographic lift of Bay of Bengal monsoons",
+      "explanation": "Khasi Hills force moisture-laden monsoon winds upward to condense rapidly."
+    },
+    {
+      "id": "world-mxfhfd5g-uud8",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does Death Valley record the highest reliable air temperatures on Earth?",
+      "options": [
+        "Active lava flows",
+        "Adiabatic heating in a deep, walled basin",
+        "Thin ozone layer",
+        "Proximity to the equator"
+      ],
+      "answer": "Adiabatic heating in a deep, walled basin",
+      "explanation": "Sinking air compresses and heats up, trapped by surrounding steep mountains."
+    },
+    {
+      "id": "world-mxfhfd5g-leqs",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What combination makes Antarctica the coldest continent on Earth?",
+      "options": [
+        "High elevation, polar night, and high albedo",
+        "Deep oceans and volcanic ash",
+        "Low gravity and thin air",
+        "Lack of greenhouse gases"
+      ],
+      "answer": "High elevation, polar night, and high albedo",
+      "explanation": "High ice sheets reflect most sunlight and lose heat during dark winters."
+    },
+    {
+      "id": "world-mxfhfd5g-itv4",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Venus the hottest planet in our Solar System despite Mercury being closer?",
+      "options": [
+        "Stronger volcanic core",
+        "Runaway carbon dioxide greenhouse effect",
+        "Faster orbital speed",
+        "Lack of a magnetic field"
+      ],
+      "answer": "Runaway carbon dioxide greenhouse effect",
+      "explanation": "Its dense CO2 atmosphere traps infrared heat far more effectively."
+    },
+    {
+      "id": "world-mxfhfd5h-yjun",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does Jupiter have the shortest day (fastest rotation) of any planet?",
+      "options": [
+        "Solar wind push",
+        "Conservation of angular momentum during formation",
+        "Gravitational pull from Saturn",
+        "Hollow gaseous core"
+      ],
+      "answer": "Conservation of angular momentum during formation",
+      "explanation": "Collapsing massive gas clouds spun faster as they contracted inward."
+    },
+    {
+      "id": "world-mxfhfd5h-xuys",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What causes Uranus to experience the most extreme seasons in the Solar System?",
+      "options": [
+        "Elliptical orbit",
+        "98-degree axial tilt",
+        "Retrograde moons",
+        "Weak magnetic field"
+      ],
+      "answer": "98-degree axial tilt",
+      "explanation": "Uranus rolls on its side, giving each pole 42 years of sunlight."
+    },
+    {
+      "id": "world-mxfhfd5h-sbrx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Pacific Ring of Fire host the world's highest concentration of earthquakes?",
+      "options": [
+        "Mid-ocean ridge spreading",
+        "Subduction zones ringing the Pacific Plate",
+        "High ocean pressure",
+        "Tidal friction"
+      ],
+      "answer": "Subduction zones ringing the Pacific Plate",
+      "explanation": "Grinding, sinking oceanic plates build immense tectonic stress along margins."
+    },
+    {
+      "id": "world-mxfhfd5h-cv2z",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Sargasso Sea stand out as the only sea without land boundaries?",
+      "options": [
+        "Submerged islands",
+        "Bounded by four North Atlantic gyre currents",
+        "Freshwater density barrier",
+        "Polar ice walls"
+      ],
+      "answer": "Bounded by four North Atlantic gyre currents",
+      "explanation": "Circulating ocean currents define its borders instead of coastlines."
+    },
+    {
+      "id": "world-mxfhfd5i-5c6p",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What drives the Arctic to warm faster than any other region on Earth?",
+      "options": [
+        "Ozone hole expansion",
+        "Ice-albedo feedback loop",
+        "Submarine volcanism",
+        "Solar flare concentration"
+      ],
+      "answer": "Ice-albedo feedback loop",
+      "explanation": "Melting reflective ice exposes dark ocean that absorbs more solar heat."
+    },
+    {
+      "id": "world-mxfhfd5i-rqk7",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the Red Sea one of the saltiest open seas in the world?",
+      "options": [
+        "Salt mining runoff",
+        "High evaporation and zero permanent river inflow",
+        "Melting sea ice",
+        "Deep hydrothermal vents"
+      ],
+      "answer": "High evaporation and zero permanent river inflow",
+      "explanation": "Arid surroundings evaporate water rapidly without freshwater rivers diluting it."
+    },
+    {
+      "id": "world-mxfhfd5i-i50r",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What mechanism generates the world's fastest high-altitude winds in the Jet Stream?",
+      "options": [
+        "Ocean wave friction",
+        "Sharp temperature gradients between air masses",
+        "Mountain wind tunnels",
+        "Lunar gravity"
+      ],
+      "answer": "Sharp temperature gradients between air masses",
+      "explanation": "Steep pressure differences between polar and tropical air accelerate winds."
+    },
+    {
+      "id": "world-mxfhfd5i-u213",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What triggers El Niño, causing some of the world's largest climate anomalies?",
+      "options": [
+        "Strengthened polar vortex",
+        "Weakening of Pacific trade winds",
+        "Atlantic hurricane surge",
+        "Volcanic winter"
+      ],
+      "answer": "Weakening of Pacific trade winds",
+      "explanation": "Weaker winds let warm western Pacific water slosh eastward, shifting weather."
+    },
+    {
+      "id": "world-mxfhfd5j-gas2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why can the Blue Whale grow larger than any land animal ever lived?",
+      "options": [
+        "Higher oxygen levels",
+        "Water buoyancy offsets gravitational weight",
+        "Cold-blooded metabolism",
+        "Hollow bones"
+      ],
+      "answer": "Water buoyancy offsets gravitational weight",
+      "explanation": "Ocean water supports its massive body without crushing its skeleton or lungs."
+    },
+    {
+      "id": "world-mxfhfd5j-ybge",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which anatomical adaptation makes the Cheetah the fastest land mammal?",
+      "options": [
+        "Webbed feet",
+        "Flexible spine and semi-retractable claws",
+        "Hollow leg bones",
+        "Four-chambered stomach"
+      ],
+      "answer": "Flexible spine and semi-retractable claws",
+      "explanation": "Its spring-like spine extends stride length while claws act like cleats."
+    },
+    {
+      "id": "world-mxfhfd5j-04pw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What allows the Peregrine Falcon to survive breathing during the fastest animal dive?",
+      "options": [
+        "Closed nostrils",
+        "Bony tubercles (baffles) in its nostrils",
+        "Air sacs in its beak",
+        "Holding its breath"
+      ],
+      "answer": "Bony tubercles (baffles) in its nostrils",
+      "explanation": "Nostril baffles slow high-speed airflow to prevent lung damage during stoops."
+    },
+    {
+      "id": "world-mxfhfd5j-cpvy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the Giraffe, the tallest land animal, avoid fainting when lowering its head?",
+      "options": [
+        "Two separate hearts",
+        "Elastic blood vessels and one-way jugular valves",
+        "Thick skull padding",
+        "Low blood pressure"
+      ],
+      "answer": "Elastic blood vessels and one-way jugular valves",
+      "explanation": "Valves and a pressure-regulating vessel network prevent blood rushing to its brain."
+    },
+    {
+      "id": "world-mxfhfd5l-egia",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What evolutionary trade-off allowed the Ostrich to become the world's largest living bird?",
+      "options": [
+        "Aquatic adaptation",
+        "Loss of flight freed weight constraints",
+        "Nocturnal hunting",
+        "Hibernation"
+      ],
+      "answer": "Loss of flight freed weight constraints",
+      "explanation": "Abandoning flight let ostriches evolve heavy, powerful running legs and large bodies."
+    },
+    {
+      "id": "world-mxfhfd5m-vqlo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which survival mechanism makes Tardigrades the most resilient known multicellular animals?",
+      "options": [
+        "Thick chitin shell",
+        "Cryptobiosis (entering a dehydrated tun state)",
+        "Venomous skin",
+        "Rapid cellular mitosis"
+      ],
+      "answer": "Cryptobiosis (entering a dehydrated tun state)",
+      "explanation": "They expel water and halt metabolism to survive vacuum, radiation, and extremes."
+    },
+    {
+      "id": "world-mxfhfd5m-wxx1",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How do Coast Redwoods, the world's tallest trees, supply water to their highest needles?",
+      "options": [
+        "Deep taproots only",
+        "Capillary action, transpiration, and fog absorption",
+        "Root pumps",
+        "Symbiotic fungi"
+      ],
+      "answer": "Capillary action, transpiration, and fog absorption",
+      "explanation": "Needles absorb coastal fog directly, easing the vertical pull from roots."
+    },
+    {
+      "id": "world-mxfhfd5m-t9f5",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does Rafflesia arnoldii, the world's largest single flower, emit a rotting-flesh odor?",
+      "options": [
+        "Repel herbivores",
+        "Attract carrion flies for pollination",
+        "Digest trapped insects",
+        "Prevent fungal rot"
+      ],
+      "answer": "Attract carrion flies for pollination",
+      "explanation": "The stench mimics decaying meat to lure pollinating flies."
+    },
+    {
+      "id": "world-mxfhfd5n-f3aj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the Electric Eel generate the highest bioelectric voltage among animals?",
+      "options": [
+        "Friction from swimming",
+        "Thousands of stacked electrocytes wired in series",
+        "Magnetic iron scales",
+        "Chemical acid glands"
+      ],
+      "answer": "Thousands of stacked electrocytes wired in series",
+      "explanation": "Specialized muscle cells discharge simultaneously like batteries in series."
+    },
+    {
+      "id": "world-mxfhfd5n-n83c",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What makes Bamboo the fastest-growing land plant in the world?",
+      "options": [
+        "Deepest root system",
+        "Intercalary meristems at every stem node",
+        "Carnivorous nutrient intake",
+        "Double photosynthesis"
+      ],
+      "answer": "Intercalary meristems at every stem node",
+      "explanation": "Multiple growth zones along the stalk elongate simultaneously."
+    },
+    {
+      "id": "world-mxfhfd5n-3ly0",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Arctic Tern undertake the longest annual migration of any animal?",
+      "options": [
+        "Avoid all predators",
+        "Chase polar summers for continuous daylight and food",
+        "Follow ocean currents",
+        "Escape volcanic gases"
+      ],
+      "answer": "Chase polar summers for continuous daylight and food",
+      "explanation": "Flying pole-to-pole gives it two summers of abundant prey each year."
+    },
+    {
+      "id": "world-mxfhfd5o-35t3",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What enables the Giant Squid to possess the largest eyes in the animal kingdom?",
+      "options": [
+        "Detecting sunlight",
+        "Spotting faint bioluminescence in deep dark waters",
+        "Navigating coral reefs",
+        "Focusing on aerial prey"
+      ],
+      "answer": "Spotting faint bioluminescence in deep dark waters",
+      "explanation": "Huge eyes capture minimal light from bioluminescent predators like sperm whales."
+    },
+    {
+      "id": "world-mxfhfd5o-cqsv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does the Sahara Silver Ant survive foraging on the world's hottest desert sands?",
+      "options": [
+        "Thick wax coating",
+        "Triangular hairs that reflect solar radiation",
+        "Subterranean tunnels only",
+        "Antifreeze blood"
+      ],
+      "answer": "Triangular hairs that reflect solar radiation",
+      "explanation": "Prism-shaped hairs reflect visible and near-infrared light to keep body temperatures lower."
+    },
+    {
+      "id": "world-mxfhfd5o-c1dx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What allows Bristlecone Pines to be the oldest known living non-clonal trees?",
+      "options": [
+        "Fastest growth rate",
+        "Dense, resinous wood resisting rot and insects",
+        "Tropical climate",
+        "Fire-proof bark"
+      ],
+      "answer": "Dense, resinous wood resisting rot and insects",
+      "explanation": "Slow growth in harsh alpine air produces ultra-dense, pest-resistant wood."
+    },
+    {
+      "id": "world-mxfhfd5o-ziuv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do Hummingbirds have the highest mass-specific metabolic rate of any vertebrate?",
+      "options": [
+        "Cold-blooded digestion",
+        "Sustained rapid wingbeats for hovering flight",
+        "Large body mass",
+        "Deep diving"
+      ],
+      "answer": "Sustained rapid wingbeats for hovering flight",
+      "explanation": "Beating wings up to 80 times per second demands immense continuous energy."
+    },
+    {
+      "id": "world-mxfhfd5p-zqf2",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Diamond the hardest naturally occurring mineral on Earth?",
+      "options": [
+        "Metallic bonding",
+        "Rigid 3D covalent sp3 carbon lattice",
+        "Ionic crystal grid",
+        "High water content"
+      ],
+      "answer": "Rigid 3D covalent sp3 carbon lattice",
+      "explanation": "Every carbon atom forms four strong tetrahedral covalent bonds."
+    },
+    {
+      "id": "world-mxfhfd5p-kfi7",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What atomic property gives Tungsten the highest melting point of all pure metals?",
+      "options": [
+        "Lowest atomic mass",
+        "Strong d-orbital metallic bonding",
+        "Weak nuclear force",
+        "Liquid crystal structure"
+      ],
+      "answer": "Strong d-orbital metallic bonding",
+      "explanation": "Half-filled d-orbitals create exceptionally strong bonds between tungsten atoms."
+    },
+    {
+      "id": "world-mxfhfd5q-jwd9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What gives Graphene its status as the strongest known 2D material?",
+      "options": [
+        "Ionic salt bridges",
+        "Flat hexagonal sp2 carbon-carbon bonds",
+        "Hydrogen bonding",
+        "Layered metallic sheets"
+      ],
+      "answer": "Flat hexagonal sp2 carbon-carbon bonds",
+      "explanation": "Tightly bonded honeycomb carbon sheets resist stretching better than steel."
+    },
+    {
+      "id": "world-mxfhfd5q-a999",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does Helium have the lowest boiling point of any element?",
+      "options": [
+        "Strongest covalent bonds",
+        "Weakest London dispersion forces",
+        "Zero electrons",
+        "High radioactivity"
+      ],
+      "answer": "Weakest London dispersion forces",
+      "explanation": "Its tiny, full electron shell creates almost zero interatomic attraction."
+    },
+    {
+      "id": "world-mxfhfd5r-4oba",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What makes Fluorine the most electronegative element on the periodic table?",
+      "options": [
+        "Largest atomic radius",
+        "Small radius and high effective nuclear charge",
+        "Full valence shell",
+        "Metallic luster"
+      ],
+      "answer": "Small radius and high effective nuclear charge",
+      "explanation": "Its compact nucleus pulls strongly on bonding electrons to complete its octet."
+    },
+    {
+      "id": "world-mxfhfd5r-trsb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Cesium the most reactive stable alkali metal?",
+      "options": [
+        "Highest ionization energy",
+        "Lowest ionization energy due to large atomic radius",
+        "Most protons",
+        "Strongest covalent bonds"
+      ],
+      "answer": "Lowest ionization energy due to large atomic radius",
+      "explanation": "Its single outer electron sits far from the nucleus and detaches easily."
+    },
+    {
+      "id": "world-mxfhfd5s-sph9",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is Silver the best electrical conductor among all pure metals?",
+      "options": [
+        "Highest melting point",
+        "Single free valence electron with minimal scattering",
+        "Heaviest nucleus",
+        "Magnetic alignment"
+      ],
+      "answer": "Single free valence electron with minimal scattering",
+      "explanation": "Its crystal lattice allows free electrons to flow with minimal resistance."
+    },
+    {
+      "id": "world-mxfhfd5s-4lkw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What makes Silica Aerogel one of the lightest solid materials ever created?",
+      "options": [
+        "Helium-filled balloons",
+        "Over 99% air trapped in a nanoporous network",
+        "Hollow carbon tubes",
+        "Frozen foam"
+      ],
+      "answer": "Over 99% air trapped in a nanoporous network",
+      "explanation": "Supercritical drying removes liquid without collapsing the delicate silica skeleton."
+    },
+    {
+      "id": "world-mxfhfd5t-sfwq",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What quantum mechanism gives Superconductors zero electrical resistance?",
+      "options": [
+        "Photon tunneling",
+        "Electrons pairing into Cooper pairs",
+        "Nuclear fusion",
+        "Magnetic levitation"
+      ],
+      "answer": "Electrons pairing into Cooper pairs",
+      "explanation": "Paired electrons move coherently through the lattice without scattering."
+    },
+    {
+      "id": "world-mxfhfd5t-iot3",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How does Vantablack achieve one of the darkest light-absorption levels ever made?",
+      "options": [
+        "Black paint pigment",
+        "Vertically aligned carbon nanotubes trap photons",
+        "Liquid mercury coating",
+        "Mirror reflection"
+      ],
+      "answer": "Vertically aligned carbon nanotubes trap photons",
+      "explanation": "Light bounces repeatedly inside the nanotube forest until converted to heat."
+    },
+    {
+      "id": "world-mxfhfd5u-urdh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What physical process creates Neutron Stars, the densest non-black-hole stellar remnants?",
+      "options": [
+        "Solar wind",
+        "Gravity crushing protons and electrons into neutrons",
+        "Nuclear fission",
+        "Magnetic collapse"
+      ],
+      "answer": "Gravity crushing protons and electrons into neutrons",
+      "explanation": "Core-collapse supernovae compress matter until atoms merge into pure neutrons."
+    },
+    {
+      "id": "world-mxfhfd5v-nedy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the speed of light the absolute cosmic speed limit for matter?",
+      "options": [
+        "Space friction",
+        "Relativistic energy required approaches infinity",
+        "Gravity slows light",
+        "Quantum uncertainty"
+      ],
+      "answer": "Relativistic energy required approaches infinity",
+      "explanation": "Accelerating any mass to light speed requires infinite energy."
+    },
+    {
+      "id": "world-mxfhfd5v-3v3u",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does Water have one of the highest specific heat capacities among common liquids?",
+      "options": [
+        "High molecular weight",
+        "Extensive intermolecular hydrogen bonding",
+        "Ionic salt content",
+        "Low density"
+      ],
+      "answer": "Extensive intermolecular hydrogen bonding",
+      "explanation": "Much heat energy goes into breaking hydrogen bonds before temperature rises."
+    },
+    {
+      "id": "world-mxfhfd5v-oasa",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did Voyager 1 become the first human-made object to enter interstellar space?",
+      "options": [
+        "Nuclear pulse engine",
+        "Gravity assists from Jupiter and Saturn",
+        "Solar sail propulsion",
+        "Continuous chemical thrust"
+      ],
+      "answer": "Gravity assists from Jupiter and Saturn",
+      "explanation": "Planetary slingshots boosted its speed beyond solar escape velocity."
+    },
+    {
+      "id": "world-mxfhfd5w-dymi",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did the Apollo 11 mission use Lunar Orbit Rendezvous to achieve the first Moon landing?",
+      "options": [
+        "Avoided radiation belts",
+        "Saved massive fuel by landing only a small module",
+        "Faster radio signals",
+        "Better photography"
+      ],
+      "answer": "Saved massive fuel by landing only a small module",
+      "explanation": "Leaving the main ship in orbit cut the mass needed to land and relaunch."
+    },
+    {
+      "id": "world-mxfhfd5w-xvr0",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did Venera 7 become the first probe to transmit data from another planet's surface?",
+      "options": [
+        "Inflatable heat shield",
+        "Heavy titanium hull built for Venusian pressure",
+        "Solar-powered cooling",
+        "Hovering propellers"
+      ],
+      "answer": "Heavy titanium hull built for Venusian pressure",
+      "explanation": "Its reinforced spherical shell withstood 90 atmospheres of crushing pressure briefly."
+    },
+    {
+      "id": "world-mxfhfd5w-f2qd",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the James Webb Space Telescope stationed at Earth's L2 point, farther than Hubble?",
+      "options": [
+        "Stronger gravity",
+        "Sunshield blocks Sun, Earth, and Moon heat together",
+        "Faster data download",
+        "Avoids all asteroids"
+      ],
+      "answer": "Sunshield blocks Sun, Earth, and Moon heat together",
+      "explanation": "Staying aligned at L2 keeps its infrared mirrors ultra-cold."
+    },
+    {
+      "id": "world-mxfhfd5x-ef8w",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did NASA's Parker Solar Probe become the fastest human-made object ever built?",
+      "options": [
+        "Ion thrusters",
+        "Repeated Venus gravity assists diving toward the Sun",
+        "Nuclear rocket",
+        "Magnetic slingshot"
+      ],
+      "answer": "Repeated Venus gravity assists diving toward the Sun",
+      "explanation": "Shedding orbital energy via Venus lets solar gravity accelerate it past 600,000 km/h."
+    },
+    {
+      "id": "world-mxfhfd5x-favl",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did Ingenuity achieve the first powered, controlled flight on another planet (Mars)?",
+      "options": [
+        "Jet engines",
+        "Ultra-light counter-rotating blades spinning very fast",
+        "Helium lift bags",
+        "Rocket thrusters"
+      ],
+      "answer": "Ultra-light counter-rotating blades spinning very fast",
+      "explanation": "High RPM blades generated enough lift in Mars's 1%-density atmosphere."
+    },
+    {
+      "id": "world-mxfhfd5y-bg1q",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did New Horizons perform a flyby rather than become the first orbiter of Pluto?",
+      "options": [
+        "Broken brakes",
+        "Too fast to decelerate with available fuel",
+        "Pluto has no gravity",
+        "Communication delay"
+      ],
+      "answer": "Too fast to decelerate with available fuel",
+      "explanation": "Its high launch speed left insufficient fuel to slow into Pluto's weak gravity."
+    },
+    {
+      "id": "world-mxfhfd5y-ihrq",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did Yuri Gagarin eject from Vostok 1 before touchdown during the first human spaceflight?",
+      "options": [
+        "Parachute failure",
+        "Capsule landing impact was too hard for humans",
+        "Cabin fire",
+        "Missed landing zone"
+      ],
+      "answer": "Capsule landing impact was too hard for humans",
+      "explanation": "Vostok 1 lacked soft-landing retrorockets, so Gagarin parachuted separately."
+    },
+    {
+      "id": "world-mxfhfd5y-r61s",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did India's Chandrayaan-3 target the first soft landing near the Moon's south pole?",
+      "options": [
+        "Flattest terrain",
+        "Permanently shadowed craters may hold water ice",
+        "Shortest flight path",
+        "Warmest temperatures"
+      ],
+      "answer": "Permanently shadowed craters may hold water ice",
+      "explanation": "Polar craters never see sunlight, preserving ancient water-ice deposits."
+    },
+    {
+      "id": "world-mxfhfd5z-05gi",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What caused the International Space Station to remain the longest-inhabited orbital outpost without falling?",
+      "options": [
+        "Anti-gravity engines",
+        "Continuous free-fall matching Earth's curvature",
+        "Buoyancy in thin air",
+        "Magnetic levitation"
+      ],
+      "answer": "Continuous free-fall matching Earth's curvature",
+      "explanation": "High horizontal velocity makes it fall around Earth instead of into it."
+    },
+    {
+      "id": "world-mxfhfd5z-lg45",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do GPS satellites require relativistic clock corrections to remain the most accurate navigation system?",
+      "options": [
+        "Solar flares",
+        "Weaker gravity in orbit speeds up atomic clocks",
+        "Radio wave drag",
+        "Cold space temperatures"
+      ],
+      "answer": "Weaker gravity in orbit speeds up atomic clocks",
+      "explanation": "General relativity makes orbital clocks tick faster than ground clocks."
+    },
+    {
+      "id": "world-mxfhfd5z-mlr0",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did Sputnik 1's simple radio beeps provide the first direct upper-atmosphere measurements?",
+      "options": [
+        "Onboard cameras",
+        "Signal Doppler shifts and drag revealed air density",
+        "Laser scanning",
+        "Weather balloons"
+      ],
+      "answer": "Signal Doppler shifts and drag revealed air density",
+      "explanation": "Tracking its orbital decay and radio refraction mapped the ionosphere."
+    },
+    {
+      "id": "world-mxfhfd60-adka",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What architectural mechanism lets the Burj Khalifa stand 828m without severe wind sway?",
+      "options": [
+        "Solid steel core",
+        "Y-shaped setbacks that break up wind vortices",
+        "Underground springs",
+        "Circular glass walls"
+      ],
+      "answer": "Y-shaped setbacks that break up wind vortices",
+      "explanation": "Spiraling setbacks confuse wind currents, preventing dangerous vortex shedding."
+    },
+    {
+      "id": "world-mxfhfd60-irjw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did filling China's Three Gorges Dam measurably slow Earth's rotation by 0.06 microseconds?",
+      "options": [
+        "Water friction",
+        "Raising massive water increased Earth's moment of inertia",
+        "Magnetic drag",
+        "Tectonic shift"
+      ],
+      "answer": "Raising massive water increased Earth's moment of inertia",
+      "explanation": "Moving 39 trillion kg of water farther from Earth's axis slightly slowed spin."
+    },
+    {
+      "id": "world-mxfhfd6b-lmyr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Panama Canal require giant locks to connect the Atlantic and Pacific oceans?",
+      "options": [
+        "Tidal height mismatch only",
+        "Interior Gatun Lake sits 26 meters above sea level",
+        "Prevent shark migration",
+        "Saltwater filtration"
+      ],
+      "answer": "Interior Gatun Lake sits 26 meters above sea level",
+      "explanation": "Locks act as water elevators lifting ships over the continental divide."
+    },
+    {
+      "id": "world-mxfhfd6b-81jy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did Johannes Gutenberg's printing press trigger the first mass-information revolution?",
+      "options": [
+        "Cheaper papyrus",
+        "Durable movable metal type slashed book costs",
+        "Steam-powered rollers",
+        "Color ink invention"
+      ],
+      "answer": "Durable movable metal type slashed book costs",
+      "explanation": "Reusable metal letters enabled rapid, affordable mass production of texts."
+    },
+    {
+      "id": "world-mxfhfd6c-92cb",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "By what biological mechanism did Penicillin, the first antibiotic, kill bacteria?",
+      "options": [
+        "Dissolving DNA",
+        "Blocking bacterial cell wall synthesis",
+        "Freezing ribosomes",
+        "Starving oxygen"
+      ],
+      "answer": "Blocking bacterial cell wall synthesis",
+      "explanation": "It inhibits cross-linking enzymes, causing growing bacteria to burst."
+    },
+    {
+      "id": "world-mxfhfd6c-peqn",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What biological factor made Smallpox the first human disease successfully eradicated worldwide?",
+      "options": [
+        "Short incubation",
+        "No non-human animal reservoir and stable vaccine",
+        "Airborne immunity",
+        "Seasonal die-off"
+      ],
+      "answer": "No non-human animal reservoir and stable vaccine",
+      "explanation": "Because it only infected humans, ring vaccination broke all transmission chains."
+    },
+    {
+      "id": "world-mxfhfd7d-oga6",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What aerodynamic breakthrough enabled the Wright Flyer's first powered, controlled flight?",
+      "options": [
+        "Jet propulsion",
+        "Three-axis control via wing-warping and rudder",
+        "Metal fuselage",
+        "Curved propeller only"
+      ],
+      "answer": "Three-axis control via wing-warping and rudder",
+      "explanation": "Active roll, pitch, and yaw control kept the aircraft stable in flight."
+    },
+    {
+      "id": "world-mxfhfd7e-35mv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did the Roman Pantheon remain the world's largest unreinforced concrete dome for 1,900 years?",
+      "options": [
+        "Hidden steel bars",
+        "Progressively lighter volcanic aggregates toward the top",
+        "Thick marble coating",
+        "Constant repairs"
+      ],
+      "answer": "Progressively lighter volcanic aggregates toward the top",
+      "explanation": "Heavy basalt at the base and light pumice at the crown minimized weight."
+    },
+    {
+      "id": "world-mxfhfd7e-ba7i",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What engineering feature keeps Angkor Wat, the world's largest religious monument, from sinking into mud?",
+      "options": [
+        "Bedrock pillars",
+        "Surrounding moat stabilizes groundwater levels",
+        "Floating bamboo rafts",
+        "Concrete foundation"
+      ],
+      "answer": "Surrounding moat stabilizes groundwater levels",
+      "explanation": "The moat keeps the sandy soil beneath the temple evenly saturated year-round."
+    },
+    {
+      "id": "world-mxfhfd7e-73fp",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What fatal combination caused Chernobyl to become the worst nuclear power plant disaster?",
+      "options": [
+        "Earthquake and tsunami",
+        "Positive void coefficient and graphite-tipped control rods",
+        "Terrorist attack",
+        "Fuel shortage"
+      ],
+      "answer": "Positive void coefficient and graphite-tipped control rods",
+      "explanation": "Steam buildup spiked reactivity, and inserting rods briefly surged power further."
+    },
+    {
+      "id": "world-mxfhfd7f-zxo6",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did Song Dynasty China become the first civilization to adopt paper currency widely?",
+      "options": [
+        "Gold was banned",
+        "Heavy copper coin shortages hindered large-scale trade",
+        "Paper was sacred",
+        "Foreign invasion"
+      ],
+      "answer": "Heavy copper coin shortages hindered large-scale trade",
+      "explanation": "Merchants needed lightweight promissory notes instead of hauling heavy iron/copper coins."
+    },
+    {
+      "id": "world-mxfhfd7g-nhf3",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What economic shift caused the ancient Silk Road, history's longest trade network, to decline?",
+      "options": [
+        "Lack of silk",
+        "Cheaper, faster European maritime sea routes",
+        "Desertification of Europe",
+        "Ban on camels"
+      ],
+      "answer": "Cheaper, faster European maritime sea routes",
+      "explanation": "Oceanic ships bypassed overland middlemen, taxes, and banditry."
+    },
+    {
+      "id": "world-mxfhfd7g-26gl",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What core mechanism allowed ARPANET, the first internet precursor, to survive node failures?",
+      "options": [
+        "Satellite dishes",
+        "Decentralized packet switching",
+        "Fiber optic cables",
+        "Single master computer"
+      ],
+      "answer": "Decentralized packet switching",
+      "explanation": "Data split into independent packets could reroute automatically around damaged links."
+    },
+    {
+      "id": "world-mxfhfd7h-fh5j",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did the Industrial Revolution begin first in 18th-century Britain?",
+      "options": [
+        "Largest population",
+        "Accessible coal, navigable rivers, and capital",
+        "Warmest climate",
+        "Oldest universities"
+      ],
+      "answer": "Accessible coal, navigable rivers, and capital",
+      "explanation": "Cheap coal fueled steam engines while maritime trade funded factory expansion."
+    },
+    {
+      "id": "world-mxfhfd7h-9b8c",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did the Concorde achieve the fastest commercial passenger transatlantic crossings?",
+      "options": [
+        "Rocket boosters",
+        "Delta wings and afterburning turbojets for Mach 2",
+        "Electric fans",
+        "Orbital gliding"
+      ],
+      "answer": "Delta wings and afterburning turbojets for Mach 2",
+      "explanation": "Slender delta wings minimized supersonic drag while turbojets sustained Mach 2.04."
+    },
+    {
+      "id": "world-mxfhfd7h-z58p",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What mechanism allows the world's longest suspension bridges to survive major earthquakes?",
+      "options": [
+        "Rigid concrete towers",
+        "Flexible steel cables and tuned mass dampers",
+        "Underground magnets",
+        "Solid rock arches"
+      ],
+      "answer": "Flexible steel cables and tuned mass dampers",
+      "explanation": "Flexibility absorbs seismic energy while dampers counteract violent swaying."
+    },
+    {
+      "id": "world-mxfhfd7h-uypj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did the Suez Canal become one of the world's most vital maritime shortcuts?",
+      "options": [
+        "Deepest water",
+        "Eliminated sailing around Africa's Cape of Good Hope",
+        "Connects Pacific to Atlantic",
+        "Ice-free Arctic route"
+      ],
+      "answer": "Eliminated sailing around Africa's Cape of Good Hope",
+      "explanation": "Linking the Mediterranean and Red Seas cut Europe-Asia voyages by thousands of kilometers."
+    },
+    {
+      "id": "world-mxfhfd7i-erbm",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did the world's first mRNA vaccines (COVID-19) achieve rapid development?",
+      "options": [
+        "Growing live virus",
+        "Synthetic genetic instructions trigger harmless spike protein",
+        "Antibiotic extraction",
+        "Blood plasma filtering"
+      ],
+      "answer": "Synthetic genetic instructions trigger harmless spike protein",
+      "explanation": "Cells read synthetic mRNA to make a harmless antigen, training immunity quickly."
+    },
+    {
+      "id": "world-mxfhfd7i-ohfo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What mechanism makes Lithium-ion batteries the dominant power source for modern electronics?",
+      "options": [
+        "Burning lithium",
+        "Reversible shuttling of lithium ions between electrodes",
+        "Nuclear decay",
+        "Hydrogen combustion"
+      ],
+      "answer": "Reversible shuttling of lithium ions between electrodes",
+      "explanation": "Lightweight lithium ions move back and forth, yielding high energy density."
+    },
+    {
+      "id": "world-mxfhfd7i-g7rz",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did the discovery of the Haber-Bosch process trigger the largest human population boom?",
+      "options": [
+        "Cured malaria",
+        "Synthesized ammonia fertilizer from atmospheric nitrogen",
+        "Invented tractors",
+        "Desalinated oceans"
+      ],
+      "answer": "Synthesized ammonia fertilizer from atmospheric nitrogen",
+      "explanation": "Artificial nitrogen fertilizers dramatically multiplied global crop yields."
+    },
+    {
+      "id": "world-mxfhfd7j-qzyx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the Antarctic Ice Sheet the largest single mass of ice on Earth?",
+      "options": [
+        "Freezing ocean waves",
+        "Millions of years of compressed snowfall accumulation",
+        "Subglacial geysers",
+        "Meteorite ice"
+      ],
+      "answer": "Millions of years of compressed snowfall accumulation",
+      "explanation": "Continuous snow compacted under its own weight into kilometer-thick ice."
+    },
+    {
+      "id": "world-mxfhfd7j-jq71",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What process makes the Bay of Bengal prone to the world's deadliest storm surges?",
+      "options": [
+        "Deep trench",
+        "Shallow funnel-shaped shelf amplifying cyclone winds",
+        "Cold currents",
+        "Coral reefs"
+      ],
+      "answer": "Shallow funnel-shaped shelf amplifying cyclone winds",
+      "explanation": "Shallow coastal bathymetry piles cyclone-driven water into massive inland walls."
+    },
+    {
+      "id": "world-mxfhfd7j-8tz1",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why do Giant Sequoias become the largest trees by volume despite not being the tallest?",
+      "options": [
+        "Hollow trunks",
+        "Fire-resistant bark and massive continuous trunk widening",
+        "Tropical rain",
+        "Deepest roots"
+      ],
+      "answer": "Fire-resistant bark and massive continuous trunk widening",
+      "explanation": "Thick bark survives wildfires, letting trunks expand enormously over millennia."
+    },
+    {
+      "id": "world-mxfhfd7k-365d",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did the first CRISPR-Cas9 gene-editing tool achieve unprecedented precision?",
+      "options": [
+        "Random radiation",
+        "Guide RNA directs Cas9 enzyme to exact DNA sequence",
+        "Chemical acid",
+        "Viral infection only"
+      ],
+      "answer": "Guide RNA directs Cas9 enzyme to exact DNA sequence",
+      "explanation": "Programmable RNA guides molecular scissors to cut targeted genetic loci."
+    },
+    {
+      "id": "world-mxfhfd7k-n7t8",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What makes the Sahara's dust plumes the largest source of mineral fertilizer for the Amazon?",
+      "options": [
+        "River runoff",
+        "Transatlantic trade winds carry phosphorus-rich dust",
+        "Ocean currents",
+        "Migrating birds"
+      ],
+      "answer": "Transatlantic trade winds carry phosphorus-rich dust",
+      "explanation": "Winds lift dried Bodélé Depression lakebed dust across the Atlantic to rainforests."
+    },
+    {
+      "id": "world-mxfhfd7k-afvj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why did the world's first successful heart transplant (1967) face severe early survival limits?",
+      "options": [
+        "Lack of stitches",
+        "Immune system rejection of foreign tissue",
+        "Insufficient blood supply",
+        "Anesthesia failure"
+      ],
+      "answer": "Immune system rejection of foreign tissue",
+      "explanation": "Effective immunosuppressant drugs like cyclosporine were not yet available."
+    },
+    {
+      "id": "world-mxfhfd7l-cnez",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What mechanism enables optical fibers to carry the world's fastest long-distance internet data?",
+      "options": [
+        "Copper conduction",
+        "Total internal reflection of light pulses",
+        "Radio wave bouncing",
+        "Magnetic induction"
+      ],
+      "answer": "Total internal reflection of light pulses",
+      "explanation": "Glass cladding reflects laser light internally with minimal signal loss."
+    },
+    {
+      "id": "world-mxfhfd7l-0cfu",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why does the Tibetan Plateau act as the primary driver of the Asian Monsoon?",
+      "options": [
+        "Reflects all heat",
+        "High-altitude summer heating creates strong low pressure",
+        "Blocks Arctic winds only",
+        "Releases volcanic steam"
+      ],
+      "answer": "High-altitude summer heating creates strong low pressure",
+      "explanation": "Intense summer warming draws moist ocean air inland across South Asia."
+    },
+    {
+      "id": "world-mxfhfd7m-7qhg",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What causes the Black Hole at a galaxy's center to be the strongest gravitational well?",
+      "options": [
+        "Spinning gas",
+        "Immense mass compressed inside its Schwarzschild radius",
+        "Dark energy",
+        "Magnetic poles"
+      ],
+      "answer": "Immense mass compressed inside its Schwarzschild radius",
+      "explanation": "Extreme density curves spacetime so steeply that even light cannot escape."
+    },
+    {
+      "id": "world-mxfhfd7m-gazw",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "How did the first steam engine (Newcomen/Watt) overcome the biggest limit of early mining?",
+      "options": [
+        "Broke rocks directly",
+        "Pumped floodwater out of deep coal mines",
+        "Lit underground tunnels",
+        "Refined iron ore"
+      ],
+      "answer": "Pumped floodwater out of deep coal mines",
+      "explanation": "Condensing steam created vacuums that powered pumps draining flooded shafts."
+    },
+    {
+      "id": "world-mxfhfd7m-c4de",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Why is the World Wide Web's HTTP/HTML architecture credited with the fastest global adoption of a network?",
+      "options": [
+        "Paid subscriptions",
+        "Open, royalty-free standards and hyperlinked documents",
+        "Hardware monopoly",
+        "Satellite-only access"
+      ],
+      "answer": "Open, royalty-free standards and hyperlinked documents",
+      "explanation": "Tim Berners-Lee's open protocols let anyone build and link web pages freely."
+    },
+    {
+      "id": "world-mxfi9c6m-gtre",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest ocean in the world by surface area?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": "Pacific Ocean",
+      "explanation": "Pacific Ocean covers over 30% of Earth's surface."
+    },
+    {
+      "id": "world-mxfi9c6n-mxs4",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest lake by surface area in the world overall?",
+      "options": [
+        "Lake Superior",
+        "Caspian Sea",
+        "Lake Victoria",
+        "Lake Michigan"
+      ],
+      "answer": "Caspian Sea",
+      "explanation": "The saline Caspian Sea covers about 371,000 square kilometers."
+    },
+    {
+      "id": "world-mxfi9c6o-kn67",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest archipelago by area and number of islands in the world?",
+      "options": [
+        "Philippines",
+        "Malay Archipelago",
+        "Japanese Archipelago",
+        "British Isles"
+      ],
+      "answer": "Malay Archipelago",
+      "explanation": "The Malay Archipelago includes over 25,000 islands across Southeast Asia."
+    },
+    {
+      "id": "world-mxfi9c6p-ss0i",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the saltiest major water body in the world among these famous lakes?",
+      "options": [
+        "Dead Sea",
+        "Don Juan Pond",
+        "Great Salt Lake",
+        "Lake Assal"
+      ],
+      "answer": "Don Juan Pond",
+      "explanation": "Antarctica's Don Juan Pond has a salinity level exceeding 40%."
+    },
+    {
+      "id": "world-mxfi9c6s-8qz5",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the longest mountain range above sea level in the world?",
+      "options": [
+        "Himalayas",
+        "Rocky Mountains",
+        "Andes",
+        "Great Dividing Range"
+      ],
+      "answer": "Andes",
+      "explanation": "The Andes extend roughly 7,000 kilometers along South America's west coast."
+    },
+    {
+      "id": "world-mxfi9c6t-zjlr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which was the first living creature sent into Earth orbit?",
+      "options": [
+        "Ham the Chimp",
+        "Laika the Dog",
+        "Félicette the Cat",
+        "Albert II"
+      ],
+      "answer": "Laika the Dog",
+      "explanation": "Laika orbited Earth aboard Sputnik 2 in November 1957."
+    },
+    {
+      "id": "world-mxfi9c6u-owup",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington",
+        "James Madison"
+      ],
+      "answer": "George Washington",
+      "explanation": "George Washington served as the first U.S. President from 1789 to 1797."
+    },
+    {
+      "id": "world-mxfi9c6u-kprs",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which planet in our Solar System has the highest average surface temperature?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "answer": "Venus",
+      "explanation": "Venus's dense CO2 atmosphere traps heat, reaching about 465°C."
+    },
+    {
+      "id": "world-mxfi9c6v-j8ku",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest living animal on Earth?",
+      "options": [
+        "African Bush Elephant",
+        "Blue Whale",
+        "Colossal Squid",
+        "Whale Shark"
+      ],
+      "answer": "Blue Whale",
+      "explanation": "Blue whales can grow up to 30 meters long and weigh 180 tonnes."
+    },
+    {
+      "id": "world-mxfi9c6v-fr4o",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the tallest living land animal?",
+      "options": [
+        "African Elephant",
+        "Giraffe",
+        "Moose",
+        "Ostrich"
+      ],
+      "answer": "Giraffe",
+      "explanation": "Adult giraffes reach heights of 4.8 to 5.5 meters."
+    },
+    {
+      "id": "world-mxfi9c6w-zt59",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest tropical rainforest in the world?",
+      "options": [
+        "Congo Rainforest",
+        "Amazon Rainforest",
+        "Daintree Rainforest",
+        "Sundarbans"
+      ],
+      "answer": "Amazon Rainforest",
+      "explanation": "The Amazon spans roughly 5.5 million square kilometers in South America."
+    },
+    {
+      "id": "world-mxfi9c6w-4urj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the longest wall in the world?",
+      "options": [
+        "Hadrian's Wall",
+        "Great Wall of China",
+        "Western Wall",
+        "Walls of Babylon"
+      ],
+      "answer": "Great Wall of China",
+      "explanation": "The Great Wall stretches over 21,000 kilometers across northern China."
+    },
+    {
+      "id": "world-mxfi9c6w-9vjr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the busiest artificial shipping canal in the world connecting the Mediterranean and Red Seas?",
+      "options": [
+        "Panama Canal",
+        "Kiel Canal",
+        "Suez Canal",
+        "Grand Canal"
+      ],
+      "answer": "Suez Canal",
+      "explanation": "The Suez Canal opened in 1869, linking Europe and Asia directly."
+    },
+    {
+      "id": "world-mxfi9c7v-ukws",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest library in the world by catalog size?",
+      "options": [
+        "British Library",
+        "Library of Congress",
+        "New York Public Library",
+        "Bibliothèque nationale de France"
+      ],
+      "answer": "Library of Congress",
+      "explanation": "Located in Washington, D.C., it holds over 170 million items."
+    },
+    {
+      "id": "world-mxfi9c7v-ybiv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest landlocked country in the world?",
+      "options": [
+        "Mongolia",
+        "Chad",
+        "Kazakhstan",
+        "Niger"
+      ],
+      "answer": "Kazakhstan",
+      "explanation": "Kazakhstan covers 2.72 million square kilometers without ocean access."
+    },
+    {
+      "id": "world-mxfi9c7v-7l0c",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which country has the most time zones, including overseas territories?",
+      "options": [
+        "Russia",
+        "United States",
+        "France",
+        "United Kingdom"
+      ],
+      "answer": "France",
+      "explanation": "France spans 12 time zones due to its overseas departments and territories."
+    },
+    {
+      "id": "world-mxfi9c7w-68ps",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which metal is the best conductor of electricity at room temperature?",
+      "options": [
+        "Gold",
+        "Copper",
+        "Silver",
+        "Aluminum"
+      ],
+      "answer": "Silver",
+      "explanation": "Silver has the highest electrical conductivity of any element."
+    },
+    {
+      "id": "world-mxfi9c7z-qdgo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who invented the first practical movable-type printing press in Europe?",
+      "options": [
+        "Johannes Gutenberg",
+        "William Caxton",
+        "Bi Sheng",
+        "Aldus Manutius"
+      ],
+      "answer": "Johannes Gutenberg",
+      "explanation": "Gutenberg introduced his mechanical movable-type press around 1440."
+    },
+    {
+      "id": "world-mxfi9c7z-dmdr",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who discovered penicillin, the world's first widely effective antibiotic?",
+      "options": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Robert Koch",
+        "Joseph Lister"
+      ],
+      "answer": "Alexander Fleming",
+      "explanation": "Fleming discovered penicillin from Penicillium mold in 1928."
+    },
+    {
+      "id": "world-mxfi9c80-fuui",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who developed the world's first successful vaccine (against smallpox)?",
+      "options": [
+        "Louis Pasteur",
+        "Edward Jenner",
+        "Jonas Salk",
+        "Robert Koch"
+      ],
+      "answer": "Edward Jenner",
+      "explanation": "Edward Jenner demonstrated smallpox vaccination in 1796."
+    },
+    {
+      "id": "world-mxfi9c80-rihs",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which was the first country to host the modern Olympic Games in 1896?",
+      "options": [
+        "France",
+        "United Kingdom",
+        "Greece",
+        "United States"
+      ],
+      "answer": "Greece",
+      "explanation": "The inaugural modern Olympics took place in Athens, Greece."
+    },
+    {
+      "id": "world-mxfi9c80-znhq",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which country won the first FIFA World Cup in 1930?",
+      "options": [
+        "Brazil",
+        "Argentina",
+        "Uruguay",
+        "Italy"
+      ],
+      "answer": "Uruguay",
+      "explanation": "Hosts Uruguay defeated Argentina 4–2 in the 1930 final."
+    },
+    {
+      "id": "world-mxfi9c81-74u1",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first recipient of the Nobel Peace Prize in 1901?",
+      "options": [
+        "Henry Dunant and Frédéric Passy",
+        "Theodore Roosevelt",
+        "Woodrow Wilson",
+        "Albert Schweitzer"
+      ],
+      "answer": "Henry Dunant and Frédéric Passy",
+      "explanation": "Red Cross founder Henry Dunant shared the 1901 prize with Frédéric Passy."
+    },
+    {
+      "id": "world-mxfi9c81-qndj",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which was the first animated feature-length film produced in full color?",
+      "options": [
+        "Pinocchio",
+        "Fantasia",
+        "Snow White and the Seven Dwarfs",
+        "Bambi"
+      ],
+      "answer": "Snow White and the Seven Dwarfs",
+      "explanation": "Walt Disney released Snow White in December 1937."
+    },
+    {
+      "id": "world-mxfi9c81-qs01",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest continent by both land area and population?",
+      "options": [
+        "Africa",
+        "Asia",
+        "North America",
+        "Europe"
+      ],
+      "answer": "Asia",
+      "explanation": "Asia covers about 30% of Earth's land and holds ~60% of its people."
+    },
+    {
+      "id": "world-mxfi9c82-sj3l",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the smallest continent by land area?",
+      "options": [
+        "Europe",
+        "Antarctica",
+        "Australia",
+        "South America"
+      ],
+      "answer": "Australia",
+      "explanation": "Australia covers roughly 7.69 million square kilometers."
+    },
+    {
+      "id": "world-mxfi9c82-t9fq",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which continent has the largest number of sovereign countries?",
+      "options": [
+        "Asia",
+        "Europe",
+        "Africa",
+        "North America"
+      ],
+      "answer": "Africa",
+      "explanation": "Africa comprises 54 fully recognized sovereign states."
+    },
+    {
+      "id": "world-mxfi9c82-4qnn",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the driest non-polar desert in the world?",
+      "options": [
+        "Sahara Desert",
+        "Atacama Desert",
+        "Mojave Desert",
+        "Namib Desert"
+      ],
+      "answer": "Atacama Desert",
+      "explanation": "Parts of Chile's Atacama Desert receive less than 1 mm of rain per year."
+    },
+    {
+      "id": "world-mxfi9c82-h0l7",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which place holds the record for the highest average annual rainfall on Earth?",
+      "options": [
+        "Cherrapunji",
+        "Mawsynram",
+        "Mount Waialeale",
+        "Quibdó"
+      ],
+      "answer": "Mawsynram",
+      "explanation": "Mawsynram in Meghalaya, India averages nearly 11,872 mm of rain annually."
+    },
+    {
+      "id": "world-mxfi9c83-t8p7",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the deepest cavern/cave system known on Earth?",
+      "options": [
+        "Mammoth Cave",
+        "Veryovkina Cave",
+        "Krubera Cave",
+        "Son Doong Cave"
+      ],
+      "answer": "Veryovkina Cave",
+      "explanation": "Veryovkina Cave in Georgia reaches a surveyed depth of 2,212 meters."
+    },
+    {
+      "id": "world-mxfi9c83-dafx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the largest gulf in the world?",
+      "options": [
+        "Persian Gulf",
+        "Gulf of Mexico",
+        "Gulf of Alaska",
+        "Gulf of Guinea"
+      ],
+      "answer": "Gulf of Mexico",
+      "explanation": "The Gulf of Mexico spans about 1.6 million square kilometers."
+    },
+    {
+      "id": "world-mxfi9c83-mdip",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which is the widest waterfall in the world?",
+      "options": [
+        "Victoria Falls",
+        "Niagara Falls",
+        "Khone Phapheng Falls",
+        "Iguazu Falls"
+      ],
+      "answer": "Khone Phapheng Falls",
+      "explanation": "Located on the Mekong River in Laos, it spans 10.7 kilometers wide."
+    },
+    {
+      "id": "world-mxfi9c84-onpv",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "hard",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest canyon in the world by length and depth?",
+      "options": [
+        "Grand Canyon",
+        "Yarlung Tsangpo Grand Canyon",
+        "Fish River Canyon",
+        "Colca Canyon"
+      ],
+      "answer": "Yarlung Tsangpo Grand Canyon",
+      "explanation": "Located in Tibet, it runs over 500 km long and up to 6,009 m deep."
+    },
+    {
+      "id": "world-mxfi9c84-87rx",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Which country is the largest producer of coffee in the world?",
+      "options": [
+        "Colombia",
+        "Vietnam",
+        "Brazil",
+        "Ethiopia"
+      ],
+      "answer": "Brazil",
+      "explanation": "Brazil produces roughly one-third of the world's coffee supply."
+    },
+    {
+      "id": "world-mxfi9c84-a4yo",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the longest epic poem in world literature?",
+      "options": [
+        "The Odyssey",
+        "The Mahabharata",
+        "The Iliad",
+        "Shahnameh"
+      ],
+      "answer": "The Mahabharata",
+      "explanation": "The Sanskrit Mahabharata contains roughly 200,000 verse lines."
+    },
+    {
+      "id": "world-mxfi9c85-raoy",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first person to circumnavigate the Earth?",
+      "options": [
+        "Christopher Columbus",
+        "Vasco da Gama",
+        "Juan Sebastián Elcano",
+        "Francis Drake"
+      ],
+      "answer": "Juan Sebastián Elcano",
+      "explanation": "Elcano completed Magellan's expedition after Magellan died in the Philippines."
+    },
+    {
+      "id": "world-mxfi9c85-1owk",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first European explorer to reach India by sea?",
+      "options": [
+        "Bartolomeu Dias",
+        "Vasco da Gama",
+        "Ferdinand Magellan",
+        "Amerigo Vespucci"
+      ],
+      "answer": "Vasco da Gama",
+      "explanation": "Vasco da Gama arrived at Calicut, India, in May 1498."
+    },
+    {
+      "id": "world-mxfi9c85-al97",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What was the first spacecraft to land humans on the Moon?",
+      "options": [
+        "Apollo 8",
+        "Apollo 10",
+        "Apollo 11",
+        "Apollo 13"
+      ],
+      "answer": "Apollo 11",
+      "explanation": "Apollo 11's Lunar Module Eagle landed on July 20, 1969."
+    },
+    {
+      "id": "world-mxfi9c86-9j5h",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first person to fly solo nonstop across the Atlantic Ocean?",
+      "options": [
+        "Amelia Earhart",
+        "Charles Lindbergh",
+        "Louis Blériot",
+        "Howard Hughes"
+      ],
+      "answer": "Charles Lindbergh",
+      "explanation": "Lindbergh flew from New York to Paris in May 1927."
+    },
+    {
+      "id": "world-mxfi9c86-9seh",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "Who was the first woman to fly solo across the Atlantic Ocean?",
+      "options": [
+        "Bessie Coleman",
+        "Amelia Earhart",
+        "Amy Johnson",
+        "Jacqueline Cochran"
+      ],
+      "answer": "Amelia Earhart",
+      "explanation": "Amelia Earhart completed her solo transatlantic flight in May 1932."
+    },
+    {
+      "id": "world-mxfi9c87-mzgs",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "medium",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the largest island in the Mediterranean Sea?",
+      "options": [
+        "Sardinia",
+        "Cyprus",
+        "Sicily",
+        "Crete"
+      ],
+      "answer": "Sicily",
+      "explanation": "Sicily covers roughly 25,711 square kilometers off southern Italy."
+    },
+    {
+      "id": "world-mxfi9c87-z69u",
+      "topicId": "world-superlatives-largest-highest-longest-first",
+      "topic": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "section": "World Superlatives: Largest, Highest, Longest & Firsts",
+      "difficulty": "easy",
+      "provenance": "Gemini Browser Generated",
+      "question": "What is the highest-grossing film of all time worldwide (unadjusted for inflation)?",
+      "options": [
+        "Avengers: Endgame",
+        "Titanic",
+        "Avatar",
+        "Star Wars: The Force Awakens"
+      ],
+      "answer": "Avatar",
+      "explanation": "James Cameron's Avatar (2009) grossed over $2.92 billion globally."
+    }
+  ]
+}

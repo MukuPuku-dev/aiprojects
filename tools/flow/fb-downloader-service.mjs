@@ -3,6 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolveTelegramConfig } from './telegram.mjs';
 
 export const YT_DLP_DEFAULT = 'C:\\Tools\\yt-dlp\\yt-dlp.exe';
 export const FFMPEG_ROOT_DEFAULT = 'C:\\Tools\\ffmpeg';
@@ -337,7 +339,7 @@ export function buildAutoMergeFormatSelector(mode) {
   return `bv*[height<=${maxDim}]+ba/bv*[width<=${maxDim}]+ba/b[height<=${maxDim}]/b[width<=${maxDim}]/bv*+ba/b`;
 }
 
-export function startFacebookDownload({ url, quality = '720p' }) {
+export function startFacebookDownload({ url, quality = '720p', telegramLinkId = '' }) {
   const cleanUrl = validateFacebookUrl(url);
   const mode = normalizeQualityMode(quality);
   const tools = getToolsStatus();
@@ -429,6 +431,7 @@ export function startFacebookDownload({ url, quality = '720p' }) {
         job.percent = 100;
         job.status = 'completed';
         job.updatedAt = Date.now();
+        try { markTelegramLinkDownloaded({ id: telegramLinkId, url: cleanUrl, filename: name }); } catch {}
         return;
       }
 
@@ -564,6 +567,7 @@ export function startFacebookDownload({ url, quality = '720p' }) {
       job.percent = 100;
       job.status = 'completed';
       job.updatedAt = Date.now();
+      try { markTelegramLinkDownloaded({ id: telegramLinkId, url: cleanUrl, filename: name }); } catch {}
     } catch (err) {
       job.status = 'failed';
       job.stage = 'Download failed';
@@ -580,4 +584,258 @@ export function startFacebookDownload({ url, quality = '720p' }) {
   })();
 
   return job;
+}
+
+// ============================================================================
+// TELEGRAM BOT LINK INBOX (fetch links sent/forwarded to your Telegram Bot)
+// ============================================================================
+
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_TELEGRAM_LINKS_STORE = path.join(MODULE_DIR, 'telegram-fb-links.json');
+
+const URL_REGEX = /https?:\/\/[^\s<>"'`]+/gi;
+
+function cleanExtractedUrl(raw) {
+  let s = String(raw || '').trim();
+  while (s.length > 0 && /[.,!?;:'")\]}>]$/.test(s)) {
+    const last = s[s.length - 1];
+    if (last === ')' && (s.match(/\(/g) || []).length >= (s.match(/\)/g) || []).length) break;
+    s = s.slice(0, -1);
+  }
+  try {
+    const parsed = new URL(s);
+    if (!['http:', 'https:'].includes(parsed.protocol)) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function extractLinksFromTelegramMessage(msg) {
+  if (!msg || typeof msg !== 'object') return [];
+  const rawUrls = [];
+  const text = typeof msg.text === 'string' ? msg.text : '';
+  const caption = typeof msg.caption === 'string' ? msg.caption : '';
+
+  const collectEntities = (str, entities) => {
+    if (!Array.isArray(entities)) return;
+    for (const ent of entities) {
+      if (!ent || typeof ent !== 'object') continue;
+      if (ent.type === 'text_link' && ent.url) {
+        rawUrls.push(ent.url);
+      } else if (ent.type === 'url' && typeof ent.offset === 'number' && typeof ent.length === 'number') {
+        rawUrls.push(str.slice(ent.offset, ent.offset + ent.length));
+      }
+    }
+  };
+
+  collectEntities(text, msg.entities);
+  collectEntities(caption, msg.caption_entities);
+
+  for (const source of [text, caption]) {
+    if (!source) continue;
+    const matches = source.match(URL_REGEX);
+    if (matches) rawUrls.push(...matches);
+  }
+
+  const seen = new Set();
+  const urls = [];
+  for (const raw of rawUrls) {
+    const cleaned = cleanExtractedUrl(raw);
+    if (cleaned && !seen.has(cleaned)) {
+      seen.add(cleaned);
+      urls.push(cleaned);
+    }
+  }
+  if (urls.length === 0) return [];
+
+  const combinedText = [text, caption].filter(Boolean).join(' ').trim();
+  let label = combinedText;
+  for (const u of urls) {
+    label = label.split(u).join(' ');
+  }
+  label = label.replace(URL_REGEX, ' ').replace(/\s+/g, ' ').trim();
+  if (label.length > 110) label = `${label.slice(0, 107).trim()}…`;
+
+  const dateMs = Number.isFinite(msg.date) ? msg.date * 1000 : Date.now();
+  const messageId = msg.message_id ?? 0;
+  const chatId = msg.chat?.id != null ? String(msg.chat.id) : '';
+
+  return urls.map((url, idx) => ({
+    id: `tg-${messageId}-${idx}-${randomUUID().slice(0, 6)}`,
+    url,
+    label,
+    messageId,
+    chatId,
+    dateMs,
+    downloadedFile: '',
+    downloadedAtMs: 0
+  }));
+}
+
+function readTelegramLinksStore(storePath = DEFAULT_TELEGRAM_LINKS_STORE) {
+  const empty = { lastUpdateId: 0, lastSyncedAt: 0, botInfo: null, links: [] };
+  if (!fs.existsSync(storePath)) return empty;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
+    return {
+      lastUpdateId: Number.isFinite(parsed?.lastUpdateId) ? parsed.lastUpdateId : 0,
+      lastSyncedAt: Number.isFinite(parsed?.lastSyncedAt) ? parsed.lastSyncedAt : 0,
+      botInfo: parsed?.botInfo && typeof parsed.botInfo === 'object' ? parsed.botInfo : null,
+      links: Array.isArray(parsed?.links) ? parsed.links : []
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function writeTelegramLinksStore(state, storePath = DEFAULT_TELEGRAM_LINKS_STORE) {
+  fs.mkdirSync(path.dirname(storePath), { recursive: true });
+  const tmpPath = `${storePath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), 'utf8');
+  fs.renameSync(tmpPath, storePath);
+}
+
+export function getTelegramLinksState({ storePath = DEFAULT_TELEGRAM_LINKS_STORE, botToken, chatId } = {}) {
+  const cfg = resolveTelegramConfig({ botToken, chatId });
+  const state = readTelegramLinksStore(storePath);
+  const links = [...state.links].sort((a, b) => (b.dateMs || 0) - (a.dateMs || 0));
+  return {
+    configured: Boolean(cfg.token),
+    chatId: cfg.chatId || '',
+    botInfo: state.botInfo,
+    lastSyncedAt: state.lastSyncedAt,
+    links
+  };
+}
+
+export async function syncTelegramLinks({
+  storePath = DEFAULT_TELEGRAM_LINKS_STORE,
+  fetchImpl = fetch,
+  botToken,
+  chatId
+} = {}) {
+  const cfg = resolveTelegramConfig({ botToken, chatId });
+  if (!cfg.token) {
+    throw new Error('Telegram Bot Token is not configured. Check tools/flow/telegram.mjs or Flow Settings.');
+  }
+
+  const state = readTelegramLinksStore(storePath);
+
+  if (!state.botInfo?.username) {
+    try {
+      const meRes = await fetchImpl(`https://api.telegram.org/bot${cfg.token}/getMe`);
+      const meJson = await meRes.json().catch(() => null);
+      if (meRes.ok && meJson?.ok && meJson.result) {
+        state.botInfo = {
+          id: meJson.result.id,
+          username: meJson.result.username || '',
+          firstName: meJson.result.first_name || ''
+        };
+      }
+    } catch {}
+  }
+
+  const params = new URLSearchParams({
+    limit: '100',
+    timeout: '0',
+    allowed_updates: JSON.stringify(['message', 'edited_message'])
+  });
+  if (state.lastUpdateId > 0) {
+    params.set('offset', String(state.lastUpdateId + 1));
+  }
+
+  const res = await fetchImpl(`https://api.telegram.org/bot${cfg.token}/getUpdates?${params.toString()}`);
+  const payload = await res.json().catch(() => null);
+  if (!res.ok || !payload?.ok) {
+    const desc = payload?.description || `Telegram API error (${res.status})`;
+    if (/webhook/i.test(desc)) {
+      throw new Error(`Telegram Bot has an active webhook so getUpdates is blocked (${desc}). Delete the webhook or use a dedicated bot.`);
+    }
+    throw new Error(desc);
+  }
+
+  const updates = Array.isArray(payload.result) ? payload.result : [];
+  let maxUpdateId = state.lastUpdateId;
+  let addedCount = 0;
+
+  const byUrl = new Map(state.links.map(item => [item.url, item]));
+
+  for (const upd of updates) {
+    if (Number.isFinite(upd?.update_id) && upd.update_id > maxUpdateId) {
+      maxUpdateId = upd.update_id;
+    }
+    const msg = upd?.message || upd?.edited_message;
+    if (!msg) continue;
+    if (cfg.chatId && String(msg.chat?.id ?? '') !== String(cfg.chatId)) {
+      continue;
+    }
+
+    const extracted = extractLinksFromTelegramMessage(msg);
+    for (const item of extracted) {
+      const existing = byUrl.get(item.url);
+      if (existing) {
+        if ((item.dateMs || 0) > (existing.dateMs || 0)) {
+          existing.dateMs = item.dateMs;
+          if (item.label) existing.label = item.label;
+        }
+      } else {
+        byUrl.set(item.url, item);
+        addedCount += 1;
+      }
+    }
+  }
+
+  state.lastUpdateId = maxUpdateId;
+  state.lastSyncedAt = Date.now();
+  state.links = Array.from(byUrl.values())
+    .sort((a, b) => (b.dateMs || 0) - (a.dateMs || 0))
+    .slice(0, 150);
+
+  writeTelegramLinksStore(state, storePath);
+
+  return {
+    configured: true,
+    chatId: cfg.chatId || '',
+    botInfo: state.botInfo,
+    lastSyncedAt: state.lastSyncedAt,
+    addedCount,
+    links: state.links
+  };
+}
+
+export function markTelegramLinkDownloaded({
+  id = '',
+  url = '',
+  filename = '',
+  storePath = DEFAULT_TELEGRAM_LINKS_STORE
+} = {}) {
+  const state = readTelegramLinksStore(storePath);
+  const target = state.links.find(item => (id && item.id === id) || (url && item.url === url));
+  if (!target) return { updated: false, links: state.links };
+  target.downloadedFile = String(filename || '');
+  target.downloadedAtMs = Date.now();
+  writeTelegramLinksStore(state, storePath);
+  return { updated: true, link: target, links: state.links };
+}
+
+export function deleteTelegramLink(id, { storePath = DEFAULT_TELEGRAM_LINKS_STORE } = {}) {
+  const state = readTelegramLinksStore(storePath);
+  const before = state.links.length;
+  state.links = state.links.filter(item => item.id !== id);
+  if (state.links.length !== before) {
+    writeTelegramLinksStore(state, storePath);
+  }
+  return { deleted: before !== state.links.length, links: state.links };
+}
+
+export function clearDownloadedTelegramLinks({ storePath = DEFAULT_TELEGRAM_LINKS_STORE } = {}) {
+  const state = readTelegramLinksStore(storePath);
+  const before = state.links.length;
+  state.links = state.links.filter(item => !item.downloadedFile);
+  const removed = before - state.links.length;
+  if (removed > 0) {
+    writeTelegramLinksStore(state, storePath);
+  }
+  return { removed, links: state.links };
 }
