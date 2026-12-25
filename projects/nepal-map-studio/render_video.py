@@ -407,14 +407,20 @@ def _find_bgm(preferred: str = "") -> Optional[str]:
 
 def _launch_chromium(p):
     launch_args = [
-        "--use-gl=angle",
         "--enable-webgl",
         "--ignore-gpu-blocklist",
         "--no-sandbox",
         "--disable-dev-shm-usage",
     ]
     if sys.platform.startswith("linux"):
-        launch_args.append("--use-angle=swiftshader")
+        if _has_nvenc():
+            # Use real NVIDIA GPU hardware EGL WebGL on Colab T4/L4/A100!
+            launch_args.extend(["--use-gl=angle", "--use-angle=gl-egl", "--enable-features=Vulkan"])
+            print("⚡ Launching Chromium with NVIDIA Hardware GPU EGL WebGL", flush=True)
+        else:
+            launch_args.extend(["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+    else:
+        launch_args.append("--use-gl=angle")
     # Prefer system Chrome/Edge on Windows/Mac (full GPU WebGL, no extra Playwright download needed),
     # then fall back to bundled Playwright Chromium (e.g. Google Colab Linux).
     for ch in ("chrome", "msedge", None):
@@ -507,12 +513,13 @@ def export_mp4_gpu(
             for fi in range(total_frames):
                 t_sec = t_start + (fi / float(fps))
                 page.evaluate(f"window.seekTo({t_sec:.4f})")
-                jpg_bytes = page.screenshot(type="jpeg", quality=92)
+                jpg_bytes = page.screenshot(type="jpeg", quality=88)
                 proc.stdin.write(jpg_bytes)
-                if fi > 0 and fi % (fps * 5) == 0:
+                if fi > 0 and fi % max(30, fps * 2) == 0:
                     el = time.time() - t0
                     pct = (fi / total_frames) * 100.0
-                    print(f"   🎬 {pct:5.1f}% ({fi}/{total_frames} frames, {fi/max(0.1,el):.1f} FPS, {el:.1f}s)", flush=True)
+                    eta = (total_frames - fi) / max(0.1, fi / max(0.1, el))
+                    print(f"   🎬 {pct:5.1f}% ({fi}/{total_frames} frames, {fi/max(0.1,el):.1f} FPS, elapsed {el:.0f}s, ETA {eta:.0f}s)", flush=True)
 
             browser.close()
     finally:

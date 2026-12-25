@@ -507,46 +507,74 @@ export function buildAndSaveNepalColabNotebook(root, storyRel, story) {
         'print("✅ Environment ready!")'
       ]),
       nbCell('code', [
-        `#@title 2. Generate 1-Shot TTS + Render 2.5D Nepal Map MP4 on GPU (Episode ${epNum})`,
+        `#@title 2. Generate 1-Shot TTS + Render 60fps 2.5D Nepal Map MP4 on GPU (Episode ${epNum})`,
         'import os, subprocess',
         '',
         `STORY_REL = ${JSON.stringify(relStory)}`,
         `EPISODE_ID = ${JSON.stringify(cleanId)}`,
-        'FPS = 24 #@param {type:"integer"}',
+        'FPS = 60 #@param {type:"integer"}',
+        'FRAME_BY_FRAME = True #@param {type:"boolean"}',
         'REGEN_TTS = True #@param {type:"boolean"}',
         'ENABLE_MUSIC = True #@param {type:"boolean"}',
         '',
         'STUDIO_DIR = "/content/aiprojects/projects/nepal-map-studio"',
         'OUT_MP4 = f"{STUDIO_DIR}/renders/{EPISODE_ID}/{EPISODE_ID}.mp4"',
-        'cmd = ["python", f"{STUDIO_DIR}/render_video.py", "--story", STORY_REL, "--out", OUT_MP4, "--fps", str(FPS)]',
+        'cmd = ["python", "-u", f"{STUDIO_DIR}/render_video.py", "--story", STORY_REL, "--out", OUT_MP4, "--fps", str(FPS)]',
+        'if FRAME_BY_FRAME: cmd.append("--frame-by-frame")',
         'if REGEN_TTS: cmd.append("--regen-tts")',
         'if not ENABLE_MUSIC: cmd.append("--no-music")',
         '',
-        'print("🚀 Running:", " ".join(cmd))',
-        'subprocess.run(cmd, check=True)',
-        'print(f"🎉 Finished MP4: {OUT_MP4} ({os.path.getsize(OUT_MP4)/(1024*1024):.1f} MB)")'
+        'print("🚀 Running:", " ".join(cmd), flush=True)',
+        'proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)',
+        'for line in proc.stdout:',
+        '    print(line, end="", flush=True)',
+        'if proc.wait() != 0:',
+        '    raise RuntimeError(f"render_video.py failed with exit code {proc.returncode}")',
+        'print(f"🎉 Finished MP4: {OUT_MP4} ({os.path.getsize(OUT_MP4)/(1024*1024):.1f} MB)", flush=True)'
       ]),
       nbCell('code', [
-        '#@title 3. Save MP4 to Google Drive + Preview / Download',
-        'import os, shutil',
-        'from google.colab import drive, files',
-        'from IPython.display import HTML, display',
-        'import base64',
+        '#@title 3. Send Directly to Telegram + Save to Google Drive',
+        'import os, shutil, requests',
+        'from google.colab import drive, files, userdata',
         '',
-        'drive.mount("/content/drive")',
-        'DRIVE_DIR = "/content/drive/MyDrive/NepalMapStudio"',
-        'os.makedirs(DRIVE_DIR, exist_ok=True)',
-        `DRIVE_MP4 = os.path.join(DRIVE_DIR, f"${cleanId}.mp4")`,
-        'shutil.copy2(OUT_MP4, DRIVE_MP4)',
-        'print(f"☁️ Saved to Google Drive: {DRIVE_MP4}")',
+        'SEND_TO_TELEGRAM = True #@param {type:"boolean"}',
+        'SAVE_TO_DRIVE = True #@param {type:"boolean"}',
+        'AUTO_DOWNLOAD = False #@param {type:"boolean"}',
         '',
-        '# Ready-to-copy YouTube Shorts / Facebook Reels metadata:',
         `VIDEO_TITLE = ${JSON.stringify(titleNe)}`,
         `VIDEO_CAPTION = ${JSON.stringify(caption)}`,
+        '',
+        'if SEND_TO_TELEGRAM:',
+        '    tg_token = os.environ.get("TELEGRAM_BOT_TOKEN") or ""',
+        '    tg_chat = os.environ.get("TELEGRAM_CHAT_ID") or ""',
+        '    try:',
+        '        if not tg_token: tg_token = userdata.get("TELEGRAM_BOT_TOKEN") or ""',
+        '        if not tg_chat: tg_chat = userdata.get("TELEGRAM_CHAT_ID") or ""',
+        '    except Exception:',
+        '        pass',
+        '    if tg_token and tg_chat:',
+        '        print("✈️ Sending MP4 directly to Telegram...")',
+        '        with open(OUT_MP4, "rb") as vf:',
+        '            r = requests.post(',
+        '                f"https://api.telegram.org/bot{tg_token}/sendVideo",',
+        '                data={"chat_id": tg_chat, "caption": VIDEO_CAPTION[:1024], "supports_streaming": True},',
+        '                files={"video": (os.path.basename(OUT_MP4), vf, "video/mp4")},',
+        '                timeout=300,',
+        '            )',
+        '        print("✈️ Telegram response:", r.status_code, r.text[:300])',
+        '    else:',
+        '        print("⚠️ Add TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID in Colab Secrets (🔑 left sidebar) to auto-send to Telegram.")',
+        '',
+        'if SAVE_TO_DRIVE:',
+        '    drive.mount("/content/drive")',
+        '    DRIVE_DIR = "/content/drive/MyDrive/NepalMapStudio"',
+        '    os.makedirs(DRIVE_DIR, exist_ok=True)',
+        `    DRIVE_MP4 = os.path.join(DRIVE_DIR, f"${cleanId}.mp4")`,
+        '    shutil.copy2(OUT_MP4, DRIVE_MP4)',
+        '    print(f"☁️ Saved to Google Drive: {DRIVE_MP4}")',
+        '',
         'print("\\n📋 Title:\\n", VIDEO_TITLE)',
         'print("\\n📋 Caption / Description:\\n", VIDEO_CAPTION)',
-        '',
-        'AUTO_DOWNLOAD = False #@param {type:"boolean"}',
         'if AUTO_DOWNLOAD:',
         '    files.download(OUT_MP4)'
       ])
@@ -574,9 +602,12 @@ export function buildNepalSocialCaptionPrompt(story) {
     if (b.kind === 'nickname') {
       return `${b.index || i}. ${b.nickname || ''} -> ${b.target || ''} (${b.fact_chip || ''})`;
     }
-    return `[${b.kind}] ${b.headline || ''} — ${b.subline || ''}`;
+    if (b.module) {
+      return `Scene ${i + 1} [${b.module}]: ${b.narration_ne || b.narration || ''}`;
+    }
+    return `[${b.kind || 'beat'}] ${b.headline || ''} — ${b.subline || ''}`;
   }).join('\n');
-  const fullNarration = (story?.beats || []).map(b => b.narration || '').filter(Boolean).join(' ');
+  const fullNarration = (story?.beats || []).map(b => b.narration || b.narration_ne || '').filter(Boolean).join(' ');
 
   return `You are a viral Nepali social media strategist for Facebook Reels, YouTube Shorts, and Instagram Reels.
 
