@@ -172,11 +172,16 @@ def synthesize_story_audio_and_timeline(
     beat_ranges: List[Tuple[int, int]] = []
     for b in beats:
         w0 = len(all_words)
-        toks = str(b.get("narration") or "").strip().split()
+        txt = str(b.get("narration") or b.get("narration_ne") or "").strip()
+        toks = txt.split()
         all_words.extend(toks)
         beat_ranges.append((w0, len(all_words)))
 
-    full_prompt = " ".join(str(b.get("narration") or "").strip() for b in beats if b.get("narration"))
+    full_prompt = " ".join(
+        str(b.get("narration") or b.get("narration_ne") or "").strip()
+        for b in beats
+        if str(b.get("narration") or b.get("narration_ne") or "").strip()
+    )
     voice = story.get("voice", "Charon")
     atempo = max(0.80, min(1.45, float(story.get("playback_speed", 1.05))))
 
@@ -429,23 +434,36 @@ def export_mp4_gpu(
     voice_wav: str,
     total_dur: float,
     out_mp4: str,
-    fps: int = 24,
+    fps: int = 30,
     enable_music: bool = True,
+    trim_start: float = 0.0,
+    trim_end: float = 0.0,
 ):
     from playwright.sync_api import sync_playwright
 
-    # Mix subtle BGM if available
+    t_start = max(0.0, float(trim_start or 0.0))
+    t_end = float(trim_end) if (trim_end and float(trim_end) > t_start + 0.2) else float(total_dur)
+    t_end = min(float(total_dur), t_end)
+    eff_dur = max(0.5, t_end - t_start)
+
+    # Trim & optionally mix subtle BGM
     final_audio = voice_wav
     bgm = _find_bgm() if enable_music else None
+    trimmed_audio = os.path.join(os.path.dirname(voice_wav), "final_audio_mixed.wav")
     if bgm:
-        mixed = os.path.join(os.path.dirname(voice_wav), "final_audio_mixed.wav")
-        fade_out = max(0.0, total_dur - 2.4)
+        fade_out = max(0.0, eff_dur - 2.4)
         flt = f"[1:a]volume=0.12,afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out:.2f}:d=2.2[b];[0:a][b]amix=inputs=2:duration=first[a]"
         r = subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav, "-stream_loop", "-1", "-i", bgm, "-filter_complex", flt, "-map", "[a]", "-ar", "48000", "-ac", "2", mixed]
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t_start:.3f}", "-t", f"{eff_dur:.3f}", "-i", voice_wav, "-stream_loop", "-1", "-i", bgm, "-filter_complex", flt, "-map", "[a]", "-ar", "48000", "-ac", "2", trimmed_audio]
         )
-        if r.returncode == 0 and os.path.exists(mixed):
-            final_audio = mixed
+        if r.returncode == 0 and os.path.exists(trimmed_audio):
+            final_audio = trimmed_audio
+    elif t_start > 0.01 or t_end < total_dur - 0.05:
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t_start:.3f}", "-t", f"{eff_dur:.3f}", "-i", voice_wav, "-ar", "48000", "-ac", "2", trimmed_audio]
+        )
+        if r.returncode == 0 and os.path.exists(trimmed_audio):
+            final_audio = trimmed_audio
 
     use_nvenc = _has_nvenc()
     vcodec_args = (
@@ -453,12 +471,12 @@ def export_mp4_gpu(
         if use_nvenc
         else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19"]
     )
-    print(f"🚀 Encoder: {'NVIDIA GPU (h264_nvenc)' if use_nvenc else 'CPU (libx264 veryfast)'} | {fps}fps | {total_dur:.1f}s")
+    print(f"🚀 Encoder: {'NVIDIA GPU (h264_nvenc)' if use_nvenc else 'CPU (libx264 veryfast)'} | {fps}fps | {t_start:.2f}s→{t_end:.2f}s ({eff_dur:.1f}s)")
 
     httpd, port = _start_static_server(STUDIO_DIR)
-    url = f"http://127.0.0.1:{port}/studio.html?render=1&story={story_rel}&timeline={timeline_rel}"
+    url = f"http://127.0.0.1:{port}/index.html?render=1&story={story_rel}&timeline={timeline_rel}"
     err_log = os.path.join(os.path.dirname(voice_wav), "ffmpeg_export_stderr.log")
-    total_frames = max(1, int(round(total_dur * fps)))
+    total_frames = max(1, int(round(eff_dur * fps)))
 
     os.makedirs(os.path.dirname(os.path.abspath(out_mp4)) or ".", exist_ok=True)
     ffmpeg_cmd = [
@@ -487,7 +505,7 @@ def export_mp4_gpu(
 
             assert proc.stdin is not None
             for fi in range(total_frames):
-                t_sec = fi / float(fps)
+                t_sec = t_start + (fi / float(fps))
                 page.evaluate(f"window.seekTo({t_sec:.4f})")
                 jpg_bytes = page.screenshot(type="jpeg", quality=92)
                 proc.stdin.write(jpg_bytes)
@@ -637,16 +655,28 @@ def main():
         return
 
     out_mp4 = args.out or os.path.join(render_dir, f"{story['id']}.mp4")
-    exporter = export_mp4_gpu if args.frame_by_frame else export_mp4_fast_html
-    exporter(
-        story_rel=story_rel,
-        timeline_rel=timeline_rel,
-        voice_wav=voice_wav,
-        total_dur=float(tl_obj["total_duration"]),
-        out_mp4=out_mp4,
-        fps=args.fps,
-        enable_music=not args.no_music,
-    )
+    if args.frame_by_frame:
+        export_mp4_gpu(
+            story_rel=story_rel,
+            timeline_rel=timeline_rel,
+            voice_wav=voice_wav,
+            total_dur=float(tl_obj["total_duration"]),
+            out_mp4=out_mp4,
+            fps=args.fps,
+            enable_music=not args.no_music,
+            trim_start=float(story.get("trim_start") or 0.0),
+            trim_end=float(story.get("trim_end") or 0.0),
+        )
+    else:
+        export_mp4_fast_html(
+            story_rel=story_rel,
+            timeline_rel=timeline_rel,
+            voice_wav=voice_wav,
+            total_dur=float(tl_obj["total_duration"]),
+            out_mp4=out_mp4,
+            fps=args.fps,
+            enable_music=not args.no_music,
+        )
 
 
 if __name__ == "__main__":

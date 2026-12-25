@@ -738,8 +738,14 @@
 
   <aside id="controlsPanel">
     <div>
-      <div class="ctrl-h">🎬 2.5D Nepal Map Video Studio</div>
-      <div class="ctrl-sub">GPU WebGL 3D Himalayan Terrain + 77 Enriched Districts + Custom Camera Motions & AI Episode Builder.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <div class="ctrl-h" style="margin:0;">🎬 Nepal Map Studio</div>
+        <div style="display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid var(--border);">
+          <span style="padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;background:#F5B82E;color:#0B1220;">Style I • 2.5D</span>
+          <a href="style2.html" style="padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;color:#93C5FD;text-decoration:none;">✨ Style II • Vector</a>
+        </div>
+      </div>
+      <div class="ctrl-sub">GPU WebGL 3D Himalayan Terrain + 77 Enriched Districts + Custom Camera Motions &amp; AI Episode Builder.</div>
     </div>
 
     <div class="ep-bar">
@@ -818,6 +824,7 @@
         <div class="btn-row">
           <button class="btn compact" id="btnPostYouTube" type="button" style="flex:1;">📺 Post YouTube</button>
           <button class="btn compact" id="btnPostFacebook" type="button" style="flex:1;">📘 Post Facebook</button>
+          <button class="btn compact" id="btnPostTelegram" type="button" style="flex:1;background:rgba(16,185,129,0.2);border-color:rgba(52,211,153,0.45);color:#A7F3D0;">✈️ Telegram</button>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:7px;">
           <div class="ed-label" style="color:#FDE68A;">✍️ Facebook / YouTube Caption (AI)</div>
@@ -841,10 +848,11 @@
         <span id="totTimeTxt">00:00.0</span>
       </div>
       <input type="range" id="scrubber" min="0" max="100" step="0.05" value="0" />
+      <div id="cutTrackBar" title="Timeline map: green = kept, red = cut out" style="position:relative;height:8px;margin-top:4px;border-radius:99px;background:rgba(148,163,184,0.18);overflow:hidden;border:1px solid rgba(148,163,184,0.2);"></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(15,23,42,0.65);border:1px solid var(--border);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-        <span style="font-size:11.5px;font-weight:800;color:#FDE68A;">✂️ Trim Audio &amp; Video</span>
+        <span style="font-size:11.5px;font-weight:800;color:#FDE68A;">✂️ Trim &amp; Cut Parts in Preview</span>
         <span id="trimSummaryTxt" style="font-size:11px;color:#94A3B8;">Full</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -862,6 +870,30 @@
       <div class="btn-row">
         <button type="button" class="btn compact" id="btnCutHook" style="flex:1;font-size:11.5px;" title="Skip the hook beat in both visuals and audio">✂️ Cut Hook (Start Beat 1)</button>
         <button type="button" class="btn compact" id="btnResetTrim" style="font-size:11.5px;" title="Reset trim to full timeline">↺ Full</button>
+      </div>
+      <div style="border-top:1px solid rgba(148,163,184,0.18);padding-top:6px;display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span style="font-size:11px;font-weight:700;color:#FCA5A5;">Remove Middle Parts (auto-skipped in preview &amp; export)</span>
+          <span style="font-size:10px;color:#64748B;">Keys: I / O</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="display:flex;align-items:center;gap:4px;">
+            <label style="font-size:11px;color:#FCA5A5;white-space:nowrap;">From(s)</label>
+            <input type="number" id="cutFromInput" class="ed-input" step="0.05" min="0" value="0" style="padding:4px 6px;font-size:12px;width:64px;" />
+            <button type="button" class="btn compact" id="btnMarkCutIn" title="Set Cut From to current preview time (Shortcut: I)" style="padding:4px 6px;font-size:11px;">In</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <label style="font-size:11px;color:#FCA5A5;white-space:nowrap;">To(s)</label>
+            <input type="number" id="cutToInput" class="ed-input" step="0.05" min="0" value="0" style="padding:4px 6px;font-size:12px;width:64px;" />
+            <button type="button" class="btn compact" id="btnMarkCutOut" title="Set Cut To to current preview time (Shortcut: O)" style="padding:4px 6px;font-size:11px;">Out</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn compact" id="btnAddCutRange" style="flex:1;font-size:11.5px;background:rgba(239,68,68,0.22);border-color:rgba(248,113,113,0.45);color:#FECACA;" title="Cut out the selected From → To range from preview & export">✂️ + Cut Part</button>
+          <button type="button" class="btn compact" id="btnApplyCutMp4" style="font-size:11.5px;background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#A7F3D0;" title="Directly cut the already-rendered MP4 file using these cuts (fast, no re-record)">⚡ Cut Existing MP4</button>
+          <button type="button" class="btn compact" id="btnClearCuts" style="font-size:11px;" title="Remove all middle cut ranges">Clear</button>
+        </div>
+        <div id="cutRangesList" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
       </div>
     </div>
     <div class="opt-row">
@@ -3381,19 +3413,141 @@
       e = Math.max(s + 0.2, Math.min(dur, e));
       return { start: s, end: e, duration: Math.max(0.2, e - s) };
     }
+    function normalizeCutRanges(rawList, maxDur) {
+      const dur = Math.max(0.1, Number(maxDur || totalDuration || 0));
+      const clean = (Array.isArray(rawList) ? rawList : [])
+        .map(c => ({
+          start: Math.max(0, Math.min(dur, Number(c?.start) || 0)),
+          end: Math.max(0, Math.min(dur, Number(c?.end) || 0)),
+        }))
+        .filter(c => c.end > c.start + 0.05)
+        .sort((a, b) => a.start - b.start);
+      const merged = [];
+      for (const c of clean) {
+        if (merged.length && c.start <= merged[merged.length - 1].end + 0.02) {
+          merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, c.end);
+        } else {
+          merged.push({ start: Number(c.start.toFixed(2)), end: Number(c.end.toFixed(2)) });
+        }
+      }
+      return merged;
+    }
+    function getCutRanges() {
+      return normalizeCutRanges(story?.cut_ranges, totalDuration);
+    }
+    function getKeptSegments(tr = getTrimRange()) {
+      const cuts = getCutRanges();
+      let segs = [{ start: tr.start, end: tr.end }];
+      for (const c of cuts) {
+        const next = [];
+        for (const s of segs) {
+          if (c.end <= s.start || c.start >= s.end) {
+            next.push(s);
+          } else {
+            if (c.start > s.start + 0.04) next.push({ start: s.start, end: c.start });
+            if (c.end < s.end - 0.04) next.push({ start: c.end, end: s.end });
+          }
+        }
+        segs = next;
+      }
+      if (!segs.length) segs = [{ start: tr.start, end: tr.end }];
+      const totalKept = segs.reduce((acc, s) => acc + Math.max(0, s.end - s.start), 0);
+      return { segments: segs, totalDuration: Math.max(0.1, totalKept) };
+    }
+    function mapExportElapsedToTimeline(elapsedSec, keptInfo) {
+      let rem = Math.max(0, elapsedSec);
+      for (const seg of keptInfo.segments) {
+        const len = Math.max(0, seg.end - seg.start);
+        if (rem <= len) return seg.start + rem;
+        rem -= len;
+      }
+      const last = keptInfo.segments[keptInfo.segments.length - 1];
+      return last ? last.end : 0;
+    }
+    function findCutAt(t) {
+      const cuts = getCutRanges();
+      for (const c of cuts) {
+        if (t >= c.start - 0.01 && t < c.end - 0.02) return c;
+      }
+      return null;
+    }
+    function renderCutTrackBar() {
+      if (isRenderMode) return;
+      const bar = document.getElementById('cutTrackBar');
+      if (!bar) return;
+      const dur = Math.max(0.1, Number(totalDuration || 0));
+      const tr = getTrimRange();
+      const cuts = getCutRanges();
+      const pct = v => `${Math.max(0, Math.min(100, (v / dur) * 100)).toFixed(2)}%`;
+      let html = `<div style="position:absolute;top:0;bottom:0;left:${pct(tr.start)};width:${pct(tr.end - tr.start)};background:rgba(52,211,153,0.45);"></div>`;
+      for (const c of cuts) {
+        html += `<div title="Cut: ${c.start.toFixed(2)}s – ${c.end.toFixed(2)}s" style="position:absolute;top:0;bottom:0;left:${pct(c.start)};width:${pct(c.end - c.start)};background:#EF4444;border-left:1px solid #FECACA;border-right:1px solid #FECACA;"></div>`;
+      }
+      const pendIn = Number(document.getElementById('cutFromInput')?.value || 0);
+      const pendOut = Number(document.getElementById('cutToInput')?.value || 0);
+      if (pendOut > pendIn + 0.05) {
+        html += `<div style="position:absolute;top:0;bottom:0;left:${pct(pendIn)};width:${pct(pendOut - pendIn)};background:rgba(251,191,36,0.55);border:1px dashed #FDE68A;"></div>`;
+      }
+      bar.innerHTML = html;
+    }
+    function renderCutRangesUI() {
+      if (isRenderMode) return;
+      const listEl = document.getElementById('cutRangesList');
+      const cuts = getCutRanges();
+      if (listEl) {
+        if (!cuts.length) {
+          listEl.innerHTML = `<span style="font-size:10.5px;color:#64748B;">No middle cuts yet. Scrub to a mistake, click <strong>In</strong>, scrub past it, click <strong>Out</strong>, then <strong>+ Cut Part</strong>.</span>`;
+        } else {
+          listEl.innerHTML = cuts.map((c, idx) => {
+            const len = (c.end - c.start).toFixed(2);
+            return `<span style="display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,0.2);border:1px solid rgba(248,113,113,0.45);font-size:11px;color:#FECACA;">
+              <button type="button" data-jump-cut="${idx}" title="Jump 1.5s before this cut to preview the seam" style="background:none;border:none;color:#FECACA;cursor:pointer;padding:0;font:inherit;">✂️ ${c.start.toFixed(2)}s–${c.end.toFixed(2)}s (-${len}s)</button>
+              <button type="button" data-del-cut="${idx}" title="Remove this cut" style="background:none;border:none;color:#FCA5A5;cursor:pointer;padding:0 2px;font-weight:900;font-size:13px;line-height:1;">×</button>
+            </span>`;
+          }).join('');
+          listEl.querySelectorAll('[data-jump-cut]').forEach(btn => {
+            btn.onclick = () => {
+              const c = cuts[Number(btn.getAttribute('data-jump-cut'))];
+              if (!c) return;
+              const jumpT = Math.max(0, c.start - 1.5);
+              const a = document.getElementById('voiceAudio');
+              if (a && a.src) a.currentTime = jumpT;
+              applyStateAt(jumpT);
+              if (!isPlaying) document.getElementById('btnPlay')?.click();
+            };
+          });
+          listEl.querySelectorAll('[data-del-cut]').forEach(btn => {
+            btn.onclick = () => {
+              if (!story) return;
+              const idx = Number(btn.getAttribute('data-del-cut'));
+              const next = getCutRanges().filter((_, i) => i !== idx);
+              story.cut_ranges = next;
+              markDirty(true);
+              syncTrimControls();
+              setSaveStatus('✂️ Removed cut range.', '');
+            };
+          });
+        }
+      }
+      renderCutTrackBar();
+    }
     function syncTrimControls() {
       if (isRenderMode) return;
       const tr = getTrimRange();
+      const kept = getKeptSegments(tr);
+      const cuts = getCutRanges();
       const inS = document.getElementById('trimStartInput');
       const inE = document.getElementById('trimEndInput');
       const sum = document.getElementById('trimSummaryTxt');
       if (inS) inS.value = tr.start.toFixed(1);
       if (inE) inE.value = tr.end.toFixed(1);
       if (sum) {
-        const isTrimmed = tr.start > 0.05 || tr.end < totalDuration - 0.05;
-        sum.textContent = isTrimmed ? `${tr.start.toFixed(1)}s → ${tr.end.toFixed(1)}s (${tr.duration.toFixed(1)}s)` : `Full (${totalDuration.toFixed(1)}s)`;
+        const isTrimmed = tr.start > 0.05 || tr.end < totalDuration - 0.05 || cuts.length > 0;
+        const cutTag = cuts.length ? ` • ${cuts.length} cut${cuts.length > 1 ? 's' : ''}` : '';
+        sum.textContent = isTrimmed ? `Final ${kept.totalDuration.toFixed(1)}s${cutTag}` : `Full (${totalDuration.toFixed(1)}s)`;
         sum.style.color = isTrimmed ? '#34D399' : '#94A3B8';
       }
+      renderCutRangesUI();
     }
     function renderPhotoCard(beat, localT, isQuizWaiting) {
       const card = document.getElementById('photoCard');
@@ -3666,7 +3820,14 @@
       lastPerf = now;
       const tr = getTrimRange();
       const audioEl = document.getElementById('voiceAudio');
-      const nextT = (audioEl && audioEl.src && !audioEl.paused) ? audioEl.currentTime : (currentT + dt);
+      let nextT = (audioEl && audioEl.src && !audioEl.paused) ? audioEl.currentTime : (currentT + dt);
+      const hitCut = findCutAt(nextT);
+      if (hitCut) {
+        nextT = Math.min(tr.end, hitCut.end);
+        if (audioEl && audioEl.src && !audioEl.paused) {
+          audioEl.currentTime = nextT;
+        }
+      }
       if (nextT >= tr.end) {
         applyStateAt(tr.end);
         isPlaying = false;
@@ -4206,6 +4367,98 @@
         applyTrimEdit(0, totalDuration, true);
         setSaveStatus('↺ Trim reset to full episode.', '');
       };
+
+      const cutFromEl = document.getElementById('cutFromInput');
+      const cutToEl = document.getElementById('cutToInput');
+      if (cutFromEl) cutFromEl.oninput = () => renderCutTrackBar();
+      if (cutToEl) cutToEl.oninput = () => renderCutTrackBar();
+      document.getElementById('btnMarkCutIn')?.addEventListener('click', () => {
+        if (cutFromEl) cutFromEl.value = currentT.toFixed(2);
+        renderCutTrackBar();
+        setSaveStatus(`✂️ Cut Start marked at ${currentT.toFixed(2)}s. Scrub to end of unwanted part and click Out.`, '');
+      });
+      document.getElementById('btnMarkCutOut')?.addEventListener('click', () => {
+        if (cutToEl) cutToEl.value = currentT.toFixed(2);
+        renderCutTrackBar();
+        setSaveStatus(`✂️ Cut End marked at ${currentT.toFixed(2)}s. Click "+ Cut Part" to remove it.`, '');
+      });
+      document.getElementById('btnAddCutRange')?.addEventListener('click', () => {
+        if (!story) return;
+        const s = Number(cutFromEl?.value || 0);
+        const e = Number(cutToEl?.value || 0);
+        if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s + 0.05) {
+          setSaveStatus('⚠️ Set Cut From < Cut To (at least 0.1s apart) first.', 'err');
+          return;
+        }
+        story.cut_ranges = normalizeCutRanges([...(story.cut_ranges || []), { start: s, end: e }], totalDuration);
+        if (cutFromEl) cutFromEl.value = '0';
+        if (cutToEl) cutToEl.value = '0';
+        markDirty(true);
+        syncTrimControls();
+        const jumpT = Math.max(0, s - 1.5);
+        const a = document.getElementById('voiceAudio');
+        if (a && a.src) a.currentTime = jumpT;
+        applyStateAt(jumpT);
+        setSaveStatus(`✂️ Added cut ${s.toFixed(2)}s → ${e.toFixed(2)}s! Hit ▶ Play Preview to hear it skipped, or click ⚡ Cut Existing MP4.`, 'ok');
+      });
+      document.getElementById('btnClearCuts')?.addEventListener('click', () => {
+        if (!story) return;
+        story.cut_ranges = [];
+        markDirty(true);
+        syncTrimControls();
+        setSaveStatus('↺ Cleared all middle cut ranges.', '');
+      });
+      document.getElementById('btnApplyCutMp4')?.addEventListener('click', async () => {
+        if (!story) return;
+        const tr = getTrimRange();
+        const cuts = getCutRanges();
+        const isTrimmed = tr.start > 0.05 || tr.end < totalDuration - 0.05;
+        if (!cuts.length && !isTrimmed) {
+          setSaveStatus('⚠️ Mark at least one cut range (or Start/End trim) before cutting the MP4.', 'err');
+          return;
+        }
+        const btn = document.getElementById('btnApplyCutMp4');
+        btn.disabled = true;
+        setPublishStatus(`✂️ Cutting existing rendered MP4 (${cuts.length} cut${cuts.length === 1 ? '' : 's'}) via FFmpeg...`, '');
+        setSaveStatus(`✂️ Cutting existing MP4 for ${story.id}...`, '');
+        try {
+          const res = await fetch('/api/nepal-map-studio/cut-mp4', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              episodeId: story.id,
+              trimStart: tr.start,
+              trimEnd: tr.end,
+              cuts,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          const msg = `🎉 Cut MP4 ready (${data.duration}s, ${data.sizeMB} MB)! Original backed up safely.`;
+          setSaveStatus(msg, 'ok');
+          const stEl = document.getElementById('publishStatus');
+          if (stEl) {
+            stEl.className = 'ed-status ok';
+            stEl.innerHTML = `🎉 Cut MP4 saved (<strong>${data.duration}s • ${data.sizeMB} MB</strong>)! <a href="${data.mp4Url}?v=${Date.now()}" target="_blank" rel="noopener" style="color:#FDE047;text-decoration:underline;font-weight:800;">▶ Open / Download Cut MP4</a>`;
+          }
+        } catch (err) {
+          setSaveStatus(`⚠️ Cut MP4 failed: ${err.message}`, 'err');
+          setPublishStatus(`⚠️ Cut MP4 failed: ${err.message}`, 'err');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      window.addEventListener('keydown', ev => {
+        const tag = (ev.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (ev.key === 'i' || ev.key === 'I') {
+          ev.preventDefault();
+          document.getElementById('btnMarkCutIn')?.click();
+        } else if (ev.key === 'o' || ev.key === 'O') {
+          ev.preventDefault();
+          document.getElementById('btnMarkCutOut')?.click();
+        }
+      });
     }
 
     document.getElementById('btnGenTts').onclick = async () => {
@@ -4792,8 +5045,11 @@
         rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
         const stopped = new Promise(resolve => { rec.onstop = resolve; });
 
-          const tr = getTrimRange();
-        applyStateAt(tr.start);
+        const tr = getTrimRange();
+        const cuts = getCutRanges();
+        const keptInfo = getKeptSegments(tr);
+        const startT = mapExportElapsedToTimeline(0, keptInfo);
+        applyStateAt(startT);
         await new Promise(r => setTimeout(r, 150));
         rec.start(250);
         const tStart = performance.now();
@@ -4802,12 +5058,12 @@
           function step() {
             if (cancelExportFlag) return resolve();
             const elapsed = (performance.now() - tStart) / 1000;
-            const cur = Math.min(tr.end, tr.start + elapsed);
+            const cur = mapExportElapsedToTimeline(Math.min(keptInfo.totalDuration, elapsed), keptInfo);
             applyStateAt(cur);
             drawExportOverlayFrame(ctx, cur);
-            const pct = Math.min(100, Math.round((elapsed / Math.max(0.1, tr.duration)) * 100));
-            setPublishStatus(`🎬 Recording ${pct}% (${elapsed.toFixed(1)}s / ${tr.duration.toFixed(1)}s)... Keep this tab visible.`, '');
-            if (elapsed >= tr.duration) return resolve();
+            const pct = Math.min(100, Math.round((elapsed / Math.max(0.1, keptInfo.totalDuration)) * 100));
+            setPublishStatus(`🎬 Recording ${pct}% (${elapsed.toFixed(1)}s / ${keptInfo.totalDuration.toFixed(1)}s${cuts.length ? `, ${cuts.length} cut${cuts.length > 1 ? 's' : ''} skipped` : ''})... Keep this tab visible.`, '');
+            if (elapsed >= keptInfo.totalDuration) return resolve();
             requestAnimationFrame(step);
           }
           requestAnimationFrame(step);
@@ -4824,8 +5080,9 @@
 
         const useBgm = document.getElementById('optEnableMusic')?.checked !== false;
         const blob = new Blob(chunks, { type: fmt.mimeType || 'video/webm' });
-        setPublishStatus(`⏳ Finalizing MP4 + ${useBgm ? 'mixing trimmed TTS & BGM' : 'trimmed TTS (no BGM)'} (${(blob.size / (1024 * 1024)).toFixed(1)} MB captured)...`, '');
-        const res = await fetch(`/api/nepal-map-studio/save-export?episodeId=${encodeURIComponent(story.id)}&ext=${fmt.ext}&bgm=${useBgm ? '1' : '0'}&trimStart=${tr.start.toFixed(3)}&trimEnd=${tr.end.toFixed(3)}`, {
+        const cutsParam = cuts.length ? `&cuts=${encodeURIComponent(cuts.map(c => `${c.start.toFixed(3)}-${c.end.toFixed(3)}`).join(','))}` : '';
+        setPublishStatus(`⏳ Finalizing MP4 + ${useBgm ? 'mixing cut TTS & BGM' : 'cut TTS (no BGM)'} (${(blob.size / (1024 * 1024)).toFixed(1)} MB captured)...`, '');
+        const res = await fetch(`/api/nepal-map-studio/save-export?episodeId=${encodeURIComponent(story.id)}&ext=${fmt.ext}&bgm=${useBgm ? '1' : '0'}&trimStart=${tr.start.toFixed(3)}&trimEnd=${tr.end.toFixed(3)}${cutsParam}`, {
           method: 'POST',
           headers: { 'Content-Type': fmt.mimeType || 'video/webm' },
           body: blob,
@@ -4910,6 +5167,32 @@
 
     document.getElementById('btnPostYouTube').onclick = () => postToPlatform('youtube');
     document.getElementById('btnPostFacebook').onclick = () => postToPlatform('facebook');
+    document.getElementById('btnPostTelegram')?.addEventListener('click', async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnPostTelegram');
+      const customCaption = (document.getElementById('socialCaptionBox')?.value || '').trim();
+      btn.disabled = true;
+      setPublishStatus(`✈️ Sending ${story.id}.mp4 directly to your Telegram...`, '');
+      try {
+        const res = await fetch('/api/nepal-map-studio/upload-telegram', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            storyFile,
+            episodeId: story.id,
+            title: story.title_ne || story.id,
+            caption: customCaption || `${story.title_ne || ''}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        setPublishStatus(`✅ Sent ${data.filename} directly to your Telegram!`, 'ok');
+      } catch (err) {
+        setPublishStatus(`⚠️ Telegram send failed: ${err.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     document.getElementById('btnSaveStory').onclick = async () => {
       if (!story) return;
