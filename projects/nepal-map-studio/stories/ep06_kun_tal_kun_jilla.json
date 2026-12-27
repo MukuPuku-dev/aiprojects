@@ -733,5 +733,15 @@
   "trim_start": 2,
   "show_top_card": false,
   "show_top_hud": false,
-  "trim_end": 146.99
+  "trim_end": 146.99,
+  "cut_ranges": [
+    {
+      "start": 15.8,
+      "end": 17.1
+    },
+    {
+      "start": 75,
+      "end": 78.5
+    }
+  ]
 }
