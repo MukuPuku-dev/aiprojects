@@ -1862,6 +1862,12 @@
             <p class="panel-sub">First 4 episodes match your reference reels verbatim (with elevated signature themes). Add unlimited new episodes with AI or paste your own questions.</p>
           </div>
           <div class="row">
+            <input id="vrSearch" type="search" placeholder="🔍 Search episodes..." style="padding:4px 9px;font-size:12px;width:160px;">
+            <select id="vrStatusFilter" style="padding:4px 9px;font-size:12px;" title="Filter by production status">
+              <option value="todo" selected>🕒 To Make</option>
+              <option value="made">✅ Made</option>
+              <option value="all">All Status</option>
+            </select>
             <select id="vrAudienceFilter" style="padding:4px 9px;font-size:12px;">
               <option value="all">All Audiences</option>
               <option value="ne">🇳🇵 Nepali (Loksewa)</option>
@@ -1871,6 +1877,7 @@
             <button id="btnVrDeleteEpisode" class="danger sm" type="button">🗑 Delete</button>
           </div>
         </div>
+        <div id="vrEpisodeCounts" style="font-size:12px;color:var(--mut);margin-bottom:8px;"></div>
         <div id="vrEpisodeList" class="set-tabs"></div>
       </section>
 
@@ -1961,6 +1968,7 @@
 
           <hr style="border:0;border-top:1px solid var(--line);margin:2px 0;">
           <div class="row" style="gap:8px;">
+            <button id="btnVrToggleMade" class="ghost sm" type="button" style="flex:1;" title="Mark this episode as produced so it hides from the To Make list">✅ Mark as Made</button>
             <button id="btnVrSave" class="ok sm" type="button" style="flex:1;">💾 Save Episode</button>
             <button id="btnVrOpenColab" class="magenta sm" type="button" style="flex:1.4;" title="Creates Colab GPU notebook, pushes to GitHub, and opens Google Colab for 1080×1920 60fps MP4">📓 Open in Colab (60fps GPU)</button>
           </div>
@@ -1978,6 +1986,13 @@
             <a id="vrLocalDownload" href="#" download style="display:block;margin-top:8px;text-decoration:none;">
               <button class="ok sm" type="button" style="width:100%;">⬇ Download Rendered MP4</button>
             </a>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+            <div class="row between">
+              <strong style="font-size:12.5px;color:var(--gold);">📘 Facebook Reels Caption</strong>
+              <button id="btnVrCopyCaption" class="gold sm" type="button">📋 Copy Caption</button>
+            </div>
+            <textarea id="vrFbCaption" rows="5" style="width:100%;font-size:12px;line-height:1.45;background:#101018;"></textarea>
           </div>
         </section>
 

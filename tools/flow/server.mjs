@@ -68,6 +68,7 @@ import {
   parseViralReelFactCheckResponse,
   readViralReelEpisode,
   saveViralReelEpisode,
+  setViralReelStatus,
   viralReelsRoot,
 } from './loksewa-viral-reels-service.mjs';
 import {
@@ -2139,6 +2140,12 @@ async function handleLoksewaRoute(req, res, url) {
       const body = await readBody(req, 5e6);
       const saved = saveViralReelEpisode(ROOT, body.episode || body);
       return send(res, 200, { ok: true, ...saved, episodes: listViralReelEpisodes(ROOT) });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/status' && req.method === 'POST') {
+      const body = await readBody(req, 1e6);
+      const updated = setViralReelStatus(ROOT, body.id, body.status);
+      if (!updated) return send(res, 404, { ok: false, error: 'Episode not found.' });
+      return send(res, 200, { ok: true, episode: updated, episodes: listViralReelEpisodes(ROOT) });
     }
     if (url.pathname === '/api/loksewa/viral-reels/delete' && req.method === 'POST') {
       const body = await readBody(req, 1e6);

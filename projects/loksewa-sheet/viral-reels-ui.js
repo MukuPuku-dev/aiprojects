@@ -27,9 +27,57 @@
     }
   }
 
+  function buildFacebookCaption(ep) {
+    if (!ep) return '';
+    const isEn = String(ep.lang || 'ne').toLowerCase().startsWith('en');
+    const clean = (s) => String(s || '').replace(/==/g, '').replace(/^[•·]\s*/, '').replace(/\s+/g, ' ').trim();
+    const hook1 = clean(ep.hook?.cards?.[0]?.text || ep.title || '');
+    const hook2 = clean(ep.hook?.cards?.[1]?.text || '');
+    const qCount = (ep.questions || []).length || 10;
+    const series = clean(ep.seriesTag || ep.title || '');
+    const topics = (ep.questions || []).map(q => clean(q.subtopic)).filter(Boolean).slice(0, 5);
+    const topicLine = topics.length ? (isEn ? `📌 Topics: ${topics.join(' • ')}` : `📌 विषयहरू: ${topics.join(' • ')}`) : '';
+
+    if (isEn) {
+      return [
+        `🔥 ${hook1}`,
+        hook2 ? `${hook2}` : '',
+        '',
+        `🎯 ${series} — ${qCount} Rapid-Fire Questions!`,
+        topicLine,
+        '',
+        `👇 How many out of ${qCount} did you get right? Drop your score in the comments!`,
+        `👉 Follow ${ep.brandName || 'General Knowledge'} for daily brain challenges.`,
+        '',
+        '#GeneralKnowledge #QuizTime #Trivia #BrainTeaser #DidYouKnow #WorldFacts #Reels #FacebookReels',
+      ].filter((v, i, arr) => v !== '' || (i > 0 && arr[i - 1] !== '')).join('\n');
+    }
+
+    return [
+      `🔥 ${hook1}`,
+      hook2 ? `${hook2}` : '',
+      '',
+      `🎯 ${series} — ${qCount} महत्त्वपूर्ण लोकसेवा प्रश्न!`,
+      topicLine,
+      '',
+      `👇 ${qCount} मध्ये कति सही भयो? आफ्नो स्कोर कमेन्टमा लेख्नुहोला!`,
+      `👉 दैनिक लोकसेवा अभ्यासका लागि ${ep.brandName || 'General Knowledge'} पेज फलो गर्नुहोस्।`,
+      '',
+      '#Loksewa #LoksewaNepal #LoksewaPreparation #NepalGK #Kharidar #Nasu #Adhikrit #GeneralKnowledge #FacebookReels',
+    ].filter((v, i, arr) => v !== '' || (i > 0 && arr[i - 1] !== '')).join('\n');
+  }
+
+  function updateCaptionBox() {
+    const el = $('vrFbCaption');
+    if (el && state.current) {
+      el.value = buildFacebookCaption(state.current);
+    }
+  }
+
   function syncPreview() {
     if (!state.current) return;
     postToPlayer({ type: 'LOAD_EPISODE', episode: state.current });
+    updateCaptionBox();
   }
 
   function fmtTime(sec) {
@@ -52,7 +100,52 @@
     'en02_science_body_myths',
     'en03_world_history_inventions',
     'en04_english_grammar_traps',
+    'ep13_nepal_prashasan_sansad_janaganana',
   ];
+
+  function getVisibleEpisodes() {
+    const aud = $('vrAudienceFilter')?.value || 'all';
+    const st = $('vrStatusFilter')?.value || 'todo';
+    const q = ($('vrSearch')?.value || '').trim().toLowerCase();
+    return state.episodes.filter(ep => {
+      if (aud !== 'all' && (ep.lang || 'ne') !== aud) return false;
+      const made = ep.status === 'made';
+      if (st === 'todo' && made) return false;
+      if (st === 'made' && !made) return false;
+      if (q && !`${ep.title} ${ep.seriesTag} ${ep.id}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function updateMadeButton() {
+    const btn = $('btnVrToggleMade');
+    if (!btn || !state.current) return;
+    const made = state.current.status === 'made';
+    btn.textContent = made ? '↩ Mark as To Make' : '✅ Mark as Made';
+    btn.className = (made ? 'ghost' : 'primary') + ' sm';
+  }
+
+  async function toggleMade() {
+    if (!state.current) return;
+    const next = state.current.status === 'made' ? 'draft' : 'made';
+    try {
+      const res = await fetch('/api/loksewa/viral-reels/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.current.id, status: next }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Status update failed');
+      state.current.status = data.episode.status;
+      state.current.madeAt = data.episode.madeAt;
+      state.episodes = data.episodes || state.episodes;
+      renderEpisodeList();
+      updateMadeButton();
+      setStatus('vrExportStatus', next === 'made' ? `✅ Marked as Made (${data.episode.madeAt}). Hidden from "To Make" list.` : '↩ Moved back to "To Make".', 'ok');
+    } catch (err) {
+      setStatus('vrExportStatus', `⚠️ ${err.message} (restart server if this is new)`, 'err');
+    }
+  }
 
   async function refreshEpisodes(selectId = null) {
     try {
@@ -78,6 +171,8 @@
             theme: d.theme || 'himalayan-indigo',
             questionCount: Array.isArray(d.questions) ? d.questions.length : 0,
             hasPivot: Boolean(d.pivot && d.pivot.afterQuestion),
+            status: d.status === 'made' ? 'made' : 'draft',
+            madeAt: d.madeAt || '',
           });
         } catch (_) {}
       }
@@ -87,7 +182,8 @@
       }
     }
     renderEpisodeList();
-    const targetId = selectId || state.current?.id || state.episodes[0]?.id;
+    const visible = getVisibleEpisodes();
+    const targetId = selectId || state.current?.id || visible[0]?.id || state.episodes[0]?.id;
     if (targetId) {
       await loadEpisodeById(targetId);
     }
@@ -96,10 +192,12 @@
   function renderEpisodeList() {
     const wrap = $('vrEpisodeList');
     if (!wrap) return;
-    const filter = $('vrAudienceFilter')?.value || 'all';
-    const filtered = state.episodes.filter(ep => filter === 'all' || (ep.lang || 'ne') === filter);
+    const filtered = getVisibleEpisodes();
+    const nMade = state.episodes.filter(e => e.status === 'made').length;
+    const counts = $('vrEpisodeCounts');
+    if (counts) counts.textContent = `🕒 ${state.episodes.length - nMade} to make · ✅ ${nMade} made · showing ${filtered.length}`;
     if (!filtered.length) {
-      wrap.innerHTML = '<div style="color:var(--mut);font-size:12.5px;">No episodes in this filter. Generate one with AI or click + New Episode.</div>';
+      wrap.innerHTML = '<div style="color:var(--mut);font-size:12.5px;">Nothing here with these filters. Change status to "All Status" or generate a new episode.</div>';
       return;
     }
     wrap.innerHTML = filtered.map(ep => {
@@ -122,6 +220,7 @@
         <button type="button" class="set-tab ${active ? 'active' : ''}" data-vr-ep="${ep.id}" style="position:relative;">
           <div class="set-tab-top">
             <span class="lang-tag ${isEn ? 'en' : (ep.hasPivot ? 'custom' : 'ne')}">${badge}</span>
+            ${ep.status === 'made' ? '<span class="pill ready" style="padding:1px 7px;font-size:10.5px;">✅ Made</span>' : ''}
             <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--mut);">
               <span style="width:9px;height:9px;border-radius:50%;background:${themeDot};display:inline-block;"></span>
               ${ep.questionCount} Qs
@@ -166,6 +265,7 @@
       populateSettingsForm();
       renderEditor();
       syncPreview();
+      updateMadeButton();
       const meta = state.episodes.find(e => e.id === id);
       updateLocalVideoBox(meta?.localMp4Url || '');
     } catch (err) {
@@ -701,7 +801,24 @@
     $('btnVrOpenColab')?.addEventListener('click', openInColab);
     $('btnVrRenderLocal')?.addEventListener('click', renderLocalMp4);
     $('vrAudienceFilter')?.addEventListener('change', renderEpisodeList);
+    $('vrStatusFilter')?.addEventListener('change', renderEpisodeList);
+    $('vrSearch')?.addEventListener('input', renderEpisodeList);
+    $('btnVrToggleMade')?.addEventListener('click', toggleMade);
     $('btnVrFactCheck')?.addEventListener('click', factCheckCurrentEpisode);
+    $('btnVrCopyCaption')?.addEventListener('click', async () => {
+      const txt = $('vrFbCaption')?.value || '';
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = $('btnVrCopyCaption');
+        const old = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      } catch (_) {
+        $('vrFbCaption')?.select();
+        document.execCommand('copy');
+      }
+    });
   }
 
   function applyFactCheckFix(item) {
