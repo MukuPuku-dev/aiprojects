@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loksewa Viral Quiz Reel Player (1080×1920)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    body[data-theme="royal-cobalt"],
+    body[data-theme="himalayan-indigo"] {
+      /* Default: Royal Cobalt & Emerald (Crisp Modern Brand) */
+      --canvas-bg: #F2F6FC;
+      --canvas-pattern: radial-gradient(rgba(29, 78, 216, 0.065) 1.5px, transparent 1.5px);
+      --canvas-pattern-size: 28px 28px;
+      --ink: #0F172A;
+      --ink-mut: #475569;
+      --brand-bg: #1D4ED8;
+      --brand-fg: #FFFFFF;
+      --series-bg: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      --series-fg: #FFFFFF;
+      --pill-bg: #DBEAFE;
+      --pill-border: #93C5FD;
+      --pill-fg: #1E3A8A;
+      --card-bg: #FFFFFF;
+      --card-border: #DBE4F3;
+      --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --q-card-bg: #FFFFFF;
+      --q-card-fg: #0F172A;
+      --q-card-stripe: #1D4ED8;
+      --q-card-hl: #E11D48;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #E11D48;
+      --q-badge-bg: #1D4ED8;
+      --q-badge-fg: #FFFFFF;
+      --opt-bg: #FFFFFF;
+      --opt-border: #D9E2F1;
+      --opt-fg: #0F172A;
+      --opt-key-bg: #EFF6FF;
+      --opt-key-fg: #1D4ED8;
+      --correct-bg: #ECFDF5;
+      --correct-border: #059669;
+      --correct-key-bg: #059669;
+      --correct-fg: #065F46;
+      --ans-banner-bg: #D1FAE5;
+      --ans-banner-border: #10B981;
+      --ans-banner-fg: #065F46;
+      --think-bg: #FFFFFF;
+      --think-border: #CBD5E1;
+      --think-bar: #2563EB;
+      --think-fg: #334155;
+      --rem-badge-bg: #059669;
+      --rem-badge-fg: #FFFFFF;
+      --rem-card-bg: #FFFFFF;
+      --rem-card-border: #D1FAE5;
+      --rem-stripe: #059669;
+      --hl-color: #E11D48;
+      --hl-mark-bg: rgba(225, 29, 72, 0.10);
+      --exam-bg: #FEF3C7;
+      --exam-border: #F59E0B;
+      --exam-fg: #92400E;
+      --cta-bg: #1D4ED8;
+      --cta-fg: #FFFFFF;
+      --prog-track: rgba(29, 78, 216, 0.14);
+      --prog-fill: #1D4ED8;
+      --dot-done: #059669;
+      --dot-active: #1D4ED8;
+      --dot-todo: #CBD5E1;
+      --hook-hero-border: #93C5FD;
+      --hook-hero-stripe: #1D4ED8;
+      --font: "Plus Jakarta Sans", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+    }
+
+    /* Theme 2: Forest Emerald & Warm Gold */
+    body[data-theme="emerald-ivory"],
+    body[data-theme="editorial-sage"] {
+      --canvas-bg: #F2F7F4;
+      --canvas-pattern: repeating-linear-gradient(-45deg, rgba(15, 76, 58, 0.03) 0px, rgba(15, 76, 58, 0.03) 2px, transparent 2px, transparent 24px);
+      --canvas-pattern-size: auto;
+      --ink: #0F2922;
+      --ink-mut: #42635A;
+      --brand-bg: #0F4C3A;
+      --brand-fg: #FFFFFF;
+      --series-bg: #0F4C3A;
+      --series-fg: #FDE68A;
+      --pill-bg: #FEF3C7;
+      --pill-border: #F59E0B;
+      --pill-fg: #0F2922;
+      --card-bg: #FFFFFF;
+      --card-border: #D1E3DA;
+      --card-shadow: 0 12px 30px rgba(15, 76, 58, 0.08), 0 2px 6px rgba(15, 76, 58, 0.04);
+      --q-card-bg: linear-gradient(135deg, #0F4C3A 0%, #156B52 100%);
+      --q-card-fg: #FFFFFF;
+      --q-card-stripe: #F59E0B;
+      --q-card-hl: #FDE047;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #FDE047;
+      --q-badge-bg: #0F4C3A;
+      --q-badge-fg: #FFFFFF;
+      --opt-bg: #FFFFFF;
+      --opt-border: #CFE2D9;
+      --opt-fg: #0F2922;
+      --opt-key-bg: #E6F4EE;
+      --opt-key-fg: #0F4C3A;
+      --correct-bg: #FEFCE8;
+      --correct-border: #D97706;
+      --correct-key-bg: #D97706;
+      --correct-fg: #92400E;
+      --ans-banner-bg: #FEF3C7;
+      --ans-banner-border: #F59E0B;
+      --ans-banner-fg: #78350F;
+      --think-bg: #FFFFFF;
+      --think-border: #CFE2D9;
+      --think-bar: #0F4C3A;
+      --think-fg: #42635A;
+      --rem-badge-bg: #0F4C3A;
+      --rem-badge-fg: #FFFFFF;
+      --rem-card-bg: #FFFFFF;
+      --rem-card-border: #CFE2D9;
+      --rem-stripe: #D97706;
+      --hl-color: #B45309;
+      --hl-mark-bg: rgba(253, 224, 71, 0.34);
+      --exam-bg: #FEF3C7;
+      --exam-border: #F59E0B;
+      --exam-fg: #78350F;
+      --cta-bg: #0F4C3A;
+      --cta-fg: #FFFFFF;
+      --prog-track: rgba(15, 76, 58, 0.14);
+      --prog-fill: #0F4C3A;
+      --dot-done: #0F4C3A;
+      --dot-active: #D97706;
+      --dot-todo: #BFD6CC;
+      --hook-hero-border: #156B52;
+      --hook-hero-stripe: #F59E0B;
+    }
+
+    /* Theme 3: Midnight Obsidian & Cyan-Amber (Dark Mode) */
+    body[data-theme="midnight-indigo"],
+    body[data-theme="midnight-amber"] {
+      --canvas-bg: #0B1020;
+      --canvas-pattern: radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.10), transparent 45%), radial-gradient(circle at 82% 38%, rgba(251, 191, 36, 0.08), transparent 50%);
+      --canvas-pattern-size: cover;
+      --ink: #F8FAFC;
+      --ink-mut: #94A3B8;
+      --brand-bg: #38BDF8;
+      --brand-fg: #0B1020;
+      --series-bg: #172038;
+      --series-fg: #38BDF8;
+      --pill-bg: #172038;
+      --pill-border: #334155;
+      --pill-fg: #FBBF24;
+      --card-bg: #141D35;
+      --card-border: #253354;
+      --card-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      --q-card-bg: linear-gradient(135deg, #1A2747 0%, #131D36 100%);
+      --q-card-fg: #F8FAFC;
+      --q-card-stripe: #38BDF8;
+      --q-card-hl: #FBBF24;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #FBBF24;
+      --q-badge-bg: #38BDF8;
+      --q-badge-fg: #0B1020;
+      --opt-bg: #131C32;
+      --opt-border: #253354;
+      --opt-fg: #F1F5F9;
+      --opt-key-bg: #1E2D4D;
+      --opt-key-fg: #38BDF8;
+      --correct-bg: #0F2E26;
+      --correct-border: #34D399;
+      --correct-key-bg: #10B981;
+      --correct-fg: #6EE7B7;
+      --ans-banner-bg: #10342A;
+      --ans-banner-border: #34D399;
+      --ans-banner-fg: #6EE7B7;
+      --think-bg: #131C32;
+      --think-border: #253354;
+      --think-bar: #38BDF8;
+      --think-fg: #CBD5E1;
+      --rem-badge-bg: #FBBF24;
+      --rem-badge-fg: #0B1020;
+      --rem-card-bg: #141D35;
+      --rem-card-border: #253354;
+      --rem-stripe: #34D399;
+      --hl-color: #FBBF24;
+      --hl-mark-bg: rgba(251, 191, 36, 0.16);
+      --exam-bg: #2D2310;
+      --exam-border: #D97706;
+      --exam-fg: #FDE68A;
+      --cta-bg: #38BDF8;
+      --cta-fg: #0B1020;
+      --prog-track: rgba(255, 255, 255, 0.10);
+      --prog-fill: #38BDF8;
+      --dot-done: #34D399;
+      --dot-active: #38BDF8;
+      --dot-todo: #334155;
+      --hook-hero-border: #38BDF8;
+      --hook-hero-stripe: #FBBF24;
+    }
+
+    /* Theme 4: Royal Plum & Magenta */
+    body[data-theme="royal-plum"] {
+      --canvas-bg: #F8F5FC;
+      --canvas-pattern: radial-gradient(rgba(91, 33, 182, 0.06) 1.5px, transparent 1.5px);
+      --canvas-pattern-size: 26px 26px;
+      --ink: #1E1033;
+      --ink-mut: #5B4B75;
+      --brand-bg: #5B21B6;
+      --brand-fg: #FFFFFF;
+      --series-bg: linear-gradient(135deg, #5B21B6 0%, #9333EA 100%);
+      --series-fg: #FFFFFF;
+      --pill-bg: #F3E8FF;
+      --pill-border: #C4B5FD;
+      --pill-fg: #5B21B6;
+      --card-bg: #FFFFFF;
+      --card-border: #E9DDF8;
+      --card-shadow: 0 12px 30px rgba(91, 33, 182, 0.08);
+      --q-card-bg: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+      --q-card-fg: #FFFFFF;
+      --q-card-stripe: #F472B6;
+      --q-card-hl: #FDE047;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #FDE047;
+      --q-badge-bg: #6D28D9;
+      --q-badge-fg: #FFFFFF;
+      --opt-bg: #FFFFFF;
+      --opt-border: #E5D9F6;
+      --opt-fg: #1E1033;
+      --opt-key-bg: #F3E8FF;
+      --opt-key-fg: #6D28D9;
+      --correct-bg: #F0FDFA;
+      --correct-border: #0D9488;
+      --correct-key-bg: #0D9488;
+      --correct-fg: #115E59;
+      --ans-banner-bg: #CCFBF1;
+      --ans-banner-border: #14B8A6;
+      --ans-banner-fg: #115E59;
+      --think-bg: #FFFFFF;
+      --think-border: #E5D9F6;
+      --think-bar: #9333EA;
+      --think-fg: #5B4B75;
+      --rem-badge-bg: #6D28D9;
+      --rem-badge-fg: #FFFFFF;
+      --rem-card-bg: #FFFFFF;
+      --rem-card-border: #E5D9F6;
+      --rem-stripe: #0D9488;
+      --hl-color: #DB2777;
+      --hl-mark-bg: rgba(219, 39, 119, 0.11);
+      --exam-bg: #FEF3C7;
+      --exam-border: #F59E0B;
+      --exam-fg: #78350F;
+      --cta-bg: #DB2777;
+      --cta-fg: #FFFFFF;
+      --prog-track: rgba(91, 33, 182, 0.12);
+      --prog-fill: #7C3AED;
+      --dot-done: #0D9488;
+      --dot-active: #DB2777;
+      --dot-todo: #D8C7EE;
+      --hook-hero-border: #C4B5FD;
+      --hook-hero-stripe: #DB2777;
+    }
+
+    /* Theme 5: Sunset Terracotta & Deep Teal */
+    body[data-theme="sunset-terracotta"] {
+      --canvas-bg: #F9F4EE;
+      --canvas-pattern: radial-gradient(rgba(194, 65, 12, 0.06) 1.3px, transparent 1.3px);
+      --canvas-pattern-size: 26px 26px;
+      --ink: #1C1917;
+      --ink-mut: #57534E;
+      --brand-bg: #164E63;
+      --brand-fg: #FFFFFF;
+      --series-bg: #C2410C;
+      --series-fg: #FFFFFF;
+      --pill-bg: #FFEDD5;
+      --pill-border: #FDBA74;
+      --pill-fg: #9A3412;
+      --card-bg: #FFFFFF;
+      --card-border: #EDE3D8;
+      --card-shadow: 0 12px 28px rgba(28, 25, 23, 0.07);
+      --q-card-bg: #FFFFFF;
+      --q-card-fg: #1C1917;
+      --q-card-stripe: #C2410C;
+      --q-card-hl: #0E7490;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #0E7490;
+      --q-badge-bg: #C2410C;
+      --q-badge-fg: #FFFFFF;
+      --opt-bg: #FFFFFF;
+      --opt-border: #E7DDD2;
+      --opt-fg: #1C1917;
+      --opt-key-bg: #164E63;
+      --opt-key-fg: #FFFFFF;
+      --correct-bg: #ECFDF5;
+      --correct-border: #047857;
+      --correct-key-bg: #047857;
+      --correct-fg: #065F46;
+      --ans-banner-bg: #D1FAE5;
+      --ans-banner-border: #10B981;
+      --ans-banner-fg: #065F46;
+      --think-bg: #FFFFFF;
+      --think-border: #E7DDD2;
+      --think-bar: #C2410C;
+      --think-fg: #57534E;
+      --rem-badge-bg: #164E63;
+      --rem-badge-fg: #FFFFFF;
+      --rem-card-bg: #FFFFFF;
+      --rem-card-border: #E7DDD2;
+      --rem-stripe: #C2410C;
+      --hl-color: #C2410C;
+      --hl-mark-bg: rgba(251, 146, 60, 0.22);
+      --exam-bg: #FEF3C7;
+      --exam-border: #F59E0B;
+      --exam-fg: #78350F;
+      --cta-bg: #C2410C;
+      --cta-fg: #FFFFFF;
+      --prog-track: rgba(22, 78, 99, 0.14);
+      --prog-fill: #C2410C;
+      --dot-done: #164E63;
+      --dot-active: #C2410C;
+      --dot-todo: #D6CCC2;
+      --hook-hero-border: #FDBA74;
+      --hook-hero-stripe: #164E63;
+    }
+
+    /* Theme 6: Graphite Editorial (Minimalist Charcoal & Sapphire) */
+    body[data-theme="graphite-mono"],
+    body[data-theme="classic-paper"] {
+      --canvas-bg: #F4F5F7;
+      --canvas-pattern: linear-gradient(rgba(24, 24, 27, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 24, 27, 0.035) 1px, transparent 1px);
+      --canvas-pattern-size: 36px 36px;
+      --ink: #18181B;
+      --ink-mut: #52525B;
+      --brand-bg: #18181B;
+      --brand-fg: #FFFFFF;
+      --series-bg: #18181B;
+      --series-fg: #FFFFFF;
+      --pill-bg: #E4E4E7;
+      --pill-border: #A1A1AA;
+      --pill-fg: #18181B;
+      --card-bg: #FFFFFF;
+      --card-border: #E4E4E7;
+      --card-shadow: 0 10px 26px rgba(24, 24, 27, 0.06);
+      --q-card-bg: #FFFFFF;
+      --q-card-fg: #18181B;
+      --q-card-stripe: #18181B;
+      --q-card-hl: #2563EB;
+      --q-card-hl-bg: transparent;
+      --q-card-hl-ul: #2563EB;
+      --q-badge-bg: #18181B;
+      --q-badge-fg: #FFFFFF;
+      --opt-bg: #FFFFFF;
+      --opt-border: #E4E4E7;
+      --opt-fg: #18181B;
+      --opt-key-bg: #F4F4F5;
+      --opt-key-fg: #18181B;
+      --correct-bg: #EFF6FF;
+      --correct-border: #2563EB;
+      --correct-key-bg: #2563EB;
+      --correct-fg: #1E40AF;
+      --ans-banner-bg: #DBEAFE;
+      --ans-banner-border: #3B82F6;
+      --ans-banner-fg: #1E3A8A;
+      --think-bg: #FFFFFF;
+      --think-border: #E4E4E7;
+      --think-bar: #2563EB;
+      --think-fg: #52525B;
+      --rem-badge-bg: #2563EB;
+      --rem-badge-fg: #FFFFFF;
+      --rem-card-bg: #FFFFFF;
+      --rem-card-border: #E4E4E7;
+      --rem-stripe: #2563EB;
+      --hl-color: #2563EB;
+      --hl-mark-bg: rgba(37, 99, 235, 0.12);
+      --exam-bg: #FEF3C7;
+      --exam-border: #F59E0B;
+      --exam-fg: #78350F;
+      --cta-bg: #2563EB;
+      --cta-fg: #FFFFFF;
+      --prog-track: rgba(24, 24, 27, 0.12);
+      --prog-fill: #2563EB;
+      --dot-done: #18181B;
+      --dot-active: #2563EB;
+      --dot-todo: #D4D4D8;
+      --hook-hero-border: #A1A1AA;
+      --hook-hero-stripe: #2563EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: var(--font);
+      display: flex; align-items: center; justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--canvas-bg);
+      background-image: var(--canvas-pattern);
+      background-size: var(--canvas-pattern-size);
+      color: var(--ink);
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    /* Subtle top accent ribbon */
+    .top-accent {
+      position: absolute; top: 0; left: 0; right: 0; height: 10px;
+      background: linear-gradient(90deg, var(--q-card-stripe), var(--prog-fill), var(--q-badge-bg));
+      opacity: 0.92;
+    }
+
+    /* Safe-zone container: occupies upper ~64% of 1080x1920 (y: 190 -> 1360) so FB/YT bottom UI never covers text! */
+    .safe-frame {
+      position: absolute;
+      top: 195px;
+      left: 58px;
+      right: 118px; /* Right margin accounts for FB/YT Reels right-side action buttons! */
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Persistent Top Brand Header */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 6px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-emblem {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      border: 3px solid var(--q-badge-bg);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .series-pill {
+      background: var(--series-bg);
+      color: var(--series-fg);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 25px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+
+    /* Stage area where scenes mount */
+    #sceneMount {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+
+    /* Pill Banner (Hook / Pivot / Outro top label) */
+    .stage-pill {
+      align-self: flex-start;
+      background: var(--pill-bg);
+      border: 2.5px solid var(--pill-border);
+      color: var(--pill-fg);
+      padding: 10px 24px;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    /* Hook / Pivot / Outro Cards */
+    .story-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px 36px;
+      box-shadow: var(--card-shadow);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.44;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .story-card.hero {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.38;
+      border-color: var(--hook-hero-border);
+      border-width: 3px;
+      padding-left: 42px;
+    }
+    .story-card.hero::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+      background: var(--hook-hero-stripe);
+    }
+    .story-card.launch {
+      font-size: 42px;
+      font-weight: 800;
+      border-color: var(--hook-hero-border);
+      border-left: 12px solid var(--q-badge-bg);
+    }
+    .story-card .hl {
+      color: var(--hl-color);
+      font-weight: 800;
+    }
+    .story-card .hl-mark {
+      background: var(--hl-mark-bg);
+      color: var(--hl-color);
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    /* Channel Follow/Subscribe Pill inside Outro */
+    .channel-cta-row {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--canvas-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 999px;
+      padding: 8px 14px 8px 12px;
+    }
+    .channel-cta-logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--brand-bg); color: var(--brand-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900;
+    }
+    .channel-cta-name {
+      font-size: 26px; font-weight: 800; color: var(--ink);
+    }
+    .channel-cta-btn {
+      background: var(--cta-bg); color: var(--cta-fg);
+      padding: 8px 22px; border-radius: 999px;
+      font-size: 25px; font-weight: 800;
+    }
+
+    /* Question Meta Row */
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .q-meta-left {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .q-num-badge {
+      background: var(--q-badge-bg);
+      color: var(--q-badge-fg);
+      padding: 9px 22px;
+      border-radius: 14px;
+      font-size: 31px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .q-subtopic {
+      font-size: 33px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .q-counter {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink-mut);
+      letter-spacing: 0.02em;
+    }
+    .q-dots {
+      display: flex; align-items: center; gap: 9px;
+    }
+    .q-dot {
+      width: 14px; height: 14px; border-radius: 999px;
+      background: var(--dot-todo);
+    }
+    .q-dot.done { background: var(--dot-done); }
+    .q-dot.active { width: 32px; background: var(--dot-active); }
+
+    /* Past Exam Tag Badge */
+    .exam-badge {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--exam-bg);
+      border: 2.5px solid var(--exam-border);
+      color: var(--exam-fg);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 27px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--q-card-bg);
+      color: var(--q-card-fg);
+      border: 2.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 34px 38px 34px 44px;
+      box-shadow: var(--card-shadow);
+      font-size: 43px;
+      font-weight: 800;
+      line-height: 1.42;
+      position: relative;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+    .q-card.long-q {
+      font-size: 35px;
+      line-height: 1.44;
+      padding: 28px 34px 28px 40px;
+    }
+    .q-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+      background: var(--q-card-stripe);
+    }
+    .q-card .q-hl {
+      color: var(--q-card-hl);
+      text-decoration: underline;
+      text-decoration-color: var(--q-card-hl-ul);
+      text-decoration-thickness: 5px;
+      text-underline-offset: 8px;
+    }
+
+    /* Option Rows */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .opt-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: var(--opt-bg);
+      border: 2.5px solid var(--opt-border);
+      border-radius: 22px;
+      padding: 22px 28px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.045);
+      color: var(--opt-fg);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.32;
+      position: relative;
+    }
+    .opt-card.long-opt {
+      font-size: 31px;
+      padding: 18px 24px;
+    }
+    .opt-key {
+      width: 58px; height: 58px;
+      border-radius: 15px;
+      background: var(--opt-key-bg);
+      color: var(--opt-key-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .opt-card.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      border-width: 3.5px;
+      color: var(--correct-fg);
+      box-shadow: 0 10px 28px rgba(200, 35, 51, 0.16);
+    }
+    .opt-card.correct .opt-key {
+      background: var(--correct-key-bg);
+      color: #FFFFFF;
+    }
+    .opt-card.dimmed {
+      opacity: 0.42;
+    }
+
+    /* Thinking Countdown & Answer Reveal Banner */
+    .status-banner {
+      background: var(--think-bg);
+      border: 2.5px solid var(--think-border);
+      border-radius: 22px;
+      padding: 22px 30px;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--think-fg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .status-banner.thinking {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .status-banner.revealing {
+      color: var(--hl-color);
+      border-color: var(--ans-banner-border);
+    }
+    .status-banner.answered {
+      background: var(--ans-banner-bg);
+      border: 3px solid var(--ans-banner-border);
+      color: var(--ans-banner-fg);
+      font-size: 38px;
+    }
+    .think-progress {
+      position: absolute; left: 0; bottom: 0; height: 9px;
+      background: var(--think-bar);
+      width: 0%;
+    }
+
+    /* Remember ("याद राख्नुहोस्") Phase */
+    .remember-badge {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--rem-badge-bg);
+      color: var(--rem-badge-fg);
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-size: 31px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .remember-card {
+      background: var(--rem-card-bg);
+      border: 2.5px solid var(--rem-card-border);
+      border-radius: 26px;
+      padding: 34px 38px 34px 44px;
+      box-shadow: var(--card-shadow);
+      font-size: 39px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .remember-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+      background: var(--rem-stripe);
+    }
+    .remember-card .hl {
+      color: var(--hl-color);
+      font-weight: 800;
+      background: var(--hl-mark-bg);
+      padding: 1px 8px;
+      border-radius: 8px;
+    }
+
+    /* Bottom Global Progress Bar */
+    .global-progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 12px;
+      background: var(--prog-track);
+    }
+    .global-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--prog-fill);
+    }
+  </style>
+</head>
+<body data-theme="himalayan-indigo">
+  <div id="viewport">
+    <div class="top-accent"></div>
+    <div class="safe-frame">
+      <div class="header-bar">
+        <div class="brand-lockup">
+          <div class="brand-emblem" id="brandEmblem">लो</div>
+          <div class="brand-name" id="brandName">लोकसेवा अभ्यास</div>
+        </div>
+        <div class="series-pill" id="seriesPill">अर्थतन्त्र र योजना · भाग २</div>
+      </div>
+      <div id="sceneMount"></div>
+    </div>
+    <div class="global-progress"><div class="global-progress-fill" id="globalProgFill"></div></div>
+  </div>
+
+  <script>
+    const NEPALI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+    const NE_OPT_KEYS = ['क', 'ख', 'ग', 'घ'];
+    const EN_OPT_KEYS = ['A', 'B', 'C', 'D'];
+
+    function isEnglishEp(ep) {
+      return String(ep?.lang || 'ne').toLowerCase().startsWith('en');
+    }
+
+    function fmtNum(n, isEn) {
+      return isEn ? String(n) : String(n).replace(/\d/g, d => NEPALI_DIGITS[Number(d)]);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkup(text, cls = 'hl') {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/==([\s\S]+?)==/g, `<span class="${cls}">$1</span>`);
+    }
+
+    function easeOutCubic(x) {
+      const c = Math.max(0, Math.min(1, x));
+      return 1 - Math.pow(1 - c, 3);
+    }
+
+    function easeOutBack(x) {
+      const c = Math.max(0, Math.min(1, x));
+      const c1 = 1.45;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+    }
+
+    // Build a synthetic timeline when real TTS timeline.json isn't loaded yet (for instant Studio preview!)
+    function buildSyntheticTimeline(ep) {
+      const scenes = [];
+      let t = 0;
+      const estDur = (text, minS = 1.2, wps = 2.6) => {
+        const clean = String(text || '').replace(/==/g, '').trim();
+        const words = clean ? clean.split(/\s+/).length : 0;
+        return Math.max(minS, words / wps + 0.35);
+      };
+
+      // 1. Hook Scene
+      if (ep.hook && Array.isArray(ep.hook.cards) && ep.hook.cards.length) {
+        const start = t;
+        const cardTimes = [];
+        ep.hook.cards.forEach((c, idx) => {
+          cardTimes.push(t);
+          t += estDur(c.narration || c.text, idx === ep.hook.cards.length - 1 ? 1.4 : 2.3, 2.5);
+        });
+        t += 0.45;
+        scenes.push({ type: 'hook', start, end: t, cardTimes });
+      }
+
+      // 2. Questions + Optional Pivot
+      const questions = Array.isArray(ep.questions) ? ep.questions : [];
+      const pivotAfter = ep.pivot && Number(ep.pivot.afterQuestion) > 0 ? Number(ep.pivot.afterQuestion) : -1;
+      const thinkDur = Number(ep.thinkingSeconds) > 0.5 ? Number(ep.thinkingSeconds) : 2.4;
+
+      questions.forEach((q, qi) => {
+        const qStart = t;
+        const headerDur = q.examTag ? 2.1 : 1.15;
+        const qTextStart = qStart + headerDur;
+        const qTextDur = estDur(q.question, 2.2, 2.6);
+        let cur = qTextStart + qTextDur;
+        const optStarts = [];
+        const opts = Array.isArray(q.options) ? q.options : [];
+        opts.forEach(o => {
+          optStarts.push(cur);
+          cur += estDur(o, 1.15, 2.8);
+        });
+        const thinkStart = cur + 0.12;
+        const revealPrepStart = thinkStart + thinkDur;
+        const revealStart = revealPrepStart + 0.85;
+        const rememberStart = revealStart + 2.25;
+        const remLines = Array.isArray(q.remember) ? q.remember : (q.remember ? [q.remember] : []);
+        const remTimes = [];
+        let rCur = rememberStart;
+        remLines.forEach(line => {
+          remTimes.push(rCur);
+          rCur += estDur(line, 2.5, 2.6);
+        });
+        const qEnd = Math.max(rememberStart + 2.8, rCur + 0.55);
+        scenes.push({
+          type: 'question',
+          index: qi,
+          start: qStart,
+          end: qEnd,
+          qTextStart,
+          optStarts,
+          thinkStart,
+          thinkEnd: revealPrepStart,
+          revealPrepStart,
+          revealStart,
+          rememberStart,
+          remTimes
+        });
+        t = qEnd;
+
+        if (pivotAfter === qi + 1 && ep.pivot && Array.isArray(ep.pivot.cards)) {
+          const pStart = t;
+          const cardTimes = [];
+          ep.pivot.cards.forEach(c => {
+            cardTimes.push(t);
+            t += estDur(c.narration || c.text, 1.8, 2.5);
+          });
+          t += 0.5;
+          scenes.push({ type: 'pivot', start: pStart, end: t, cardTimes });
+        }
+      });
+
+      // 3. Outro Scene
+      if (ep.outro && Array.isArray(ep.outro.cards) && ep.outro.cards.length) {
+        const start = t;
+        const cardTimes = [];
+        ep.outro.cards.forEach((c, idx) => {
+          cardTimes.push(t);
+          t += estDur(c.narration || c.text, idx === ep.outro.cards.length - 1 ? 1.8 : 2.1, 2.5);
+        });
+        t += 0.8;
+        scenes.push({ type: 'outro', start, end: t, cardTimes });
+      }
+
+      return { totalDuration: Math.max(5, t), scenes };
+    }
+
+    // Procedural Web Audio SFX for live preview (silent in ?render=1 mode since Python mixes WAV SFX)
+    const isRenderMode = new URLSearchParams(location.search).get('render') === '1';
+    let audioCtx = null;
+    let lastSfxKey = '';
+    function playSfx(kind, key) {
+      if (isRenderMode || !state.playing) return;
+      if (key && key === lastSfxKey) return;
+      lastSfxKey = key || '';
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === 'tick') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1100, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (kind === 'chime') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(659.25, now);
+          osc.frequency.setValueAtTime(987.77, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now); osc.stop(now + 0.44);
+        } else if (kind === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now); osc.stop(now + 0.075);
+        }
+      } catch (_) {}
+    }
+
+    const state = {
+      episode: null,
+      timeline: null,
+      currentTime: 0,
+      playing: false,
+      rafId: null,
+      lastWallTs: 0,
+      lastSceneSignature: ''
+    };
+
+    function fitViewport() {
+      const vp = document.getElementById('viewport');
+      if (isRenderMode) {
+        vp.style.transform = 'none';
+        return;
+      }
+      const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      vp.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitViewport);
+    fitViewport();
+
+    function applyEpisodeChrome(ep) {
+      document.body.dataset.theme = ep.theme || 'royal-cobalt';
+      const brand = String(ep.brandName || 'General Knowledge').trim();
+      document.getElementById('brandName').textContent = brand;
+      const initials = brand.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('brandEmblem').textContent = initials || 'GK';
+      document.getElementById('seriesPill').textContent = ep.seriesTag || ep.title || 'General Knowledge';
+    }
+
+    function animStyle(t, appearAt, dur = 0.28) {
+      if (t < appearAt) return 'opacity:0;transform:translateY(28px) scale(0.985);display:none;';
+      const p = easeOutCubic((t - appearAt) / dur);
+      const y = (1 - p) * 26;
+      const sc = 0.985 + 0.015 * p;
+      return `opacity:${p.toFixed(3)};transform:translateY(${y.toFixed(1)}px) scale(${sc.toFixed(4)});`;
+    }
+
+    function renderFrame(t) {
+      const ep = state.episode;
+      const tl = state.timeline;
+      if (!ep || !tl) return;
+
+      const total = Math.max(1, tl.totalDuration || 1);
+      const clampedT = Math.max(0, Math.min(total, t));
+      state.currentTime = clampedT;
+      document.getElementById('globalProgFill').style.width = `${(clampedT / total) * 100}%`;
+
+      let active = tl.scenes[tl.scenes.length - 1];
+      for (const sc of tl.scenes) {
+        if (clampedT >= sc.start && clampedT < sc.end) {
+          active = sc;
+          break;
+        }
+      }
+      if (!active) return;
+
+      const mount = document.getElementById('sceneMount');
+      let html = '';
+
+      if (active.type === 'hook') {
+        const pillText = ep.hook?.pill || `${ep.brandName || 'लोकसेवा अभ्यास'} · ${ep.seriesTag || ''}`;
+        html += `<div class="stage-pill" style="${animStyle(clampedT, active.start, 0.24)}">${escapeHtml(pillText)}</div>`;
+        (ep.hook?.cards || []).forEach((c, idx) => {
+          const at = active.cardTimes[idx] ?? active.start;
+          const isHero = c.role === 'question' || idx === 0;
+          const isLaunch = c.role === 'launch' || idx === ep.hook.cards.length - 1;
+          const cls = isHero ? 'story-card hero' : (isLaunch ? 'story-card launch' : 'story-card');
+          const markupCls = isHero ? 'hl' : 'hl-mark';
+          if (Math.abs(clampedT - at) < 0.06) playSfx(isLaunch ? 'chime' : 'pop', `hook-${idx}`);
+          html += `<div class="${cls}" style="${animStyle(clampedT, at, 0.28)}">${renderMarkup(c.text, markupCls)}</div>`;
+        });
+      } else if (active.type === 'pivot') {
+        const pillText = ep.pivot?.pill || 'लोकसेवामा सोधिएका प्रश्न';
+        html += `<div class="stage-pill" style="${animStyle(clampedT, active.start, 0.24)}">${escapeHtml(pillText)}</div>`;
+        (ep.pivot?.cards || []).forEach((c, idx) => {
+          const at = active.cardTimes[idx] ?? active.start;
+          const cls = idx === 0 ? 'story-card hero' : 'story-card';
+          if (Math.abs(clampedT - at) < 0.06) playSfx('pop', `pivot-${idx}`);
+          const badgeHtml = c.badge ? `<div style="margin-top:18px;"><span class="exam-badge">${escapeHtml(c.badge)}</span></div>` : '';
+          html += `<div class="${cls}" style="${animStyle(clampedT, at, 0.28)}">${renderMarkup(c.text, 'hl-mark')}${badgeHtml}</div>`;
+        });
+      } else if (active.type === 'question') {
+        const isEn = isEnglishEp(ep);
+        const optKeys = isEn ? EN_OPT_KEYS : NE_OPT_KEYS;
+        const q = ep.questions[active.index];
+        const totalQ = ep.questions.length;
+        const qNumDisp = fmtNum(q.num || active.index + 1, isEn);
+        const totalQDisp = fmtNum(totalQ, isEn);
+
+        let rightProgressHtml = `<div class="q-counter">${qNumDisp} / ${totalQDisp}</div>`;
+        if (ep.progressStyle === 'dots') {
+          const dots = ep.questions.map((_, di) => {
+            const cls = di < active.index ? 'q-dot done' : (di === active.index ? 'q-dot active' : 'q-dot');
+            return `<span class="${cls}"></span>`;
+          }).join('');
+          rightProgressHtml = `<div class="q-dots">${dots}</div>`;
+        }
+
+        html += `
+          <div class="q-meta-row" style="${animStyle(clampedT, active.start, 0.22)}">
+            <div class="q-meta-left">
+              <div class="q-num-badge">${isEn ? 'Q' : 'प्रश्न '}${qNumDisp}</div>
+              ${q.subtopic ? `<div class="q-subtopic">${escapeHtml(q.subtopic)}</div>` : ''}
+            </div>
+            ${rightProgressHtml}
+          </div>
+        `;
+
+        if (q.examTag) {
+          html += `<div class="exam-badge" style="${animStyle(clampedT, active.start + 0.16, 0.24)}">📌 ${escapeHtml(q.examTag)}</div>`;
+        }
+
+        const inRemember = clampedT >= active.rememberStart;
+        const optKey = optKeys[q.correctIndex] || optKeys[0];
+        const ansLabel = q.answerDisplay || (q.options && q.options[q.correctIndex]) || '';
+
+        if (!inRemember) {
+          const isLongQ = (q.question || '').length > 92;
+          html += `<div class="q-card ${isLongQ ? 'long-q' : ''}" style="${animStyle(clampedT, active.qTextStart, 0.26)}">${renderMarkup(q.question, 'q-hl')}</div>`;
+
+          const revealed = clampedT >= active.revealStart;
+          if (Math.abs(clampedT - active.revealStart) < 0.06) playSfx('chime', `q-rev-${active.index}`);
+
+          html += `<div class="options-stack">`;
+          (q.options || []).forEach((optText, oi) => {
+            const oAt = active.optStarts[oi] ?? active.qTextStart + 1;
+            const isCorrect = oi === q.correctIndex;
+            const extraCls = revealed ? (isCorrect ? 'correct' : 'dimmed') : '';
+            const longOpt = String(optText || '').length > 36 ? 'long-opt' : '';
+            if (Math.abs(clampedT - oAt) < 0.05) playSfx('pop', `q-${active.index}-opt-${oi}`);
+            html += `
+              <div class="opt-card ${longOpt} ${extraCls}" style="${animStyle(clampedT, oAt, 0.22)}">
+                <div class="opt-key">${optKeys[oi] || oi + 1}</div>
+                <div>${escapeHtml(optText)}</div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+
+          // Thinking / Reveal Status Banner
+          if (clampedT >= active.thinkStart && clampedT < active.revealPrepStart) {
+            const tp = Math.max(0, Math.min(1, (clampedT - active.thinkStart) / Math.max(0.2, active.thinkEnd - active.thinkStart)));
+            const tickStep = Math.floor(tp * 4);
+            if (tickStep < 4 && Math.abs(tp * 4 - tickStep) < 0.12) playSfx('tick', `q-${active.index}-tick-${tickStep}`);
+            html += `
+              <div class="status-banner thinking" style="${animStyle(clampedT, active.thinkStart, 0.18)}">
+                <span>${isEn ? '⏳ Think fast...' : '⏳ उत्तर सोच्नुहोस्...'}</span>
+                <div class="think-progress" style="width:${(tp * 100).toFixed(1)}%"></div>
+              </div>
+            `;
+          } else if (clampedT >= active.revealPrepStart && clampedT < active.revealStart) {
+            html += `
+              <div class="status-banner revealing">
+                <span>${isEn ? 'Correct answer...' : 'सही उत्तर...'}</span>
+                <div class="think-progress" style="width:100%"></div>
+              </div>
+            `;
+          } else if (revealed) {
+            const shortAns = ansLabel.length > 36 ? (isEn ? `Correct: ${optKey}` : `सही उत्तर: ${optKey}`) : `${optKey}) ${ansLabel}`;
+            html += `
+              <div class="status-banner answered" style="${animStyle(clampedT, active.revealStart, 0.2)}">
+                ✓ ${escapeHtml(shortAns)}
+              </div>
+            `;
+          }
+        } else {
+          // Remember ("याद राख्नुहोस्" / "Remember") Clean Transition View
+          html += `
+            <div class="status-banner answered" style="${animStyle(clampedT, active.rememberStart, 0.22)}">
+              ✓ ${escapeHtml(optKey)}) ${escapeHtml(ansLabel)}
+            </div>
+            <div class="remember-badge" style="${animStyle(clampedT, active.rememberStart + 0.10, 0.22)}">
+              ${isEn ? '💡 Remember' : '💡 याद राख्नुहोस्'}
+            </div>
+          `;
+          const remLines = Array.isArray(q.remember) ? q.remember : (q.remember ? [q.remember] : []);
+          const remHtml = remLines.map((line, li) => {
+            const lAt = (active.remTimes && active.remTimes[li]) ?? (active.rememberStart + 0.14 + li * 1.4);
+            return `<div style="${li > 0 ? 'margin-top:18px;' : ''}${animStyle(clampedT, lAt, 0.26)}">${renderMarkup(line, 'hl')}</div>`;
+          }).join('');
+          html += `<div class="remember-card" style="${animStyle(clampedT, active.rememberStart + 0.14, 0.24)}">${remHtml}</div>`;
+        }
+      } else if (active.type === 'outro') {
+        const isEn = isEnglishEp(ep);
+        const pillText = ep.outro?.pill || `${ep.seriesTag || ''} · ${fmtNum((ep.questions || []).length, isEn)} / ${fmtNum((ep.questions || []).length, isEn)}`;
+        html += `<div class="stage-pill" style="${animStyle(clampedT, active.start, 0.24)}">${escapeHtml(pillText)}</div>`;
+        (ep.outro?.cards || []).forEach((c, idx) => {
+          const at = active.cardTimes[idx] ?? active.start;
+          const isFirst = idx === 0;
+          const isLast = idx === ep.outro.cards.length - 1;
+          const cls = isFirst ? 'story-card hero' : (isLast ? 'story-card launch' : 'story-card');
+          if (Math.abs(clampedT - at) < 0.06) playSfx(isLast ? 'chime' : 'pop', `outro-${idx}`);
+          let channelPillHtml = '';
+          if (c.showChannelPill) {
+            const brand = ep.brandName || 'General Knowledge';
+            const initials = brand.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'GK';
+            const cta = ep.ctaAction || 'फलो';
+            channelPillHtml = `
+              <div>
+                <div class="channel-cta-row">
+                  <div class="channel-cta-logo">${escapeHtml(initials)}</div>
+                  <div class="channel-cta-name">${escapeHtml(brand)}</div>
+                  <div class="channel-cta-btn">+ ${escapeHtml(cta)}</div>
+                </div>
+              </div>
+            `;
+          }
+          html += `<div class="${cls}" style="${animStyle(clampedT, at, 0.28)}">${renderMarkup(c.text, 'hl-mark')}${channelPillHtml}</div>`;
+        });
+      }
+
+      mount.innerHTML = html;
+    }
+
+    function loadEpisode(ep, timeline = null) {
+      state.episode = ep;
+      state.timeline = timeline || buildSyntheticTimeline(ep);
+      applyEpisodeChrome(ep);
+      renderFrame(state.currentTime > state.timeline.totalDuration ? 0 : state.currentTime);
+      notifyParent('STATE');
+    }
+
+    function notifyParent(type) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'viral-reel-player',
+          type,
+          currentTime: state.currentTime,
+          totalDuration: state.timeline ? state.timeline.totalDuration : 0,
+          playing: state.playing,
+          scenes: state.timeline ? state.timeline.scenes.map(s => ({ type: s.type, index: s.index, start: s.start, end: s.end })) : []
+        }, '*');
+      }
+    }
+
+    function tickLoop(now) {
+      if (!state.playing) return;
+      if (!state.lastWallTs) state.lastWallTs = now;
+      const dt = Math.min(0.1, (now - state.lastWallTs) / 1000);
+      state.lastWallTs = now;
+      const nextT = state.currentTime + dt;
+      if (state.timeline && nextT >= state.timeline.totalDuration) {
+        renderFrame(state.timeline.totalDuration);
+        state.playing = false;
+        notifyParent('STATE');
+        return;
+      }
+      renderFrame(nextT);
+      notifyParent('TIME');
+      state.rafId = requestAnimationFrame(tickLoop);
+    }
+
+    function play() {
+      if (!state.timeline) return;
+      if (state.currentTime >= state.timeline.totalDuration - 0.1) state.currentTime = 0;
+      state.playing = true;
+      state.lastWallTs = 0;
+      cancelAnimationFrame(state.rafId);
+      state.rafId = requestAnimationFrame(tickLoop);
+      notifyParent('STATE');
+    }
+
+    function pause() {
+      state.playing = false;
+      cancelAnimationFrame(state.rafId);
+      notifyParent('STATE');
+    }
+
+    // Deterministic API for Playwright frame-by-frame capture & Colab GPU rendering
+    window.__loadForRender = (ep, timeline) => {
+      state.playing = false;
+      loadEpisode(ep, timeline);
+      return state.timeline.totalDuration;
+    };
+    window.__seekToTime = (t) => {
+      renderFrame(t);
+    };
+
+    // Parent Studio postMessage bridge
+    window.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'LOAD_EPISODE' && msg.episode) {
+        loadEpisode(msg.episode, msg.timeline || null);
+      } else if (msg.type === 'PLAY') {
+        play();
+      } else if (msg.type === 'PAUSE') {
+        pause();
+      } else if (msg.type === 'SEEK' && typeof msg.time === 'number') {
+        renderFrame(msg.time);
+        notifyParent('TIME');
+      } else if (msg.type === 'JUMP_SCENE' && typeof msg.sceneIdx === 'number' && state.timeline) {
+        const sc = state.timeline.scenes[msg.sceneIdx];
+        if (sc) {
+          renderFrame(sc.start + 0.35);
+          notifyParent('TIME');
+        }
+      }
+    });
+
+    // Optional URL autoload for standalone preview or Playwright render
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const epUrl = params.get('episode');
+      const tlUrl = params.get('timeline');
+      if (epUrl) {
+        try {
+          const ep = await fetch(epUrl).then(r => r.json());
+          const tl = tlUrl ? await fetch(tlUrl).then(r => r.json()) : null;
+          loadEpisode(ep, tl);
+        } catch (err) {
+          console.error('Failed to autoload episode:', err);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

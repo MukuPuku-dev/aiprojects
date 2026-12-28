@@ -1,0 +1,256 @@
+{
+  "id": "en04_english_grammar_traps",
+  "lang": "en",
+  "episode": 12,
+  "title": "English Grammar Traps · Part 1 (Fewer or Less?)",
+  "brandName": "General Knowledge",
+  "seriesTag": "English Grammar · Part 1",
+  "theme": "royal-plum",
+  "progressStyle": "counter",
+  "voice": "Aoede",
+  "playbackSpeed": 1.04,
+  "thinkingSeconds": 2.4,
+  "ctaAction": "Follow",
+  "hook": {
+    "pill": "General Knowledge · English Grammar · Part 1",
+    "cards": [
+      {
+        "role": "question",
+        "text": "Which is correct:\n==\"10 items or less\" or \"10 items or fewer\"?==",
+        "narration": "Which is correct: 10 items or less, or 10 items or fewer?"
+      },
+      {
+        "role": "context",
+        "text": "Even native speakers get ==these 10 grammar traps== wrong on IELTS & SAT.",
+        "narration": "Even native speakers get these 10 grammar traps wrong on IELTS and SAT."
+      },
+      {
+        "role": "promise",
+        "text": "Today: ==10 English Grammar Traps== — 4 warm-ups and ==6 Exam-Level== questions.",
+        "narration": "Today, 10 English Grammar Traps, 4 warm-ups and 6 Exam-Level questions."
+      },
+      {
+        "role": "launch",
+        "text": "Let's begin.",
+        "narration": "Let's begin."
+      }
+    ]
+  },
+  "pivot": {
+    "afterQuestion": 4,
+    "pill": "Exam-Level Traps · Q5 – Q10",
+    "cards": [
+      {
+        "text": "==Warm-up done.==",
+        "narration": "Warm-up done."
+      },
+      {
+        "text": "Now ==6 real IELTS & SAT== grammar traps.",
+        "narration": "Now 6 real IELTS and SAT grammar traps."
+      },
+      {
+        "text": "Watch the ==exam badge== on screen.",
+        "narration": "Watch the exam badge on screen.",
+        "badge": "📌 IELTS / SAT"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "num": 1,
+      "subtopic": "Fewer vs Less",
+      "examTag": "",
+      "question": "Choose the grammatically correct sentence: \"There are ___ ==people here today==.\"",
+      "options": [
+        "less",
+        "fewer",
+        "lesser",
+        "little"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "fewer",
+      "remember": [
+        "Use ==fewer== for countable plural nouns (fewer items, fewer people) and ==less== for uncountable nouns (less water, less time)."
+      ]
+    },
+    {
+      "num": 2,
+      "subtopic": "Affect vs Effect",
+      "examTag": "",
+      "question": "\"The new policy will ___ ==our daily schedule==.\"",
+      "options": [
+        "effect",
+        "affect",
+        "effective",
+        "affection"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "affect",
+      "remember": [
+        "==Affect== is usually a Verb (Action), while ==Effect== is usually a Noun (End result)."
+      ]
+    },
+    {
+      "num": 3,
+      "subtopic": "Pronoun Trap",
+      "examTag": "",
+      "question": "\"Between you and ___, ==that plan won't work==.\"",
+      "options": [
+        "I",
+        "me",
+        "myself",
+        "mine"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "me",
+      "remember": [
+        "Prepositions like ==between== always take object pronouns — so it's ==between you and me==, never 'between you and I'."
+      ]
+    },
+    {
+      "num": 4,
+      "subtopic": "Subject-Verb",
+      "examTag": "",
+      "question": "\"Neither the teacher nor the students ___ ==ready==.\"",
+      "options": [
+        "is",
+        "was",
+        "are",
+        "has been"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "are",
+      "remember": [
+        "With ==neither...nor==, the verb agrees with the ==closest subject== ('students' is plural → 'are')."
+      ]
+    },
+    {
+      "num": 5,
+      "subtopic": "",
+      "examTag": "IELTS Trap",
+      "question": "\"If I ___ ==you==, I would accept the offer immediately.\"",
+      "options": [
+        "was",
+        "am",
+        "were",
+        "be"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "were",
+      "remember": [
+        "Hypothetical wishes use the ==subjunctive mood== — always write ==If I were you== in formal English."
+      ]
+    },
+    {
+      "num": 6,
+      "subtopic": "",
+      "examTag": "SAT Trap",
+      "question": "\"The box of chocolates ___ ==sitting on the table==.\"",
+      "options": [
+        "are",
+        "were",
+        "is",
+        "have been"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "is",
+      "remember": [
+        "Ignore the prepositional phrase ('of chocolates') — the true subject is singular ==The box== → ==is==."
+      ]
+    },
+    {
+      "num": 7,
+      "subtopic": "",
+      "examTag": "IELTS Trap",
+      "question": "\"She has lived in London ___ ==2019==.\"",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "during"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "since",
+      "remember": [
+        "Use ==since== with a specific starting point (since 2019) and ==for== with a duration (for 5 years)."
+      ]
+    },
+    {
+      "num": 8,
+      "subtopic": "",
+      "examTag": "SAT Trap",
+      "question": "\"Each of the players ___ ==given a medal==.\"",
+      "options": [
+        "were",
+        "are",
+        "was",
+        "have been"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "was",
+      "remember": [
+        "==Each, every, everyone, and either== are always singular — so always pair them with a singular verb (==was==)."
+      ]
+    },
+    {
+      "num": 9,
+      "subtopic": "",
+      "examTag": "TOEFL Trap",
+      "question": "\"I look forward to ___ ==from you soon==.\"",
+      "options": [
+        "hear",
+        "hearing",
+        "heard",
+        "hears"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "hearing",
+      "remember": [
+        "In ==look forward to==, 'to' is a preposition, so it must be followed by a ==gerund (-ing)==: 'hearing'."
+      ]
+    },
+    {
+      "num": 10,
+      "subtopic": "",
+      "examTag": "Expert Trap",
+      "question": "\"Whom should I say is calling?\" vs \"___ ==should I say is calling?==\"",
+      "options": [
+        "Whom",
+        "Who",
+        "Whose",
+        "Which"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Who",
+      "remember": [
+        "Drop 'should I say' to test it: ==He is calling== (not 'Him is calling') → so ==Who== is correct!"
+      ]
+    }
+  ],
+  "outro": {
+    "pill": "English Grammar · Part 1 · 10 / 10",
+    "cards": [
+      {
+        "role": "score",
+        "text": "How many out of 10 ==did you nail?==",
+        "narration": "How many out of 10 did you nail?"
+      },
+      {
+        "role": "comment",
+        "text": "Drop your score ==in the comments!==",
+        "narration": "Drop your score in the comments!"
+      },
+      {
+        "role": "follow",
+        "text": "Follow for ==Part 2== and daily English quizzes.",
+        "narration": "Follow for Part 2 and daily English quizzes.",
+        "showChannelPill": true
+      },
+      {
+        "role": "thanks",
+        "text": "Thank you!",
+        "narration": "Thank you!"
+      }
+    ]
+  }
+}

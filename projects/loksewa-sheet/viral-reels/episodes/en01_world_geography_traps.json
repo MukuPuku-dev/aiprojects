@@ -1,0 +1,256 @@
+{
+  "id": "en01_world_geography_traps",
+  "lang": "en",
+  "episode": 9,
+  "title": "World Geography · Part 1 (Sydney or Canberra?)",
+  "brandName": "General Knowledge",
+  "seriesTag": "World Geography · Part 1",
+  "theme": "royal-cobalt",
+  "progressStyle": "dots",
+  "voice": "Aoede",
+  "playbackSpeed": 1.05,
+  "thinkingSeconds": 2.3,
+  "ctaAction": "Follow",
+  "hook": {
+    "pill": "General Knowledge · World Geography · Part 1",
+    "cards": [
+      {
+        "role": "question",
+        "text": "What is the capital of Australia,\n==Sydney or Canberra?==",
+        "narration": "What is the capital of Australia, Sydney or Canberra?"
+      },
+      {
+        "role": "context",
+        "text": "Over ==70% of adults== still pick the wrong city under pressure.",
+        "narration": "Over 70 percent of adults still pick the wrong city under pressure."
+      },
+      {
+        "role": "promise",
+        "text": "Today: ==10 World Geography traps== — 5 warm-ups and ==5 Hard Mode== brain-busters.",
+        "narration": "Today, 10 World Geography traps, 5 warm-ups and 5 Hard Mode brain-busters."
+      },
+      {
+        "role": "launch",
+        "text": "Let's begin.",
+        "narration": "Let's begin."
+      }
+    ]
+  },
+  "pivot": {
+    "afterQuestion": 5,
+    "pill": "Hard Mode Traps · Q6 – Q10",
+    "cards": [
+      {
+        "text": "Warm-up complete.",
+        "narration": "Warm-up complete."
+      },
+      {
+        "text": "Now the ==5 Hard Mode== geography traps most people fail.",
+        "narration": "Now the 5 Hard Mode geography traps most people fail."
+      },
+      {
+        "text": "Watch the ==difficulty badge== on screen.",
+        "narration": "Watch the difficulty badge on screen.",
+        "badge": "📌 Hard Mode"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "num": 1,
+      "subtopic": "Capitals",
+      "examTag": "",
+      "question": "What is the ==official capital== of Australia?",
+      "options": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Brisbane"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Canberra",
+      "remember": [
+        "==Canberra== was purpose-built in 1913 as a compromise between rivals ==Sydney and Melbourne==."
+      ]
+    },
+    {
+      "num": 2,
+      "subtopic": "Deserts",
+      "examTag": "",
+      "question": "What is the ==largest desert== on Earth?",
+      "options": [
+        "Sahara Desert",
+        "Arabian Desert",
+        "Gobi Desert",
+        "Antarctic Desert"
+      ],
+      "correctIndex": 3,
+      "answerDisplay": "Antarctic Desert",
+      "remember": [
+        "A desert is defined by ==low precipitation==, not heat — ==Antarctica== is Earth's largest cold desert, while Sahara is the largest hot desert."
+      ]
+    },
+    {
+      "num": 3,
+      "subtopic": "Oceans",
+      "examTag": "",
+      "question": "Which ocean is the ==deepest and largest== on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean",
+        "Southern Ocean"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Pacific Ocean",
+      "remember": [
+        "The ==Pacific Ocean== covers over 30% of Earth's surface and holds the ==Mariana Trench== (nearly 11 km deep)."
+      ]
+    },
+    {
+      "num": 4,
+      "subtopic": "Continents",
+      "examTag": "",
+      "question": "Which country spans ==two continents== — Europe and Asia?",
+      "options": [
+        "Greece",
+        "Turkey",
+        "Egypt",
+        "Spain"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Turkey",
+      "remember": [
+        "==Istanbul== in Turkey is famously divided between Europe and Asia by the ==Bosphorus Strait==."
+      ]
+    },
+    {
+      "num": 5,
+      "subtopic": "Rivers",
+      "examTag": "",
+      "question": "Which river carries the ==largest volume of water== in the world?",
+      "options": [
+        "Nile River",
+        "Amazon River",
+        "Yangtze River",
+        "Mississippi River"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Amazon River",
+      "remember": [
+        "The ==Amazon== discharges about 20% of all river water entering Earth's oceans, while the ==Nile== is traditionally cited as longest."
+      ]
+    },
+    {
+      "num": 6,
+      "subtopic": "Time Zones",
+      "examTag": "Hard Mode",
+      "question": "Which country has the ==most time zones== including overseas territories?",
+      "options": [
+        "Russia",
+        "United States",
+        "France",
+        "China"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "France (12 time zones)",
+      "remember": [
+        "Thanks to overseas territories across the Pacific, Indian, and Atlantic oceans, ==France== has ==12 time zones== — ahead of Russia (11)."
+      ]
+    },
+    {
+      "num": 7,
+      "subtopic": "Tallest Mountain",
+      "examTag": "Hard Mode",
+      "question": "Measured from ==ocean floor base to peak==, which mountain is tallest?",
+      "options": [
+        "Mount Everest",
+        "K2",
+        "Mauna Kea",
+        "Mount Kilimanjaro"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Mauna Kea (Hawaii)",
+      "remember": [
+        "==Mauna Kea== rises over ==10,200 meters== from the Pacific floor, while ==Everest== (8,848.86 m) is highest above sea level."
+      ]
+    },
+    {
+      "num": 8,
+      "subtopic": "Borders",
+      "examTag": "Pro Level",
+      "question": "Which country is ==completely landlocked== by a single country?",
+      "options": [
+        "Nepal",
+        "Lesotho",
+        "Bolivia",
+        "Switzerland"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Lesotho",
+      "remember": [
+        "==Lesotho== is completely surrounded by ==South Africa== — one of only three enclaved countries (with Vatican City and San Marino)."
+      ]
+    },
+    {
+      "num": 9,
+      "subtopic": "South America",
+      "examTag": "Pro Level",
+      "question": "Which is the ==official capital== of Brazil?",
+      "options": [
+        "Rio de Janeiro",
+        "São Paulo",
+        "Brasília",
+        "Salvador"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Brasília",
+      "remember": [
+        "==Brasília== replaced Rio de Janeiro in ==1960== and was designed in the shape of an airplane from above."
+      ]
+    },
+    {
+      "num": 10,
+      "subtopic": "Final Trap",
+      "examTag": "Expert Trap",
+      "question": "Which African country has ==more pyramids than Egypt==?",
+      "options": [
+        "Morocco",
+        "Ethiopia",
+        "Sudan",
+        "Libya"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Sudan",
+      "remember": [
+        "==Sudan== has over ==200 ancient Nubian pyramids== (mostly at Meroë), compared to roughly 118 in Egypt."
+      ]
+    }
+  ],
+  "outro": {
+    "pill": "World Geography · Part 1 · 10 / 10",
+    "cards": [
+      {
+        "role": "score",
+        "text": "How many out of 10 ==did you get right?==",
+        "narration": "How many out of 10 did you get right?"
+      },
+      {
+        "role": "comment",
+        "text": "Drop your score ==in the comments.==",
+        "narration": "Drop your score in the comments."
+      },
+      {
+        "role": "follow",
+        "text": "Follow for ==Part 2== and daily brain challenges.",
+        "narration": "Follow for Part 2 and daily brain challenges.",
+        "showChannelPill": true
+      },
+      {
+        "role": "thanks",
+        "text": "Thank you!",
+        "narration": "Thank you!"
+      }
+    ]
+  }
+}

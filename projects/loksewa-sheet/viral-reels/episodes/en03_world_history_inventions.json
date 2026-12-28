@@ -1,0 +1,238 @@
+{
+  "id": "en03_world_history_inventions",
+  "lang": "en",
+  "episode": 11,
+  "title": "World History & Inventions · Part 1 (Who Invented the Web?)",
+  "brandName": "General Knowledge",
+  "seriesTag": "History & Inventions · Part 1",
+  "theme": "midnight-indigo",
+  "progressStyle": "counter",
+  "voice": "Charon",
+  "playbackSpeed": 1.05,
+  "thinkingSeconds": 2.3,
+  "ctaAction": "Subscribe",
+  "hook": {
+    "pill": "General Knowledge · History & Inventions · Part 1",
+    "cards": [
+      {
+        "role": "question",
+        "text": "Who invented the ==World Wide Web?==",
+        "narration": "Who invented the World Wide Web?"
+      },
+      {
+        "role": "context",
+        "text": "If you said Bill Gates or Steve Jobs, ==wrong.==",
+        "narration": "If you said Bill Gates or Steve Jobs, wrong."
+      },
+      {
+        "role": "promise",
+        "text": "==10 History & Invention== questions in 3 minutes.",
+        "narration": "10 History and Invention questions in 3 minutes."
+      },
+      {
+        "role": "launch",
+        "text": "Let's begin.",
+        "narration": "Let's begin."
+      }
+    ]
+  },
+  "pivot": null,
+  "questions": [
+    {
+      "num": 1,
+      "subtopic": "The Web",
+      "examTag": "",
+      "question": "Who invented the ==World Wide Web== in 1989?",
+      "options": [
+        "Bill Gates",
+        "Tim Berners-Lee",
+        "Alan Turing",
+        "Vint Cerf"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Tim Berners-Lee",
+      "remember": [
+        "British scientist ==Tim Berners-Lee== invented the Web at ==CERN== in 1989 and gave it to the world royalty-free."
+      ]
+    },
+    {
+      "num": 2,
+      "subtopic": "Printing Press",
+      "examTag": "",
+      "question": "Who introduced the ==movable-type printing press== to Europe around 1440?",
+      "options": [
+        "Leonardo da Vinci",
+        "Johannes Gutenberg",
+        "Galileo Galilei",
+        "Isaac Newton"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Johannes Gutenberg",
+      "remember": [
+        "==Gutenberg's press== sparked the European Renaissance, though movable type had been invented earlier in ==China== by Bi Sheng."
+      ]
+    },
+    {
+      "num": 3,
+      "subtopic": "Antibiotics",
+      "examTag": "",
+      "question": "Who accidentally discovered ==penicillin== in 1928?",
+      "options": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Marie Curie",
+        "Edward Jenner"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Alexander Fleming",
+      "remember": [
+        "==Alexander Fleming== noticed mold killing bacteria in a forgotten petri dish — saving hundreds of millions of lives."
+      ]
+    },
+    {
+      "num": 4,
+      "subtopic": "Space Race",
+      "examTag": "",
+      "question": "Who was the ==first human== to journey into outer space?",
+      "options": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Yuri Gagarin",
+        "John Glenn"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Yuri Gagarin (1961)",
+      "remember": [
+        "Soviet cosmonaut ==Yuri Gagarin== orbited Earth in ==April 1961== — eight years before Armstrong walked on the Moon."
+      ]
+    },
+    {
+      "num": 5,
+      "subtopic": "Ancient Wonders",
+      "examTag": "",
+      "question": "Which is the ==only Ancient Wonder== of the World still standing?",
+      "options": [
+        "Colossus of Rhodes",
+        "Hanging Gardens",
+        "Great Pyramid of Giza",
+        "Lighthouse of Alexandria"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Great Pyramid of Giza",
+      "remember": [
+        "Built around ==2560 BCE==, the Great Pyramid is both the ==oldest== and the only surviving Ancient Wonder."
+      ]
+    },
+    {
+      "num": 6,
+      "subtopic": "Nobel Prize",
+      "examTag": "",
+      "question": "Who was the ==first person== to win two Nobel Prizes?",
+      "options": [
+        "Albert Einstein",
+        "Marie Curie",
+        "Linus Pauling",
+        "Nikola Tesla"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Marie Curie",
+      "remember": [
+        "==Marie Curie== remains the only person ever to win Nobel Prizes in ==two different sciences== — Physics (1903) and Chemistry (1911)."
+      ]
+    },
+    {
+      "num": 7,
+      "subtopic": "Paper",
+      "examTag": "",
+      "question": "Which ancient civilization is credited with ==inventing paper== around 105 CE?",
+      "options": [
+        "Ancient Egypt",
+        "Ancient Greece",
+        "Han Dynasty China",
+        "Mesopotamia"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Han Dynasty China (Cai Lun)",
+      "remember": [
+        "Egypt used ==papyrus reeds==, while ==Cai Lun== in China developed true pulp paper from mulberry bark and rags."
+      ]
+    },
+    {
+      "num": 8,
+      "subtopic": "Berlin Wall",
+      "examTag": "",
+      "question": "In which year did the ==Berlin Wall== fall?",
+      "options": [
+        "1985",
+        "1989",
+        "1991",
+        "1993"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "1989 (November 9)",
+      "remember": [
+        "The wall fell on ==November 9, 1989==, paving the way for German reunification in ==October 1990==."
+      ]
+    },
+    {
+      "num": 9,
+      "subtopic": "Electricity",
+      "examTag": "",
+      "question": "Who pioneered the modern ==alternating current (AC)== electrical system?",
+      "options": [
+        "Thomas Edison",
+        "Nikola Tesla",
+        "Benjamin Franklin",
+        "Michael Faraday"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Nikola Tesla",
+      "remember": [
+        "==Nikola Tesla's AC== won the 'War of the Currents' over Edison's DC because AC travels efficiently over ==long distances==."
+      ]
+    },
+    {
+      "num": 10,
+      "subtopic": "Magna Carta",
+      "examTag": "",
+      "question": "In which year was the ==Magna Carta== sealed in England?",
+      "options": [
+        "1066",
+        "1215",
+        "1492",
+        "1776"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "1215",
+      "remember": [
+        "Sealed by King John at Runnymede in ==1215==, Magna Carta established that ==even the king is subject to the law==."
+      ]
+    }
+  ],
+  "outro": {
+    "pill": "History & Inventions · Part 1 · 10 / 10",
+    "cards": [
+      {
+        "role": "score",
+        "text": "How many out of 10 ==in 3 minutes?==",
+        "narration": "How many out of 10 in 3 minutes?"
+      },
+      {
+        "role": "comment",
+        "text": "Comment your score ==below!==",
+        "narration": "Comment your score below!"
+      },
+      {
+        "role": "follow",
+        "text": "Subscribe for ==Part 2== tomorrow.",
+        "narration": "Subscribe for Part 2 tomorrow.",
+        "showChannelPill": true
+      },
+      {
+        "role": "thanks",
+        "text": "Thank you!",
+        "narration": "Thank you!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "id": "en02_science_body_myths",
+  "lang": "en",
+  "episode": 10,
+  "title": "Science & Body Myths · Part 1 (Mercury or Venus?)",
+  "brandName": "General Knowledge",
+  "seriesTag": "Science Myths · Part 1",
+  "theme": "emerald-ivory",
+  "progressStyle": "dots",
+  "voice": "Aoede",
+  "playbackSpeed": 1.05,
+  "thinkingSeconds": 2.3,
+  "ctaAction": "Subscribe",
+  "hook": {
+    "pill": "General Knowledge · Science Myths · Part 1",
+    "cards": [
+      {
+        "role": "question",
+        "text": "• Which planet is hotter,\n==Mercury or Venus?==",
+        "narration": "Which planet is hotter, Mercury or Venus?"
+      },
+      {
+        "role": "context",
+        "text": "• If you picked Mercury because it's closer to the Sun, ==you fell for the trap.==",
+        "narration": "If you picked Mercury because it's closer to the Sun, you fell for the trap."
+      },
+      {
+        "role": "promise",
+        "text": "• Today: ==10 Science & Human Body== questions — 5 warm-ups and ==5 Hard Mode== myths.",
+        "narration": "Today, 10 Science and Human Body questions, 5 warm-ups and 5 Hard Mode myths."
+      },
+      {
+        "role": "launch",
+        "text": "• Let's begin.",
+        "narration": "Let's begin."
+      }
+    ]
+  },
+  "pivot": {
+    "afterQuestion": 5,
+    "pill": "Hard Mode Myths · Q6 – Q10",
+    "cards": [
+      {
+        "text": "• Warm-up complete.",
+        "narration": "Warm-up complete."
+      },
+      {
+        "text": "• Now ==5 Science Myths== that even straight-A students miss.",
+        "narration": "Now 5 Science Myths that even straight-A students miss."
+      },
+      {
+        "text": "• Check the ==level tag== on screen.",
+        "narration": "Check the level tag on screen.",
+        "badge": "📌 Hard Mode"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "num": 1,
+      "subtopic": "Solar System",
+      "examTag": "",
+      "question": "Which is the ==hottest planet== in our solar system?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Venus",
+      "remember": [
+        "==Venus== has a thick CO₂ atmosphere creating a runaway greenhouse effect at ==465°C== — hotter than Mercury."
+      ]
+    },
+    {
+      "num": 2,
+      "subtopic": "Human Body",
+      "examTag": "",
+      "question": "What is the ==largest organ== of the human body?",
+      "options": [
+        "Liver",
+        "Brain",
+        "Skin",
+        "Lungs"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Skin",
+      "remember": [
+        "==Skin== is the largest organ by surface area and weight, while the ==liver== is the largest internal organ."
+      ]
+    },
+    {
+      "num": 3,
+      "subtopic": "Chemistry",
+      "examTag": "",
+      "question": "Which metal is ==liquid at room temperature==?",
+      "options": [
+        "Sodium",
+        "Mercury",
+        "Aluminum",
+        "Lead"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Mercury",
+      "remember": [
+        "==Mercury (Hg)== melts at -38.8°C; ==Gallium== is solid at room temp but melts right in your warm hand (29.8°C)."
+      ]
+    },
+    {
+      "num": 4,
+      "subtopic": "Blood",
+      "examTag": "",
+      "question": "Which blood type is the ==universal red-cell donor==?",
+      "options": [
+        "AB Positive",
+        "O Positive",
+        "O Negative",
+        "A Negative"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "O Negative",
+      "remember": [
+        "==O Negative== red cells lack A, B, and Rh antigens, making them safe in emergencies for almost any patient."
+      ]
+    },
+    {
+      "num": 5,
+      "subtopic": "Light Speed",
+      "examTag": "",
+      "question": "Roughly how long does ==sunlight take== to reach Earth?",
+      "options": [
+        "8 seconds",
+        "8 minutes 20 seconds",
+        "45 minutes",
+        "2 hours"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "8 minutes 20 seconds",
+      "remember": [
+        "Light travels at ==300,000 km/s==, covering the 150 million km from the Sun to Earth in ==~8.3 minutes==."
+      ]
+    },
+    {
+      "num": 6,
+      "subtopic": "Bones",
+      "examTag": "Hard Mode",
+      "question": "Where is the ==smallest bone== in the human body located?",
+      "options": [
+        "Pinky toe",
+        "Nose",
+        "Middle ear",
+        "Wrist"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Middle ear (Stapes)",
+      "remember": [
+        "The ==stapes (stirrup)== in the middle ear is just ==3 millimeters== long — smaller than a grain of rice."
+      ]
+    },
+    {
+      "num": 7,
+      "subtopic": "Botany Trap",
+      "examTag": "Hard Mode",
+      "question": "Botanically speaking, which of these is a ==true berry==?",
+      "options": [
+        "Strawberry",
+        "Raspberry",
+        "Banana",
+        "Blackberry"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Banana",
+      "remember": [
+        "==Bananas, grapes, and tomatoes== are true botanical berries, while strawberries and raspberries are ==aggregate fruits==."
+      ]
+    },
+    {
+      "num": 8,
+      "subtopic": "Atmosphere",
+      "examTag": "Pro Level",
+      "question": "What gas makes up ==78% of the air== you breathe?",
+      "options": [
+        "Oxygen",
+        "Carbon Dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "Nitrogen",
+      "remember": [
+        "Dry air is ==78% Nitrogen==, ==21% Oxygen==, and ~1% Argon and trace gases."
+      ]
+    },
+    {
+      "num": 9,
+      "subtopic": "Marine Biology",
+      "examTag": "Pro Level",
+      "question": "How many ==hearts== does an octopus have?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "answerDisplay": "3 hearts",
+      "remember": [
+        "An octopus has ==two branchial hearts== for its gills and ==one systemic heart== for its body — plus copper-rich blue blood!"
+      ]
+    },
+    {
+      "num": 10,
+      "subtopic": "Final Myth",
+      "examTag": "Expert Trap",
+      "question": "What color is ==deoxygenated blood== inside your veins?",
+      "options": [
+        "Bright blue",
+        "Dark red",
+        "Purple",
+        "Clear"
+      ],
+      "correctIndex": 1,
+      "answerDisplay": "Dark red",
+      "remember": [
+        "Human blood is ==never blue== — veins only look bluish through skin because of how tissue ==absorbs red light==."
+      ]
+    }
+  ],
+  "outro": {
+    "pill": "Science Myths · Part 1 · 10 / 10",
+    "cards": [
+      {
+        "role": "score",
+        "text": "• How many out of 10 ==did you get?==",
+        "narration": "How many out of 10 did you get?"
+      },
+      {
+        "role": "comment",
+        "text": "• Drop your score ==in the comments.==",
+        "narration": "Drop your score in the comments."
+      },
+      {
+        "role": "follow",
+        "text": "• Subscribe for ==Part 2== of Science Myths.",
+        "narration": "Subscribe for Part 2 of Science Myths.",
+        "showChannelPill": true
+      },
+      {
+        "role": "thanks",
+        "text": "• Thank you!",
+        "narration": "Thank you!"
+      }
+    ]
+  }
+}
