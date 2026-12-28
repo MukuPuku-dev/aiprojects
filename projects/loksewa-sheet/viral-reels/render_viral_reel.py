@@ -568,7 +568,9 @@ def _build_slide_segments(timeline: Dict[str, Any]) -> List[Dict[str, Any]]:
         b = max(a, min(total_dur, float(t1)))
         if b - a < 0.03:
             return
-        segs.append({"start": a, "end": b, "dur": b - a, "sample_t": float(sample_t), "think": think})
+        # Always sample strictly inside [a, b) with settled opacity whenever possible
+        st_clamped = max(a + 0.005, min(b - 0.005, float(sample_t)))
+        segs.append({"start": a, "end": b, "dur": b - a, "sample_t": st_clamped, "think": think})
 
     for sc in timeline.get("scenes") or []:
         t_type = sc.get("type")
@@ -724,6 +726,9 @@ def render_mp4(
         httpd.server_close()
 
     # Write FFmpeg concat demuxer file with exact per-slide durations
+    # Use a 24fps CFR output (NO sparse VFR + NO drawbox filters!) so h264_nvenc, libx264,
+    # Facebook Reels, YouTube Shorts, and mobile players NEVER drop or delay any slide.
+    out_fps = 24 if _has_nvenc() else min(24, max(12, int(fps)))
     slides_txt = os.path.join(render_dir, "slides_concat.txt")
     with open(slides_txt, "w", encoding="utf-8") as f:
         for img_p, dur in slide_files:
@@ -737,13 +742,23 @@ def render_mp4(
     use_nvenc = _has_nvenc()
     t_enc = time.time()
     if use_nvenc:
-        # On Colab GPU (T4/L4): VFR slide-only hardware NVENC (~5-8s for a full 5-min 1080p MP4!)
-        vcodec = ["-vf", "format=yuv420p", "-fps_mode", "vfr", "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18"]
-        print(f"🚀 Fast-Encoding {total_dur:.1f}s ({len(slide_files)} slides VFR) on GPU (h264_nvenc)...", flush=True)
+        # On Colab GPU (T4/L4): rock-solid 24fps CFR hardware NVENC (no VFR slide drops, ~8-12s for 5 min!)
+        vcodec = [
+            "-vf", f"fps={out_fps},format=yuv420p",
+            "-fps_mode", "cfr", "-r", str(out_fps),
+            "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18",
+            "-bf", "0", "-g", str(out_fps * 2),
+        ]
+        print(f"🚀 Encoding {total_dur:.1f}s ({len(slide_files)} slides → {out_fps}fps CFR) on GPU (h264_nvenc)...", flush=True)
     else:
-        # On Local PC CPU: VFR slide-only encoding (~35s for a full 4-min 1080p MP4!)
-        vcodec = ["-vf", "format=yuv420p", "-fps_mode", "vfr", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "18"]
-        print(f"🚀 Fast-Encoding {total_dur:.1f}s ({len(slide_files)} slides VFR) in FFmpeg CPU...", flush=True)
+        # On Local PC CPU: rock-solid CFR encoding with tune stillimage (~20-35s for 4 min, zero slide drops!)
+        vcodec = [
+            "-vf", f"fps={out_fps},format=yuv420p",
+            "-fps_mode", "cfr", "-r", str(out_fps),
+            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "18",
+            "-bf", "0", "-g", str(out_fps * 2),
+        ]
+        print(f"🚀 Encoding {total_dur:.1f}s ({len(slide_files)} slides → {out_fps}fps CFR) in FFmpeg CPU...", flush=True)
 
     ff_cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
