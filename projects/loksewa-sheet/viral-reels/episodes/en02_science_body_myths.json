@@ -2,6 +2,8 @@
   "id": "en02_science_body_myths",
   "lang": "en",
   "episode": 10,
+  "status": "draft",
+  "madeAt": "",
   "title": "Science & Body Myths · Part 1 (Mercury or Venus?)",
   "brandName": "General Knowledge",
   "seriesTag": "Science Myths · Part 1",
@@ -10,7 +12,7 @@
   "voice": "Aoede",
   "playbackSpeed": 1.05,
   "thinkingSeconds": 2.3,
-  "ctaAction": "Subscribe",
+  "ctaAction": "Follow",
   "hook": {
     "pill": "General Knowledge · Science Myths · Part 1",
     "cards": [
