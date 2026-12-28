@@ -737,12 +737,11 @@ def render_mp4(
     use_nvenc = _has_nvenc()
     t_enc = time.time()
     if use_nvenc:
-        # On Colab GPU (T4/L4): full 60fps CFR with smooth bottom progress bar via NVENC
-        vf_graph = f"fps={fps},format=yuv420p,drawbox=x=0:y=ih-12:w=iw:h=12:color=0x000000@0.12:t=fill,drawbox=x=0:y=ih-12:w='iw*t/{max(1.0, total_dur):.3f}':h=12:color={bar_color}:t=fill"
-        vcodec = ["-vf", vf_graph, "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18", "-pix_fmt", "yuv420p"]
-        print(f"🚀 Encoding {total_dur:.1f}s @ {fps}fps on GPU (h264_nvenc)...", flush=True)
+        # On Colab GPU (T4/L4): VFR slide-only hardware NVENC (~5-8s for a full 5-min 1080p MP4!)
+        vcodec = ["-vf", "format=yuv420p", "-fps_mode", "vfr", "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "18"]
+        print(f"🚀 Fast-Encoding {total_dur:.1f}s ({len(slide_files)} slides VFR) on GPU (h264_nvenc)...", flush=True)
     else:
-        # On Local PC CPU: VFR slide-only encoding (~35s for a full 4-min 1080p MP4 instead of 11+ min!)
+        # On Local PC CPU: VFR slide-only encoding (~35s for a full 4-min 1080p MP4!)
         vcodec = ["-vf", "format=yuv420p", "-fps_mode", "vfr", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "18"]
         print(f"🚀 Fast-Encoding {total_dur:.1f}s ({len(slide_files)} slides VFR) in FFmpeg CPU...", flush=True)
 

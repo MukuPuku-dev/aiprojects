@@ -59,6 +59,18 @@ import {
 import { callChatGptInBrowser, openAiTabsInDebugChrome } from './chatgpt-browser.mjs';
 import { buildAndSaveNepalColabNotebook, buildNepalMapStoryPrompt, buildNepalSocialCaptionPrompt, listNepalEpisodes, normalizeAndSaveNepalEpisode } from './nepal-map-studio-service.mjs';
 import {
+  buildAndSaveViralReelColabNotebook,
+  buildViralReelFactCheckPrompt,
+  buildViralReelPrompt,
+  deleteViralReelEpisode,
+  listViralReelEpisodes,
+  parseAndNormalizeViralReel,
+  parseViralReelFactCheckResponse,
+  readViralReelEpisode,
+  saveViralReelEpisode,
+  viralReelsRoot,
+} from './loksewa-viral-reels-service.mjs';
+import {
   FORMAT_PRESETS as TP_FORMAT_PRESETS,
   STATUSES as TP_STATUSES,
   buildCritiqueTopicPrompt,
@@ -121,6 +133,7 @@ import {
   deleteFbPdfItem,
   downloadFacebookToPdf,
   extractFromFbPdf,
+  getFbPdfExtractionProgress,
   getPublicFbPdfConfig,
   readFbPdfLibrary,
   saveFbPdfConfig,
@@ -2107,8 +2120,230 @@ async function handleCsvImagesRoute(req, res, url) {
 }
 
 
+const loksewaSendJobs = new Map();
+const viralReelRenderJobs = new Map();
+
 async function handleLoksewaRoute(req, res, url) {
   try {
+    // ---- Viral Quiz Reels Studio (Hook + 10 MCQ + Colab GPU Export) ----
+    if (url.pathname === '/api/loksewa/viral-reels/episodes' && req.method === 'GET') {
+      return send(res, 200, { ok: true, episodes: listViralReelEpisodes(ROOT) });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/episode' && req.method === 'GET') {
+      const id = url.searchParams.get('id') || '';
+      const ep = readViralReelEpisode(ROOT, id);
+      if (!ep) return send(res, 404, { ok: false, error: 'Episode not found.' });
+      return send(res, 200, { ok: true, episode: ep });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/save' && req.method === 'POST') {
+      const body = await readBody(req, 5e6);
+      const saved = saveViralReelEpisode(ROOT, body.episode || body);
+      return send(res, 200, { ok: true, ...saved, episodes: listViralReelEpisodes(ROOT) });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/delete' && req.method === 'POST') {
+      const body = await readBody(req, 1e6);
+      const deleted = deleteViralReelEpisode(ROOT, body.id);
+      return send(res, 200, { ok: true, deleted, episodes: listViralReelEpisodes(ROOT) });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/generate' && req.method === 'POST') {
+      const body = await readBody(req, 5e6);
+      const provider = ['claude', 'gemini-browser', 'gemini-api'].includes(body.provider) ? body.provider : 'claude';
+      const prompt = buildViralReelPrompt({
+        topic: body.topic,
+        seriesTag: body.seriesTag,
+        brandName: body.brandName,
+        lang: body.lang || 'ne',
+        count: body.count,
+        formatMode: body.formatMode,
+        hookStyle: body.hookStyle,
+        customQuestionsText: body.customQuestionsText,
+        theme: body.theme,
+      });
+      let rawText = '';
+      if (provider === 'claude') {
+        const r = await queue.enqueue({
+          mode: 'claude',
+          prompt,
+          log: m => console.log(`[viral-reel-claude] ${m}`),
+        });
+        rawText = r?.text || '';
+      } else if (provider === 'gemini-browser') {
+        const r = await queue.enqueue({
+          mode: 'gemini-browser',
+          prompt,
+          log: m => console.log(`[viral-reel-gemini-browser] ${m}`),
+        });
+        rawText = r?.text || '';
+      } else {
+        rawText = await callGeminiText(prompt);
+      }
+      const existing = listViralReelEpisodes(ROOT);
+      const nextNum = existing.reduce((mx, e) => Math.max(mx, Number(e.episode) || 0), 0) + 1;
+      const episode = parseAndNormalizeViralReel(rawText, {
+        episode: nextNum,
+        lang: body.lang || 'ne',
+        topic: body.topic,
+        brandName: body.brandName || (body.lang === 'en' ? 'Quiz Mastery' : 'लोकसेवा अभ्यास'),
+        theme: body.theme || 'himalayan-indigo',
+      });
+      const saved = saveViralReelEpisode(ROOT, episode);
+      return send(res, 200, {
+        ok: true,
+        provider,
+        ...saved,
+        episodes: listViralReelEpisodes(ROOT),
+      });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/fact-check' && req.method === 'POST') {
+      const body = await readBody(req, 5e6);
+      const provider = ['claude', 'gemini-browser', 'chatgpt-browser'].includes(body.provider) ? body.provider : 'claude';
+      const ep = body.episode || (body.id ? readViralReelEpisode(ROOT, body.id) : null);
+      if (!ep || !Array.isArray(ep.questions) || !ep.questions.length) {
+        return send(res, 400, { ok: false, error: 'Episode with questions is required for fact-checking.' });
+      }
+      const prompt = buildViralReelFactCheckPrompt(ep);
+      const r = await queue.enqueue({
+        mode: provider,
+        prompt,
+        log: m => console.log(`[viral-reel-factcheck:${provider}] ${m}`),
+      });
+      const rawText = r?.text || '';
+      const audit = parseViralReelFactCheckResponse(rawText, ep);
+      return send(res, 200, {
+        ok: true,
+        provider,
+        account: r?.account || '',
+        audit,
+        rawText,
+      });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/create-colab' && req.method === 'POST') {
+      const body = await readBody(req, 5e6);
+      let ep = body.episode;
+      if (ep && typeof ep === 'object' && Array.isArray(ep.questions)) {
+        ep = saveViralReelEpisode(ROOT, ep).episode;
+      } else if (body.id) {
+        ep = readViralReelEpisode(ROOT, body.id);
+      }
+      if (!ep) return send(res, 404, { ok: false, error: 'Episode not found.' });
+      const nb = buildAndSaveViralReelColabNotebook(ROOT, ep);
+      let pushed = false;
+      let pushNote = '';
+      if (body.pushToGithub !== false) {
+        const runGit = (gitArgs) => new Promise((resolve, reject) => {
+          const child = spawn('git', gitArgs, { cwd: ROOT, windowsHide: true });
+          let out = '';
+          let err = '';
+          child.stdout.on('data', d => { out += d.toString(); });
+          child.stderr.on('data', d => { err += d.toString(); });
+          child.on('error', reject);
+          child.on('close', code => resolve({ code, out: out.trim(), err: err.trim() }));
+        });
+        try {
+          await runGit([
+            'add',
+            'projects/loksewa-sheet/viral-reels/episodes',
+            'projects/loksewa-sheet/viral-reels/notebooks',
+            'projects/loksewa-sheet/viral-reels/player.html',
+            'projects/loksewa-sheet/viral-reels/render_viral_reel.py',
+          ]);
+          const cRes = await runGit(['commit', '-m', `Update Loksewa Viral Reel Colab notebook for ${nb.episodeId}`]);
+          const pRes = await runGit(['push', 'origin', 'main']);
+          if (pRes.code === 0) {
+            pushed = true;
+            pushNote = cRes.code === 0 ? 'Committed & pushed to GitHub.' : 'Already up-to-date on GitHub.';
+          } else {
+            pushNote = pRes.err || 'Could not push to GitHub.';
+          }
+        } catch (err) {
+          pushNote = err.message;
+        }
+      }
+      return send(res, 200, { ok: true, ...nb, pushed, pushNote });
+    }
+    if (url.pathname.startsWith('/api/loksewa/viral-reels/render-job/') && req.method === 'GET') {
+      const jobId = decodeURIComponent(url.pathname.slice('/api/loksewa/viral-reels/render-job/'.length));
+      const job = viralReelRenderJobs.get(jobId);
+      if (!job) return send(res, 404, { ok: false, error: 'Render job not found.' });
+      return send(res, 200, {
+        ok: true,
+        jobId,
+        status: job.status,
+        elapsedSec: Math.round(((job.finishedAt || Date.now()) - job.startedAt) / 1000),
+        logs: job.logs.slice(-30),
+        mp4Url: job.mp4Url || '',
+        error: job.error || '',
+      });
+    }
+    if (url.pathname === '/api/loksewa/viral-reels/render-local' && req.method === 'POST') {
+      const body = await readBody(req, 5e6);
+      let ep = body.episode;
+      if (ep && typeof ep === 'object' && Array.isArray(ep.questions)) {
+        ep = saveViralReelEpisode(ROOT, ep).episode;
+      } else if (body.id) {
+        ep = readViralReelEpisode(ROOT, body.id);
+      }
+      if (!ep) return send(res, 404, { ok: false, error: 'Episode not found.' });
+      const fps = Number(body.fps) === 60 ? 60 : 30;
+      const regenTts = Boolean(body.regenTts);
+      const jobId = `vr_${ep.id}_${Date.now()}`;
+      const reelsDir = viralReelsRoot(ROOT);
+      const pyScript = path.join(reelsDir, 'render_viral_reel.py');
+      const epRel = `episodes/${ep.id}.json`;
+      const outMp4 = path.join(reelsDir, 'renders', ep.id, `${ep.id}.mp4`);
+      const args = ['-u', pyScript, '--episode', epRel, '--out', outMp4, '--fps', String(fps)];
+      if (regenTts) args.push('--regen-tts');
+      const job = { status: 'running', startedAt: Date.now(), finishedAt: 0, logs: [], mp4Url: '', error: '' };
+      viralReelRenderJobs.set(jobId, job);
+      const child = spawn('python', args, {
+        cwd: reelsDir,
+        windowsHide: true,
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
+      });
+      const pushLog = (chunk) => {
+        const lines = chunk.toString().split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        job.logs.push(...lines);
+        if (job.logs.length > 120) job.logs = job.logs.slice(-120);
+      };
+      child.stdout.on('data', pushLog);
+      child.stderr.on('data', pushLog);
+      child.on('error', err => {
+        job.status = 'error';
+        job.error = err.message;
+        job.finishedAt = Date.now();
+      });
+      child.on('close', code => {
+        job.finishedAt = Date.now();
+        if (code === 0 && fs.existsSync(outMp4)) {
+          job.status = 'done';
+          job.mp4Url = `/projects/loksewa-sheet/viral-reels/renders/${ep.id}/${ep.id}.mp4?t=${Date.now()}`;
+        } else {
+          job.status = 'error';
+          job.error = `Renderer exited with code ${code}`;
+        }
+      });
+      return send(res, 200, { ok: true, jobId, episodeId: ep.id });
+    }
+
+    if (url.pathname.startsWith('/api/loksewa/send-to-server-job/') && req.method === 'GET') {
+      const jobId = decodeURIComponent(url.pathname.slice('/api/loksewa/send-to-server-job/'.length));
+      const job = loksewaSendJobs.get(jobId);
+      if (!job) return send(res, 404, { ok: false, error: 'Send job not found.' });
+      const elapsedSec = Math.round(((job.finishedAt || Date.now()) - job.startedAt) / 1000);
+      if (job.status === 'done' || job.status === 'error') {
+        // Keep briefly for retries, then auto-prune old finished jobs
+        if (loksewaSendJobs.size > 40) loksewaSendJobs.delete(jobId);
+      }
+      return send(res, 200, {
+        ok: true,
+        jobId,
+        status: job.status,
+        elapsedSec,
+        result: job.result,
+        error: job.error,
+      });
+    }
+
     if (url.pathname === '/api/loksewa/state') {
       if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
       const setId = sanitizeSetId(url.searchParams.get('setId') || 'nepali-awards');
@@ -2592,6 +2827,25 @@ async function handleLoksewaRoute(req, res, url) {
     if (url.pathname === '/api/loksewa/send-to-server') {
       const result = await sendLoksewaToServer(ROOT, body);
       return send(res, 200, result);
+    }
+
+    if (url.pathname === '/api/loksewa/send-to-server-job') {
+      const jobId = `lks-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const job = { id: jobId, status: 'running', startedAt: Date.now(), result: null, error: null };
+      loksewaSendJobs.set(jobId, job);
+      sendLoksewaToServer(ROOT, body)
+        .then(result => {
+          job.status = 'done';
+          job.result = result;
+          job.finishedAt = Date.now();
+        })
+        .catch(err => {
+          job.status = 'error';
+          job.error = err?.message || String(err);
+          job.finishedAt = Date.now();
+          console.error(`[loksewa-job ${jobId}] failed:`, job.error);
+        });
+      return send(res, 200, { ok: true, jobId });
     }
 
     if (url.pathname === '/api/loksewa/kinetic-claude-generate') {
@@ -5207,6 +5461,29 @@ async function handleNepalMapStudioRoute(req, res, url) {
       if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
       return send(res, 200, { ok: true, ...listNepalEpisodes(ROOT) });
     }
+    if (url.pathname === '/api/nepal-map-studio/s2/episodes') {
+      if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'Use GET.' });
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const s2Dir = path.resolve(studioRoot, 'stories_s2');
+      fs.mkdirSync(s2Dir, { recursive: true });
+      const files = fs.readdirSync(s2Dir).filter(f => f.endsWith('.json')).sort();
+      const episodes = files.map((f, idx) => {
+        try {
+          const obj = JSON.parse(fs.readFileSync(path.join(s2Dir, f), 'utf8'));
+          return {
+            storyFile: `stories_s2/${f}`,
+            id: obj.id || f.replace(/\.json$/, ''),
+            episode: Number(obj.episode || idx + 1),
+            title_ne: obj.title_ne || f,
+            subtitle_en: obj.subtitle_en || '',
+            beatCount: Array.isArray(obj.beats) ? obj.beats.length : 0,
+          };
+        } catch {
+          return { storyFile: `stories_s2/${f}`, id: f.replace(/\.json$/, ''), episode: idx + 1, title_ne: f, beatCount: 0 };
+        }
+      }).sort((a, b) => a.episode - b.episode);
+      return send(res, 200, { ok: true, episodes });
+    }
     if (url.pathname === '/api/nepal-map-studio/preview-prompt') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
       const body = await readBody(req, 5e6);
@@ -5273,8 +5550,10 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
       const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
       const storiesRoot = path.resolve(studioRoot, 'stories');
+      const storiesS2Root = path.resolve(studioRoot, 'stories_s2');
       const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
-      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+      const inAllowedDir = targetPath.startsWith(storiesRoot + path.sep) || targetPath.startsWith(storiesS2Root + path.sep);
+      if (!inAllowedDir || !targetPath.endsWith('.json')) {
         return send(res, 400, { ok: false, error: 'Invalid story file path.' });
       }
       if (!body.story || typeof body.story !== 'object' || !Array.isArray(body.story.beats)) {
@@ -5613,8 +5892,10 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
       const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
       const storiesRoot = path.resolve(studioRoot, 'stories');
+      const storiesS2Root = path.resolve(studioRoot, 'stories_s2');
       const targetPath = path.resolve(studioRoot, rawRel.replace(/^\/+/, ''));
-      if (!targetPath.startsWith(storiesRoot + path.sep) || !targetPath.endsWith('.json')) {
+      const inAllowedDir = targetPath.startsWith(storiesRoot + path.sep) || targetPath.startsWith(storiesS2Root + path.sep);
+      if (!inAllowedDir || !targetPath.endsWith('.json')) {
         return send(res, 400, { ok: false, error: 'Invalid story file path.' });
       }
       if (body.story && typeof body.story === 'object' && Array.isArray(body.story.beats)) {
@@ -5752,6 +6033,10 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const trimStart = Math.max(0, Number(url.searchParams.get('trimStart') || 0) || 0);
       const trimEnd = Math.max(0, Number(url.searchParams.get('trimEnd') || 0) || 0);
       const trimDur = trimEnd > trimStart + 0.1 ? (trimEnd - trimStart) : 0;
+      const rawCuts = String(url.searchParams.get('cuts') || '').trim();
+      const parsedCuts = rawCuts
+        ? rawCuts.split(',').map(p => p.split('-').map(Number)).filter(([s, e]) => Number.isFinite(s) && Number.isFinite(e) && e > s + 0.05).map(([s, e]) => ({ start: s, end: e })).sort((a, b) => a.start - b.start)
+        : [];
       if (!epId || !/^[a-z0-9._-]+$/i.test(epId)) {
         return send(res, 400, { ok: false, error: 'Invalid episodeId.' });
       }
@@ -5781,24 +6066,68 @@ async function handleNepalMapStudioRoute(req, res, url) {
         }
       }
 
-      const voiceTrimArgs = [];
-      if (trimStart > 0.01) voiceTrimArgs.push('-ss', trimStart.toFixed(3));
-      if (trimDur > 0.1) voiceTrimArgs.push('-t', trimDur.toFixed(3));
+      // Compute kept audio segments inside [trimStart, trimEnd] after removing parsedCuts
+      const computeKept = (startSec, endSec, cuts) => {
+        let segs = [{ start: startSec, end: endSec }];
+        for (const c of cuts) {
+          const next = [];
+          for (const s of segs) {
+            if (c.end <= s.start || c.start >= s.end) next.push(s);
+            else {
+              if (c.start > s.start + 0.04) next.push({ start: s.start, end: c.start });
+              if (c.end < s.end - 0.04) next.push({ start: c.end, end: s.end });
+            }
+          }
+          segs = next;
+        }
+        return segs.length ? segs : [{ start: startSec, end: endSec }];
+      };
 
       const ffArgs = ['-y', '-hide_banner', '-loglevel', 'error', '-i', tmpIn];
-      if (hasVoice && bgmPath) {
-        ffArgs.push(
-          ...voiceTrimArgs, '-i', voiceWav,
-          '-stream_loop', '-1', '-i', bgmPath,
-          '-filter_complex', '[2:a]volume=0.12,afade=t=in:st=0:d=1.2[b];[1:a][b]amix=inputs=2:duration=first[a]',
-          '-map', '0:v:0', '-map', '[a]'
-        );
-      } else if (hasVoice) {
-        ffArgs.push(...voiceTrimArgs, '-i', voiceWav, '-map', '0:v:0', '-map', '1:a:0');
-      } else if (bgmPath) {
-        ffArgs.push('-stream_loop', '-1', '-i', bgmPath, '-map', '0:v:0', '-map', '1:a:0');
+      if (hasVoice && parsedCuts.length > 0) {
+        const endBound = trimEnd > trimStart + 0.1 ? trimEnd : 99999;
+        const kept = computeKept(trimStart, endBound, parsedCuts);
+        const filterParts = [];
+        kept.forEach((seg, idx) => {
+          const endPart = seg.end < 99990 ? `:end=${seg.end.toFixed(3)}` : '';
+          filterParts.push(`[1:a]atrim=start=${seg.start.toFixed(3)}${endPart},asetpts=PTS-STARTPTS[va${idx}]`);
+        });
+        let voiceLabel = 'va0';
+        if (kept.length > 1) {
+          let cur = 'va0';
+          for (let i = 1; i < kept.length; i++) {
+            const outLbl = i === kept.length - 1 ? 'vcut' : `vm${i}`;
+            filterParts.push(`[${cur}][va${i}]acrossfade=d=0.025:c1=tri:c2=tri[${outLbl}]`);
+            cur = outLbl;
+          }
+          voiceLabel = 'vcut';
+        }
+        if (bgmPath) {
+          filterParts.push(`[2:a]volume=0.12,afade=t=in:st=0:d=1.2[b]`);
+          filterParts.push(`[${voiceLabel}][b]amix=inputs=2:duration=first[a]`);
+          ffArgs.push('-i', voiceWav, '-stream_loop', '-1', '-i', bgmPath, '-filter_complex', filterParts.join(';'), '-map', '0:v:0', '-map', '[a]');
+        } else {
+          ffArgs.push('-i', voiceWav, '-filter_complex', filterParts.join(';'), '-map', '0:v:0', '-map', `[${voiceLabel}]`);
+        }
       } else {
-        ffArgs.push('-map', '0:v:0', '-map', '0:a?');
+        const voiceTrimArgs = [];
+        if (trimStart > 0.01) voiceTrimArgs.push('-ss', trimStart.toFixed(3));
+        if (trimDur > 0.1) voiceTrimArgs.push('-t', trimDur.toFixed(3));
+
+        if (hasVoice && bgmPath) {
+          ffArgs.push(
+            ...voiceTrimArgs, '-i', voiceWav,
+            '-stream_loop', '-1', '-i', bgmPath,
+            '-filter_complex', '[2:a]volume=0.12,afade=t=in:st=0:d=1.2[b];[1:a][b]amix=inputs=2:duration=first[a]',
+            '-map', '0:v:0', '-map', '[a]'
+          );
+        } else if (hasVoice) {
+          ffArgs.push(...voiceTrimArgs, '-i', voiceWav, '-map', '0:v:0', '-map', '1:a:0');
+        } else if (bgmPath) {
+          ffArgs.push('-stream_loop', '-1', '-i', bgmPath, '-map', '0:v:0', '-map', '1:a:0');
+        } else {
+          ffArgs.push('-map', '0:v:0', '-map', '0:a?');
+        }
       }
       ffArgs.push(
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
@@ -5821,6 +6150,116 @@ async function handleNepalMapStudioRoute(req, res, url) {
 
       const sizeMB = fs.existsSync(outMp4Abs) ? Number((fs.statSync(outMp4Abs).size / (1024 * 1024)).toFixed(2)) : 0;
       return send(res, 200, { ok: true, mp4Url: outMp4Rel, sizeMB });
+    }
+    if (url.pathname === '/api/nepal-map-studio/cut-mp4') {
+      if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
+      const body = await readBody(req, 2e6);
+      const epId = String(body.episodeId || '').trim();
+      if (!epId || !/^[a-z0-9._-]+$/i.test(epId)) {
+        return send(res, 400, { ok: false, error: 'Invalid episodeId.' });
+      }
+      const studioRoot = path.resolve(ROOT, 'projects', 'nepal-map-studio');
+      const renderDir = path.resolve(studioRoot, 'renders', epId);
+      const mp4Abs = path.join(renderDir, `${epId}.mp4`);
+      if (!fs.existsSync(mp4Abs)) {
+        return send(res, 404, { ok: false, error: `No rendered MP4 found at renders/${epId}/${epId}.mp4. Export MP4 first.` });
+      }
+      // Probe actual MP4 duration
+      const probeDur = await new Promise((resolve, reject) => {
+        const child = spawn('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', mp4Abs], { cwd: studioRoot, windowsHide: true });
+        let out = '', err = '';
+        child.stdout.on('data', d => { out += d.toString(); });
+        child.stderr.on('data', d => { err += d.toString(); });
+        child.on('error', reject);
+        child.on('close', code => code === 0 ? resolve(Number(out.trim()) || 0) : reject(new Error(err.trim() || 'ffprobe failed')));
+      });
+      if (probeDur <= 0.2) {
+        return send(res, 400, { ok: false, error: 'Could not read MP4 duration.' });
+      }
+
+      const trimStart = Math.max(0, Math.min(probeDur - 0.1, Number(body.trimStart) || 0));
+      const rawTrimEnd = Number(body.trimEnd);
+      const trimEnd = (Number.isFinite(rawTrimEnd) && rawTrimEnd > trimStart + 0.1) ? Math.min(probeDur, rawTrimEnd) : probeDur;
+      const cuts = (Array.isArray(body.cuts) ? body.cuts : [])
+        .map(c => ({ start: Math.max(0, Math.min(probeDur, Number(c?.start) || 0)), end: Math.max(0, Math.min(probeDur, Number(c?.end) || 0)) }))
+        .filter(c => c.end > c.start + 0.05)
+        .sort((a, b) => a.start - b.start);
+
+      let segs = [{ start: trimStart, end: trimEnd }];
+      for (const c of cuts) {
+        const next = [];
+        for (const s of segs) {
+          if (c.end <= s.start || c.start >= s.end) next.push(s);
+          else {
+            if (c.start > s.start + 0.04) next.push({ start: s.start, end: c.start });
+            if (c.end < s.end - 0.04) next.push({ start: c.end, end: s.end });
+          }
+        }
+        segs = next;
+      }
+      if (!segs.length) {
+        return send(res, 400, { ok: false, error: 'Cut ranges remove the entire video.' });
+      }
+
+      // Backup original MP4 once before modifying
+      const backupAbs = path.join(renderDir, `${epId}_orig_backup.mp4`);
+      if (!fs.existsSync(backupAbs)) {
+        fs.copyFileSync(mp4Abs, backupAbs);
+      }
+      const tmpOut = path.join(renderDir, `${epId}.cut_${Date.now()}.mp4`);
+      const filterParts = [];
+      const vLabels = [];
+      segs.forEach((seg, i) => {
+        filterParts.push(`[0:v]trim=start=${seg.start.toFixed(3)}:end=${seg.end.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`);
+        filterParts.push(`[0:a]atrim=start=${seg.start.toFixed(3)}:end=${seg.end.toFixed(3)},asetpts=PTS-STARTPTS[a${i}]`);
+        vLabels.push(`[v${i}]`);
+      });
+      let vOut = 'v0';
+      let aOut = 'a0';
+      if (segs.length > 1) {
+        filterParts.push(`${vLabels.join('')}concat=n=${segs.length}:v=1:a=0[vcat]`);
+        vOut = 'vcat';
+        let curA = 'a0';
+        for (let i = 1; i < segs.length; i++) {
+          const nxt = i === segs.length - 1 ? 'acat' : `am${i}`;
+          filterParts.push(`[${curA}][a${i}]acrossfade=d=0.03:c1=tri:c2=tri[${nxt}]`);
+          curA = nxt;
+        }
+        aOut = 'acat';
+      }
+
+      const ffArgs = [
+        '-y', '-hide_banner', '-loglevel', 'error',
+        '-i', mp4Abs,
+        '-filter_complex', filterParts.join(';'),
+        '-map', `[${vOut}]`, '-map', `[${aOut}]`,
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+        '-movflags', '+faststart',
+        tmpOut
+      ];
+      try {
+        await new Promise((resolve, reject) => {
+          const child = spawn('ffmpeg', ffArgs, { cwd: studioRoot, windowsHide: true });
+          let err = '';
+          child.stderr.on('data', d => { err += d.toString(); });
+          child.on('error', reject);
+          child.on('close', code => code === 0 ? resolve() : reject(new Error(err.trim() || `ffmpeg exited ${code}`)));
+        });
+        fs.renameSync(tmpOut, mp4Abs);
+      } catch (e) {
+        try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
+        throw e;
+      }
+
+      const newDur = await new Promise(resolve => {
+        const child = spawn('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', mp4Abs], { cwd: studioRoot, windowsHide: true });
+        let out = '';
+        child.stdout.on('data', d => { out += d.toString(); });
+        child.on('close', () => resolve(Number((Number(out.trim()) || 0).toFixed(2))));
+      });
+      const sizeMB = Number((fs.statSync(mp4Abs).size / (1024 * 1024)).toFixed(2));
+      return send(res, 200, { ok: true, mp4Url: `renders/${epId}/${epId}.mp4`, duration: newDur, sizeMB, backup: `renders/${epId}/${epId}_orig_backup.mp4` });
     }
     if (url.pathname === '/api/nepal-map-studio/generate-caption') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
@@ -5858,7 +6297,7 @@ async function handleNepalMapStudioRoute(req, res, url) {
       if (!captionText) throw new Error('AI returned an empty caption.');
       return send(res, 200, { ok: true, provider, caption: captionText });
     }
-    if (url.pathname === '/api/nepal-map-studio/upload-youtube' || url.pathname === '/api/nepal-map-studio/upload-facebook') {
+    if (url.pathname === '/api/nepal-map-studio/upload-youtube' || url.pathname === '/api/nepal-map-studio/upload-facebook' || url.pathname === '/api/nepal-map-studio/upload-telegram') {
       if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'Use POST.' });
       const body = await readBody(req, 2e6);
       const rawRel = typeof body.storyFile === 'string' ? body.storyFile.trim() : 'stories/geographical_nicknames.json';
@@ -5868,10 +6307,14 @@ async function handleNepalMapStudioRoute(req, res, url) {
       const epId = String(body.episodeId || storyObj.id || '').trim();
       const filePath = path.resolve(studioRoot, 'renders', epId, `${epId}.mp4`);
       if (!epId || !fs.existsSync(filePath)) {
-        return send(res, 400, { ok: false, error: `Rendered MP4 not found at renders/${epId}/${epId}.mp4. Click "🎬 Render MP4" first (or render in Colab).` });
+        return send(res, 400, { ok: false, error: `Rendered MP4 not found at renders/${epId}/${epId}.mp4. Click "🎬 Export MP4" first.` });
       }
       const titleNe = String(body.title || storyObj.title_ne || epId);
       const caption = String(body.caption || `${titleNe}\n\n#Nepal #NepalGeography #Loksewa #NepalMap #Shorts #Reels`);
+      if (url.pathname === '/api/nepal-map-studio/upload-telegram') {
+        await uploadToTelegram({ file: filePath, caption });
+        return send(res, 200, { ok: true, platform: 'telegram', filename: path.basename(filePath) });
+      }
       const jobId = randomUUID();
       if (url.pathname === '/api/nepal-map-studio/upload-youtube') {
         const tracked = queue.submit(jobId, {
@@ -6792,6 +7235,10 @@ async function handleLoksewaFbPdfRoute(req, res, url) {
       });
       return send(res, 200, { ...out, config: getPublicFbPdfConfig(ROOT) });
     }
+    if (sub === 'progress' && req.method === 'GET') {
+      const itemId = url.searchParams.get('itemId') || '';
+      return send(res, 200, { ok: true, progress: getFbPdfExtractionProgress(itemId) });
+    }
     if (sub === 'extract' && req.method === 'POST') {
       const body = (await readBody(req, 2e6)) || {};
       const out = await extractFromFbPdf(ROOT, {
@@ -6802,6 +7249,7 @@ async function handleLoksewaFbPdfRoute(req, res, url) {
         customInstruction: body.customInstruction || '',
         model: body.model || '',
         apiKey: body.apiKey || '',
+        pagesPerBatch: body.pagesPerBatch,
       });
       return send(res, 200, { ...out, config: getPublicFbPdfConfig(ROOT) });
     }
@@ -6827,10 +7275,202 @@ async function handleLoksewaFbPdfRoute(req, res, url) {
   }
 }
 
+const photoExplorerRenderJobs = new Map();
+
+async function handlePhotoExplorerRoute(req, res, url) {
+  const sub = url.pathname.slice('/api/photo-explorer/'.length);
+  try {
+    // Frame-exact deterministic 60fps MP4 renderer (pipes JPEG frames directly into FFmpeg stdin — zero stutter!)
+    if (sub === 'render/start' && req.method === 'POST') {
+      const body = (await readBody(req, 1e6)) || {};
+      const fps = Math.max(24, Math.min(60, Number(body.fps) || 60));
+      const rawName = String(body.name || 'photo-explorer').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 80) || 'photo-explorer';
+      const rawAudio = String(body.audio || '').replace(/[^a-zA-Z0-9._-]+/g, '');
+      const audioFile = rawAudio
+        ? path.join(ROOT, 'projects', 'photo-explorer', 'assets', 'everest-25d', path.basename(rawAudio))
+        : '';
+      const hasAudio = Boolean(audioFile && fs.existsSync(audioFile));
+
+      const rendersDir = path.join(ROOT, 'projects', 'photo-explorer', 'renders');
+      fs.mkdirSync(rendersDir, { recursive: true });
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const outMp4 = path.join(rendersDir, `${rawName}-${stamp}.mp4`);
+
+      const bin = findFfmpegBinary();
+      const args = [
+        '-y',
+        '-f', 'image2pipe',
+        '-vcodec', 'mjpeg',
+        '-framerate', String(fps),
+        '-i', 'pipe:0',
+        ...(hasAudio ? ['-i', audioFile] : []),
+        '-c:v', 'libx264',
+        '-preset', 'fast',
+        '-crf', '17',
+        '-pix_fmt', 'yuv420p',
+        '-r', String(fps),
+        ...(hasAudio ? ['-c:a', 'aac', '-b:a', '192k', '-shortest'] : ['-an']),
+        '-movflags', '+faststart',
+        outMp4,
+      ];
+
+      const child = spawn(bin, args, { stdio: ['pipe', 'ignore', 'pipe'] });
+      let errText = '';
+      child.stderr.on('data', d => { errText += d.toString(); });
+      const donePromise = new Promise((resolve, reject) => {
+        child.on('error', reject);
+        child.on('close', code => (code === 0 ? resolve() : reject(new Error(errText || `ffmpeg exited ${code}`))));
+      });
+
+      const jobId = `pe-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      photoExplorerRenderJobs.set(jobId, { child, outMp4, donePromise, frames: 0, createdAt: Date.now() });
+      return send(res, 200, { ok: true, jobId, fps, hasAudio });
+    }
+
+    if (sub === 'render/frames' && req.method === 'POST') {
+      const jobId = String(url.searchParams.get('jobId') || '');
+      const job = photoExplorerRenderJobs.get(jobId);
+      if (!job) return send(res, 404, { ok: false, error: 'Render job not found.' });
+
+      const chunks = [];
+      let total = 0;
+      const limit = 80 * 1024 * 1024;
+      for await (const chunk of req) {
+        total += chunk.length;
+        if (total > limit) return send(res, 413, { ok: false, error: 'Frame batch too large.' });
+        chunks.push(chunk);
+      }
+      const batchBuf = Buffer.concat(chunks);
+      // Concatenated raw JPEG buffers work directly with FFmpeg image2pipe mjpeg demuxer!
+      if (batchBuf.length) {
+        if (!job.child.stdin.write(batchBuf)) {
+          await new Promise(resolve => job.child.stdin.once('drain', resolve));
+        }
+        job.frames += Number(url.searchParams.get('count') || 1);
+      }
+      return send(res, 200, { ok: true, frames: job.frames });
+    }
+
+    if (sub === 'render/finish' && req.method === 'POST') {
+      const jobId = String(url.searchParams.get('jobId') || '');
+      const job = photoExplorerRenderJobs.get(jobId);
+      if (!job) return send(res, 404, { ok: false, error: 'Render job not found.' });
+      photoExplorerRenderJobs.delete(jobId);
+
+      job.child.stdin.end();
+      await job.donePromise;
+      const mp4Buf = fs.readFileSync(job.outMp4);
+      res.writeHead(200, {
+        'Content-Type': 'video/mp4',
+        'Content-Length': mp4Buf.length,
+        'X-Saved-File': path.relative(ROOT, job.outMp4).replace(/\\/g, '/'),
+      });
+      return res.end(mp4Buf);
+    }
+
+    if (sub === 'render/abort' && req.method === 'POST') {
+      const jobId = String(url.searchParams.get('jobId') || '');
+      const job = photoExplorerRenderJobs.get(jobId);
+      if (job) {
+        photoExplorerRenderJobs.delete(jobId);
+        try { job.child.kill('SIGKILL'); } catch {}
+        fs.rmSync(job.outMp4, { force: true });
+      }
+      return send(res, 200, { ok: true });
+    }
+
+    if (sub === 'proxy-image' && req.method === 'GET') {
+      const target = String(url.searchParams.get('url') || '').trim();
+      if (!/^https?:\/\//i.test(target)) {
+        return send(res, 400, { ok: false, error: 'Provide an http:// or https:// image URL.' });
+      }
+      const upstream = await fetch(target, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36' },
+        redirect: 'follow',
+      });
+      if (!upstream.ok) {
+        return send(res, 502, { ok: false, error: `Upstream image returned HTTP ${upstream.status}` });
+      }
+      const contentType = upstream.headers.get('content-type') || 'image/jpeg';
+      if (!/^image\//i.test(contentType)) {
+        return send(res, 400, { ok: false, error: `URL did not return an image (${contentType}).` });
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      if (buf.length > 45 * 1024 * 1024) {
+        return send(res, 413, { ok: false, error: 'Image exceeds 45 MB limit.' });
+      }
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Content-Length': buf.length,
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store',
+      });
+      return res.end(buf);
+    }
+
+    if (sub === 'export-mp4' && req.method === 'POST') {
+      const rawName = String(url.searchParams.get('name') || 'photo-explorer').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 80) || 'photo-explorer';
+      const rawAudio = String(url.searchParams.get('audio') || '').replace(/[^a-zA-Z0-9._-]+/g, '');
+      const audioFile = rawAudio
+        ? path.join(ROOT, 'projects', 'photo-explorer', 'assets', 'everest-25d', path.basename(rawAudio))
+        : '';
+      const hasAudio = Boolean(audioFile && fs.existsSync(audioFile));
+      const chunks = [];
+      let total = 0;
+      const limit = 250 * 1024 * 1024;
+      for await (const chunk of req) {
+        total += chunk.length;
+        if (total > limit) return send(res, 413, { ok: false, error: 'Recording too large.' });
+        chunks.push(chunk);
+      }
+      const webmBuf = Buffer.concat(chunks);
+      if (!webmBuf.length) return send(res, 400, { ok: false, error: 'Empty video payload.' });
+
+      const rendersDir = path.join(ROOT, 'projects', 'photo-explorer', 'renders');
+      fs.mkdirSync(rendersDir, { recursive: true });
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const inWebm = path.join(rendersDir, `${rawName}-${stamp}.tmp.webm`);
+      const outMp4 = path.join(rendersDir, `${rawName}-${stamp}.mp4`);
+      fs.writeFileSync(inWebm, webmBuf);
+      try {
+        const bin = findFfmpegBinary();
+        const args = hasAudio
+          ? [
+              '-y', '-i', inWebm, '-i', audioFile,
+              '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
+              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+              '-shortest', '-movflags', '+faststart', outMp4,
+            ]
+          : [
+              '-y', '-i', inWebm,
+              '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
+              '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+              '-an', outMp4,
+            ];
+        await runFfmpegArgs(bin, args);
+      } finally {
+        fs.rmSync(inWebm, { force: true });
+      }
+      const mp4Buf = fs.readFileSync(outMp4);
+      res.writeHead(200, {
+        'Content-Type': 'video/mp4',
+        'Content-Length': mp4Buf.length,
+        'X-Saved-File': path.relative(ROOT, outMp4).replace(/\\/g, '/'),
+      });
+      return res.end(mp4Buf);
+    }
+
+    return send(res, 404, { ok: false, error: 'Unknown photo-explorer endpoint.' });
+  } catch (err) {
+    return send(res, 500, { ok: false, error: err?.message || String(err) });
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
-  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, schedulePostsApi: 1, agentRouterApi: 1, loksewaFbPdfApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
+  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, schedulePostsApi: 1, agentRouterApi: 1, loksewaFbPdfApi: 1, photoExplorerApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
   if (url.pathname === '/api/server') return handleServerControl(req, res);
+  if (url.pathname.startsWith('/api/photo-explorer/')) return handlePhotoExplorerRoute(req, res, url);
   if (url.pathname.startsWith('/api/agent-router/')) return handleAgentRouterRoute(req, res, url);
   if (url.pathname.startsWith('/api/music-visualizer/')) return handleMusicVisualizerRoute(req, res, url);
   if (url.pathname.startsWith('/api/schedule-posts/')) return handleSchedulePostsRoute(req, res, url);
@@ -6868,6 +7508,11 @@ const server = http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   serveStatic(req, res, url.pathname);
 });
+
+// Disable Node's 5-minute default requestTimeout so long HF video renders & uploads never drop.
+server.requestTimeout = 0;
+server.headersTimeout = 0;
+server.keepAliveTimeout = 600_000;
 
 // Retries briefly so a restart can take over the port the previous copy just released.
 let listenAttempts = 0;

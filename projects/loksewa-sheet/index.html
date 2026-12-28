@@ -743,6 +743,10 @@
         <strong>📘 FB Images → PDF &amp; AI Extractor</strong>
         <small>Combine Facebook post images into PDF (gallery-dl) &amp; extract GK MCQs, Subjective Q&amp;A, or Notes via Gemini API / Browser</small>
       </button>
+      <button id="tabModeViralReels" class="mode-btn" type="button" style="border-color:#d91b88;">
+        <strong>🎯 Viral Quiz Reels (Hook + 10 MCQ)</strong>
+        <small>4-card viral hook + staggered क/ख/ग/घ + countdown + याद राख्नुहोस् + 1-click Colab 60fps GPU export</small>
+      </button>
     </nav>
 
     <!-- ===================== MODE 1: GK LIST VIDEOS SETUP ===================== -->
@@ -1681,6 +1685,16 @@
             <select id="fbPdfEngine">
               <option value="gemini-api" selected>⚡ Gemini API (Default · Fast)</option>
               <option value="gemini-browser">🌐 Gemini Browser (Debug Chrome · No API key)</option>
+              <option value="claude-browser">🤖 Claude Browser (Debug Chrome · No API key)</option>
+            </select>
+          </label>
+          <label class="field">
+            Pages per Batch (for 100–300+ Qs)
+            <select id="fbPdfPagesPerBatch">
+              <option value="2" selected>2 pages / batch (Recommended · Extracts ALL Qs)</option>
+              <option value="1">1 page / batch (Ultra-thorough · Dense scans)</option>
+              <option value="3">3 pages / batch (Faster)</option>
+              <option value="0">All pages at once (Single shot)</option>
             </select>
           </label>
           <label class="field">
@@ -1703,6 +1717,9 @@
               <option value="info">📚 General Info / Study Notes / Tables</option>
             </select>
           </label>
+        </div>
+
+        <div class="form-grid" style="margin-top:10px;">
           <label class="field">
             Output Language
             <select id="fbPdfLang">
@@ -1711,12 +1728,9 @@
               <option value="English">English</option>
             </select>
           </label>
-        </div>
-
-        <div class="form-grid" style="margin-top:10px;">
-          <label class="field" style="grid-column: span 4;">
+          <label class="field" style="grid-column: span 3;">
             Custom Extraction Instruction (optional)
-            <input id="fbPdfCustomNote" type="text" placeholder="e.g. Focus only on Constitution articles, or extract 20 best questions">
+            <input id="fbPdfCustomNote" type="text" placeholder="e.g. Focus only on Constitution articles, or preserve question numbers">
           </label>
         </div>
       </section>
@@ -1743,12 +1757,8 @@
             <h2 id="fbPdfResultTitle" class="panel-title">✨ Extracted Content</h2>
             <p id="fbPdfResultMeta" class="panel-sub"></p>
           </div>
-          <div class="row">
-            <label id="fbPdfChunkWrap" class="row" style="display:none; gap:6px; align-items:center; font-size:12.5px; color:var(--mut);">
-              <span>Qs/Part:</span>
-              <input id="fbPdfChunkSize" type="number" min="1" max="100" value="10" style="width:64px; padding:4px 7px;">
-            </label>
-            <button id="btnFbSendPartsToGk" class="magenta sm" type="button" style="display:none;">🚀 Send as 3 Parts (10 each)</button>
+          <div class="row" style="flex-wrap:wrap; gap:8px;">
+            <button id="btnFbSendPartsToGk" class="magenta sm" type="button" style="display:none;">🚀 Send as 22 Parts (13 each)</button>
             <button id="btnFbSendToGk" class="primary sm" type="button" style="display:none;">📦 Send All as 1 Set</button>
             <button id="btnFbAppendToGk" class="ghost sm" type="button" style="display:none;">+ Append to Current GK Set</button>
             <button id="btnFbConvertToGk" class="gold sm" type="button" style="display:none;">🔁 Convert Notes → GK MCQs</button>
@@ -1757,10 +1767,324 @@
             <button id="btnFbCopyJson" class="ghost sm" type="button">{ } Copy JSON</button>
           </div>
         </div>
+
+        <!-- Self-contained Video & Publishing Settings right here on the FB-PDF page -->
+        <div id="fbPdfBatchPublishBox" style="display:none; background:#14141d; border:1px solid #2b2b3d; border-radius:12px; padding:14px 16px; margin-bottom:12px;">
+          <div style="font-weight:700; font-size:13.5px; color:var(--gold); margin-bottom:10px;">
+            🎬 Video &amp; Publishing Settings (One-Click Sequential Parts)
+          </div>
+          <div class="form-grid">
+            <label class="field" style="grid-column: span 2;">
+              Video Banner Title
+              <input id="fbPdfCustomTitle" type="text" value="पुराना प्रश्न Facebook मा भेटिएका" placeholder="Video Banner Title">
+            </label>
+            <label class="field">
+              Qs per Part (12–15 recommended)
+              <input id="fbPdfChunkSize" type="number" min="1" max="100" value="13">
+            </label>
+            <label class="field">
+              Start / Resume from Part #
+              <input id="fbPdfStartPart" type="number" min="1" max="200" value="3" title="Start or resume from this part number">
+            </label>
+          </div>
+          <div class="form-grid" style="margin-top:10px;">
+            <label class="field">
+              Video Endpoint / Style
+              <select id="fbPdfEndpoint">
+                <option value="loksewa_sheet" selected>📝 Loksewa Sheet QA (/texttovideo-loksewa)</option>
+                <option value="studio_quiz">✨ English &amp; World GK Studio Deck (/texttovideo-studio-quiz)</option>
+                <option value="gk_knowledge">🧠 GK Knowledge Quiz + Extra Info (/texttovideo-gk-knowledge)</option>
+                <option value="marker_quiz">🖍️ Marker Underline Quiz Shorts (/texttovideo-marker-quiz)</option>
+                <option value="loksewa_kinetic">⚡ Loksewa Kinetic QA (/texttovideo-loksewa-kinetic)</option>
+              </select>
+            </label>
+            <div id="fbPdfDynamicEndpointParams" style="display:contents;"></div>
+            <label class="field">
+              TTS Voice
+              <select id="fbPdfVoice">
+                <option value="Kore" selected>Kore (Clear Female)</option>
+                <option value="Puck">Puck (Energetic Male)</option>
+                <option value="Charon">Charon (Deep Male)</option>
+                <option value="Aoede">Aoede (Warm Female)</option>
+                <option value="Fenrir">Fenrir (Bold Male)</option>
+              </select>
+            </label>
+            <label class="field">
+              Countdown (sec)
+              <input id="fbPdfCountdown" type="number" min="1" max="15" step="0.5" value="5">
+            </label>
+            <label class="field">
+              Playback Speed
+              <input id="fbPdfSpeed" type="number" min="0.7" max="1.5" step="0.05" value="1.0">
+            </label>
+          </div>
+          <div class="row between" style="margin-top:12px; flex-wrap:wrap; gap:10px;">
+            <div class="row" style="flex-wrap:wrap; gap:10px;">
+              <label class="check-inline">
+                <input id="fbPdfUploadYt" type="checkbox">
+                Upload to YouTube
+              </label>
+              <label class="check-inline">
+                <input id="fbPdfUploadFb" type="checkbox">
+                Upload to Facebook
+              </label>
+              <select id="fbPdfFbPage" title="Choose which Facebook Page to post to" style="padding:5px 8px; font-size:12.5px;">
+                <option value="">FB Page: Default (Loksewa Automatic)</option>
+                <option value="912316931956561">Its My Turn</option>
+                <option value="109014670560862">GK IQ</option>
+                <option value="__custom__">Custom Page ID...</option>
+              </select>
+              <input id="fbPdfFbPageCustom" type="text" placeholder="Enter FB Page ID" style="display:none; width:155px; padding:5px 8px; font-size:12.5px;">
+            </div>
+            <div class="row" style="gap:8px; flex-wrap:wrap;">
+              <button id="btnFbRunAllParts" class="gold" type="button" style="display:none; font-weight:700; padding:9px 16px;">🎬 Render &amp; Post All Parts (1-by-1)</button>
+              <button id="btnFbSkipToNextPart" class="primary sm" type="button" style="display:none; font-weight:700;" title="Visually confirmed current part finished on HF/FB? Click to mark it done and immediately send the next part!">⏭ Current Done → Send Next Part</button>
+              <button id="btnFbStopAllParts" class="danger sm" type="button" style="display:none;">⏹ Stop After Current Part</button>
+            </div>
+          </div>
+          <div id="fbPdfLocalPartTracker" class="row between" style="margin-top:8px; padding-top:8px; border-top:1px solid #252536; font-size:12px; color:var(--mut);">
+            <span id="fbPdfPostedSummary">Saved locally: Next Part #3</span>
+            <button id="btnFbResetPartProgress" class="ghost sm" type="button" style="font-size:11px; padding:3px 8px;">↺ Reset Saved Parts</button>
+          </div>
+        </div>
         <div id="fbPdfExtractStatus" class="status-line" style="margin-bottom:8px;"></div>
         <div id="fbPdfResultBody" style="display:flex; flex-direction:column; gap:14px;"></div>
       </section>
     </div> <!-- /#modeFbPdf -->
+
+    <!-- ===================== MODE 7: VIRAL QUIZ REELS STUDIO ===================== -->
+    <div id="modeViralReels" class="mode-section">
+      <!-- 1. Episode Library -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🎯 Viral Loksewa Quiz Reel Episodes</h2>
+            <p class="panel-sub">First 4 episodes match your reference reels verbatim (with elevated signature themes). Add unlimited new episodes with AI or paste your own questions.</p>
+          </div>
+          <div class="row">
+            <select id="vrAudienceFilter" style="padding:4px 9px;font-size:12px;">
+              <option value="all">All Audiences</option>
+              <option value="ne">🇳🇵 Nepali (Loksewa)</option>
+              <option value="en">🌍 Global English</option>
+            </select>
+            <button id="btnVrNewEpisode" class="gold sm" type="button">+ New Episode</button>
+            <button id="btnVrDeleteEpisode" class="danger sm" type="button">🗑 Delete</button>
+          </div>
+        </div>
+        <div id="vrEpisodeList" class="set-tabs"></div>
+      </section>
+
+      <!-- 2. AI Episode Generator (Claude Browser / Gemini Browser / Gemini API) -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">✨ Generate New Viral Reel Episode with AI</h2>
+            <p class="panel-sub">Enter any Loksewa topic OR paste your own list of questions. AI writes the exact 4-card viral hook, underlined highlights, options, exam tags &amp; <code>याद राख्नुहोस्</code> cards.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field" style="grid-column: span 2;">
+            Topic / Episode Focus
+            <input id="vrAiTopic" type="text" placeholder="e.g. नेपालको भूगोल (हिमाल र नदी), मौलिक हक (भाग ३), बैंकिङ तथा अर्थतन्त्र">
+          </label>
+          <label class="field">
+            Series Tag (Top Right Pill)
+            <input id="vrAiSeriesTag" type="text" placeholder="e.g. नेपालको भूगोल · भाग १">
+          </label>
+          <label class="field">
+            Audience / Language
+            <select id="vrAiLang">
+              <option value="ne" selected>🇳🇵 Nepali (Loksewa)</option>
+              <option value="en">🌍 Global English</option>
+            </select>
+          </label>
+          <label class="field">
+            AI Provider
+            <select id="vrAiProvider">
+              <option value="claude" selected>🤖 Claude Browser (Default)</option>
+              <option value="gemini-browser">💎 Gemini Browser</option>
+              <option value="gemini-api">⚡ Gemini API</option>
+            </select>
+          </label>
+          <label class="field">
+            Format Style
+            <select id="vrAiFormat">
+              <option value="hybrid" selected>Hybrid (Practice + 📌 Past Exam Pivot)</option>
+              <option value="practice">Pure Practice (All 10 Practice)</option>
+            </select>
+          </label>
+          <label class="field">
+            Viral Hook Formula
+            <select id="vrAiHookStyle">
+              <option value="binary-trap" selected>Binary Trap (२१ कि २५? / बैंक १ कि २?)</option>
+              <option value="misconception">Misconception Callout (X भन्नुभयो भने गलत!)</option>
+              <option value="negative-marking">Negative Marking Warning (नम्बर गयो + नेगेटिभ!)</option>
+              <option value="series-callback">Series Callback (भाग १ आइसकेको छ...)</option>
+            </select>
+          </label>
+          <label class="field">
+            Questions
+            <select id="vrAiCount">
+              <option value="5">5 Questions</option>
+              <option value="8">8 Questions</option>
+              <option value="10" selected>10 Questions (Viral Standard)</option>
+              <option value="12">12 Questions</option>
+            </select>
+          </label>
+        </div>
+        <label class="field" style="margin-top:10px;">
+          Optional: Paste Your Own List of Questions (leave blank to let AI research &amp; write from Topic above)
+          <textarea id="vrAiRawQuestions" rows="3" placeholder="Paste any raw questions / MCQs / notes here — AI will format them into the exact viral reel structure..."></textarea>
+        </label>
+        <div class="row between" style="margin-top:10px;">
+          <div id="vrGenStatus" class="status-line"></div>
+          <button id="btnVrGenerateAi" class="magenta" type="button">✨ Generate Viral Reel Episode</button>
+        </div>
+      </section>
+
+      <!-- 3. Split Studio: Live 9:16 Preview + Style/Export + Visual Editor -->
+      <div style="display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start;">
+        <!-- Left Column: Live 9:16 Phone Preview + Export -->
+        <section class="panel" style="position:sticky;top:76px;display:flex;flex-direction:column;gap:12px;">
+          <div class="row between">
+            <h3 class="panel-title" style="font-size:14.5px;">📱 Live 9:16 Preview</h3>
+            <span id="vrTimeLabel" style="font-size:12px;color:var(--mut);font-family:monospace;">0:00 / 0:00</span>
+          </div>
+          <div style="width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:2px solid #353348;background:#000;box-shadow:0 12px 32px rgba(0,0,0,0.45);">
+            <iframe id="vrPlayerFrame" src="viral-reels/player.html" style="width:100%;height:100%;border:0;display:block;"></iframe>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button id="btnVrPlayPause" class="primary sm" type="button" style="min-width:86px;">▶ Play</button>
+            <input id="vrScrub" type="range" min="0" max="100" step="0.05" value="0" style="flex:1;padding:0;accent-color:var(--coral);">
+          </div>
+          <div id="vrScenePills" class="row" style="gap:5px;"></div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:2px 0;">
+          <div class="row" style="gap:8px;">
+            <button id="btnVrSave" class="ok sm" type="button" style="flex:1;">💾 Save Episode</button>
+            <button id="btnVrOpenColab" class="magenta sm" type="button" style="flex:1.4;" title="Creates Colab GPU notebook, pushes to GitHub, and opens Google Colab for 1080×1920 60fps MP4">📓 Open in Colab (60fps GPU)</button>
+          </div>
+          <div class="row" style="gap:8px;">
+            <select id="vrLocalFps" style="padding:5px 8px;font-size:12px;">
+              <option value="30" selected>30 fps (Fast PC)</option>
+              <option value="60">60 fps (Ultra Smooth)</option>
+            </select>
+            <button id="btnVrRenderLocal" class="gold sm" type="button" style="flex:1;">🎬 Render MP4 Locally</button>
+          </div>
+          <div id="vrExportStatus" class="status-line" style="font-size:12px;"></div>
+          <pre id="vrRenderLog" style="display:none;max-height:140px;overflow:auto;background:#0c0c12;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px;color:#b6e3ff;white-space:pre-wrap;margin:0;"></pre>
+          <div id="vrLocalVideoBox" style="display:none;border-top:1px solid var(--line);padding-top:10px;">
+            <video id="vrLocalVideo" controls style="width:100%;border-radius:10px;background:#000;max-height:360px;"></video>
+            <a id="vrLocalDownload" href="#" download style="display:block;margin-top:8px;text-decoration:none;">
+              <button class="ok sm" type="button" style="width:100%;">⬇ Download Rendered MP4</button>
+            </a>
+          </div>
+        </section>
+
+        <!-- Right Column: Theme/Style Settings + Hook + Pivot + Questions Editor -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel">
+            <h3 class="panel-title" style="margin-bottom:10px;">🎨 Theme, Brand &amp; Voice Settings</h3>
+            <div class="form-grid">
+              <label class="field" style="grid-column: span 2;">
+                Episode Title
+                <input id="vrEpTitle" type="text">
+              </label>
+              <label class="field">
+                Channel / Brand Name
+                <input id="vrBrandName" type="text" value="General Knowledge">
+              </label>
+              <label class="field">
+                Series Pill Tag
+                <input id="vrSeriesTag" type="text">
+              </label>
+              <label class="field">
+                Visual Theme
+                <select id="vrTheme">
+                  <option value="royal-cobalt">🔵 Royal Cobalt &amp; Emerald (Signature Default)</option>
+                  <option value="emerald-ivory">🟢 Forest Emerald &amp; Warm Gold</option>
+                  <option value="midnight-indigo">🌙 Midnight Obsidian &amp; Cyan (Dark Mode)</option>
+                  <option value="royal-plum">🟣 Royal Plum &amp; Magenta</option>
+                  <option value="sunset-terracotta">🟠 Sunset Terracotta &amp; Deep Teal</option>
+                  <option value="graphite-mono">⚫ Graphite Editorial &amp; Sapphire</option>
+                </select>
+              </label>
+              <label class="field">
+                Progress Indicator
+                <select id="vrProgressStyle">
+                  <option value="counter">Counter (१ / १०)</option>
+                  <option value="dots">Progress Dots (•••••)</option>
+                </select>
+              </label>
+              <label class="field">
+                Outro CTA Button
+                <select id="vrCtaAction">
+                  <option value="फलो">+ फलो (Facebook)</option>
+                  <option value="सब्स्क्राइब">+ सब्स्क्राइब (YouTube)</option>
+                </select>
+              </label>
+              <label class="field">
+                Gemini TTS Voice
+                <select id="vrVoice">
+                  <option value="Kore">Kore (Female · Clear)</option>
+                  <option value="Aoede">Aoede (Female · Warm)</option>
+                  <option value="Charon">Charon (Male · Deep)</option>
+                  <option value="Puck">Puck (Male · Energetic)</option>
+                  <option value="Fenrir">Fenrir (Male · Bold)</option>
+                </select>
+              </label>
+              <label class="field">
+                Voice Speed
+                <input id="vrSpeed" type="number" min="0.85" max="1.35" step="0.02" value="1.04">
+              </label>
+              <label class="field">
+                Thinking Countdown (s)
+                <input id="vrThinkSec" type="number" min="1.5" max="5" step="0.1" value="2.4">
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3 class="panel-title" style="margin-bottom:10px;">🎣 4-Card Viral Hook</h3>
+            <div id="vrHookEditor" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;"></div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
+              <label class="check-inline">
+                <input id="vrPivotEnable" type="checkbox">
+                <strong>Enable Mid-Video Pivot Card</strong> ("अभ्यास सकियो → अब पालो लोकसेवाले सोधेका प्रश्नहरूको")
+              </label>
+              <div id="vrPivotFields" class="form-grid" style="display:none;margin-top:8px;">
+                <label class="field">
+                  Insert Pivot After Question #
+                  <input id="vrPivotAfter" type="number" min="1" max="14" value="5">
+                </label>
+                <label class="field" style="grid-column: span 2;">
+                  Pivot Top Pill Label
+                  <input id="vrPivotPill" type="text" placeholder="लोकसेवामा सोधिएका प्रश्न · ६ – १०">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">📝 Questions &amp; 💡 याद राख्नुहोस् Cards</h3>
+              <div class="row" style="gap:7px;">
+                <select id="vrFactCheckProvider" style="padding:4px 8px;font-size:12px;" title="Choose AI browser to fact-check all questions, answers & remember facts">
+                  <option value="claude">🤖 Claude Browser</option>
+                  <option value="gemini-browser">💎 Gemini Browser</option>
+                  <option value="chatgpt-browser">💬 ChatGPT Browser</option>
+                </select>
+                <button id="btnVrFactCheck" class="primary sm" type="button">🛡️ Fact-Check Episode</button>
+                <button id="btnVrAddQuestion" class="gold sm" type="button">+ Add Question</button>
+              </div>
+            </div>
+            <div id="vrFactCheckStatus" class="status-line" style="font-size:12.5px;margin-bottom:6px;"></div>
+            <div id="vrFactCheckReport" style="display:none;margin-bottom:12px;background:#11131d;border:1px solid #353852;border-radius:11px;padding:12px;"></div>
+            <div id="vrQuestionsEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+        </div>
+      </div>
+    </div> <!-- /#modeViralReels -->
 
     <!-- 5. GENERATED VIDEO PREVIEW & HISTORY -->
     <section class="panel">
@@ -1966,6 +2290,7 @@
   <script src="english-ui.js"></script>
   <script src="topic-banks-ui.js"></script>
   <script src="fb-pdf-ui.js"></script>
+  <script src="viral-reels-ui.js"></script>
   <script>
     (() => {
       const STORAGE_SETS_KEY = 'loksewa_sheet_sets_v3';
@@ -2423,58 +2748,73 @@
       }
 
       function renderDynamicEndpointParams() {
-        const host = $('dynamicEndpointParams');
-        host.innerHTML = '';
+        const hosts = [$('dynamicEndpointParams'), $('fbPdfDynamicEndpointParams')].filter(Boolean);
         const ep = getSelectedEndpointDef();
         const params = Array.isArray(ep?.params) ? ep.params : [];
         if (!endpointParamValues[ep.id]) endpointParamValues[ep.id] = {};
         const savedMap = endpointParamValues[ep.id];
 
-        for (const p of params) {
-          const key = p.key;
-          if (!key) continue;
-          const curVal = savedMap[key] !== undefined ? savedMap[key] : p.default;
-          savedMap[key] = curVal;
+        for (const host of hosts) {
+          host.innerHTML = '';
+          for (const p of params) {
+            const key = p.key;
+            if (!key) continue;
+            const curVal = savedMap[key] !== undefined ? savedMap[key] : p.default;
+            savedMap[key] = curVal;
 
-          const field = document.createElement('label');
-          field.className = 'field';
-          const lblText = document.createTextNode(p.label || key);
-          field.appendChild(lblText);
+            const field = document.createElement('label');
+            field.className = 'field';
+            field.appendChild(document.createTextNode(p.label || key));
 
-          if (p.type === 'select' && Array.isArray(p.options)) {
-            const s = document.createElement('select');
-            for (const o of p.options) {
-              const opt = document.createElement('option');
-              opt.value = String(o.value ?? '');
-              opt.textContent = String(o.label ?? o.value ?? '');
-              s.appendChild(opt);
+            const syncPeers = (val) => {
+              for (const otherHost of hosts) {
+                if (otherHost === host) continue;
+                const peer = otherHost.querySelector(`[data-ep-param="${key}"]`);
+                if (peer) peer.value = String(val);
+              }
+            };
+
+            if (p.type === 'select' && Array.isArray(p.options)) {
+              const s = document.createElement('select');
+              s.dataset.epParam = key;
+              for (const o of p.options) {
+                const opt = document.createElement('option');
+                opt.value = String(o.value ?? '');
+                opt.textContent = String(o.label ?? o.value ?? '');
+                s.appendChild(opt);
+              }
+              if (curVal !== undefined) s.value = String(curVal);
+              s.addEventListener('change', () => {
+                savedMap[key] = s.value;
+                syncPeers(s.value);
+                persistCfg();
+              });
+              field.appendChild(s);
+            } else if (p.type === 'bool') {
+              const s = document.createElement('select');
+              s.dataset.epParam = key;
+              s.innerHTML = '<option value="true">Yes (Enabled)</option><option value="false">No (Disabled)</option>';
+              s.value = curVal === false ? 'false' : 'true';
+              s.addEventListener('change', () => {
+                savedMap[key] = s.value === 'true';
+                syncPeers(s.value);
+                persistCfg();
+              });
+              field.appendChild(s);
+            } else {
+              const inp = document.createElement('input');
+              inp.dataset.epParam = key;
+              inp.type = p.type === 'number' ? 'number' : 'text';
+              inp.value = curVal !== undefined ? String(curVal) : '';
+              inp.addEventListener('input', () => {
+                savedMap[key] = p.type === 'number' ? Number(inp.value) : inp.value;
+                syncPeers(inp.value);
+                persistCfg();
+              });
+              field.appendChild(inp);
             }
-            if (curVal !== undefined) s.value = String(curVal);
-            s.addEventListener('change', () => {
-              savedMap[key] = s.value;
-              persistCfg();
-            });
-            field.appendChild(s);
-          } else if (p.type === 'bool') {
-            const s = document.createElement('select');
-            s.innerHTML = '<option value="true">Yes (Enabled)</option><option value="false">No (Disabled)</option>';
-            s.value = curVal === false ? 'false' : 'true';
-            s.addEventListener('change', () => {
-              savedMap[key] = s.value === 'true';
-              persistCfg();
-            });
-            field.appendChild(s);
-          } else {
-            const inp = document.createElement('input');
-            inp.type = p.type === 'number' ? 'number' : 'text';
-            inp.value = curVal !== undefined ? String(curVal) : '';
-            inp.addEventListener('input', () => {
-              savedMap[key] = p.type === 'number' ? Number(inp.value) : inp.value;
-              persistCfg();
-            });
-            field.appendChild(inp);
+            host.appendChild(field);
           }
-          host.appendChild(field);
         }
       }
 
@@ -3862,19 +4202,22 @@
         const isEn = mode === 'english';
         const isTb = mode === 'topic-banks';
         const isFbPdf = mode === 'fb-pdf';
-        const isGk = !isKin && !isGp && !isEn && !isTb && !isFbPdf;
+        const isVr = mode === 'viral-reels';
+        const isGk = !isKin && !isGp && !isEn && !isTb && !isFbPdf && !isVr;
         $('modeGk').classList.toggle('active', isGk);
         $('modeGorkhapatra').classList.toggle('active', isGp);
         $('modeEnglish')?.classList.toggle('active', isEn);
         $('modeTopicBanks')?.classList.toggle('active', isTb);
         $('modeKinetic').classList.toggle('active', isKin);
         $('modeFbPdf')?.classList.toggle('active', isFbPdf);
+        $('modeViralReels')?.classList.toggle('active', isVr);
         $('tabModeGk').classList.toggle('active', isGk);
         $('tabModeGorkhapatra').classList.toggle('active', isGp);
         $('tabModeEnglish')?.classList.toggle('active', isEn);
         $('tabModeTopicBanks')?.classList.toggle('active', isTb);
         $('tabModeKinetic').classList.toggle('active', isKin);
         $('tabModeFbPdf')?.classList.toggle('active', isFbPdf);
+        $('tabModeViralReels')?.classList.toggle('active', isVr);
         if (isGp && typeof window.__gorkhapatraOnTabOpen === 'function') {
           window.__gorkhapatraOnTabOpen();
         }
@@ -3887,6 +4230,9 @@
         if (isFbPdf && typeof window.__fbPdfOnTabOpen === 'function') {
           window.__fbPdfOnTabOpen();
         }
+        if (isVr && typeof window.__viralReelsOnTabOpen === 'function') {
+          window.__viralReelsOnTabOpen();
+        }
       }
       $('tabModeGk').addEventListener('click', () => switchStudioMode('gk'));
       $('tabModeGorkhapatra').addEventListener('click', () => switchStudioMode('gorkhapatra'));
@@ -3894,6 +4240,7 @@
       $('tabModeTopicBanks')?.addEventListener('click', () => switchStudioMode('topic-banks'));
       $('tabModeKinetic').addEventListener('click', () => switchStudioMode('kinetic'));
       $('tabModeFbPdf')?.addEventListener('click', () => switchStudioMode('fb-pdf'));
+      $('tabModeViralReels')?.addEventListener('click', () => switchStudioMode('viral-reels'));
       $('btnOpenGorkhapatra')?.addEventListener('click', () => switchStudioMode('gorkhapatra'));
       $('btnOpenEnglish')?.addEventListener('click', () => switchStudioMode('english'));
 
@@ -3943,6 +4290,115 @@
         await refreshServerState();
         showVideo(url, filename, size, caption);
         $('videoPlayer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      // Sequential 1-part render & post hook used by FB-PDF "Render & Post All Parts (1-by-1)"
+      // Uses non-blocking background job + 3s polling so Chrome never hangs on 3-8 min HF renders!
+      window.__loksewaSendPartToServer = async ({
+        setId,
+        title,
+        partLabel = 'भाग-१',
+        questions = [],
+        useCloudflareFallback = true,
+        endpointId = '',
+        voice = '',
+        countdownSeconds = null,
+        playbackSpeed = null,
+        uploadToYoutube = null,
+        uploadToFacebook = null,
+        pageId = null,
+        onTick = null,
+        shouldSkip = null,
+      }) => {
+        const spaceUrl = $('hfSpaceUrl').value.trim();
+        const bearerToken = $('hfToken').value.trim();
+        if (endpointId && $('vidEndpoint')) {
+          $('vidEndpoint').value = endpointId;
+        }
+        const ep = getSelectedEndpointDef();
+        const extraParams = {
+          ...(ep.default_params || {}),
+          ...(endpointParamValues[ep.id] || {})
+        };
+        persistCfg();
+
+        const questionsPayload = (questions || []).map(q => ({
+          question: q.question,
+          options: ep.include_options === false ? undefined : (q.options || []).map(o => String(o || '').trim()).filter(Boolean),
+          answer: q.answer,
+          ...(Array.isArray(q.related_info) && q.related_info.length ? { related_info: q.related_info } : {}),
+          ...(q.related_title ? { related_title: q.related_title } : {}),
+          ...(q.hub_label ? { hub_label: q.hub_label } : {})
+        }));
+
+        const resolvedPageId = pageId !== null
+          ? (String(pageId || '').trim() || undefined)
+          : (getSelectedFbPageId('vidFbPage', 'vidFbPageCustom') || undefined);
+
+        const startRes = await fetch('/api/loksewa/send-to-server-job', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            spaceUrl,
+            bearerToken,
+            endpointMode: ep.id === 'loksewa_kinetic' ? 'kinetic' : ep.id,
+            endpointPath: ep.path,
+            outputPrefix: ep.output_prefix || ep.id,
+            extraParams,
+            setId: setId || `fb-batch-${Date.now().toString(36)}`,
+            title: String(title || '').trim() || 'पुराना प्रश्न Facebook मा भेटिएका',
+            part_label: partLabel,
+            voice: voice || $('vidVoice').value,
+            countdown_seconds: Number(countdownSeconds ?? $('vidCountdown').value) || 5,
+            playback_speed: Number(playbackSpeed ?? $('vidSpeed').value) || 1.0,
+            show_hand_images: extraParams.show_hand_images !== false,
+            use_cloudflare_images: Boolean(useCloudflareFallback || $('chkAllowFallback').checked),
+            uploadToYoutube: uploadToYoutube !== null ? Boolean(uploadToYoutube) : $('chkUploadYt').checked,
+            uploadToFacebook: uploadToFacebook !== null ? Boolean(uploadToFacebook) : $('chkUploadFb').checked,
+            pageId: resolvedPageId,
+            questions: questionsPayload
+          })
+        });
+        const startData = await startRes.json().catch(() => ({}));
+        if (!startRes.ok || !startData.ok || !startData.jobId) {
+          throw new Error(startData.error || `Failed to start server job (HTTP ${startRes.status})`);
+        }
+
+        const jobId = startData.jobId;
+        const deadline = Date.now() + 16 * 60 * 1000;
+        let data = null;
+        while (Date.now() < deadline) {
+          if (typeof shouldSkip === 'function' && shouldSkip()) {
+            return { ok: true, skippedManually: true, filename: `${partLabel} (marked done manually)` };
+          }
+          await new Promise(r => setTimeout(r, 2500));
+          if (typeof shouldSkip === 'function' && shouldSkip()) {
+            return { ok: true, skippedManually: true, filename: `${partLabel} (marked done manually)` };
+          }
+          const pollRes = await fetch(`/api/loksewa/send-to-server-job/${encodeURIComponent(jobId)}`);
+          const poll = await pollRes.json().catch(() => ({}));
+          if (!pollRes.ok || !poll.ok) {
+            throw new Error(poll.error || `Job poll failed (HTTP ${pollRes.status})`);
+          }
+          if (typeof onTick === 'function') {
+            try { onTick(poll.elapsedSec || 0); } catch {}
+          }
+          if (poll.status === 'done') {
+            data = poll.result || { ok: true };
+            break;
+          }
+          if (poll.status === 'error') {
+            throw new Error(poll.error || 'Server video generation failed.');
+          }
+        }
+        if (!data) {
+          throw new Error('Timed out waiting for Hugging Face server after 16 minutes.');
+        }
+        await refreshServerState();
+        if (data.videoUrl) {
+          showVideo(data.videoUrl, data.filename, data.size, data.caption);
+        }
+        return data;
       };
 
       $('btnGkSelectAll')?.addEventListener('click', () => {
