@@ -1,0 +1,237 @@
+{
+  "totalDuration": 246.982,
+  "scenes": [
+    {
+      "type": "hook",
+      "start": 0.0,
+      "end": 15.702,
+      "cardTimes": [
+        0.0,
+        4.808,
+        10.577,
+        14.423
+      ]
+    },
+    {
+      "type": "question",
+      "index": 0,
+      "start": 15.702,
+      "qTextStart": 17.184,
+      "optStarts": [
+        20.646,
+        22.28,
+        23.723,
+        25.069
+      ],
+      "thinkStart": 26.475,
+      "thinkEnd": 28.875,
+      "end": 37.41,
+      "revealPrepStart": 28.915,
+      "revealStart": 29.877,
+      "rememberStart": 31.487,
+      "remTimes": [
+        31.607
+      ]
+    },
+    {
+      "type": "question",
+      "index": 1,
+      "start": 37.41,
+      "qTextStart": 38.892,
+      "optStarts": [
+        41.873,
+        43.219,
+        44.758,
+        46.104
+      ],
+      "thinkStart": 47.414,
+      "thinkEnd": 49.814,
+      "end": 57.676,
+      "revealPrepStart": 49.854,
+      "revealStart": 50.816,
+      "rememberStart": 52.522,
+      "remTimes": [
+        52.642
+      ]
+    },
+    {
+      "type": "question",
+      "index": 2,
+      "start": 57.676,
+      "qTextStart": 59.158,
+      "optStarts": [
+        62.043,
+        63.678,
+        65.408,
+        67.043
+      ],
+      "thinkStart": 68.738,
+      "thinkEnd": 71.138,
+      "end": 81.5,
+      "revealPrepStart": 71.178,
+      "revealStart": 72.14,
+      "rememberStart": 73.846,
+      "remTimes": [
+        73.966
+      ]
+    },
+    {
+      "type": "question",
+      "index": 3,
+      "start": 81.5,
+      "qTextStart": 83.078,
+      "optStarts": [
+        86.155,
+        88.271,
+        90.002,
+        91.828
+      ],
+      "thinkStart": 93.331,
+      "thinkEnd": 95.731,
+      "end": 103.785,
+      "revealPrepStart": 95.771,
+      "revealStart": 96.54,
+      "rememberStart": 98.343,
+      "remTimes": [
+        98.463
+      ]
+    },
+    {
+      "type": "question",
+      "index": 4,
+      "start": 103.785,
+      "qTextStart": 105.363,
+      "optStarts": [
+        107.863,
+        109.979,
+        111.998,
+        113.921
+      ],
+      "thinkStart": 115.616,
+      "thinkEnd": 118.016,
+      "end": 129.339,
+      "revealPrepStart": 118.056,
+      "revealStart": 118.729,
+      "rememberStart": 121.013,
+      "remTimes": [
+        121.133
+      ]
+    },
+    {
+      "type": "question",
+      "index": 5,
+      "start": 129.339,
+      "qTextStart": 130.821,
+      "optStarts": [
+        134.283,
+        136.398,
+        138.225,
+        139.86
+      ],
+      "thinkStart": 141.975,
+      "thinkEnd": 144.375,
+      "end": 154.256,
+      "revealPrepStart": 144.415,
+      "revealStart": 145.184,
+      "rememberStart": 146.987,
+      "remTimes": [
+        147.107
+      ]
+    },
+    {
+      "type": "question",
+      "index": 6,
+      "start": 154.256,
+      "qTextStart": 155.642,
+      "optStarts": [
+        159.777,
+        160.931,
+        162.181,
+        163.142
+      ],
+      "thinkStart": 164.969,
+      "thinkEnd": 167.369,
+      "end": 174.942,
+      "revealPrepStart": 167.409,
+      "revealStart": 168.467,
+      "rememberStart": 169.885,
+      "remTimes": [
+        170.005
+      ]
+    },
+    {
+      "type": "question",
+      "index": 7,
+      "start": 174.942,
+      "qTextStart": 176.328,
+      "optStarts": [
+        180.847,
+        182.963,
+        184.79,
+        186.617
+      ],
+      "thinkStart": 189.177,
+      "thinkEnd": 191.577,
+      "end": 202.323,
+      "revealPrepStart": 191.617,
+      "revealStart": 192.675,
+      "rememberStart": 195.247,
+      "remTimes": [
+        195.367
+      ]
+    },
+    {
+      "type": "question",
+      "index": 8,
+      "start": 202.323,
+      "qTextStart": 203.613,
+      "optStarts": [
+        207.363,
+        209.286,
+        211.209,
+        212.94
+      ],
+      "thinkStart": 215.632,
+      "thinkEnd": 218.032,
+      "end": 229.067,
+      "revealPrepStart": 218.072,
+      "revealStart": 219.13,
+      "rememberStart": 221.125,
+      "remTimes": [
+        221.245
+      ]
+    },
+    {
+      "type": "question",
+      "index": 9,
+      "start": 229.067,
+      "qTextStart": 230.934,
+      "optStarts": [
+        233.626,
+        237.953,
+        241.799,
+        242.857
+      ],
+      "thinkStart": 242.882,
+      "thinkEnd": 245.282,
+      "end": 245.982,
+      "revealPrepStart": 245.322,
+      "revealStart": 245.322,
+      "rememberStart": 246.472,
+      "remTimes": [
+        245.322
+      ]
+    },
+    {
+      "type": "outro",
+      "start": 245.982,
+      "end": 246.982,
+      "cardTimes": [
+        246.022,
+        246.022,
+        246.022,
+        246.022
+      ]
+    }
+  ]
+}

@@ -47,3 +47,10 @@
 /projects/agent-router-checkin/state.json.tmp
 /projects/loksewa-sheet/fb-pdf/config.json
 /projects/loksewa-sheet/fb-pdf/pdfs/
+/projects/iqworks/.firebase-sa.json
+/projects/iqworks/firestore-iq-bank.json
+/projects/iqworks/.hf-config.json
+/projects/iqworks/tts-cache/
+*.wav
+__pycache__/
+*.pyc

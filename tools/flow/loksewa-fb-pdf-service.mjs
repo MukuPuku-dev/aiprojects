@@ -1,15 +1,31 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { callGeminiInBrowser } from './gemini-browser.mjs';
+import { callClaudeInBrowser } from './claude-browser.mjs';
 import { callGeminiText } from './explainer-service.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PY_SCRIPT = path.join(HERE, 'fb_to_pdf.py');
+const PY_SPLIT_SCRIPT = path.join(HERE, 'pdf_split.py');
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com';
 const INLINE_PDF_MAX_BYTES = 16 * 1024 * 1024; // 16 MB inline threshold; larger PDFs use Gemini Files API
+
+export const VALID_ENGINES = ['gemini-api', 'gemini-browser', 'claude-browser'];
+export const DEFAULT_PAGES_PER_BATCH = 2;
+const liveExtractionProgress = new Map();
+
+export function getFbPdfExtractionProgress(itemId) {
+  return liveExtractionProgress.get(String(itemId || '')) || null;
+}
+
+function normalizeEngine(engine) {
+  const clean = String(engine || '').trim().toLowerCase();
+  return VALID_ENGINES.includes(clean) ? clean : 'gemini-api';
+}
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 export const GEMINI_MODELS = [
@@ -181,10 +197,11 @@ export function getPublicFbPdfConfig(root) {
     keyCount: cfg.keyCount,
     keySource: cfg.keySource,
     maskedKey,
-    defaultEngine: cfg.defaultEngine === 'gemini-browser' ? 'gemini-browser' : 'gemini-api',
+    defaultEngine: normalizeEngine(cfg.defaultEngine),
     defaultModel: GEMINI_MODELS.includes(cfg.defaultModel) ? cfg.defaultModel : DEFAULT_GEMINI_MODEL,
     addLinksByDefault: Boolean(cfg.addLinksByDefault),
     models: GEMINI_MODELS,
+    engines: VALID_ENGINES,
   };
 }
 
@@ -203,7 +220,7 @@ export function saveFbPdfConfig(root, patch = {}) {
   if (patch.clearApiKey === true) {
     next.geminiApiKey = '';
   }
-  if (patch.defaultEngine === 'gemini-api' || patch.defaultEngine === 'gemini-browser') {
+  if (VALID_ENGINES.includes(patch.defaultEngine)) {
     next.defaultEngine = patch.defaultEngine;
   }
   if (typeof patch.defaultModel === 'string' && GEMINI_MODELS.includes(patch.defaultModel)) {
@@ -375,16 +392,20 @@ export function saveUploadedPdfToLibrary(root, { filename = 'document.pdf', base
   };
 }
 
-export function buildPdfExtractionPrompt({ contentType = 'auto', language = 'auto', customInstruction = '' } = {}) {
+export function buildPdfExtractionPrompt({ contentType = 'auto', language = 'auto', customInstruction = '', pageRangeLabel = '' } = {}) {
   const langRule = language === 'Nepali'
     ? 'Output all extracted questions, answers, headings, and notes in clean Nepali (Devanagari script).'
     : language === 'English'
       ? 'Output all extracted questions, answers, headings, and notes in clear English.'
       : 'Preserve the original language of the PDF (Nepali Devanagari if the document is in Nepali, English if in English, or bilingual if mixed).';
 
-  const extra = String(customInstruction || '').trim()
+  const pageScopeNote = pageRangeLabel
+    ? `\nCRITICAL COMPLETENESS RULE: This attachment contains ${pageRangeLabel} of a larger study PDF. Extract EVERY SINGLE question, answer, and fact visible on these pages from top to bottom. Do NOT summarize, do NOT sample, and do NOT stop after 15–20 questions if more are shown on these pages.`
+    : '\nCRITICAL COMPLETENESS RULE: Extract EVERY SINGLE question, answer, and fact visible across all pages from top to bottom. Do NOT summarize, do NOT sample, and do NOT stop early.';
+
+  const extra = (String(customInstruction || '').trim()
     ? `\nAdditional user instruction: ${String(customInstruction).trim()}`
-    : '';
+    : '') + pageScopeNote;
 
   if (contentType === 'gk') {
     return `You are an expert Nepal Loksewa Aayog & GK content extractor.
@@ -723,6 +744,7 @@ async function callSingleGeminiApiWithPdf({ pdfAbsPath, prompt, apiKey, model, f
         ],
         generationConfig: {
           temperature: 0.2,
+          maxOutputTokens: 65536,
           responseMimeType: 'application/json',
         },
       }),
@@ -807,6 +829,107 @@ export async function callGeminiApiWithPdf({ pdfAbsPath, prompt, apiKey, apiKeys
   throw lastErr || new Error('All configured Gemini API keys/models failed today. Try switching Engine to "Gemini Browser".');
 }
 
+function runPythonSplitPdf(pdfAbsPath, outDir, pagesPerChunk = DEFAULT_PAGES_PER_BATCH) {
+  return new Promise((resolve, reject) => {
+    const args = [PY_SPLIT_SCRIPT, '--input', pdfAbsPath, '--out-dir', outDir, '--pages-per-chunk', String(pagesPerChunk)];
+    const proc = spawn('python', args, { windowsHide: true });
+    let stdout = '';
+    let stderr = '';
+    proc.stdout.on('data', d => { stdout += d.toString('utf8'); });
+    proc.stderr.on('data', d => { stderr += d.toString('utf8'); });
+    proc.on('error', err => reject(err));
+    proc.on('close', code => {
+      const lastLine = stdout.trim().split(/\r?\n/).filter(Boolean).pop() || '';
+      try {
+        const parsed = JSON.parse(lastLine);
+        if (code === 0 && parsed?.ok && Array.isArray(parsed.chunks)) return resolve(parsed);
+        return reject(new Error(parsed?.error || stderr.trim() || `pdf_split.py exited ${code}`));
+      } catch {
+        return reject(new Error(stderr.trim() || stdout.trim() || `pdf_split.py exited ${code}`));
+      }
+    });
+  });
+}
+
+function normKey(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[\s\p{P}]+/gu, ' ')
+    .trim();
+}
+
+export function mergeExtractionPayloads(payloads = [], fallbackTitle = 'Extracted Study Material') {
+  const list = (Array.isArray(payloads) ? payloads : []).filter(Boolean);
+  if (!list.length) return normalizeExtractionPayload({ title: fallbackTitle });
+  if (list.length === 1) return normalizeExtractionPayload(list[0]);
+
+  const gkQuestions = [];
+  const seenGk = new Set();
+  const subjectiveQas = [];
+  const seenSubj = new Set();
+  const keyFacts = [];
+  const seenFacts = new Set();
+  const sections = [];
+  const tables = [];
+  const summaries = [];
+  let title = '';
+  let language = '';
+
+  for (const raw of list) {
+    const p = normalizeExtractionPayload(raw);
+    if (!title && p.title && p.title !== 'Extracted Study Material' && p.title !== 'Extracted Notes') {
+      title = p.title;
+    }
+    if (!language && p.language && p.language !== 'auto') {
+      language = p.language;
+    }
+    if (p.summary && !summaries.includes(p.summary)) {
+      summaries.push(p.summary);
+    }
+    for (const q of p.gkQuestions || []) {
+      const k = normKey(q.question);
+      if (k && !seenGk.has(k)) {
+        seenGk.add(k);
+        gkQuestions.push(q);
+      }
+    }
+    for (const qa of p.subjectiveQas || []) {
+      const k = normKey(qa.question);
+      if (k && !seenSubj.has(k)) {
+        seenSubj.add(k);
+        subjectiveQas.push(qa);
+      }
+    }
+    for (const f of p.keyFacts || []) {
+      const k = normKey(f);
+      if (k && !seenFacts.has(k)) {
+        seenFacts.add(k);
+        keyFacts.push(f);
+      }
+    }
+    for (const sec of p.sections || []) sections.push(sec);
+    for (const tbl of p.tables || []) tables.push(tbl);
+  }
+
+  let detectedType = 'info';
+  if (gkQuestions.length && (subjectiveQas.length || sections.length)) detectedType = 'mixed';
+  else if (gkQuestions.length) detectedType = 'gk';
+  else if (subjectiveQas.length) detectedType = 'subjective';
+
+  return {
+    detectedType,
+    title: title || fallbackTitle,
+    language: language || 'Nepali',
+    summary: summaries[0] || '',
+    gkQuestions,
+    subjectiveQas,
+    keyFacts,
+    sections,
+    tables,
+    rawFallback: false,
+  };
+}
+
 export async function extractFromFbPdf(root, {
   itemId,
   engine = 'gemini-api',
@@ -815,6 +938,7 @@ export async function extractFromFbPdf(root, {
   customInstruction = '',
   model = '',
   apiKey = '',
+  pagesPerBatch = DEFAULT_PAGES_PER_BATCH,
 } = {}) {
   const items = readFbPdfLibrary(root);
   const idx = items.findIndex(i => i.id === itemId);
@@ -826,55 +950,163 @@ export async function extractFromFbPdf(root, {
   }
 
   const cfg = readFbPdfConfig(root);
-  const chosenEngine = engine === 'gemini-browser' ? 'gemini-browser' : 'gemini-api';
+  const chosenEngine = normalizeEngine(engine);
   const chosenModel = GEMINI_MODELS.includes(model) ? model : cfg.defaultModel;
+  const batchSize = Number(pagesPerBatch);
+  const useChunking = Number.isFinite(batchSize) ? batchSize > 0 : true;
+  const effectiveBatchPages = useChunking ? Math.max(1, Math.min(10, batchSize || DEFAULT_PAGES_PER_BATCH)) : 0;
 
-  const prompt = buildPdfExtractionPrompt({ contentType, language, customInstruction });
-  let rawText = '';
-  let modelUsed = chosenEngine === 'gemini-api' ? chosenModel : 'gemini-browser';
+  let tmpDir = null;
+  let chunks = [{ index: 0, startPage: 1, endPage: item.imageCount || 1, path: pdfAbsPath }];
+  let totalPages = item.imageCount || 1;
 
-  if (chosenEngine === 'gemini-browser') {
-    const out = await callGeminiInBrowser({
-      prompt,
-      filePaths: [pdfAbsPath],
-      log: msg => console.log(`[fb-pdf:gemini-browser] ${msg}`),
+  try {
+    if (useChunking) {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'loksewa-pdf-chunks-'));
+      try {
+        const splitRes = await runPythonSplitPdf(pdfAbsPath, tmpDir, effectiveBatchPages);
+        if (splitRes.chunks?.length > 1) {
+          chunks = splitRes.chunks;
+          totalPages = splitRes.totalPages;
+        } else {
+          totalPages = splitRes.totalPages || totalPages;
+        }
+      } catch (splitErr) {
+        console.warn(`[fb-pdf] PDF split unavailable (${splitErr.message}); falling back to single-shot PDF extraction.`);
+      }
+    }
+
+    const totalChunks = chunks.length;
+    const chunkResults = [];
+    const chunkErrors = [];
+    let modelUsed = chosenEngine === 'gemini-api' ? chosenModel : chosenEngine;
+
+    liveExtractionProgress.set(itemId, {
+      running: true,
+      engine: chosenEngine,
+      currentBatch: 0,
+      totalBatches: totalChunks,
+      totalPages,
+      gkCount: 0,
+      subjectiveCount: 0,
+      statusText: totalChunks > 1
+        ? `Splitting ${totalPages}-page PDF into ${totalChunks} batches (${effectiveBatchPages} pages/batch)…`
+        : `Extracting with ${chosenEngine}…`,
     });
-    rawText = out?.text || '';
-  } else {
-    const apiOut = await callGeminiApiWithPdf({
-      pdfAbsPath,
-      prompt,
-      apiKey: String(apiKey || '').trim(),
-      apiKeys: cfg.apiKeys,
-      model: chosenModel,
-    });
-    rawText = apiOut.text;
-    modelUsed = apiOut.modelUsed || chosenModel;
+
+    for (let c = 0; c < totalChunks; c++) {
+      const ch = chunks[c];
+      const pageRangeLabel = totalChunks > 1
+        ? `Pages ${ch.startPage}–${ch.endPage} of ${totalPages} (Batch ${c + 1}/${totalChunks})`
+        : '';
+      const prompt = buildPdfExtractionPrompt({ contentType, language, customInstruction, pageRangeLabel });
+
+      const currentMergedPreview = mergeExtractionPayloads(chunkResults, item.title);
+      liveExtractionProgress.set(itemId, {
+        running: true,
+        engine: chosenEngine,
+        currentBatch: c + 1,
+        totalBatches: totalChunks,
+        totalPages,
+        gkCount: currentMergedPreview.gkQuestions.length,
+        subjectiveCount: currentMergedPreview.subjectiveQas.length,
+        statusText: totalChunks > 1
+          ? `Batch ${c + 1}/${totalChunks} (Pages ${ch.startPage}–${ch.endPage} of ${totalPages}) · ${currentMergedPreview.gkQuestions.length} GK MCQs so far…`
+          : `Extracting with ${chosenEngine}…`,
+      });
+
+      try {
+        let rawText = '';
+        if (chosenEngine === 'gemini-browser') {
+          const out = await callGeminiInBrowser({
+            prompt,
+            filePaths: [ch.path],
+            log: msg => console.log(`[fb-pdf:gemini-browser ${c + 1}/${totalChunks}] ${msg}`),
+          });
+          rawText = out?.text || '';
+        } else if (chosenEngine === 'claude-browser') {
+          const out = await callClaudeInBrowser({
+            prompt,
+            filePaths: [ch.path],
+            log: msg => console.log(`[fb-pdf:claude-browser ${c + 1}/${totalChunks}] ${msg}`),
+          });
+          rawText = out?.text || '';
+        } else {
+          const apiOut = await callGeminiApiWithPdf({
+            pdfAbsPath: ch.path,
+            prompt,
+            apiKey: String(apiKey || '').trim(),
+            apiKeys: cfg.apiKeys,
+            model: chosenModel,
+          });
+          rawText = apiOut.text;
+          modelUsed = apiOut.modelUsed || chosenModel;
+        }
+
+        const parsed = extractJsonObjectFromText(rawText);
+        const norm = normalizeExtractionPayload(parsed);
+        chunkResults.push(norm);
+
+        // Save incremental progress so partial batches are never lost
+        const mergedSoFar = mergeExtractionPayloads(chunkResults, item.title);
+        const partialRecord = {
+          ...mergedSoFar,
+          engine: chosenEngine,
+          model: modelUsed,
+          contentTypeRequested: contentType,
+          totalPages,
+          batchesCompleted: chunkResults.length,
+          totalBatches: totalChunks,
+          extractedAt: new Date().toISOString(),
+        };
+        const latestLib = readFbPdfLibrary(root);
+        const latestIdx = latestLib.findIndex(i => i.id === itemId);
+        if (latestIdx >= 0) {
+          latestLib[latestIdx] = { ...latestLib[latestIdx], extraction: partialRecord };
+          writeFbPdfLibrary(root, latestLib);
+        }
+        console.log(`[fb-pdf] Batch ${c + 1}/${totalChunks} (Pages ${ch.startPage}–${ch.endPage}): +${norm.gkQuestions.length} GK MCQs (total: ${mergedSoFar.gkQuestions.length})`);
+      } catch (batchErr) {
+        chunkErrors.push(`Pages ${ch.startPage}–${ch.endPage}: ${batchErr.message}`);
+        console.warn(`[fb-pdf] Batch ${c + 1}/${totalChunks} failed: ${batchErr.message}`);
+        if (totalChunks === 1 || chunkResults.length === 0) {
+          throw batchErr;
+        }
+      }
+    }
+
+    const merged = mergeExtractionPayloads(chunkResults, item.title);
+    const extractionRecord = {
+      ...merged,
+      engine: chosenEngine,
+      model: modelUsed,
+      contentTypeRequested: contentType,
+      totalPages,
+      batchesCompleted: chunkResults.length,
+      totalBatches: totalChunks,
+      ...(chunkErrors.length ? { batchWarnings: chunkErrors } : {}),
+      extractedAt: new Date().toISOString(),
+    };
+
+    const finalLib = readFbPdfLibrary(root);
+    const finalIdx = finalLib.findIndex(i => i.id === itemId);
+    if (finalIdx >= 0) {
+      finalLib[finalIdx] = { ...finalLib[finalIdx], extraction: extractionRecord };
+      writeFbPdfLibrary(root, finalLib);
+    }
+
+    return {
+      ok: true,
+      item: readFbPdfLibrary(root).find(i => i.id === itemId),
+      extraction: extractionRecord,
+      library: readFbPdfLibrary(root),
+    };
+  } finally {
+    liveExtractionProgress.delete(itemId);
+    if (tmpDir) {
+      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+    }
   }
-
-  const parsed = extractJsonObjectFromText(rawText);
-  const normalized = normalizeExtractionPayload(parsed);
-
-  const extractionRecord = {
-    ...normalized,
-    engine: chosenEngine,
-    model: modelUsed,
-    contentTypeRequested: contentType,
-    extractedAt: new Date().toISOString(),
-  };
-
-  items[idx] = {
-    ...items[idx],
-    extraction: extractionRecord,
-  };
-  writeFbPdfLibrary(root, items);
-
-  return {
-    ok: true,
-    item: readFbPdfLibrary(root).find(i => i.id === itemId),
-    extraction: extractionRecord,
-    library: readFbPdfLibrary(root),
-  };
 }
 
 export async function convertExtractionToGkMcqs(root, {
@@ -924,13 +1156,16 @@ SOURCE MATERIAL:
 ${material}`;
 
   const cfg = readFbPdfConfig(root);
-  const chosenEngine = engine === 'gemini-browser' ? 'gemini-browser' : 'gemini-api';
+  const chosenEngine = normalizeEngine(engine);
   const effectiveKey = String(apiKey || cfg.effectiveApiKey || '').trim();
   const chosenModel = GEMINI_MODELS.includes(model) ? model : cfg.defaultModel;
 
   let rawText = '';
   if (chosenEngine === 'gemini-browser') {
     const out = await callGeminiInBrowser({ prompt, log: msg => console.log(`[fb-pdf:convert] ${msg}`) });
+    rawText = out?.text || '';
+  } else if (chosenEngine === 'claude-browser') {
+    const out = await callClaudeInBrowser({ prompt, log: msg => console.log(`[fb-pdf:convert-claude] ${msg}`) });
     rawText = out?.text || '';
   } else if (effectiveKey) {
     const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(chosenModel)}:generateContent?key=${encodeURIComponent(effectiveKey)}`;

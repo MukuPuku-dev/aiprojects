@@ -1,0 +1,835 @@
+{
+  "id": "nepal-761-sarkar",
+  "title": "एउटा देश, ७६१ सरकार!",
+  "subtitle": "नेपालको प्रशासन, संसद र जनसंख्या एकै भिडियोमा",
+  "hook": "एउटै नेपालमा सात सय एकसट्ठी वटा सरकार कसरी चल्छन्?",
+  "niche": "Civic Education / General Knowledge Explainer",
+  "language": "ne",
+  "characters": [
+    {
+      "code": "GUIDE",
+      "name": "सागर",
+      "role": "Lead Explainer",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, simple expressive black ink eyes and mouth, Nepali Dhaka topi, dark blue vest over white shirt, thin black stick limbs, holding a wooden pointer, bold clean ink outlines, flat colors, no text"
+    },
+    {
+      "code": "STUDENT",
+      "name": "आशा",
+      "role": "Curious Learner",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, two short black braids with red ribbons, big curious eyes, sky blue school shirt and navy skirt, thin black stick limbs, small red backpack, bold clean ink outlines, flat colors, no text"
+    },
+    {
+      "code": "ELDER",
+      "name": "हजुरबा",
+      "role": "Citizen",
+      "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, white moustache, round glasses, black Nepali topi, grey waistcoat over cream daura suruwal, wooden walking stick, thin black stick limbs, bold clean ink outlines, flat colors, no text"
+    }
+  ],
+  "blocks": [
+    {
+      "blockId": 1,
+      "title": "सात सय एकसट्ठी सरकारको रहस्य",
+      "beats": [
+        {
+          "beat": 1,
+          "cardType": "flat-scene",
+          "label": "७६१ सरकार?!",
+          "emotion": "shocked, high energy",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "एउटै देश, सात सय एकसट्ठी सरकार?",
+          "visual": "2D flat ink explainer, a tiny shocked student standing on an outline map of Nepal as hundreds of small government buildings burst up all around her, dramatic scale contrast, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Fast zoom out as hundreds of tiny government buildings pop up across the map around the shocked student"
+        },
+        {
+          "beat": 2,
+          "cardType": "flat-scene",
+          "label": "सबै नेपालमै!",
+          "emotion": "intriguingly",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "हो, यी सबै नेपालमै छन्!",
+          "visual": "Outline map of Nepal completely filled with tiny government buildings, the guide leaning in from the side and pointing confidently at the map, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 3,
+          "cardType": "flat-scene",
+          "label": "कसरी?",
+          "emotion": "teasingly",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "तर यत्रा सरकार गर्छन् के?",
+          "visual": "Close-up of the student scratching her head, a swirl of tiny buildings and large question marks spinning above her, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 4,
+          "cardType": "flat-scene",
+          "label": "नेपालको नक्सा",
+          "emotion": "warmly",
+          "characters": [
+            "GUIDE",
+            "STUDENT"
+          ],
+          "narration": "आउनुहोस्, पूरा हिसाब सजिलै बुझौँ।",
+          "visual": "The guide unrolling a large blank scroll with an outline map of Nepal while the student watches eagerly, Nepal flag standing beside them, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "The scroll unrolls smoothly and the camera pushes into the map of Nepal"
+        },
+        {
+          "beat": 5,
+          "cardType": "flat-scene",
+          "label": "प्रशासन",
+          "emotion": "clearly",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "पहिलो कुरा, देशको प्रशासनिक संरचना।",
+          "visual": "The guide pointing at a simple three-tier pyramid diagram with building icons on each level, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 6,
+          "cardType": "flat-scene",
+          "label": "३ तह",
+          "emotion": "explanatory",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "नेपालमा सरकारका तीन तह छन्।",
+          "visual": "Three stacked colored platforms, a large building on top, a medium building in the middle, a small house-like office at the bottom, the guide counting three fingers, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 7,
+          "cardType": "flat-scene",
+          "label": "संघ • प्रदेश • स्थानीय",
+          "emotion": "rhythmically",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "संघ, प्रदेश र स्थानीय तह।",
+          "visual": "Three round icons in a row, a parliament-style dome, a regional map piece, and a village ward office, each lighting up, the guide below them, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 2,
+      "title": "संघ, प्रदेश र जिल्ला",
+      "beats": [
+        {
+          "beat": 8,
+          "cardType": "flat-scene",
+          "label": "संघीय सरकार: १",
+          "emotion": "with authority",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "सबैभन्दा माथि छ संघीय सरकार।",
+          "visual": "A single large government building with a Nepal flag on top of the highest platform, the guide pointing upward, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 9,
+          "cardType": "flat-scene",
+          "label": "१",
+          "emotion": "firmly",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "यो पूरा देशभरि एउटै हुन्छ।",
+          "visual": "The student holding up one finger, a whole outline map of Nepal glowing in one single color behind her, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 10,
+          "cardType": "flat-scene",
+          "label": "प्रदेश: ७",
+          "emotion": "excitedly",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "त्यसपछि आउँछन् सात वटा प्रदेश।",
+          "visual": "Outline map of Nepal splitting into seven distinct colored regions that slightly separate like puzzle pieces, the guide beside it, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Map splits into seven colorful pieces that slide apart slightly with a bouncy motion"
+        },
+        {
+          "beat": 11,
+          "cardType": "flat-scene",
+          "label": "७ प्रदेश सरकार",
+          "emotion": "clearly",
+          "characters": [],
+          "narration": "हरेक प्रदेशको आफ्नै सरकार हुन्छ।",
+          "visual": "Seven colored puzzle-piece regions, each with its own small government building and tiny flag pole, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 12,
+          "cardType": "flat-scene",
+          "label": "जिल्ला: ७७",
+          "emotion": "brightly",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "अनि देशमा सतहत्तर जिल्ला छन्।",
+          "visual": "Outline map of Nepal divided by many thin district lines, the student looking through a big magnifying glass, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 13,
+          "cardType": "flat-scene",
+          "label": "सात-सात!",
+          "emotion": "playfully",
+          "characters": [
+            "GUIDE",
+            "STUDENT"
+          ],
+          "narration": "सम्झन सजिलो: सात प्रदेश, सतहत्तर जिल्ला।",
+          "visual": "The guide and student doing a high five, seven large puzzle pieces on the left and a cluster of many small tiles on the right, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 3,
+      "title": "७५३ स्थानीय तह",
+      "beats": [
+        {
+          "beat": 14,
+          "cardType": "flat-scene",
+          "label": "स्थानीय तह",
+          "emotion": "warmly",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "अब आयो जनताको सबैभन्दा नजिकको तह।",
+          "visual": "An elderly citizen walking with his stick toward a small local government office just next to his village house, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Elder walks forward toward the local office as the camera follows gently"
+        },
+        {
+          "beat": 15,
+          "cardType": "flat-scene",
+          "label": "४ प्रकार",
+          "emotion": "explanatory",
+          "characters": [
+            "GUIDE",
+            "ELDER"
+          ],
+          "narration": "यसलाई चार प्रकारमा बाँडिएको छ।",
+          "visual": "The elder at the office door while the guide presents four empty boxes of decreasing building styles, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 16,
+          "cardType": "flat-scene",
+          "label": "महानगरपालिका: ६",
+          "emotion": "impressively",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "पहिलो, छ वटा महानगरपालिका।",
+          "visual": "Six clusters of tall city skyscrapers arranged in two rows, the guide looking up in awe, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 17,
+          "cardType": "flat-scene",
+          "label": "उपमहानगरपालिका: ११",
+          "emotion": "steadily",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "दोस्रो, एघार वटा उपमहानगरपालिका।",
+          "visual": "Eleven medium-sized city blocks arranged neatly, the student counting them one by one with her finger, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 18,
+          "cardType": "flat-scene",
+          "label": "नगरपालिका: २७६",
+          "emotion": "steadily",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "तेस्रो, दुई सय छयहत्तर नगरपालिका।",
+          "visual": "A wide field filled with many small town icons with shops and houses, the guide sweeping his pointer across them, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 19,
+          "cardType": "flat-scene",
+          "label": "गाउँपालिका: ४६०",
+          "emotion": "warmly",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "चौथो, चार सय साठी गाउँपालिका।",
+          "visual": "Terraced green hills dotted with many tiny village offices, the elder smiling proudly in the foreground, mountains behind, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Camera rises from the elder to reveal countless villages across terraced hills"
+        },
+        {
+          "beat": 20,
+          "cardType": "flat-scene",
+          "label": "सबैभन्दा धेरै!",
+          "emotion": "cheerfully",
+          "characters": [
+            "ELDER",
+            "STUDENT"
+          ],
+          "narration": "यिनको संख्या सबैभन्दा धेरै छ।",
+          "visual": "A simple four-bar chart made of building icons where the village bar is clearly the tallest, the elder and student pointing at it, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 21,
+          "cardType": "flat-scene",
+          "label": "६+११+२७६+४६०",
+          "emotion": "building suspense",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "अब यी चारै संख्या जोडौँ।",
+          "visual": "Four blocks of different sizes flying together toward a large plus sign, the guide holding a giant calculator, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "The four blocks rush together and merge in a bright flash"
+        },
+        {
+          "beat": 22,
+          "cardType": "flat-scene",
+          "label": "स्थानीय तह: ७५३",
+          "emotion": "triumphantly",
+          "characters": [
+            "GUIDE",
+            "STUDENT"
+          ],
+          "narration": "कुल स्थानीय तह: सात सय त्रिपन्न!",
+          "visual": "One giant merged block glowing with radiating lines, the guide and student celebrating beside it, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 4,
+      "title": "कुल सरकार र वडा",
+      "beats": [
+        {
+          "beat": 23,
+          "cardType": "flat-scene",
+          "label": "कुल सरकार?",
+          "emotion": "curiously",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "त्यसो भए कुल सरकार कति भए?",
+          "visual": "The student raising her hand with a curious face, a large empty thought bubble above her head, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 24,
+          "cardType": "flat-scene",
+          "label": "१",
+          "emotion": "counting",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "सुरुमा एउटा संघीय सरकार राखौँ।",
+          "visual": "The guide placing one large building block on a big balance table, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 25,
+          "cardType": "flat-scene",
+          "label": "१ + ७",
+          "emotion": "counting",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "त्यसमा सात प्रदेश सरकार थपौँ।",
+          "visual": "The guide stacking seven colorful medium blocks next to the large building block, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 26,
+          "cardType": "flat-scene",
+          "label": "१ + ७ + ७५३",
+          "emotion": "building excitement",
+          "characters": [
+            "GUIDE",
+            "STUDENT"
+          ],
+          "narration": "अनि सात सय त्रिपन्न स्थानीय सरकार।",
+          "visual": "A huge avalanche of tiny building blocks pouring onto the table, the guide and student leaning back in surprise, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Tiny blocks pour down and pile up into one towering stack"
+        },
+        {
+          "beat": 27,
+          "cardType": "flat-scene",
+          "label": "= ७६१",
+          "emotion": "dramatic reveal",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "जम्मा भयो सात सय एकसट्ठी सरकार!",
+          "visual": "A towering stack of blocks with a golden burst at the top, the student jumping with joy, confetti, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 28,
+          "cardType": "flat-scene",
+          "label": "तर अझै...",
+          "emotion": "mysteriously",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "तर हिसाब यहीँ सकिँदैन है!",
+          "visual": "The guide holding a finger to his lips and peeking behind a small closed door on a local office building, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "The small door swings open and the camera pushes inside"
+        },
+        {
+          "beat": 29,
+          "cardType": "flat-scene",
+          "label": "वडा",
+          "emotion": "explanatory",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "स्थानीय तहभित्र पनि वडाहरू हुन्छन्।",
+          "visual": "Cutaway view of one local level area divided into several small neighborhood sections, each with a tiny office, the elder pointing to his own, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 30,
+          "cardType": "flat-scene",
+          "label": "वडा: ६,७४३",
+          "emotion": "amazed",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "कुल वडा: छ हजार सात सय त्रिचालीस!",
+          "visual": "Thousands of tiny ward office dots covering an outline map of Nepal, the student staring with wide eyes, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 5,
+      "title": "प्रतिनिधि सभा",
+      "beats": [
+        {
+          "beat": 31,
+          "cardType": "flat-scene",
+          "label": "संसद",
+          "emotion": "with gravity",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "अब पसौँ संसदको संरचनातिर।",
+          "visual": "The guide pushing open the grand doors of a parliament hall with rows of curved seats inside, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Grand doors open wide and the camera glides into the parliament hall"
+        },
+        {
+          "beat": 32,
+          "cardType": "flat-scene",
+          "label": "२ सदन",
+          "emotion": "explanatory",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "संघीय संसदमा दुई सदन हुन्छन्।",
+          "visual": "Two side-by-side semicircle chambers, one large and one small, the guide standing between them holding up two fingers, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 33,
+          "cardType": "flat-scene",
+          "label": "प्रतिनिधि सभा",
+          "emotion": "clearly",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "पहिलो सदन हो प्रतिनिधि सभा।",
+          "visual": "The large semicircle chamber highlighted brightly while the small chamber fades, the guide pointing to the large one, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 34,
+          "cardType": "flat-scene",
+          "label": "सिट: २७५",
+          "emotion": "impressively",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "यहाँ दुई सय पचहत्तर सिट छन्।",
+          "visual": "Large semicircle of many small parliament chairs seen from above, the student standing at the center looking around, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 35,
+          "cardType": "flat-scene",
+          "label": "२ बाटो",
+          "emotion": "curiously",
+          "characters": [
+            "STUDENT",
+            "GUIDE"
+          ],
+          "narration": "सांसद दुई बाटोबाट आइपुग्छन्।",
+          "visual": "Two separate colored paths leading to the parliament door, the student at the fork and the guide showing both directions, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 36,
+          "cardType": "flat-scene",
+          "label": "प्रत्यक्ष: १६५",
+          "emotion": "steadily",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "एक सय पैँसट्ठी जना प्रत्यक्ष निर्वाचनबाट।",
+          "visual": "The elder dropping a ballot with a candidate photo silhouette into a ballot box, a winner silhouette walking to a seat, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Ballot drops into the box and the winner silhouette walks to a parliament seat"
+        },
+        {
+          "beat": 37,
+          "cardType": "flat-scene",
+          "label": "FPTP",
+          "emotion": "explanatory",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "यसमा धेरै मत पाउने जित्छ।",
+          "visual": "Three generic candidate stickmen on a podium with ballot stacks of different heights, the one with the tallest stack raising arms, the guide pointing, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 38,
+          "cardType": "flat-scene",
+          "label": "समानुपातिक: ११०",
+          "emotion": "steadily",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "बाँकी एक सय दश समानुपातिकबाट।",
+          "visual": "A colorful pie chart turning into groups of parliament chairs in matching colors, the guide presenting it, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 39,
+          "cardType": "flat-scene",
+          "label": "दलको मत",
+          "emotion": "simply",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "यसमा मत दललाई दिइन्छ।",
+          "visual": "The elder dropping a second ballot with simple abstract colored shapes into another ballot box, generic party flags without symbols behind, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 40,
+          "cardType": "flat-scene",
+          "label": "१६५+११०=२७५",
+          "emotion": "satisfied",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "दुवै जोड्दा ठ्याक्कै दुई सय पचहत्तर।",
+          "visual": "Two colored halves of a semicircle clicking together into one full chamber, the student giving a thumbs up, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 6,
+      "title": "प्रदेश सभा र राष्ट्रिय सभा",
+      "beats": [
+        {
+          "beat": 41,
+          "cardType": "flat-scene",
+          "label": "प्रदेश सभा",
+          "emotion": "transitioning brightly",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "अब हेरौँ सातवटै प्रदेशका सभा।",
+          "visual": "Seven small assembly halls in matching seven region colors arranged in an arc, the guide walking toward them, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 42,
+          "cardType": "flat-scene",
+          "label": "सिट: ५५०",
+          "emotion": "clearly",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "प्रदेश सभामा कुल पाँच सय पचास।",
+          "visual": "Seven groups of small chairs flowing together into one big crowd of seats, the student watching, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 43,
+          "cardType": "flat-scene",
+          "label": "प्रत्यक्ष: ३३०",
+          "emotion": "steadily",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "तीन सय तीस जना प्रत्यक्षबाट,",
+          "visual": "The elder casting a ballot into a box, a large group of winner silhouettes walking to seats, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Winner silhouettes march forward and fill the assembly seats"
+        },
+        {
+          "beat": 44,
+          "cardType": "flat-scene",
+          "label": "समानुपातिक: २२०",
+          "emotion": "steadily",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "अनि दुई सय बीस समानुपातिकबाट।",
+          "visual": "A colorful pie chart filling the remaining empty chairs in the assembly, the guide pointing, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 45,
+          "cardType": "flat-scene",
+          "label": "राष्ट्रिय सभा",
+          "emotion": "with gravity",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "संसदको दोस्रो सदन हो राष्ट्रिय सभा।",
+          "visual": "The small semicircle chamber lighting up with a soft golden glow, the guide presenting it respectfully, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 46,
+          "cardType": "flat-scene",
+          "label": "सदस्य: ५९",
+          "emotion": "clearly",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "यसमा जम्मा उनन्साठी सदस्य हुन्छन्।",
+          "visual": "A compact semicircle of chairs seen from above, the student walking along the front row counting, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 47,
+          "cardType": "flat-scene",
+          "label": "निर्वाचित: ५६",
+          "emotion": "explanatory",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "तीमध्ये छपन्न जना निर्वाचित हुन्छन्।",
+          "visual": "Most of the small chamber seats turning green as a ballot box sits in front, three seats left empty, the guide beside it, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 48,
+          "cardType": "flat-scene",
+          "label": "७ × ८ = ५६",
+          "emotion": "rhythmically",
+          "characters": [
+            "STUDENT",
+            "GUIDE"
+          ],
+          "narration": "सातै प्रदेशबाट आठ-आठ जना।",
+          "visual": "Seven colored region pieces each sending a line of exactly eight small figures toward the chamber, the student and guide watching, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Groups of eight figures stream from seven regions into the chamber"
+        },
+        {
+          "beat": 49,
+          "cardType": "flat-scene",
+          "label": "मनोनीत: ३",
+          "emotion": "with a hint of surprise",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "बाँकी तीन सिट कसले भर्छ?",
+          "visual": "Close-up of three empty chairs under a spotlight, the student peeking with a puzzled face, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Spotlight sweeps over the three empty chairs as a formal figure steps into view"
+        },
+        {
+          "beat": 50,
+          "cardType": "flat-scene",
+          "label": "राष्ट्रपतिद्वारा",
+          "emotion": "formally",
+          "characters": [],
+          "narration": "ती तीन जना राष्ट्रपतिले मनोनीत गर्छन्।",
+          "visual": "A generic formal stickman head of state in a black coat and topi gesturing three new members toward three chairs, Nepal flag behind, not resembling any real person, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    },
+    {
+      "blockId": 7,
+      "title": "जनसंख्या र सारांश",
+      "beats": [
+        {
+          "beat": 51,
+          "cardType": "flat-scene",
+          "label": "जनता",
+          "emotion": "warmly",
+          "characters": [
+            "ELDER"
+          ],
+          "narration": "यो सबै व्यवस्था आखिर कसका लागि?",
+          "visual": "The elder looking back at the government buildings and parliament, then turning toward a path full of people, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "Camera swings from the buildings to reveal a huge crowd of people"
+        },
+        {
+          "beat": 52,
+          "cardType": "flat-scene",
+          "label": "नेपाली जनता",
+          "emotion": "proudly",
+          "characters": [
+            "ELDER",
+            "STUDENT"
+          ],
+          "narration": "हामी सम्पूर्ण नेपाली जनताका लागि।",
+          "visual": "A diverse crowd of Nepali stickmen of all ages in varied traditional and modern clothes waving, mountains behind, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 53,
+          "cardType": "flat-scene",
+          "label": "जनगणना २०७८",
+          "emotion": "informatively",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "राष्ट्रिय जनगणना दुई हजार अठहत्तर अनुसार,",
+          "visual": "A census enumerator figure with a clipboard knocking on a house door while the guide explains beside it, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 54,
+          "cardType": "flat-scene",
+          "label": "२,९१,६४,५७८",
+          "emotion": "slow dramatic reveal",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "जनसंख्या दुई करोड एकानब्बे लाख,",
+          "visual": "Outline map of Nepal filling up with thousands of tiny people dots, the student watching in wonder, white background, no text",
+          "dynamic": true,
+          "motionPrompt": "People dots rapidly fill the whole map as the camera pulls back"
+        },
+        {
+          "beat": 55,
+          "cardType": "flat-scene",
+          "label": "२,९१,६४,५७८",
+          "emotion": "precisely",
+          "characters": [
+            "GUIDE",
+            "STUDENT"
+          ],
+          "narration": "चौसट्ठी हजार पाँच सय अठहत्तर।",
+          "visual": "The full map packed with tiny people, a large blank counter board above it, the guide and student standing proudly below, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 56,
+          "cardType": "flat-scene",
+          "label": "१ • ७ • ७५३",
+          "emotion": "quick recap",
+          "characters": [
+            "GUIDE"
+          ],
+          "narration": "याद राख्नुहोस्: एक, सात, सात सय त्रिपन्न।",
+          "visual": "Three rising blocks, one large building, seven colored pieces, and a cluster of tiny offices, the guide tapping each with his pointer, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 57,
+          "cardType": "flat-scene",
+          "label": "२७५ • ५५० • ५९",
+          "emotion": "quick recap",
+          "characters": [
+            "STUDENT"
+          ],
+          "narration": "दुई सय पचहत्तर, पाँच सय पचास, उनन्साठी।",
+          "visual": "Three semicircle chambers of different sizes side by side, the student hopping from one to the next, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        },
+        {
+          "beat": 58,
+          "cardType": "flat-scene",
+          "label": "सेभ गर्नुहोस्!",
+          "emotion": "friendly and upbeat",
+          "characters": [
+            "GUIDE",
+            "STUDENT",
+            "ELDER"
+          ],
+          "narration": "लोकसेवा पढ्ने साथी छ? अहिल्यै पठाउनुहोस्!",
+          "visual": "The guide, student and elder waving together, holding a blank bookmark icon and a share arrow icon, Nepal flag and mountains behind, white background, no text",
+          "dynamic": false,
+          "motionPrompt": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-28T15:53:47.040Z"
+}

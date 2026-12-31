@@ -113,7 +113,7 @@
             <div class="row" style="gap:6px;">
               ${item.pdfUrl ? `<a href="${esc(item.pdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="ghost sm">👁 Open PDF</button></a>` : ''}
               ${item.pdfUrl ? `<a href="${esc(item.pdfUrl)}" download="${esc(item.pdfFile || 'document.pdf')}" style="text-decoration:none;"><button type="button" class="ghost sm">⬇ Save PDF</button></a>` : ''}
-              <button type="button" class="primary sm" data-fb-action="extract" data-id="${esc(item.id)}" ${state.busy ? 'disabled' : ''}>🤖 ${ext ? 'Re-Extract' : 'Extract with Gemini'}</button>
+              <button type="button" class="primary sm" data-fb-action="extract" data-id="${esc(item.id)}" ${state.busy ? 'disabled' : ''}>🤖 ${ext ? 'Re-Extract All' : 'Extract All'}</button>
               ${ext ? `<button type="button" class="gold sm" data-fb-action="view" data-id="${esc(item.id)}">📋 View Extracted</button>` : ''}
               <button type="button" class="danger sm" data-fb-action="delete" data-id="${esc(item.id)}" ${state.busy ? 'disabled' : ''}>🗑</button>
             </div>
@@ -211,11 +211,18 @@
     const hasGk = Array.isArray(ext.gkQuestions) && ext.gkQuestions.length > 0;
     const hasNotesOrSubj = (ext.subjectiveQas?.length || 0) > 0 || (ext.sections?.length || 0) > 0 || (ext.keyFacts?.length || 0) > 0;
 
-    if ($('fbPdfChunkWrap')) $('fbPdfChunkWrap').style.display = hasGk ? 'inline-flex' : 'none';
+    if ($('fbPdfBatchPublishBox')) $('fbPdfBatchPublishBox').style.display = hasGk ? 'block' : 'none';
+    if ($('btnFbRunAllParts')) $('btnFbRunAllParts').style.display = hasGk ? 'inline-flex' : 'none';
     if ($('btnFbSendPartsToGk')) $('btnFbSendPartsToGk').style.display = hasGk ? 'inline-flex' : 'none';
     $('btnFbSendToGk').style.display = hasGk ? 'inline-flex' : 'none';
     $('btnFbAppendToGk').style.display = hasGk ? 'inline-flex' : 'none';
     $('btnFbConvertToGk').style.display = hasNotesOrSubj ? 'inline-flex' : 'none';
+    if ($('fbPdfStartPart')) {
+      const prog = getPartProgress(item.id);
+      if (prog.nextPart) $('fbPdfStartPart').value = String(prog.nextPart);
+    }
+    syncPublishControlsFromMain();
+    renderPartProgressSummary(item.id);
     updateSplitButtonLabel(ext.gkQuestions?.length || 0);
 
     const blocks = [];
@@ -410,13 +417,29 @@
     const language = $('fbPdfLang')?.value || 'auto';
     const customInstruction = ($('fbPdfCustomNote')?.value || '').trim();
     const apiKey = ($('fbPdfApiKey')?.value || '').trim();
+    const pagesPerBatch = Number($('fbPdfPagesPerBatch')?.value ?? 2);
 
     state.busy = true;
     state.activeItemId = itemId;
     renderLibrary();
-    const label = engine === 'gemini-browser' ? 'Gemini Browser (Debug Chrome)' : `Gemini API (${model})`;
-    setStatus('fbPdfDownloadStatus', `⏳ Extracting content using ${label}… this may take 15–60 seconds for multi-page PDFs.`);
-    setStatus('fbPdfExtractStatus', `⏳ Running ${label}…`);
+    const label = engine === 'gemini-browser'
+      ? 'Gemini Browser (Debug Chrome)'
+      : engine === 'claude-browser'
+        ? 'Claude Browser (Debug Chrome)'
+        : `Gemini API (${model})`;
+    const batchNote = pagesPerBatch > 0 ? ` in ${pagesPerBatch}-page batches` : '';
+    setStatus('fbPdfDownloadStatus', `⏳ Extracting ALL questions using ${label}${batchNote}…`);
+    setStatus('fbPdfExtractStatus', `⏳ Running ${label}${batchNote}…`);
+
+    const pollTimer = setInterval(async () => {
+      try {
+        const p = await api(`/progress?itemId=${encodeURIComponent(itemId)}`);
+        if (p?.progress?.statusText) {
+          setStatus('fbPdfDownloadStatus', `⏳ ${p.progress.statusText}`);
+          setStatus('fbPdfExtractStatus', `⏳ ${p.progress.statusText}`);
+        }
+      } catch {}
+    }, 2200);
 
     try {
       const data = await api('/extract', {
@@ -429,19 +452,21 @@
           language,
           customInstruction,
           apiKey,
+          pagesPerBatch,
         }),
       });
       state.library = data.library || [];
       state.activeItemId = itemId;
       const ext = data.extraction;
+      const batchSummary = ext?.totalBatches > 1 ? ` across ${ext.batchesCompleted}/${ext.totalBatches} batches` : '';
       const summary = [
         ext?.gkQuestions?.length ? `${ext.gkQuestions.length} GK MCQs` : '',
         ext?.subjectiveQas?.length ? `${ext.subjectiveQas.length} Subjective Q&As` : '',
         ext?.sections?.length ? `${ext.sections.length} Note Sections` : '',
         ext?.keyFacts?.length ? `${ext.keyFacts.length} Key Facts` : '',
       ].filter(Boolean).join(', ') || 'Content extracted';
-      setStatus('fbPdfDownloadStatus', `✓ Extracted: ${summary}!`);
-      setStatus('fbPdfExtractStatus', `✓ Extraction complete (${summary}).`);
+      setStatus('fbPdfDownloadStatus', `✓ Extracted: ${summary}${batchSummary}!`);
+      setStatus('fbPdfExtractStatus', `✓ Extraction complete (${summary}${batchSummary}).`);
       renderLibrary();
       renderActiveExtraction();
       $('fbPdfResultPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -449,6 +474,7 @@
       setStatus('fbPdfDownloadStatus', `✕ Extraction failed: ${err.message}`, true);
       setStatus('fbPdfExtractStatus', `✕ Extraction failed: ${err.message}`, true);
     } finally {
+      clearInterval(pollTimer);
       state.busy = false;
       renderLibrary();
     }
@@ -488,22 +514,92 @@
     return String(num).replace(/\d/g, d => map[Number(d)]);
   }
 
+  const PART_PROGRESS_KEY = 'loksewa_fbpdf_parts_progress_v1';
+
+  function readPartProgressMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PART_PROGRESS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch { return {}; }
+  }
+
+  function getPartProgress(itemId) {
+    const map = readPartProgressMap();
+    const entry = map[itemId];
+    if (entry && typeof entry === 'object') {
+      return {
+        nextPart: Math.max(1, Number(entry.nextPart) || 1),
+        postedParts: Array.isArray(entry.postedParts) ? [...new Set(entry.postedParts.map(Number).filter(n => n > 0))].sort((a, b) => a - b) : [],
+      };
+    }
+    // Check legacy key too
+    try {
+      const legacy = JSON.parse(localStorage.getItem('loksewa_fbpdf_next_part_v1') || '{}');
+      if (legacy[itemId]) return { nextPart: Number(legacy[itemId]) || 1, postedParts: [] };
+    } catch {}
+    return { nextPart: null, postedParts: [] };
+  }
+
+  function savePartProgress(itemId, { nextPart, markPostedPart = null } = {}) {
+    if (!itemId) return;
+    const map = readPartProgressMap();
+    const cur = getPartProgress(itemId);
+    const posted = new Set(cur.postedParts);
+    if (Number.isInteger(markPostedPart) && markPostedPart > 0) posted.add(markPostedPart);
+    const updated = {
+      nextPart: Math.max(1, Number(nextPart ?? cur.nextPart ?? 1)),
+      postedParts: [...posted].sort((a, b) => a - b),
+      updatedAt: new Date().toISOString(),
+    };
+    map[itemId] = updated;
+    try { localStorage.setItem(PART_PROGRESS_KEY, JSON.stringify(map)); } catch {}
+    renderPartProgressSummary(itemId);
+  }
+
+  function renderPartProgressSummary(itemId) {
+    const el = $('fbPdfPostedSummary');
+    if (!el || !itemId) return;
+    const item = state.library.find(i => i.id === itemId);
+    const totalQs = item?.extraction?.gkQuestions?.length || 0;
+    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 13));
+    const totalParts = Math.max(1, Math.ceil(totalQs / perPart));
+    const prog = getPartProgress(itemId);
+    const curStart = Number($('fbPdfStartPart')?.value) || prog.nextPart || 1;
+    const postedTxt = prog.postedParts.length
+      ? `✅ Posted locally: Part${prog.postedParts.length === 1 ? '' : 's'} ${prog.postedParts.join(', ')}`
+      : 'No parts marked posted locally yet';
+    el.textContent = `${postedTxt} · Next to send: Part ${curStart} / ${totalParts}`;
+  }
+
+  let stopAllPartsRequested = false;
+  let skipCurrentPartRequested = false;
+
   function updateSplitButtonLabel(totalCount) {
-    const btn = $('btnFbSendPartsToGk');
-    if (!btn) return;
-    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 10));
+    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 13));
     const parts = Math.max(1, Math.ceil((totalCount || 0) / perPart));
-    btn.textContent = `🚀 Send as ${parts} Part${parts === 1 ? '' : 's'} (${perPart} each)`;
+    const startPart = Math.max(1, Math.min(parts, Number($('fbPdfStartPart')?.value) || 1));
+    const remaining = Math.max(1, parts - startPart + 1);
+    const btn = $('btnFbSendPartsToGk');
+    if (btn) {
+      btn.textContent = `🚀 Send as ${parts} Part${parts === 1 ? '' : 's'} (${perPart} each)`;
+    }
+    const runBtn = $('btnFbRunAllParts');
+    if (runBtn && !state.busy) {
+      runBtn.textContent = startPart > 1
+        ? `🎬 Render & Post Parts ${startPart}–${parts} (${remaining} left · 1-by-1)`
+        : `🎬 Render & Post All ${parts} Parts (${perPart} Qs each · 1-by-1)`;
+    }
   }
 
   function detectLangAndTitle(item, ext) {
     const sampleText = (ext.gkQuestions || []).slice(0, 5).map(q => q.question || '').join(' ');
     const isNepali = /[\u0900-\u097f]/.test(sampleText) || (!/english/i.test(ext.language || '') && /[\u0900-\u097f]/.test(item?.title || ''));
     const lang = isNepali ? 'Nepali' : 'English';
-    // Prefer Nepali PDF title when questions are Nepali
-    const baseTitle = (isNepali && /[\u0900-\u097f]/.test(item?.title || ''))
-      ? item.title.trim()
-      : (ext.title || item?.title || (isNepali ? 'सामान्यज्ञान महत्वपूर्ण प्रश्नोत्तर' : 'FB PDF GK Set')).trim();
+    const customTitle = ($('fbPdfCustomTitle')?.value || '').trim();
+    const baseTitle = customTitle
+      || ((isNepali && /[\u0900-\u097f]/.test(item?.title || ''))
+        ? item.title.trim()
+        : (ext.title || item?.title || (isNepali ? 'पुराना प्रश्न Facebook मा भेटिएका' : 'FB PDF GK Set')).trim());
     return { lang, isNepali, baseTitle };
   }
 
@@ -554,7 +650,7 @@
       setStatus('fbPdfExtractStatus', 'Main GK Studio import hook is not ready.', true);
       return;
     }
-    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 10));
+    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 13));
     const allQs = mapGkQuestionsForStudio(ext.gkQuestions);
     const chunks = [];
     for (let i = 0; i < allQs.length; i += perPart) {
@@ -577,6 +673,196 @@
         appendToActive: false,
         silent: !isFirst,
       });
+    }
+  }
+
+  function getFbPdfSelectedPageId() {
+    const sel = $('fbPdfFbPage')?.value || '';
+    if (sel === '__custom__') return ($('fbPdfFbPageCustom')?.value || '').trim();
+    return sel;
+  }
+
+  function syncPublishControlsFromMain() {
+    // Copy current endpoint options & saved defaults from the main GK tab so FB-PDF is 100% self-contained
+    const mainEp = $('vidEndpoint');
+    const localEp = $('fbPdfEndpoint');
+    if (mainEp && localEp && mainEp.options.length) {
+      if (localEp.options.length !== mainEp.options.length) {
+        localEp.innerHTML = mainEp.innerHTML;
+      }
+      localEp.value = mainEp.value;
+    }
+    if ($('vidVoice') && $('fbPdfVoice')) $('fbPdfVoice').value = $('vidVoice').value;
+    if ($('vidCountdown') && $('fbPdfCountdown')) $('fbPdfCountdown').value = $('vidCountdown').value;
+    if ($('vidSpeed') && $('fbPdfSpeed')) $('fbPdfSpeed').value = $('vidSpeed').value;
+    if ($('chkUploadYt') && $('fbPdfUploadYt')) $('fbPdfUploadYt').checked = $('chkUploadYt').checked;
+    if ($('chkUploadFb') && $('fbPdfUploadFb')) $('fbPdfUploadFb').checked = $('chkUploadFb').checked;
+    if ($('vidFbPage') && $('fbPdfFbPage')) {
+      $('fbPdfFbPage').value = $('vidFbPage').value;
+      if ($('fbPdfFbPageCustom')) {
+        $('fbPdfFbPageCustom').value = $('vidFbPageCustom')?.value || '';
+        $('fbPdfFbPageCustom').style.display = $('fbPdfFbPage').value === '__custom__' ? 'inline-block' : 'none';
+      }
+    }
+  }
+
+  function syncPublishControlsToMain() {
+    if ($('fbPdfEndpoint') && $('vidEndpoint')) {
+      $('vidEndpoint').value = $('fbPdfEndpoint').value;
+      $('vidEndpoint').dispatchEvent(new Event('change'));
+    }
+    if ($('fbPdfVoice') && $('vidVoice')) {
+      $('vidVoice').value = $('fbPdfVoice').value;
+      $('vidVoice').dispatchEvent(new Event('change'));
+    }
+    if ($('fbPdfCountdown') && $('vidCountdown')) {
+      $('vidCountdown').value = $('fbPdfCountdown').value;
+      $('vidCountdown').dispatchEvent(new Event('input'));
+    }
+    if ($('fbPdfSpeed') && $('vidSpeed')) {
+      $('vidSpeed').value = $('fbPdfSpeed').value;
+      $('vidSpeed').dispatchEvent(new Event('input'));
+    }
+    if ($('fbPdfUploadYt') && $('chkUploadYt')) {
+      $('chkUploadYt').checked = $('fbPdfUploadYt').checked;
+      $('chkUploadYt').dispatchEvent(new Event('change'));
+    }
+    if ($('fbPdfUploadFb') && $('chkUploadFb')) {
+      $('chkUploadFb').checked = $('fbPdfUploadFb').checked;
+      $('chkUploadFb').dispatchEvent(new Event('change'));
+    }
+    if ($('fbPdfFbPage') && $('vidFbPage')) {
+      $('vidFbPage').value = $('fbPdfFbPage').value;
+      if ($('vidFbPageCustom') && $('fbPdfFbPageCustom')) {
+        $('vidFbPageCustom').value = $('fbPdfFbPageCustom').value;
+      }
+      if ($('fbPdfFbPageCustom')) {
+        $('fbPdfFbPageCustom').style.display = $('fbPdfFbPage').value === '__custom__' ? 'inline-block' : 'none';
+      }
+      $('vidFbPage').dispatchEvent(new Event('change'));
+    }
+  }
+
+  async function runAllPartsSequentially() {
+    const item = state.library.find(i => i.id === state.activeItemId);
+    const ext = item?.extraction;
+    if (!ext?.gkQuestions?.length) return;
+    if (typeof window.__loksewaSendPartToServer !== 'function') {
+      setStatus('fbPdfExtractStatus', 'Server send hook is not ready. Reload the page and retry.', true);
+      return;
+    }
+
+    syncPublishControlsToMain();
+    const perPart = Math.max(1, Math.min(100, Number($('fbPdfChunkSize')?.value) || 13));
+    const allQs = mapGkQuestionsForStudio(ext.gkQuestions);
+    const chunks = [];
+    for (let i = 0; i < allQs.length; i += perPart) {
+      chunks.push(allQs.slice(i, i + perPart));
+    }
+    const totalParts = chunks.length;
+    const startPart = Math.max(1, Math.min(totalParts, Number($('fbPdfStartPart')?.value) || 1));
+    const { isNepali, baseTitle } = detectLangAndTitle(item, ext);
+
+    const uploadYt = Boolean($('fbPdfUploadYt')?.checked);
+    const uploadFb = Boolean($('fbPdfUploadFb')?.checked);
+    const endpointId = $('fbPdfEndpoint')?.value || '';
+    const voice = $('fbPdfVoice')?.value || 'Kore';
+    const countdownSeconds = Number($('fbPdfCountdown')?.value) || 5;
+    const playbackSpeed = Number($('fbPdfSpeed')?.value) || 1.0;
+    const pageId = getFbPdfSelectedPageId();
+    const targets = [uploadYt ? 'YouTube' : '', uploadFb ? 'Facebook' : ''].filter(Boolean).join(' + ') || 'Render MP4 only';
+    const ok = confirm(
+      `Run Parts ${startPart}–${totalParts} (${totalParts - startPart + 1} videos, ${perPart} Qs/part) strictly ONE BY ONE?\n\n`
+      + `Title: ${baseTitle}\n`
+      + `Style: ${endpointId || 'default'} · Voice: ${voice}\n`
+      + `Publishing: ${targets}\n\n`
+      + `Each part will wait until the previous part finishes completely before sending the next request.`
+    );
+    if (!ok) return;
+
+    state.busy = true;
+    stopAllPartsRequested = false;
+    skipCurrentPartRequested = false;
+    const runBtn = $('btnFbRunAllParts');
+    const stopBtn = $('btnFbStopAllParts');
+    const skipBtn = $('btnFbSkipToNextPart');
+    if (runBtn) runBtn.disabled = true;
+    if (stopBtn) { stopBtn.style.display = 'inline-flex'; stopBtn.disabled = false; }
+    if (skipBtn) { skipBtn.style.display = 'inline-flex'; skipBtn.disabled = false; }
+    renderLibrary();
+
+    let completed = 0;
+    let failed = 0;
+    try {
+      for (let idx = startPart - 1; idx < totalParts; idx++) {
+        if (stopAllPartsRequested) {
+          setStatus('fbPdfExtractStatus', `⏹ Stopped before Part ${idx + 1}/${totalParts}. (${completed} completed, ${failed} failed). Start Part saved as ${idx + 1}.`);
+          if ($('fbPdfStartPart')) $('fbPdfStartPart').value = String(idx + 1);
+          savePartProgress(item.id, { nextPart: idx + 1 });
+          break;
+        }
+        skipCurrentPartRequested = false;
+        const partNum = idx + 1;
+        const partLabel = isNepali ? `भाग-${toNepaliDigits(partNum)}` : `Part-${partNum}`;
+        // Embed part label directly in title so Marker Quiz, GK Knowledge & Facebook post ALWAYS show "भाग-२", "भाग-३", etc.
+        const partTitle = baseTitle.includes(partLabel) ? baseTitle : `${baseTitle} (${partLabel})`;
+        const partQs = chunks[idx];
+        if (runBtn) runBtn.textContent = `⏳ Running Part ${partNum}/${totalParts} (${partLabel})…`;
+        if (skipBtn) {
+          skipBtn.disabled = false;
+          skipBtn.textContent = partNum < totalParts
+            ? `⏭ Part ${partNum} Done → Send Part ${partNum + 1}`
+            : `⏭ Mark Part ${partNum} Done`;
+        }
+        setStatus('fbPdfExtractStatus', `⏳ Part ${partNum}/${totalParts} (${partLabel} · ${partQs.length} Qs): Sending "${partTitle}" to server… (${completed} done)`);
+
+        try {
+          const data = await window.__loksewaSendPartToServer({
+            setId: `fb-${item.id.slice(0, 8)}-p${partNum}`,
+            title: partTitle,
+            partLabel,
+            questions: partQs,
+            useCloudflareFallback: true,
+            endpointId,
+            voice,
+            countdownSeconds,
+            playbackSpeed,
+            uploadToYoutube: uploadYt,
+            uploadToFacebook: uploadFb,
+            pageId,
+            shouldSkip: () => skipCurrentPartRequested,
+            onTick: (elapsedSec) => {
+              setStatus('fbPdfExtractStatus', `⏳ Part ${partNum}/${totalParts} (${partLabel} · ${partQs.length} Qs): Rendering & posting "${partTitle}"… ${elapsedSec}s elapsed (${completed} done)`);
+            },
+          });
+          completed++;
+          const nextPart = Math.min(totalParts, partNum + 1);
+          if ($('fbPdfStartPart')) $('fbPdfStartPart').value = String(nextPart);
+          savePartProgress(item.id, { nextPart, markPostedPart: partNum });
+          const note = data?.skippedManually ? 'marked done manually' : (data?.filename || 'saved');
+          setStatus('fbPdfExtractStatus', `✓ Part ${partNum}/${totalParts} (${partLabel}) completed (${note})! (${completed}/${totalParts - startPart + 1} done)`);
+        } catch (partErr) {
+          failed++;
+          if ($('fbPdfStartPart')) $('fbPdfStartPart').value = String(partNum);
+          savePartProgress(item.id, { nextPart: partNum });
+          setStatus('fbPdfExtractStatus', `✕ Part ${partNum}/${totalParts} (${partLabel}) failed: ${partErr.message}. Stopped safely so you can resume from Part ${partNum}.`, true);
+          break;
+        }
+      }
+
+      if (!stopAllPartsRequested && failed === 0) {
+        setStatus('fbPdfExtractStatus', `🎉 All ${completed} parts (${startPart}–${totalParts}) rendered & processed one by one for "${baseTitle}"!`);
+      }
+    } finally {
+      state.busy = false;
+      stopAllPartsRequested = false;
+      skipCurrentPartRequested = false;
+      if (runBtn) runBtn.disabled = false;
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (skipBtn) skipBtn.style.display = 'none';
+      renderLibrary();
+      renderPartProgressSummary(item.id);
+      updateSplitButtonLabel(ext.gkQuestions.length);
     }
   }
 
@@ -647,6 +933,43 @@
     $('fbPdfChunkSize')?.addEventListener('input', () => {
       const item = state.library.find(i => i.id === state.activeItemId);
       updateSplitButtonLabel(item?.extraction?.gkQuestions?.length || 0);
+    });
+    $('fbPdfStartPart')?.addEventListener('input', () => {
+      const item = state.library.find(i => i.id === state.activeItemId);
+      const val = Math.max(1, Number($('fbPdfStartPart')?.value) || 1);
+      if (item?.id) savePartProgress(item.id, { nextPart: val });
+      updateSplitButtonLabel(item?.extraction?.gkQuestions?.length || 0);
+    });
+
+    $('btnFbSkipToNextPart')?.addEventListener('click', () => {
+      skipCurrentPartRequested = true;
+      const skipBtn = $('btnFbSkipToNextPart');
+      if (skipBtn) skipBtn.disabled = true;
+      setStatus('fbPdfExtractStatus', '⏭ Marked current part done — advancing to the next part now…');
+    });
+
+    $('btnFbResetPartProgress')?.addEventListener('click', () => {
+      const item = state.library.find(i => i.id === state.activeItemId);
+      if (!item?.id) return;
+      const map = readPartProgressMap();
+      delete map[item.id];
+      try { localStorage.setItem(PART_PROGRESS_KEY, JSON.stringify(map)); } catch {}
+      if ($('fbPdfStartPart')) $('fbPdfStartPart').value = '1';
+      renderPartProgressSummary(item.id);
+      updateSplitButtonLabel(item?.extraction?.gkQuestions?.length || 0);
+      setStatus('fbPdfExtractStatus', '↺ Cleared locally saved part progress for this PDF.');
+    });
+    for (const id of ['fbPdfEndpoint', 'fbPdfVoice', 'fbPdfCountdown', 'fbPdfSpeed', 'fbPdfUploadYt', 'fbPdfUploadFb', 'fbPdfFbPage', 'fbPdfFbPageCustom']) {
+      $(id)?.addEventListener('change', syncPublishControlsToMain);
+      $(id)?.addEventListener('input', syncPublishControlsToMain);
+    }
+
+    $('btnFbRunAllParts')?.addEventListener('click', runAllPartsSequentially);
+    $('btnFbStopAllParts')?.addEventListener('click', () => {
+      stopAllPartsRequested = true;
+      const stopBtn = $('btnFbStopAllParts');
+      if (stopBtn) stopBtn.disabled = true;
+      setStatus('fbPdfExtractStatus', '⏹ Will stop right after the current part finishes…');
     });
     $('btnFbSendPartsToGk')?.addEventListener('click', sendExtractedGkSplitParts);
     $('btnFbSendToGk')?.addEventListener('click', () => sendExtractedGkToStudio(false));

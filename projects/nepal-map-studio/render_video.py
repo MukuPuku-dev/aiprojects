@@ -183,15 +183,16 @@ def synthesize_story_audio_and_timeline(
         if str(b.get("narration") or b.get("narration_ne") or "").strip()
     )
     voice = story.get("voice", "Charon")
+    lang = str(story.get("language") or "ne").strip().lower()
     atempo = max(0.80, min(1.45, float(story.get("playback_speed", 1.05))))
 
-    print(f"🎙️ Requesting 1 single /geminitts call ({len(beats)} beats, {len(all_words)} words, voice={voice})...")
+    print(f"🎙️ Requesting 1 single /geminitts call ({len(beats)} beats, {len(all_words)} words, voice={voice}, lang={lang})...")
     api_ts = None
     raw_audio = None
     try:
         r = requests.post(
             GEMINI_TTS_URL,
-            json={"prompt": full_prompt, "voice": voice, "timestamps": True, "language": "ne"},
+            json={"prompt": full_prompt, "voice": voice, "timestamps": True, "language": lang},
             timeout=180,
         )
         if r.status_code == 200:
@@ -405,6 +406,26 @@ def _find_bgm(preferred: str = "") -> Optional[str]:
     return None
 
 
+def _unlock_colab_nvidia_egl() -> None:
+    """Register /usr/lib64-nvidia/libEGL_nvidia.so* for GLVND on Google Colab Linux so Chromium uses real NVIDIA GPU WebGL."""
+    if not sys.platform.startswith("linux"):
+        return
+    import glob
+    hits = sorted(glob.glob("/usr/**/libEGL_nvidia.so*", recursive=True))
+    if not hits:
+        return
+    icd_dir = "/usr/share/glvnd/egl_vendor.d"
+    icd_path = os.path.join(icd_dir, "10_nvidia.json")
+    try:
+        os.makedirs(icd_dir, exist_ok=True)
+        with open(icd_path, "w", encoding="utf-8") as f:
+            json.dump({"file_format_version": "1.0.0", "ICD": {"library_path": hits[0]}}, f)
+        os.environ["__EGL_VENDOR_LIBRARY_FILENAMES"] = icd_path
+        print(f"⚡ Unlocked NVIDIA EGL ICD -> {hits[0]}", flush=True)
+    except Exception as exc:
+        print(f"⚠️ Could not register NVIDIA EGL ICD: {exc}", flush=True)
+
+
 def _launch_chromium(p):
     launch_args = [
         "--enable-webgl",
@@ -414,8 +435,9 @@ def _launch_chromium(p):
     ]
     if sys.platform.startswith("linux"):
         if _has_nvenc():
+            _unlock_colab_nvidia_egl()
             # Use real NVIDIA GPU hardware EGL WebGL on Colab T4/L4/A100!
-            launch_args.extend(["--use-gl=angle", "--use-angle=gl-egl", "--enable-features=Vulkan"])
+            launch_args.extend(["--headless=new", "--use-gl=angle", "--use-angle=gl-egl", "--ozone-platform=headless"])
             print("⚡ Launching Chromium with NVIDIA Hardware GPU EGL WebGL", flush=True)
         else:
             launch_args.extend(["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
@@ -473,9 +495,9 @@ def export_mp4_gpu(
 
     use_nvenc = _has_nvenc()
     vcodec_args = (
-        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "20"]
+        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "23"]
         if use_nvenc
-        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19"]
+        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"]
     )
     print(f"🚀 Encoder: {'NVIDIA GPU (h264_nvenc)' if use_nvenc else 'CPU (libx264 veryfast)'} | {fps}fps | {t_start:.2f}s→{t_end:.2f}s ({eff_dur:.1f}s)")
 
@@ -506,8 +528,13 @@ def export_mp4_gpu(
             page = browser.new_page(viewport={"width": 720, "height": 1280}, device_scale_factor=1)
             page.goto(url, wait_until="networkidle", timeout=90000)
             page.wait_for_function("() => window.__STUDIO_READY__ === true", timeout=60000)
-            # Warm initial satellite & terrain tiles
-            page.wait_for_timeout(1500)
+            # Pre-warm satellite & terrain tiles across all beats so zero frames render blurry!
+            beat_mids = page.evaluate("() => (timelineBeats || []).map(b => (b.start + b.end) * 0.5)")
+            for bt in (beat_mids or []):
+                page.evaluate(f"window.seekTo({float(bt):.3f})")
+                page.wait_for_timeout(450)
+            page.evaluate(f"window.seekTo({t_start:.4f})")
+            page.wait_for_timeout(900)
 
             assert proc.stdin is not None
             for fi in range(total_frames):
@@ -562,9 +589,9 @@ def export_mp4_fast_html(
 
     use_nvenc = _has_nvenc()
     vcodec_args = (
-        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "20"]
+        ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "23"]
         if use_nvenc
-        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19"]
+        else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"]
     )
     print(f"🚀 Fast HTML MediaRecorder + FFmpeg ({'NVIDIA h264_nvenc' if use_nvenc else 'CPU libx264'}) | {fps}fps | {total_dur:.1f}s", flush=True)
 

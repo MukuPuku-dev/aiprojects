@@ -8,6 +8,7 @@ import {
   deleteFbPdfItem,
   extractJsonObjectFromText,
   getPublicFbPdfConfig,
+  mergeExtractionPayloads,
   normalizeExtractionPayload,
   readFbPdfLibrary,
   saveFbPdfConfig,
@@ -110,9 +111,48 @@ test('saveUploadedPdfToLibrary and deleteFbPdfItem manage PDF files cleanly', ()
   }
 });
 
-test('buildPdfExtractionPrompt covers auto, gk, subjective, and info modes', () => {
+test('buildPdfExtractionPrompt covers auto, gk, subjective, info modes and pageRangeLabel', () => {
   assert.match(buildPdfExtractionPrompt({ contentType: 'auto' }), /detectedType/);
   assert.match(buildPdfExtractionPrompt({ contentType: 'gk' }), /gkQuestions/);
   assert.match(buildPdfExtractionPrompt({ contentType: 'subjective' }), /subjectiveQas/);
   assert.match(buildPdfExtractionPrompt({ contentType: 'info' }), /sections/);
+  assert.match(buildPdfExtractionPrompt({ contentType: 'gk', pageRangeLabel: 'Pages 3–4 of 20' }), /Pages 3–4 of 20/);
+});
+
+test('mergeExtractionPayloads combines multi-batch questions and deduplicates repeats', () => {
+  const merged = mergeExtractionPayloads([
+    {
+      detectedType: 'gk',
+      title: 'Loksewa 300 GK',
+      language: 'Nepali',
+      summary: 'Batch 1 summary',
+      gkQuestions: [
+        { question: 'Q1?', options: ['A', 'B', 'C', 'D'], correctIndex: 0 },
+        { question: 'Q2?', options: ['A', 'B', 'C', 'D'], correctIndex: 1 },
+      ],
+    },
+    {
+      detectedType: 'gk',
+      title: 'Batch 2',
+      language: 'Nepali',
+      gkQuestions: [
+        { question: 'Q2?', options: ['A', 'B', 'C', 'D'], correctIndex: 1 }, // duplicate
+        { question: 'Q3?', options: ['A', 'B', 'C', 'D'], correctIndex: 2 },
+      ],
+    },
+  ]);
+  assert.equal(merged.title, 'Loksewa 300 GK');
+  assert.equal(merged.gkQuestions.length, 3);
+  assert.deepEqual(merged.gkQuestions.map(q => q.question), ['Q1?', 'Q2?', 'Q3?']);
+});
+
+test('config supports claude-browser engine alongside gemini-api and gemini-browser', () => {
+  const root = mkTmpRoot();
+  try {
+    const saved = saveFbPdfConfig(root, { defaultEngine: 'claude-browser' });
+    assert.equal(saved.defaultEngine, 'claude-browser');
+    assert.ok(saved.engines.includes('claude-browser'));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });

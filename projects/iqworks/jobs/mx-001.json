@@ -1,0 +1,173 @@
+{
+  "id": "mx-001",
+  "type": "matrix",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "random",
+  "question": "Which one will replace the question mark?",
+  "figure": {
+    "shapes": [
+      {
+        "type": "polygon",
+        "points": [
+          [
+            220,
+            160
+          ],
+          [
+            330,
+            400
+          ],
+          [
+            110,
+            400
+          ]
+        ],
+        "closed": true,
+        "group": 0
+      },
+      {
+        "type": "polygon",
+        "points": [
+          [
+            500,
+            160
+          ],
+          [
+            610,
+            400
+          ],
+          [
+            390,
+            400
+          ]
+        ],
+        "closed": true,
+        "group": 1
+      },
+      {
+        "type": "polygon",
+        "points": [
+          [
+            780,
+            160
+          ],
+          [
+            890,
+            400
+          ],
+          [
+            670,
+            400
+          ]
+        ],
+        "closed": true,
+        "group": 2
+      }
+    ],
+    "labels": [
+      {
+        "text": "5",
+        "x": 135,
+        "y": 270,
+        "group": 0
+      },
+      {
+        "text": "3",
+        "x": 305,
+        "y": 270,
+        "group": 0
+      },
+      {
+        "text": "4",
+        "x": 220,
+        "y": 440,
+        "group": 0
+      },
+      {
+        "text": "19",
+        "x": 220,
+        "y": 320,
+        "group": 0
+      },
+      {
+        "text": "7",
+        "x": 415,
+        "y": 270,
+        "group": 1
+      },
+      {
+        "text": "5",
+        "x": 585,
+        "y": 270,
+        "group": 1
+      },
+      {
+        "text": "6",
+        "x": 500,
+        "y": 440,
+        "group": 1
+      },
+      {
+        "text": "?",
+        "x": 500,
+        "y": 320,
+        "group": 1,
+        "is_missing": true
+      },
+      {
+        "text": "6",
+        "x": 695,
+        "y": 270,
+        "group": 2
+      },
+      {
+        "text": "4",
+        "x": 865,
+        "y": 270,
+        "group": 2
+      },
+      {
+        "text": "5",
+        "x": 780,
+        "y": 440,
+        "group": 2
+      },
+      {
+        "text": "29",
+        "x": 780,
+        "y": 320,
+        "group": 2
+      }
+    ]
+  },
+  "row_rules": [
+    {
+      "title": "Figure 1",
+      "detail": "5 × 3 + 4 = 19"
+    },
+    {
+      "title": "Figure 3",
+      "detail": "6 × 4 + 5 = 29"
+    },
+    {
+      "title": "Figure 2",
+      "detail": "7 × 5 + 6 = 41"
+    }
+  ],
+  "options": [
+    "47",
+    "41",
+    "37",
+    "25"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "sourceImage": "matrix-logic_q4.png",
+  "firestoreQuestionId": "matrix-logic_q4",
+  "verified": true,
+  "computedCount": 3,
+  "lastEngine": "claude-browser",
+  "updatedAt": 1798653548575,
+  "renderedVideo": "iq_mx-001_2026-12-30T17-59-08.mp4",
+  "renderedAt": 1798653548574
+}

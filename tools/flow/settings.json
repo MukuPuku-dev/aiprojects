@@ -1,7 +1,7 @@
 {
   "defaults": {
     "video": {
-      "model": "Omni 1.1 Flash",
+      "model": "Omni 1.2 Flash",
       "aspect": "9:16",
       "duration": "10s",
       "resolution": "360p",
@@ -15,7 +15,7 @@
       "autoPost": true
     },
     "facebook": {
-      "autoPost": false
+      "autoPost": true
     },
     "telegram": {
       "autoPost": false,

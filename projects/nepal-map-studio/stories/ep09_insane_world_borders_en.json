@@ -1,0 +1,220 @@
+{
+  "episode": 9,
+  "id": "ep09_insane_world_borders_en",
+  "language": "en",
+  "title_ne": "6 Insane World Borders That Feel Illegal",
+  "title_en": "6 Insane World Borders That Feel Illegal",
+  "brand_pill": "World Atlas • 3D Map",
+  "voice": "Charon",
+  "playback_speed": 1.06,
+  "fps": 30,
+  "show_fact_chip": true,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "fly_duration_direct_sec": 1.25,
+    "fly_ratio": 0.32,
+    "hold_zoom_delta": 0.14,
+    "hold_pitch_delta": 1.5,
+    "hold_bearing_delta": 3.0,
+    "terrain_exaggeration": 1.5,
+    "show_nepal_border": false,
+    "card_anim_style": "pop",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.12,
+    "safe_area_mode": true,
+    "top_hud_y": 74,
+    "card_top_y": 144,
+    "caption_bottom_y": 250,
+    "map_padding_top": 240,
+    "map_padding_bottom": 220,
+    "spoken_district_spotlight": true,
+    "spotlight_color": "#FBBF24",
+    "word_synced_countries": true
+  },
+  "beats": [
+    {
+      "id": "01_france_brazil",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "SOUTH AMERICA TWIST",
+      "nickname": "France's Longest Border",
+      "target": "France • Brazil",
+      "fact_chip": "730 km border via French Guiana",
+      "narration": "Six real world borders that feel completely illegal. First, France's longest land border isn't in Europe — it's with Brazil in South America!",
+      "camera": {
+        "lon": -53.2,
+        "lat": 2.2,
+        "zoom": 3.8,
+        "pitch": 28,
+        "bearing": -5
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["france", "brazil"],
+      "country_labels": [
+        { "key": "france", "label": "French Guiana (France)", "match": ["france", "french"], "lon": -53.1, "lat": 4.0 },
+        { "key": "brazil", "label": "Brazil", "match": ["brazil"], "lon": -52.5, "lat": -4.2 }
+      ],
+      "pins": [
+        { "ne": "730 km Border", "lon": -52.8, "lat": 2.1 }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 6.4
+    },
+    {
+      "id": "02_norway_north_korea",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "ONE COUNTRY APART",
+      "nickname": "Norway to North Korea",
+      "target": "Norway • Russia • North Korea",
+      "fact_chip": "Separated by only 1 country: Russia",
+      "narration": "Second, Norway and North Korea are separated by just one single country: Russia stretches all the way between them!",
+      "camera": {
+        "lon": 78.0,
+        "lat": 58.0,
+        "zoom": 1.65,
+        "pitch": 22,
+        "bearing": 4
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["norway", "russia", "north_korea"],
+      "country_labels": [
+        { "key": "norway", "label": "Norway", "match": ["norway"], "lon": 14.0, "lat": 65.5 },
+        { "key": "russia", "label": "Russia", "match": ["russia"], "lon": 88.0, "lat": 61.5 },
+        { "key": "north_korea", "label": "North Korea", "match": ["korea"], "lon": 127.5, "lat": 40.3 }
+      ],
+      "pins": [],
+      "accent": "#F5B82E",
+      "duration_est": 5.8
+    },
+    {
+      "id": "03_canada_denmark",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "ARCTIC NEIGHBORS",
+      "nickname": "Canada Borders Denmark",
+      "target": "Canada • Greenland (Denmark)",
+      "fact_chip": "1.2 km border on Hans Island (2022)",
+      "narration": "Third, Canada actually shares a land border with Denmark — right across tiny Hans Island between Canada and Greenland!",
+      "camera": {
+        "lon": -62.0,
+        "lat": 74.5,
+        "zoom": 2.35,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["canada", "greenland"],
+      "country_labels": [
+        { "key": "canada", "label": "Canada", "match": ["canada"], "lon": -84.0, "lat": 70.0 },
+        { "key": "greenland", "label": "Greenland (Denmark)", "match": ["denmark", "greenland"], "lon": -42.0, "lat": 73.0 }
+      ],
+      "pins": [
+        { "ne": "Hans Island", "lon": -66.46, "lat": 80.82 }
+      ],
+      "accent": "#10B981",
+      "duration_est": 6.0
+    },
+    {
+      "id": "04_lesotho_south_africa",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "KINGDOM IN THE SKY",
+      "nickname": "A Country Inside a Country",
+      "target": "Lesotho • South Africa",
+      "fact_chip": "100% surrounded • Lowest point 1,400 m",
+      "narration": "Fourth, Lesotho is an entire mountain kingdom completely surrounded on all sides by South Africa!",
+      "camera": {
+        "lon": 25.5,
+        "lat": -29.2,
+        "zoom": 4.2,
+        "pitch": 32,
+        "bearing": 6
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["lesotho", "south_africa"],
+      "country_labels": [
+        { "key": "lesotho", "label": "Lesotho", "match": ["lesotho"], "lon": 28.23, "lat": -29.61 },
+        { "key": "south_africa", "label": "South Africa", "match": ["south", "africa"], "lon": 23.0, "lat": -31.8 }
+      ],
+      "pins": [],
+      "accent": "#F59E0B",
+      "duration_est": 5.5
+    },
+    {
+      "id": "05_spain_morocco",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "EUROPE IN AFRICA",
+      "nickname": "Spain Borders Africa",
+      "target": "Spain • Morocco",
+      "fact_chip": "Ceuta & Melilla on North African coast",
+      "narration": "Fifth, Spain actually shares two land borders with Morocco right on the northern coast of Africa!",
+      "camera": {
+        "lon": -4.6,
+        "lat": 36.2,
+        "zoom": 4.8,
+        "pitch": 32,
+        "bearing": -5
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["spain", "morocco"],
+      "country_labels": [
+        { "key": "spain", "label": "Spain", "match": ["spain"], "lon": -3.8, "lat": 40.0 },
+        { "key": "morocco", "label": "Morocco", "match": ["morocco", "africa"], "lon": -6.5, "lat": 32.5 }
+      ],
+      "pins": [
+        { "ne": "Ceuta & Melilla", "lon": -4.1, "lat": 35.5 }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 5.6
+    },
+    {
+      "id": "06_chile_argentina",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "EXTREME SHAPE",
+      "nickname": "4,300 km Long, 177 km Wide",
+      "target": "Chile • Argentina",
+      "fact_chip": "Longest north-south country on Earth",
+      "narration": "And sixth, Chile stretches over four thousand kilometers down South America, locked against Argentina by the giant Andes Mountains!",
+      "camera": {
+        "lon": -68.5,
+        "lat": -35.0,
+        "zoom": 2.75,
+        "pitch": 28,
+        "bearing": 5
+      },
+      "highlight_districts": [],
+      "highlight_countries": ["chile", "argentina"],
+      "country_labels": [
+        { "key": "chile", "label": "Chile", "match": ["chile"], "lon": -71.5, "lat": -33.0 },
+        { "key": "argentina", "label": "Argentina", "match": ["argentina"], "lon": -64.5, "lat": -36.5 }
+      ],
+      "pins": [],
+      "accent": "#F5B82E",
+      "duration_est": 6.2
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "DROP A COMMENT!",
+      "headline": "Which Border Blew Your Mind?",
+      "subline": "Save & Follow for 3D World Maps ✨",
+      "narration": "Which of these six wild borders surprised you the most? Drop it in the comments and follow for more 3D map stories!",
+      "camera": {
+        "lon": 12.0,
+        "lat": 24.0,
+        "zoom": 1.35,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "highlight_countries": [],
+      "accent": "#F5B82E",
+      "duration_est": 5.2
+    }
+  ]
+}

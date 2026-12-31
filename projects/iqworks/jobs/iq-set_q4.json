@@ -1,0 +1,102 @@
+{
+  "id": "iq-set_q4",
+  "type": "triangle_count",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "CAN YOU SOLVE THIS IQ PROBLEM?",
+  "question": "How many triangles?",
+  "options": [
+    "12",
+    "26",
+    "22",
+    "18"
+  ],
+  "answer_index": 3,
+  "think_seconds": 15,
+  "figure": {
+    "points": {
+      "A": [
+        500,
+        150
+      ],
+      "B": [
+        375,
+        275
+      ],
+      "C": [
+        625,
+        275
+      ],
+      "D": [
+        250,
+        400
+      ],
+      "E": [
+        375,
+        400
+      ],
+      "F": [
+        625,
+        400
+      ],
+      "G": [
+        750,
+        400
+      ],
+      "H": [
+        125,
+        525
+      ],
+      "I": [
+        500,
+        525
+      ]
+    },
+    "lines": [
+      [
+        "A",
+        "B",
+        "D",
+        "H"
+      ],
+      [
+        "A",
+        "C",
+        "G",
+        "I"
+      ],
+      [
+        "H",
+        "E",
+        "I"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "B",
+        "E",
+        "I"
+      ],
+      [
+        "C",
+        "F",
+        "I"
+      ],
+      [
+        "E",
+        "F"
+      ]
+    ]
+  },
+  "sourceImage": "set_q4.png",
+  "firestoreQuestionId": "set_q4",
+  "verified": false,
+  "computedCount": 7,
+  "lastEngine": "gemini-api",
+  "updatedAt": 1798508408518
+}

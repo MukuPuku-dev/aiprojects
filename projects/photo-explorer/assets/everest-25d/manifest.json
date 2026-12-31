@@ -1,0 +1,46 @@
+{
+  "width": 765,
+  "height": 1024,
+  "summit": {
+    "x": 0.495,
+    "y": 0.348
+  },
+  "glacier": {
+    "x": 0.43,
+    "y": 0.8
+  },
+  "endText": "8,848.86 m",
+  "layers": [
+    {
+      "id": "sky",
+      "file": "layer-0-sky.png",
+      "parallax": 0.06,
+      "zoomRate": 0.02
+    },
+    {
+      "id": "far-peaks",
+      "file": "layer-1-far-peaks.png",
+      "parallax": 0.2,
+      "zoomRate": 0.05
+    },
+    {
+      "id": "mid-ranges",
+      "file": "layer-2-mid-ranges.png",
+      "parallax": 0.42,
+      "zoomRate": 0.09
+    },
+    {
+      "id": "main-peak",
+      "file": "layer-3-main-peak.png",
+      "parallax": 0.72,
+      "zoomRate": 0.14
+    },
+    {
+      "id": "foreground",
+      "file": "layer-4-foreground.png",
+      "parallax": 1.18,
+      "zoomRate": 0.22
+    }
+  ],
+  "snowMask": "snow-light-mask.png"
+}

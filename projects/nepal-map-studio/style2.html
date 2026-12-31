@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Map Studio — Style II (Vector Infographic)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071126;
+      --panel: #0C1B3A;
+      --panel2: #11254D;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent2: #F59E0B;
+      --danger: #EF4444;
+      --ok: #34D399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #132B5E 0%, #071126 60%, #040B1A 100%);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 58px;
+      padding: 0 20px;
+      background: rgba(7, 17, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38BDF8, #6366F1);
+      color: #041026;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .style-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .style-switch a, .style-switch span {
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .style-switch a { color: #94A3B8; }
+    .style-switch a:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .style-switch .active { background: linear-gradient(135deg, #38BDF8, #818CF8); color: #051024; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input, textarea {
+      background: #08152F;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+    }
+    .ep-select {
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 260px;
+    }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:hover:not(:disabled) { background: #19366E; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.primary { background: linear-gradient(135deg, #38BDF8, #2563EB); color: #041026; border-color: transparent; }
+    .btn.gold { background: linear-gradient(135deg, #FACC15, #F59E0B); color: #111827; border-color: transparent; }
+    .btn.emerald { background: linear-gradient(135deg, #34D399, #059669); color: #042016; border-color: transparent; }
+    .btn.danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.45); color: #FECACA; }
+    .btn.sm { padding: 4px 9px; font-size: 11.5px; }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      padding: 16px 20px 24px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 72px;
+    }
+    .canvas-shell {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 68vh;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #081C44;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s2Canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-pill {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+    #scrubber { width: 100%; accent-color: #38BDF8; cursor: pointer; }
+    #cutBar {
+      position: relative;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .cut-box {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(6, 15, 34, 0.72);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cut-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cut-row input[type="number"] {
+      width: 68px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    .status-banner {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+    .status-banner.ok { border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
+    .status-banner.err { border-color: rgba(248, 113, 113, 0.5); color: #FECACA; }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #E2E8F0;
+    }
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scene-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(8, 21, 47, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .scene-card.active {
+      border-color: #38BDF8;
+      background: rgba(14, 42, 92, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .scene-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scene-idx {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+    }
+    .mod-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #FDE68A;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .scene-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .scene-text {
+      width: 100%;
+      min-height: 46px;
+      padding: 7px 9px;
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🗺️ Nepal Map Studio</span>
+      <span class="brand-badge">STYLE II • VECTOR INFOGRAPHIC</span>
+    </div>
+    <div class="style-switch">
+      <a href="index.html">Style I • 2.5D Terrain</a>
+      <span class="active">✨ Style II • Vector</span>
+    </div>
+    <div class="top-actions">
+      <select id="epSelect" class="ep-select" title="Select Style II Episode"></select>
+      <button id="btnGenTts" class="btn gold" type="button">🎙️ Generate 1-Shot TTS</button>
+      <button id="btnSave" class="btn" type="button">💾 Save</button>
+      <button id="btnExport" class="btn primary" type="button">🎬 Export MP4</button>
+      <button id="btnTelegram" class="btn emerald" type="button" title="Send the exported MP4 directly to your Telegram">✈️ Telegram</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-card">
+      <div class="canvas-shell">
+        <canvas id="s2Canvas" width="720" height="1280"></canvas>
+      </div>
+      <div class="transport">
+        <button id="btnPlay" class="btn primary" type="button">▶ Play</button>
+        <button id="btnRestart" class="btn" type="button">↺</button>
+        <label style="font-size:12px;color:#CBD5E1;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="optBgm" checked /> BGM
+        </label>
+        <span class="time-pill"><span id="curTxt">00:00.0</span> / <span id="totTxt">00:00.0</span></span>
+      </div>
+      <input type="range" id="scrubber" min="0" max="60" step="0.05" value="0" />
+      <div id="cutBar" title="Green = kept, Red = cut out"></div>
+
+      <div class="cut-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:11.5px;font-weight:800;color:#FCA5A5;">✂️ In-Preview Cut (Keys: I / O)</span>
+          <span id="cutSummary" style="font-size:11px;color:#94A3B8;">Full</span>
+        </div>
+        <div class="cut-row">
+          <input type="number" id="cutIn" step="0.05" min="0" value="0" />
+          <button id="btnMarkIn" class="btn sm" type="button">In</button>
+          <input type="number" id="cutOut" step="0.05" min="0" value="0" />
+          <button id="btnMarkOut" class="btn sm" type="button">Out</button>
+          <button id="btnAddCut" class="btn sm danger" type="button">+ Cut</button>
+          <button id="btnCutMp4" class="btn sm emerald" type="button" title="Directly cut already-rendered MP4">⚡ Cut MP4</button>
+          <button id="btnClearCuts" class="btn sm" type="button">Clear</button>
+        </div>
+        <div id="cutChips" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+      </div>
+
+      <div id="statusBox" class="status-banner">Loading vector map geometry...</div>
+      <audio id="voiceAudio" preload="auto"></audio>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📣 Publish &amp; Viral Caption (Facebook • YouTube • Telegram)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnPostYouTube" class="btn sm" type="button" style="background:rgba(239,68,68,0.22);border-color:rgba(248,113,113,0.45);color:#FECACA;">📺 Post YouTube</button>
+            <button id="btnPostFacebook" class="btn sm" type="button" style="background:rgba(37,99,235,0.28);border-color:rgba(96,165,250,0.5);color:#BFDBFE;">📘 Post Facebook</button>
+            <button id="btnPostTelegram2" class="btn sm emerald" type="button">✈️ Send Telegram</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="captionProvider" style="padding:6px 10px;font-size:12.5px;font-weight:700;">
+            <option value="gemini-api">Gemini API</option>
+            <option value="gemini-browser">Gemini Browser</option>
+            <option value="claude">Claude Browser</option>
+          </select>
+          <button id="btnGenCaption" class="btn sm gold" type="button">✨ Generate Facebook / YouTube Caption</button>
+          <button id="btnCopyCaption" class="btn sm" type="button">📋 Copy Caption</button>
+        </div>
+        <textarea id="socialCaptionBox" class="scene-text" rows="5" placeholder="Click '✨ Generate Facebook / YouTube Caption' to write a viral Nepali caption with hashtags — it will also be used automatically when you click Post Facebook, Post YouTube, or Send Telegram..."></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title" id="epTitleHeading">Episode Storyboard</div>
+            <div style="font-size:12px;color:#94A3B8;" id="epMetaTxt">Click any scene to jump directly to it. Edit narration &amp; click Generate 1-Shot TTS to sync voiceover.</div>
+          </div>
+          <span id="ttsPill" style="font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(148,163,184,0.16);color:#CBD5E1;">No TTS yet</span>
+        </div>
+        <div id="sceneList" class="scene-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { VectorMapEngine, W, H } from './style2-engine.js';
+
+    const engine = new VectorMapEngine();
+    const canvas = document.getElementById('s2Canvas');
+    const ctx = canvas.getContext('2d');
+    const audioEl = document.getElementById('voiceAudio');
+    const scrubber = document.getElementById('scrubber');
+
+    let storyFile = '';
+    let story = null;
+    let timelineBeats = [];
+    let totalDuration = 0;
+    let currentT = 0;
+    let isPlaying = false;
+    let isExporting = false;
+    let cancelExport = false;
+    let lastPerf = 0;
+    let activeBeatIdx = -1;
+
+    function fmtTime(s) {
+      const v = Math.max(0, Number(s) || 0);
+      const m = Math.floor(v / 60);
+      const sec = (v % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${sec}`;
+    }
+
+    function setStatus(msg, cls = '') {
+      const el = document.getElementById('statusBox');
+      el.className = `status-banner ${cls}`.trim();
+      el.innerHTML = msg;
+    }
+
+    function normalizeCuts(raw) {
+      const clean = (Array.isArray(raw) ? raw : [])
+        .map(c => ({ start: Math.max(0, Math.min(totalDuration, Number(c?.start) || 0)), end: Math.max(0, Math.min(totalDuration, Number(c?.end) || 0)) }))
+        .filter(c => c.end > c.start + 0.05)
+        .sort((a, b) => a.start - b.start);
+      const merged = [];
+      for (const c of clean) {
+        if (merged.length && c.start <= merged[merged.length - 1].end + 0.02) {
+          merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, c.end);
+        } else {
+          merged.push({ start: Number(c.start.toFixed(2)), end: Number(c.end.toFixed(2)) });
+        }
+      }
+      return merged;
+    }
+    function getCuts() { return normalizeCuts(story?.cut_ranges); }
+    function getKeptSegments() {
+      let segs = [{ start: 0, end: totalDuration }];
+      for (const c of getCuts()) {
+        const next = [];
+        for (const s of segs) {
+          if (c.end <= s.start || c.start >= s.end) next.push(s);
+          else {
+            if (c.start > s.start + 0.04) next.push({ start: s.start, end: c.start });
+            if (c.end < s.end - 0.04) next.push({ start: c.end, end: s.end });
+          }
+        }
+        segs = next;
+      }
+      if (!segs.length) segs = [{ start: 0, end: totalDuration }];
+      const totalKept = segs.reduce((a, s) => a + Math.max(0, s.end - s.start), 0);
+      return { segments: segs, totalDuration: Math.max(0.1, totalKept) };
+    }
+    function mapElapsed(elapsed, kept) {
+      let rem = Math.max(0, elapsed);
+      for (const s of kept.segments) {
+        const len = s.end - s.start;
+        if (rem <= len) return s.start + rem;
+        rem -= len;
+      }
+      return kept.segments[kept.segments.length - 1]?.end || 0;
+    }
+
+    function renderCutsUI() {
+      const cuts = getCuts();
+      const kept = getKeptSegments();
+      const dur = Math.max(0.1, totalDuration);
+      const pct = v => `${Math.max(0, Math.min(100, (v / dur) * 100)).toFixed(2)}%`;
+      let barHtml = `<div style="position:absolute;inset:0;background:rgba(52,211,153,0.42);"></div>`;
+      for (const c of cuts) {
+        barHtml += `<div style="position:absolute;top:0;bottom:0;left:${pct(c.start)};width:${pct(c.end - c.start)};background:#EF4444;"></div>`;
+      }
+      document.getElementById('cutBar').innerHTML = barHtml;
+      document.getElementById('cutSummary').textContent = cuts.length ? `Final ${kept.totalDuration.toFixed(1)}s • ${cuts.length} cut(s)` : `Full (${totalDuration.toFixed(1)}s)`;
+
+      const chipsEl = document.getElementById('cutChips');
+      if (!cuts.length) {
+        chipsEl.innerHTML = '';
+        return;
+      }
+      chipsEl.innerHTML = cuts.map((c, i) => `
+        <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,0.22);border:1px solid rgba(248,113,113,0.45);font-size:11px;color:#FECACA;">
+          <button type="button" data-jump="${i}" style="background:none;border:none;color:inherit;cursor:pointer;padding:0;font:inherit;">✂️ ${c.start.toFixed(2)}–${c.end.toFixed(2)}s</button>
+          <button type="button" data-del="${i}" style="background:none;border:none;color:#FCA5A5;cursor:pointer;padding:0 2px;font-weight:900;">×</button>
+        </span>
+      `).join('');
+      chipsEl.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.onclick = () => {
+          const c = cuts[Number(btn.dataset.jump)];
+          const jt = Math.max(0, c.start - 1.5);
+          if (audioEl.src) audioEl.currentTime = jt;
+          renderAt(jt);
+        };
+      });
+      chipsEl.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => {
+          story.cut_ranges = cuts.filter((_, i) => i !== Number(btn.dataset.del));
+          renderCutsUI();
+        };
+      });
+    }
+
+    function renderSceneList() {
+      const list = document.getElementById('sceneList');
+      list.innerHTML = '';
+      timelineBeats.forEach((b, idx) => {
+        const card = document.createElement('div');
+        card.className = `scene-card${idx === activeBeatIdx ? ' active' : ''}`;
+        card.dataset.idx = String(idx);
+        card.innerHTML = `
+          <div class="scene-top">
+            <span class="scene-idx">Scene ${idx + 1}</span>
+            <span class="mod-pill">${b.module || 'provinces'}</span>
+            <span class="scene-time">${fmtTime(b.start)} → ${fmtTime(b.end)} (${Number(b.duration || 0).toFixed(1)}s)</span>
+          </div>
+          <textarea class="scene-text" data-bidx="${idx}">${b.narration_ne || ''}</textarea>
+        `;
+        card.addEventListener('click', ev => {
+          if (ev.target.tagName === 'TEXTAREA') return;
+          const t = b.start + 0.05;
+          if (audioEl.src) audioEl.currentTime = t;
+          renderAt(t);
+        });
+        card.querySelector('textarea').addEventListener('input', ev => {
+          if (story?.beats?.[idx]) story.beats[idx].narration_ne = ev.target.value;
+          b.narration_ne = ev.target.value;
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function renderAt(t) {
+      currentT = Math.max(0, Math.min(totalDuration, t));
+      engine.renderFrame(ctx, story, timelineBeats, currentT);
+      document.getElementById('curTxt').textContent = fmtTime(currentT);
+      scrubber.value = String(currentT);
+
+      let bIdx = timelineBeats.length - 1;
+      for (let i = 0; i < timelineBeats.length; i++) {
+        if (currentT < timelineBeats[i].end) { bIdx = i; break; }
+      }
+      if (bIdx !== activeBeatIdx) {
+        activeBeatIdx = bIdx;
+        document.querySelectorAll('.scene-card').forEach((el, i) => {
+          el.classList.toggle('active', i === activeBeatIdx);
+        });
+      }
+    }
+
+    function tick(now) {
+      if (!isPlaying) return;
+      const dt = Math.min(0.1, (now - lastPerf) / 1000);
+      lastPerf = now;
+      let nextT = (audioEl.src && !audioEl.paused) ? audioEl.currentTime : (currentT + dt);
+      for (const c of getCuts()) {
+        if (nextT >= c.start - 0.01 && nextT < c.end - 0.02) {
+          nextT = Math.min(totalDuration, c.end);
+          if (audioEl.src && !audioEl.paused) audioEl.currentTime = nextT;
+          break;
+        }
+      }
+      if (nextT >= totalDuration) {
+        renderAt(totalDuration);
+        isPlaying = false;
+        if (audioEl.src) audioEl.pause();
+        document.getElementById('btnPlay').textContent = '▶ Play';
+        return;
+      }
+      renderAt(nextT);
+      requestAnimationFrame(tick);
+    }
+
+    async function loadEpisode(targetFile) {
+      isPlaying = false;
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+      document.getElementById('btnPlay').textContent = '▶ Play';
+
+      storyFile = targetFile;
+      story = await fetch(storyFile, { cache: 'no-store' }).then(r => r.json());
+      engine.preloadPhotos(story);
+      document.getElementById('epTitleHeading').textContent = `Episode ${story.episode || 1}: ${story.title_ne || story.id}`;
+
+      let loadedTl = null;
+      if (story.id) {
+        try {
+          const r = await fetch(`renders/${story.id}/timeline.json`, { cache: 'no-store' });
+          if (r.ok) loadedTl = await r.json();
+        } catch {}
+      }
+
+      const ttsPill = document.getElementById('ttsPill');
+      if (loadedTl && Array.isArray(loadedTl.beats) && loadedTl.beats.length === story.beats.length) {
+        timelineBeats = loadedTl.beats.map((tb, i) => ({
+          ...tb,
+          ...story.beats[i],
+          start: tb.start,
+          end: tb.end,
+          duration: tb.duration,
+          words: tb.words || [],
+        }));
+        totalDuration = Number(loadedTl.total_duration || timelineBeats[timelineBeats.length - 1]?.end || 30);
+        audioEl.src = `renders/${story.id}/master_voice.wav?v=${Date.now()}`;
+        ttsPill.textContent = `🎙️ TTS Ready (${totalDuration.toFixed(1)}s)`;
+        ttsPill.style.color = '#6EE7B7';
+      } else {
+        let acc = 0;
+        timelineBeats = (story.beats || []).map(b => {
+          const dur = Number(b.duration || Math.max(3.5, (b.narration_ne || '').split(/\s+/).length * 0.42));
+          const obj = { ...b, start: acc, end: acc + dur, duration: dur, words: [] };
+          acc += dur;
+          return obj;
+        });
+        totalDuration = acc;
+        ttsPill.textContent = `⏱️ Draft (${totalDuration.toFixed(1)}s) — Click Generate TTS`;
+        ttsPill.style.color = '#FDE68A';
+      }
+
+      scrubber.max = String(totalDuration);
+      document.getElementById('totTxt').textContent = fmtTime(totalDuration);
+      activeBeatIdx = -1;
+      renderSceneList();
+      renderCutsUI();
+      renderAt(0);
+      setStatus(`✅ Loaded <strong>${story.title_ne}</strong> (${timelineBeats.length} scenes, ${totalDuration.toFixed(1)}s).`, 'ok');
+    }
+
+    async function init() {
+      setStatus('Loading crisp vector GeoJSON maps...');
+      await engine.loadGeoData('nepal_data');
+      const res = await fetch('/api/nepal-map-studio/s2/episodes', { cache: 'no-store' }).then(r => r.json());
+      const sel = document.getElementById('epSelect');
+      sel.innerHTML = '';
+      for (const ep of res.episodes || []) {
+        const opt = document.createElement('option');
+        opt.value = ep.storyFile;
+        opt.textContent = `Ep ${ep.episode}: ${ep.title_ne}`;
+        sel.appendChild(opt);
+      }
+      const urlEp = new URLSearchParams(location.search).get('story');
+      const firstFile = (urlEp && (res.episodes || []).some(e => e.storyFile === urlEp)) ? urlEp : (res.episodes?.[0]?.storyFile || '');
+      if (firstFile) {
+        sel.value = firstFile;
+        await loadEpisode(firstFile);
+      }
+      sel.onchange = () => loadEpisode(sel.value);
+    }
+
+    document.getElementById('btnPlay').onclick = () => {
+      if (isPlaying) {
+        isPlaying = false;
+        if (audioEl.src) audioEl.pause();
+        document.getElementById('btnPlay').textContent = '▶ Play';
+      } else {
+        if (currentT >= totalDuration - 0.1) currentT = 0;
+        isPlaying = true;
+        lastPerf = performance.now();
+        if (audioEl.src) { audioEl.currentTime = currentT; audioEl.play().catch(() => {}); }
+        document.getElementById('btnPlay').textContent = '⏸ Pause';
+        requestAnimationFrame(tick);
+      }
+    };
+    document.getElementById('btnRestart').onclick = () => {
+      isPlaying = false;
+      if (audioEl.src) { audioEl.pause(); audioEl.currentTime = 0; }
+      document.getElementById('btnPlay').textContent = '▶ Play';
+      renderAt(0);
+    };
+    scrubber.oninput = () => {
+      const t = Number(scrubber.value) || 0;
+      if (audioEl.src) audioEl.currentTime = t;
+      renderAt(t);
+    };
+
+    document.getElementById('btnMarkIn').onclick = () => { document.getElementById('cutIn').value = currentT.toFixed(2); };
+    document.getElementById('btnMarkOut').onclick = () => { document.getElementById('cutOut').value = currentT.toFixed(2); };
+    document.getElementById('btnAddCut').onclick = () => {
+      const s = Number(document.getElementById('cutIn').value || 0);
+      const e = Number(document.getElementById('cutOut').value || 0);
+      if (e <= s + 0.05) return setStatus('⚠️ Set Cut In < Cut Out first.', 'err');
+      story.cut_ranges = normalizeCuts([...(story.cut_ranges || []), { start: s, end: e }]);
+      renderCutsUI();
+      setStatus(`✂️ Added cut ${s.toFixed(2)}s → ${e.toFixed(2)}s.`, 'ok');
+    };
+    document.getElementById('btnClearCuts').onclick = () => {
+      story.cut_ranges = [];
+      renderCutsUI();
+    };
+    window.addEventListener('keydown', ev => {
+      const tag = (ev.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (ev.key === 'i' || ev.key === 'I') document.getElementById('btnMarkIn').click();
+      else if (ev.key === 'o' || ev.key === 'O') document.getElementById('btnMarkOut').click();
+    });
+
+    document.getElementById('btnSave').onclick = async () => {
+      if (!story) return;
+      setStatus('💾 Saving episode...');
+      const res = await fetch('/api/nepal-map-studio/save-story', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ storyFile, story }),
+      }).then(r => r.json());
+      if (res.ok) setStatus(`✅ Saved ${res.saved}`, 'ok');
+      else setStatus(`⚠️ Save failed: ${res.error}`, 'err');
+    };
+
+    document.getElementById('btnGenTts').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnGenTts');
+      btn.disabled = true;
+      setStatus('🎙️ Generating 1-shot Nepali TTS & word-level timestamps (1 API call)...');
+      try {
+        const res = await fetch('/api/nepal-map-studio/generate-tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, regen: true }),
+        }).then(r => r.json());
+        if (!res.ok) throw new Error(res.error || 'TTS failed');
+        await loadEpisode(storyFile);
+        setStatus(`🎉 1-Shot TTS ready (${Number(res.totalDuration || 0).toFixed(1)}s)! Hit ▶ Play to watch with synced voiceover.`, 'ok');
+      } catch (e) {
+        setStatus(`⚠️ TTS failed: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnCutMp4').onclick = async () => {
+      if (!story) return;
+      const cuts = getCuts();
+      if (!cuts.length) return setStatus('⚠️ Mark at least one cut range first.', 'err');
+      setStatus('⚡ Cutting existing rendered MP4 via FFmpeg...');
+      const res = await fetch('/api/nepal-map-studio/cut-mp4', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ episodeId: story.id, trimStart: 0, trimEnd: totalDuration, cuts }),
+      }).then(r => r.json());
+      if (res.ok) {
+        setStatus(`🎉 Cut MP4 ready (${res.duration}s, ${res.sizeMB} MB)! <a href="${res.mp4Url}?v=${Date.now()}" target="_blank" style="color:#FDE047;font-weight:800;">▶ Open MP4</a>`, 'ok');
+      } else {
+        setStatus(`⚠️ ${res.error}`, 'err');
+      }
+    };
+
+    document.getElementById('btnExport').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnExport');
+      if (isExporting) { cancelExport = true; return; }
+      isPlaying = false;
+      if (audioEl.src) audioEl.pause();
+      isExporting = true;
+      cancelExport = false;
+      btn.textContent = '⏹ Cancel';
+      try {
+        const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.42E01E') ? 'video/mp4;codecs=avc1.42E01E'
+          : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm');
+        const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
+        const stream = canvas.captureStream(30);
+        const chunks = [];
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10_000_000 });
+        rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+        const stopped = new Promise(r => { rec.onstop = r; });
+
+        const kept = getKeptSegments();
+        const cuts = getCuts();
+        renderAt(mapElapsed(0, kept));
+        await new Promise(r => setTimeout(r, 120));
+        rec.start(250);
+        const t0 = performance.now();
+
+        await new Promise(resolve => {
+          function step() {
+            if (cancelExport) return resolve();
+            const el = (performance.now() - t0) / 1000;
+            renderAt(mapElapsed(Math.min(kept.totalDuration, el), kept));
+            const pct = Math.min(100, Math.round((el / kept.totalDuration) * 100));
+            setStatus(`🎬 Recording crisp 720×1280 vector video: ${pct}% (${el.toFixed(1)}s / ${kept.totalDuration.toFixed(1)}s)...`);
+            if (el >= kept.totalDuration) return resolve();
+            requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+
+        rec.stop();
+        await stopped;
+        stream.getTracks().forEach(t => t.stop());
+        if (cancelExport) return setStatus('⏹ Export cancelled.');
+
+        const blob = new Blob(chunks, { type: mime });
+        const useBgm = document.getElementById('optBgm').checked ? '1' : '0';
+        const cutsQ = cuts.length ? `&cuts=${encodeURIComponent(cuts.map(c => `${c.start.toFixed(3)}-${c.end.toFixed(3)}`).join(','))}` : '';
+        setStatus(`⏳ Muxing MP4 + voiceover (${(blob.size / 1048576).toFixed(1)} MB)...`);
+        const res = await fetch(`/api/nepal-map-studio/save-export?episodeId=${encodeURIComponent(story.id)}&ext=${ext}&bgm=${useBgm}&trimStart=0&trimEnd=${totalDuration.toFixed(3)}${cutsQ}`, {
+          method: 'POST',
+          headers: { 'Content-Type': mime },
+          body: blob,
+        }).then(r => r.json());
+        if (!res.ok) throw new Error(res.error || 'Export failed');
+        setStatus(`🎉 Exported <strong>${res.sizeMB} MB</strong> MP4! <a href="${res.mp4Url}?v=${Date.now()}" target="_blank" style="color:#FDE047;font-weight:800;text-decoration:underline;">▶ Open / Download MP4</a>`, 'ok');
+      } catch (e) {
+        setStatus(`⚠️ Export failed: ${e.message}`, 'err');
+      } finally {
+        isExporting = false;
+        cancelExport = false;
+        btn.textContent = '🎬 Export MP4';
+      }
+    };
+
+    async function sendToSocial(platform) {
+      if (!story) return;
+      const customCaption = (document.getElementById('socialCaptionBox')?.value || '').trim();
+      const caption = customCaption || `${story.title_ne || story.id}\n\n#Nepal #NepalGeography #NepalMap #नेपाल #Shorts #Reels`;
+      const endpoint = platform === 'youtube'
+        ? '/api/nepal-map-studio/upload-youtube'
+        : platform === 'facebook'
+          ? '/api/nepal-map-studio/upload-facebook'
+          : '/api/nepal-map-studio/upload-telegram';
+      const label = platform === 'youtube' ? 'YouTube' : platform === 'facebook' ? 'Facebook' : 'Telegram';
+      setStatus(`🚀 Sending ${story.id}.mp4 to ${label}...`);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            storyFile,
+            episodeId: story.id,
+            title: story.title_ne || story.id,
+            caption,
+          }),
+        }).then(r => r.json());
+        if (!res.ok) throw new Error(res.error || `${label} upload failed`);
+        if (platform === 'telegram') {
+          setStatus(`✅ Sent <strong>${res.filename}</strong> directly to your Telegram!`, 'ok');
+        } else {
+          setStatus(`🚀 Queued <strong>${label}</strong> upload (job ${res.id})! Watch your browser window.`, 'ok');
+        }
+      } catch (e) {
+        setStatus(`⚠️ ${label} failed: ${e.message}`, 'err');
+      }
+    }
+
+    document.getElementById('btnTelegram').onclick = () => sendToSocial('telegram');
+    document.getElementById('btnPostTelegram2').onclick = () => sendToSocial('telegram');
+    document.getElementById('btnPostYouTube').onclick = () => sendToSocial('youtube');
+    document.getElementById('btnPostFacebook').onclick = () => sendToSocial('facebook');
+
+    document.getElementById('btnGenCaption').onclick = async () => {
+      if (!story) return;
+      const btn = document.getElementById('btnGenCaption');
+      const provider = document.getElementById('captionProvider')?.value || 'gemini-api';
+      btn.disabled = true;
+      setStatus(`✨ Generating viral Nepali Facebook / YouTube caption via ${provider}...`);
+      try {
+        const res = await fetch('/api/nepal-map-studio/generate-caption', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ storyFile, story, provider }),
+        }).then(r => r.json());
+        if (!res.ok) throw new Error(res.error || 'Caption generation failed');
+        document.getElementById('socialCaptionBox').value = res.caption || '';
+        setStatus(`✅ Caption ready (via ${res.provider})! Click 📋 Copy or post directly to Facebook / YouTube / Telegram.`, 'ok');
+      } catch (e) {
+        setStatus(`⚠️ Caption failed: ${e.message}`, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('btnCopyCaption').onclick = async () => {
+      const txt = (document.getElementById('socialCaptionBox')?.value || '').trim();
+      if (!txt) return setStatus('⚠️ Generate or type a caption first.', 'err');
+      try {
+        await navigator.clipboard.writeText(txt);
+        setStatus('📋 Copied caption to clipboard!', 'ok');
+      } catch (e) {
+        setStatus(`⚠️ Copy failed: ${e.message}`, 'err');
+      }
+    };
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Black Holes: The Universe's Ultimate Paradox — 4K Stage</title>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 600; src: url('/fonts/CormorantGaramond-SemiBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 700; src: url('/fonts/CormorantGaramond-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('/fonts/Inter-Regular.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('/fonts/Inter-SemiBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('/fonts/Inter-ExtraBold.ttf') format('truetype'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url('/fonts/JetBrainsMono-SemiBold.ttf') format('truetype'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #020308; }
+  #glCanvas, #hudCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hudCanvas { pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+<canvas id="hudCanvas"></canvas>
+<script type="module">
+import * as THREE from '/lib/three.module.js';
+
+const W = window.innerWidth || 3840;
+const H = window.innerHeight || 2160;
+const S = W / 3840; // scale factor (1.0 in 4K, 0.5 in 1080p)
+
+const glCanvas = document.getElementById('glCanvas');
+const hudCanvas = document.getElementById('hudCanvas');
+hudCanvas.width = W; hudCanvas.height = H;
+const hctx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 2000);
+camera.position.set(0, 2.2, 11.5);
+
+// --- Full-screen Volumetric Gravitational-Lensing Black Hole & Nebula Backdrop Shader ---
+const bhMat = new THREE.ShaderMaterial({
+  depthWrite: false,
+  uniforms: {
+    uTime: { value: 0 },
+    uRes: { value: new THREE.Vector2(W, H) },
+    uBhScale: { value: 1.0 },
+    uSpin: { value: 0.65 },
+    uDiskBright: { value: 1.0 },
+    uJetPower: { value: 0.0 },
+    uHawking: { value: 0.0 },
+    uSupernova: { value: 0.0 },
+    uHueShift: { value: 0.0 },
+    uCamOff: { value: new THREE.Vector2(0, 0) },
+    uZoom: { value: 1.0 },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }
+  `,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uTime, uBhScale, uSpin, uDiskBright, uJetPower, uHawking, uSupernova, uHueShift, uZoom;
+    uniform vec2 uRes, uCamOff;
+
+    float hash(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),
+                 mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+    }
+    float fbm(vec2 p) {
+      float v = 0.0, a = 0.5;
+      mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 5; i++) {
+        v += a * noise(p);
+        p = rot * p * 2.05 + vec2(1.7, 9.2);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    vec3 starfield(vec2 uv) {
+      vec3 col = vec3(0.008, 0.012, 0.026);
+      // Subtle Milky Way nebula dust
+      float neb = fbm(uv * 2.2 + vec2(uTime * 0.015, 0.4));
+      col += mix(vec3(0.02, 0.05, 0.14), vec3(0.14, 0.06, 0.18), neb) * smoothstep(0.32, 0.85, neb) * 0.55;
+      // Multi-layer crisp stars
+      for (float layer = 1.0; layer <= 3.0; layer += 1.0) {
+        vec2 g = uv * (60.0 * layer) + vec2(layer * 17.3, uTime * 0.02 * layer);
+        vec2 id = floor(g), gv = fract(g) - 0.5;
+        float rnd = hash(id + layer * 91.7);
+        if (rnd > 0.965) {
+          float d = length(gv);
+          float tw = 0.72 + 0.28 * sin(uTime * (2.0 + rnd * 6.0) + rnd * 40.0);
+          float br = smoothstep(0.18, 0.0, d) * tw * (1.2 / layer);
+          vec3 sc = mix(vec3(0.75, 0.88, 1.0), vec3(1.0, 0.88, 0.7), fract(rnd * 37.0));
+          col += sc * br;
+        }
+      }
+      return col;
+    }
+
+    void main() {
+      vec2 p = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0) * 2.0;
+      p = (p - uCamOff) / max(0.25, uZoom);
+      float r = length(p);
+      float ang = atan(p.y, p.x);
+
+      // Gravitational lensing distortion of background starfield
+      float rs = 0.34 * uBhScale;
+      float bend = (rs * rs * 0.42) / max(0.06, r * r);
+      vec2 lensedUv = vUv + normalize(p + 1e-4) * bend * 0.22;
+      vec3 col = starfield(lensedUv);
+
+      // Supernova / Stellar Fusion Core mode (Act II)
+      if (uSupernova > 0.01) {
+        float pulse = 0.92 + 0.08 * sin(uTime * 4.5);
+        float coreR = 0.42 * pulse;
+        float glow = exp(-r * 2.6) * 1.4;
+        float shock = exp(-pow((r - (0.35 + fract(uTime * 0.14) * 1.15)) * 12.0, 2.0));
+        float turb = fbm(vec2(ang * 3.0, r * 5.0 - uTime * 0.8));
+        vec3 sCol = mix(vec3(1.0, 0.38, 0.08), vec3(1.0, 0.92, 0.72), exp(-r * 3.2));
+        col += (sCol * glow + vec3(0.45, 0.78, 1.0) * shock * (0.6 + 0.7 * turb)) * uSupernova;
+        col += vec3(1.0, 0.96, 0.88) * smoothstep(coreR, 0.0, r) * uSupernova * 1.25;
+      }
+
+      // Black Hole Event Horizon + Photon Ring + Interstellar Relativistic Accretion Disk
+      if (uBhScale > 0.02) {
+        // Tilted accretion disk plane
+        vec2 dp = vec2(p.x, p.y * 3.65);
+        float dr = length(dp);
+        float dang = atan(dp.y, dp.x);
+        float swirl = fbm(vec2(dang * 2.8 - uTime * (1.1 + uSpin * 0.9) + 3.2 / max(0.2, dr), dr * 6.5 - uTime * 0.35));
+        float swirl2 = fbm(vec2(dang * 5.0 - uTime * 1.8, dr * 11.0));
+        float diskBand = smoothstep(rs * 1.08, rs * 1.55, dr) * smoothstep(rs * 4.8, rs * 1.75, dr);
+        // Relativistic Doppler beaming (approaching left side brighter/bluer)
+        float doppler = clamp(1.0 - p.x * (0.48 + 0.35 * uSpin), 0.35, 1.85);
+        vec3 innerCol = mix(vec3(1.0, 0.95, 0.82), vec3(0.65, 0.88, 1.0), uHueShift);
+        vec3 midCol = mix(vec3(1.0, 0.56, 0.14), vec3(0.32, 0.65, 1.0), uHueShift);
+        vec3 outerCol = mix(vec3(0.55, 0.11, 0.04), vec3(0.18, 0.12, 0.45), uHueShift);
+        float tRad = clamp((dr - rs * 1.1) / (rs * 3.4), 0.0, 1.0);
+        vec3 dCol = mix(innerCol, mix(midCol, outerCol, tRad), smoothstep(0.0, 0.65, tRad));
+        float diskVal = diskBand * (0.45 + 0.85 * swirl + 0.35 * swirl2) * doppler * uDiskBright;
+
+        // Lensed upper & lower Einstein halo arcs (light bent over top/bottom of shadow!)
+        float haloBand = exp(-pow((r - rs * 1.14) / (rs * 0.24), 2.0)) * smoothstep(0.02, 0.28, abs(p.y));
+        float haloSwirl = fbm(vec2(ang * 3.0 + uTime * 0.9, r * 7.0));
+        vec3 haloCol = mix(innerCol, midCol, 0.45) * haloBand * (0.65 + 0.65 * haloSwirl) * doppler * uDiskBright * 1.15;
+
+        // Razor-sharp Photon Sphere Ring at 1.03*rs
+        float photonRing = exp(-pow((r - rs * 1.03) / (rs * 0.032), 2.0)) * (1.45 + 0.3 * sin(ang * 2.0 - uTime * 2.0));
+        vec3 ringCol = mix(vec3(1.0, 0.96, 0.84), vec3(0.7, 0.95, 1.0), uHueShift) * photonRing * uDiskBright;
+
+        // Relativistic Polar Plasma Jets (Act IV)
+        vec3 jetCol = vec3(0.0);
+        if (uJetPower > 0.01) {
+          float cone = abs(p.x) / max(0.08, abs(p.y) * 0.24 + 0.035);
+          float jetCore = exp(-cone * cone * 2.8) * smoothstep(rs * 0.85, rs * 1.35, abs(p.y));
+          float jetFlow = fbm(vec2(p.x * 8.0, abs(p.y) * 4.0 - uTime * 3.8));
+          jetCol = mix(vec3(0.28, 0.72, 1.0), vec3(0.78, 0.48, 1.0), jetFlow) * jetCore * (0.7 + 0.8 * jetFlow) * uJetPower * 1.45;
+        }
+
+        // Hawking Quantum Vacuum Glow around the Event Horizon (Act V)
+        vec3 hawkCol = vec3(0.0);
+        if (uHawking > 0.01) {
+          float hBand = exp(-pow((r - rs * 1.18) / (rs * 0.35), 2.0));
+          float hNoise = fbm(vec2(ang * 8.0 + uTime * 1.4, r * 14.0 - uTime * 2.2));
+          hawkCol = mix(vec3(0.15, 0.92, 0.95), vec3(0.95, 0.35, 0.65), hNoise) * hBand * pow(hNoise, 1.6) * uHawking * 2.2;
+        }
+
+        // Composite behind shadow, carve pure black event horizon, then front disk & jets
+        col += haloCol + jetCol * 0.65 + hawkCol;
+        float shadow = smoothstep(rs * 0.97, rs * 1.02, r);
+        col *= shadow;
+        // Front half of accretion disk passes IN FRONT of the black shadow
+        float frontMask = smoothstep(0.08, -0.06, p.y);
+        col += dCol * diskVal * mix(shadow, 1.0, frontMask) + ringCol + jetCol * 0.45 * shadow;
+      }
+
+      // Subtle film vignette
+      float vig = smoothstep(1.85, 0.45, length((vUv - 0.5) * vec2(1.4, 1.0)));
+      col *= (0.62 + 0.38 * vig);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bhMat);
+bgQuad.frustumCulled = false;
+scene.add(bgQuad);
+
+// --- 3D Spacetime Curvature Gravity Well Grid (Act II & III) ---
+const wellGroup = new THREE.Group();
+const gridGeo = new THREE.PlaneGeometry(16, 16, 68, 68);
+gridGeo.rotateX(-Math.PI / 2);
+const posAttr = gridGeo.attributes.position;
+for (let i = 0; i < posAttr.count; i++) {
+  const x = posAttr.getX(i), z = posAttr.getZ(i);
+  const d = Math.sqrt(x * x + z * z);
+  const y = -5.2 / Math.max(0.85, Math.pow(d, 0.85)) + 0.45;
+  posAttr.setY(i, y);
+}
+const wellMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.0 });
+const wellMesh = new THREE.Mesh(gridGeo, wellMat);
+wellGroup.add(wellMesh);
+scene.add(wellGroup);
+
+// --- 3D Holographic Planck-Pixel Sphere (Act V & VI) ---
+const holoMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.0 });
+const holoSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(2.35, 3), holoMat);
+scene.add(holoSphere);
+
+// --- 3D Hawking Particle Pairs (Act V) ---
+const pCount = 260;
+const pPos = new Float32Array(pCount * 3);
+const pCol = new Float32Array(pCount * 3);
+const pSeed = [];
+for (let i = 0; i < pCount; i++) {
+  const th = Math.random() * Math.PI * 2;
+  const ph = Math.acos(2 * Math.random() - 1);
+  const esc = (i % 2 === 0);
+  pSeed.push({ th, ph, phase: Math.random(), esc });
+  pCol[i * 3] = esc ? 0.25 : 0.98;
+  pCol[i * 3 + 1] = esc ? 0.95 : 0.28;
+  pCol[i * 3 + 2] = esc ? 1.0 : 0.45;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+const pMat = new THREE.PointsMaterial({ size: 0.14, vertexColors: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
+const hawkPoints = new THREE.Points(pGeo, pMat);
+scene.add(hawkPoints);
+
+// --- Timeline & Scene Data ---
+let TIMELINE = { duration: 720, acts: [], scenes: [], words: [] };
+try {
+  TIMELINE = await fetch('/data/black-holes-word-timestamps.json').then(r => r.json());
+} catch (e) { console.error('Timeline load failed', e); }
+
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const smooth = x => x * x * (3 - 2 * x);
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawEquationCard(ctx, x, y, w, h, title, eq, sub, alpha, accent = '#F5B82E') {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  roundRect(ctx, x, y, w, h, 26 * S);
+  ctx.fillStyle = 'rgba(6, 10, 20, 0.84)';
+  ctx.fill();
+  ctx.lineWidth = 3 * S;
+  ctx.strokeStyle = accent;
+  ctx.stroke();
+
+  ctx.fillStyle = accent;
+  ctx.font = `800 ${28 * S}px Inter, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(title.toUpperCase(), x + 40 * S, y + 32 * S);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `600 ${62 * S}px "JetBrains Mono", monospace`;
+  ctx.fillText(eq, x + 40 * S, y + 84 * S);
+
+  if (sub) {
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = `400 ${32 * S}px Inter, sans-serif`;
+    ctx.fillText(sub, x + 40 * S, y + 174 * S);
+  }
+  ctx.restore();
+}
+
+function drawTwinClocks(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const bx = 130 * S, by = 1280 * S, bw = 1120 * S, bh = 420 * S;
+  roundRect(ctx, bx, by, bw, bh, 28 * S);
+  ctx.fillStyle = 'rgba(6, 10, 20, 0.86)';
+  ctx.fill();
+  ctx.lineWidth = 3 * S; ctx.strokeStyle = '#38BDF8'; ctx.stroke();
+
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = `800 ${28 * S}px Inter, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('GRAVITATIONAL TIME DILATION  •  Δt′ = Δt √(1 − rₛ / r)', bx + 42 * S, by + 34 * S);
+
+  const clocks = [
+    { label: 'DISTANT OBSERVER', cx: bx + 280 * S, cy: by + 235 * S, rate: 1.0, col: '#38BDF8', note: '1.00 sec / sec' },
+    { label: 'FALLING NEAR HORIZON', cx: bx + 820 * S, cy: by + 235 * S, rate: Math.max(0.06, 1.0 - clamp01(localT / 22) * 0.94), col: '#F59E0B', note: `${Math.max(0.06, 1.0 - clamp01(localT / 22) * 0.94).toFixed(2)} sec / sec` },
+  ];
+  for (const cl of clocks) {
+    const rad = 105 * S;
+    ctx.beginPath(); ctx.arc(cl.cx, cl.cy, rad, 0, Math.PI * 2);
+    ctx.strokeStyle = cl.col; ctx.lineWidth = 6 * S; ctx.stroke();
+    const ang = -Math.PI / 2 + localT * 1.4 * cl.rate;
+    ctx.beginPath(); ctx.moveTo(cl.cx, cl.cy);
+    ctx.lineTo(cl.cx + Math.cos(ang) * rad * 0.78, cl.cy + Math.sin(ang) * rad * 0.78);
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7 * S; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.fillStyle = '#E2E8F0'; ctx.font = `700 ${24 * S}px Inter, sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText(cl.label, cl.cx, cl.cy - rad - 36 * S);
+    ctx.fillStyle = cl.col; ctx.font = `600 ${26 * S}px "JetBrains Mono", monospace`;
+    ctx.fillText(cl.note, cl.cx, cl.cy + rad + 18 * S);
+  }
+  ctx.restore();
+}
+
+function drawScaleComparison(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const x = 130 * S, y = 1320 * S, w = 1340 * S, h = 420 * S;
+  roundRect(ctx, x, y, w, h, 28 * S);
+  ctx.fillStyle = 'rgba(6, 10, 20, 0.86)'; ctx.fill();
+  ctx.lineWidth = 3 * S; ctx.strokeStyle = '#F5B82E'; ctx.stroke();
+
+  ctx.fillStyle = '#F5B82E'; ctx.font = `800 ${28 * S}px Inter, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('SUPERMASSIVE SCALE COMPARISON (SOLAR MASSES)', x + 42 * S, y + 32 * S);
+
+  const bars = [
+    { name: 'Sagittarius A* (Milky Way)', val: '4.3 Million M☉', frac: 0.16, col: '#38BDF8', delay: 0.5 },
+    { name: 'M87* (First EHT Image)', val: '6.5 Billion M☉', frac: 0.52, col: '#F59E0B', delay: 4.5 },
+    { name: 'TON 618 (Ultramassive)', val: '40 Billion M☉', frac: 1.0, col: '#EF4444', delay: 9.5 },
+  ];
+  bars.forEach((b, i) => {
+    const u = smooth(clamp01((localT - b.delay) / 1.4));
+    const by = y + (108 + i * 98) * S;
+    ctx.fillStyle = '#F8FAFC'; ctx.font = `600 ${30 * S}px Inter, sans-serif`;
+    ctx.fillText(b.name, x + 42 * S, by);
+    ctx.fillStyle = b.col; ctx.font = `600 ${28 * S}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'right'; ctx.fillText(b.val, x + w - 42 * S, by);
+    ctx.textAlign = 'left';
+    roundRect(ctx, x + 42 * S, by + 44 * S, (w - 84 * S), 22 * S, 11 * S);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+    roundRect(ctx, x + 42 * S, by + 44 * S, Math.max(24 * S, (w - 84 * S) * b.frac * u), 22 * S, 11 * S);
+    ctx.fillStyle = b.col; ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawPageCurve(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const x = 130 * S, y = 1260 * S, w = 1140 * S, h = 470 * S;
+  roundRect(ctx, x, y, w, h, 28 * S);
+  ctx.fillStyle = 'rgba(6, 10, 20, 0.88)'; ctx.fill();
+  ctx.lineWidth = 3 * S; ctx.strokeStyle = '#22D3EE'; ctx.stroke();
+
+  ctx.fillStyle = '#22D3EE'; ctx.font = `800 ${28 * S}px Inter, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('THE PAGE CURVE  •  QUANTUM INFORMATION ESCAPES', x + 42 * S, y + 32 * S);
+
+  const gx = x + 90 * S, gy = y + 380 * S, gw = w - 160 * S, gh = 240 * S;
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3 * S;
+  ctx.beginPath(); ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+
+  // Hawking naive dashed line (keeps rising)
+  ctx.setLineDash([12 * S, 10 * S]);
+  ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 5 * S;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw * 0.92, gy - gh * 0.92); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // True Page Curve (rises then turns down to 0!)
+  const prog = smooth(clamp01((localT - 1.0) / 8.0));
+  ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 8 * S;
+  ctx.beginPath();
+  for (let i = 0; i <= 80; i++) {
+    const f = (i / 80) * prog;
+    const px = gx + f * gw;
+    const py = gy - Math.sin(f * Math.PI) * gh * 0.86;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#94A3B8'; ctx.font = `600 ${24 * S}px "JetBrains Mono", monospace`;
+  ctx.fillText('Evaporation Time  (10⁶⁷ – 10¹⁰⁰ yrs) →', gx + gw * 0.34, gy + 24 * S);
+  ctx.fillStyle = '#EF4444'; ctx.fillText('Hawking (Info Lost)', gx + gw * 0.65, gy - gh * 0.95);
+  ctx.fillStyle = '#22D3EE'; ctx.fillText('Page Curve (Info Preserved)', gx + gw * 0.38, gy - gh * 0.52);
+  ctx.restore();
+}
+
+function drawCaptions(ctx, t) {
+  if (window.__noCaptions) return;
+  const words = TIMELINE.words || [];
+  if (!words.length) return;
+  let active = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.18) { active = i; break; }
+    if (t >= words[i].start) active = i;
+  }
+  if (active < 0 || t > words[words.length - 1].end + 0.8) return;
+  const chunkSize = 8;
+  const cIdx = Math.floor(active / chunkSize);
+  const slice = words.slice(cIdx * chunkSize, (cIdx + 1) * chunkSize);
+  if (!slice.length) return;
+
+  ctx.save();
+  ctx.font = `700 ${54 * S}px Inter, sans-serif`;
+  ctx.textBaseline = 'middle';
+  const spaceW = ctx.measureText(' ').width;
+  const widths = slice.map(w => ctx.measureText(w.word).width);
+  const totalW = widths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, slice.length - 1);
+  const padX = 48 * S, padY = 26 * S;
+  const boxW = totalW + padX * 2, boxH = 96 * S;
+  const bx = (W - boxW) / 2, by = H - 185 * S;
+
+  roundRect(ctx, bx, by, boxW, boxH, 22 * S);
+  ctx.fillStyle = 'rgba(4, 7, 15, 0.82)'; ctx.fill();
+  ctx.lineWidth = 2.5 * S; ctx.strokeStyle = 'rgba(245, 184, 46, 0.45)'; ctx.stroke();
+
+  let cx = bx + padX;
+  const cy = by + boxH / 2 + 2 * S;
+  ctx.textAlign = 'left';
+  slice.forEach((w, idx) => {
+    const isCur = (cIdx * chunkSize + idx) === active;
+    ctx.fillStyle = isCur ? '#F5B82E' : '#F8FAFC';
+    ctx.fillText(w.word, cx, cy);
+    cx += widths[idx] + spaceW;
+  });
+  ctx.restore();
+}
+
+function getActiveScene(t) {
+  const scs = TIMELINE.scenes || [];
+  for (let i = 0; i < scs.length; i++) {
+    if (t < scs[i].end) return { sc: scs[i], idx: i, localT: Math.max(0, t - scs[i].start) };
+  }
+  const last = scs[scs.length - 1] || { id: 's01_hook_paradox', act: 1, act_title: 'Act I', start: 0, end: 60, duration: 60 };
+  return { sc: last, idx: Math.max(0, scs.length - 1), localT: Math.max(0, t - last.start) };
+}
+
+window.renderAt = function(t) {
+  const { sc, idx, localT } = getActiveScene(t);
+  const act = sc.act || 1;
+  const sid = sc.id || '';
+
+  // Configure 3D shader & meshes per scene
+  bhMat.uniforms.uTime.value = t;
+  bhMat.uniforms.uBhScale.value = 1.05;
+  bhMat.uniforms.uSpin.value = 0.65;
+  bhMat.uniforms.uDiskBright.value = 1.05;
+  bhMat.uniforms.uJetPower.value = 0.0;
+  bhMat.uniforms.uHawking.value = 0.0;
+  bhMat.uniforms.uSupernova.value = 0.0;
+  bhMat.uniforms.uHueShift.value = 0.0;
+  bhMat.uniforms.uZoom.value = 1.0 + 0.06 * Math.sin(t * 0.14);
+  bhMat.uniforms.uCamOff.value.set(0.18 * Math.sin(t * 0.09), 0.06 * Math.cos(t * 0.11));
+
+  wellMat.opacity = 0.0;
+  holoMat.opacity = 0.0;
+  pMat.opacity = 0.0;
+
+  if (sid === 's01_hook_paradox') {
+    // Rapid visceral Cold Open zoom
+    bhMat.uniforms.uZoom.value = 0.72 + smooth(clamp01(localT / 14)) * 0.68;
+    bhMat.uniforms.uCamOff.value.set(0.15, 0.0);
+  } else if (sid === 's04_star_death' || sid === 's05_supernova_tov') {
+    bhMat.uniforms.uSupernova.value = 1.0;
+    bhMat.uniforms.uBhScale.value = sid === 's05_supernova_tov' ? smooth(clamp01((localT - 10) / 8)) * 0.85 : 0.0;
+  } else if (sid === 's06_schwarzschild') {
+    bhMat.uniforms.uBhScale.value = 0.88;
+    wellMat.opacity = 0.42;
+    wellGroup.rotation.y = t * 0.18;
+    camera.position.set(0, 4.6, 10.5);
+    camera.lookAt(0, -1.2, 0);
+  } else if (sid === 's07_photon_sphere' || sid === 's08_time_dilation') {
+    bhMat.uniforms.uZoom.value = 1.25 + 0.15 * Math.sin(localT * 0.25);
+    bhMat.uniforms.uCamOff.value.set(0.45, 0.05);
+  } else if (sid === 's09_crossing_spaghetti') {
+    bhMat.uniforms.uZoom.value = 1.15 + smooth(clamp01(localT / 28)) * 1.45;
+    bhMat.uniforms.uHueShift.value = 0.35;
+    wellMat.opacity = 0.32;
+    wellGroup.rotation.y = t * 0.35;
+  } else if (sid === 's10_kerr_ergosphere' || sid === 's11_penrose_jets') {
+    bhMat.uniforms.uSpin.value = 1.4;
+    bhMat.uniforms.uJetPower.value = sid === 's11_penrose_jets' ? 1.15 : 0.45;
+    bhMat.uniforms.uHueShift.value = 0.55;
+    bhMat.uniforms.uCamOff.value.set(0.32, 0.0);
+  } else if (sid === 's12_scale_monsters') {
+    bhMat.uniforms.uBhScale.value = 1.15 + smooth(clamp01(localT / 25)) * 0.45;
+    bhMat.uniforms.uCamOff.value.set(0.48, 0.12);
+  } else if (sid === 's13_quantum_vacuum' || sid === 's14_hawking_radiation' || sid === 's15_information_paradox') {
+    bhMat.uniforms.uHawking.value = 1.05;
+    bhMat.uniforms.uHueShift.value = 0.72;
+    pMat.opacity = 0.88;
+    const pa = pGeo.attributes.position;
+    for (let i = 0; i < pCount; i++) {
+      const ps = pSeed[i];
+      const f = (ps.phase + t * 0.28) % 1.0;
+      const rad = ps.esc ? (2.2 + f * 5.2) : (2.2 - f * 1.6);
+      pa.setXYZ(i, Math.sin(ps.ph) * Math.cos(ps.th + t * 0.2) * rad, Math.cos(ps.ph) * rad, Math.sin(ps.ph) * Math.sin(ps.th + t * 0.2) * rad);
+    }
+    pa.needsUpdate = true;
+    camera.position.set(0, 1.2, 10.5); camera.lookAt(0, 0, 0);
+  } else if (sid === 's16_bekenstein_hologram' || sid === 's17_page_curve' || sid === 's18_outro') {
+    bhMat.uniforms.uHawking.value = 0.75;
+    bhMat.uniforms.uHueShift.value = 0.45;
+    holoMat.opacity = sid === 's16_bekenstein_hologram' ? 0.55 : 0.25;
+    holoSphere.rotation.y = t * 0.22;
+    holoSphere.rotation.x = t * 0.11;
+    camera.position.set(0, 0.8, 9.8); camera.lookAt(0, 0, 0);
+  }
+
+  renderer.render(scene, camera);
+
+  // --- Draw Crisp 4K Dual-Canvas Editorial HUD ---
+  hctx.clearRect(0, 0, W, H);
+
+  // Top-left subtle documentary chapter pill
+  const pillAlpha = t < 5 ? smooth(clamp01((t - 1.5) / 1.2)) : 0.92;
+  if (pillAlpha > 0.01 && !window.__noCaptions) {
+    hctx.save();
+    hctx.globalAlpha = pillAlpha;
+    const label = sc.act_title || 'Black Holes: The Ultimate Paradox';
+    hctx.font = `700 ${28 * S}px Inter, sans-serif`;
+    const pw = hctx.measureText(label).width + 76 * S;
+    roundRect(hctx, 90 * S, 76 * S, pw, 62 * S, 31 * S);
+    hctx.fillStyle = 'rgba(6, 10, 20, 0.72)'; hctx.fill();
+    hctx.lineWidth = 2 * S; hctx.strokeStyle = 'rgba(245, 184, 46, 0.65)'; hctx.stroke();
+    hctx.fillStyle = '#F5B82E'; hctx.beginPath(); hctx.arc(124 * S, 107 * S, 8 * S, 0, Math.PI * 2); hctx.fill();
+    hctx.fillStyle = '#F8FAFC'; hctx.textAlign = 'left'; hctx.textBaseline = 'middle';
+    hctx.fillText(label, 148 * S, 108 * S);
+    hctx.restore();
+  }
+
+  // Hero Kinetic Title Slam during Cold Open (0:02 - 0:09)
+  if (t >= 1.5 && t <= 9.5) {
+    const a = smooth(clamp01((t - 1.5) / 0.8)) * (1 - smooth(clamp01((t - 8.2) / 1.2)));
+    hctx.save();
+    hctx.globalAlpha = a;
+    hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+    hctx.fillStyle = '#F5B82E';
+    hctx.font = `800 ${34 * S}px Inter, sans-serif`;
+    hctx.fillText('4K SCIENCE DOCUMENTARY', W / 2, H * 0.36);
+    hctx.fillStyle = '#FFFFFF';
+    hctx.font = `700 ${178 * S}px "Cormorant Garamond", serif`;
+    hctx.shadowColor = 'rgba(0,0,0,0.85)'; hctx.shadowBlur = 40 * S;
+    hctx.fillText('BLACK HOLES', W / 2, H * 0.46);
+    hctx.fillStyle = '#E2E8F0';
+    hctx.font = `600 ${46 * S}px Inter, sans-serif`;
+    hctx.fillText("The Universe's Ultimate Paradox", W / 2, H * 0.545);
+    hctx.restore();
+  }
+
+  // Scene-specific physics cards & live data visualizations
+  const cardIn = smooth(clamp01((localT - 1.2) / 0.9)) * (1 - smooth(clamp01((localT - (sc.duration - 1.2)) / 0.9)));
+  if (sid === 's01_hook_paradox' && localT > 10) {
+    drawEquationCard(hctx, 130 * S, 1440 * S, 1180 * S, 260 * S, 'SAGITTARIUS A* • MILKY WAY CORE', '4,300,000 M☉', '26,000 light-years away — bending spacetime right now', smooth(clamp01((localT - 10) / 1.0)));
+  } else if (sid === 's06_schwarzschild') {
+    drawEquationCard(hctx, 130 * S, 1420 * S, 1120 * S, 260 * S, 'SCHWARZSCHILD RADIUS (1916)', 'rₛ = 2GM / c²', 'Sun → 3 km radius   •   Earth → 9 mm marble', cardIn, '#38BDF8');
+  } else if (sid === 's07_photon_sphere') {
+    drawEquationCard(hctx, 130 * S, 1420 * S, 1080 * S, 260 * S, 'THE PHOTON SPHERE', 'rₚₕ = 1.5 rₛ', 'Unstable circular orbits of pure starlight', cardIn, '#F5B82E');
+  } else if (sid === 's08_time_dilation') {
+    drawTwinClocks(hctx, localT, cardIn);
+  } else if (sid === 's10_kerr_ergosphere' || sid === 's11_penrose_jets') {
+    drawEquationCard(hctx, 130 * S, 1420 * S, 1160 * S, 260 * S, 'ROTATING KERR BLACK HOLE (1963)', 'v_jet ≈ 0.999 c', 'Frame-dragging ergosphere & twin relativistic plasma jets', cardIn, '#38BDF8');
+  } else if (sid === 's12_scale_monsters') {
+    drawScaleComparison(hctx, localT, cardIn);
+  } else if (sid === 's14_hawking_radiation') {
+    drawEquationCard(hctx, 130 * S, 1420 * S, 1160 * S, 260 * S, 'HAWKING TEMPERATURE (1974)', 'T_H = ħc³ / 8πGMk_B', 'Smaller black holes burn exponentially hotter', cardIn, '#22D3EE');
+  } else if (sid === 's16_bekenstein_hologram') {
+    drawEquationCard(hctx, 130 * S, 1420 * S, 1180 * S, 260 * S, 'BEKENSTEIN–HAWKING ENTROPY', 'S_BH = k_B c³ A / 4Għ', 'Information scales with 2D horizon AREA, not 3D volume', cardIn, '#22D3EE');
+  } else if (sid === 's17_page_curve') {
+    drawPageCurve(hctx, localT, cardIn);
+  } else if (sid === 's18_outro' && localT > 16) {
+    const oa = smooth(clamp01((localT - 16) / 1.2));
+    hctx.save(); hctx.globalAlpha = oa; hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+    hctx.fillStyle = '#FFFFFF'; hctx.font = `700 ${116 * S}px "Cormorant Garamond", serif`;
+    hctx.fillText('What Lies Beyond the Horizon?', W / 2, H * 0.45);
+    hctx.fillStyle = '#F5B82E'; hctx.font = `700 ${44 * S}px Inter, sans-serif`;
+    hctx.fillText('Share your thoughts in the comments & subscribe for more 4K science', W / 2, H * 0.54);
+    hctx.restore();
+  }
+
+  drawCaptions(hctx, t);
+};
+
+window.renderAt(0);
+window.__STAGE_READY__ = true;
+</script>
+</body>
+</html>

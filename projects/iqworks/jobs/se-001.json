@@ -1,0 +1,38 @@
+{
+  "id": "se-001",
+  "type": "step_explainer",
+  "category": "Pattern Completion",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "HOW QUICK IS YOUR BRAIN?",
+  "options": [
+    "4",
+    "1",
+    "2",
+    "3"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "steps": [
+    {
+      "title": "Transformation Rule",
+      "detail": "The 4x4 grid is divided into four 2x2 quadrants. Comparing the top-left quadrant to the top-right, shapes transform: Circle ↔ Square and Triangle ↔ Diamond, while their colors (black/white) remain unchanged."
+    },
+    {
+      "title": "Apply to Bottom Quadrant",
+      "detail": "Applying this rule to the bottom-left quadrant (White Triangle, Black Diamond, White Square, Black Circle), the missing piece must contain: White Diamond, Black Triangle, White Circle, and Black Square."
+    },
+    {
+      "title": "Confirm Answer",
+      "detail": "Option 1 is the only figure that correctly follows these shape transformations and color placements, completing the logical symmetry of the grid."
+    }
+  ],
+  "question": "Identify the figure that completes the pattern.(X) (1) (2) (3) (4)",
+  "sourceImage": "set_q21.png",
+  "firestoreQuestionId": "set_q21",
+  "verified": true,
+  "computedCount": 3,
+  "lastEngine": "gemini-api",
+  "updatedAt": 1798540376637,
+  "renderedVideo": "iq_se-001_2026-12-29T10-32-56.mp4",
+  "renderedAt": 1798540376636
+}

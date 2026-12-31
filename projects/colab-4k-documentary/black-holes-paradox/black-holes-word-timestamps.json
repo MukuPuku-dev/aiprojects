@@ -1,0 +1,7320 @@
+{
+  "duration": 568.06,
+  "acts": [
+    {
+      "act": 1,
+      "id": "act1_cold_open",
+      "title": "Act I: The Edge of Forever",
+      "start": 0.0,
+      "end": 83.2
+    },
+    {
+      "act": 2,
+      "id": "act2_gravity_breaks",
+      "title": "Act II: How Gravity Breaks Reality",
+      "start": 83.9,
+      "end": 184.71
+    },
+    {
+      "act": 3,
+      "id": "act3_falling_in",
+      "title": "Act III: Falling Across the Event Horizon",
+      "start": 185.41,
+      "end": 279.71
+    },
+    {
+      "act": 4,
+      "id": "act4_spinning_monsters",
+      "title": "Act IV: Spinning Monsters & Relativistic Jets",
+      "start": 280.41,
+      "end": 377.69
+    },
+    {
+      "act": 5,
+      "id": "act5_hawking_paradox",
+      "title": "Act V: Hawking Radiation & The Information Paradox",
+      "start": 378.39,
+      "end": 471.16
+    },
+    {
+      "act": 6,
+      "id": "act6_quantum_gravity",
+      "title": "Act VI: The Rosetta Stone of Quantum Gravity",
+      "start": 471.86,
+      "end": 568.06
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01_hook_paradox",
+      "act": 1,
+      "act_title": "Act I: The Edge of Forever",
+      "start": 0.0,
+      "end": 31.0,
+      "duration": 31.0
+    },
+    {
+      "id": "s02_hook_stakes",
+      "act": 1,
+      "act_title": "Act I: The Edge of Forever",
+      "start": 31.0,
+      "end": 58.8,
+      "duration": 27.8
+    },
+    {
+      "id": "s03_what_is_bh",
+      "act": 1,
+      "act_title": "Act I: The Edge of Forever",
+      "start": 58.8,
+      "end": 83.2,
+      "duration": 24.4
+    },
+    {
+      "id": "s04_star_death",
+      "act": 2,
+      "act_title": "Act II: How Gravity Breaks Reality",
+      "start": 83.9,
+      "end": 122.0,
+      "duration": 38.1
+    },
+    {
+      "id": "s05_supernova_tov",
+      "act": 2,
+      "act_title": "Act II: How Gravity Breaks Reality",
+      "start": 122.0,
+      "end": 152.95,
+      "duration": 30.95
+    },
+    {
+      "id": "s06_schwarzschild",
+      "act": 2,
+      "act_title": "Act II: How Gravity Breaks Reality",
+      "start": 152.95,
+      "end": 184.71,
+      "duration": 31.76
+    },
+    {
+      "id": "s07_photon_sphere",
+      "act": 3,
+      "act_title": "Act III: Falling Across the Event Horizon",
+      "start": 185.41,
+      "end": 219.56,
+      "duration": 34.15
+    },
+    {
+      "id": "s08_time_dilation",
+      "act": 3,
+      "act_title": "Act III: Falling Across the Event Horizon",
+      "start": 219.56,
+      "end": 247.66,
+      "duration": 28.1
+    },
+    {
+      "id": "s09_crossing_spaghetti",
+      "act": 3,
+      "act_title": "Act III: Falling Across the Event Horizon",
+      "start": 247.66,
+      "end": 279.71,
+      "duration": 32.05
+    },
+    {
+      "id": "s10_kerr_ergosphere",
+      "act": 4,
+      "act_title": "Act IV: Spinning Monsters & Relativistic Jets",
+      "start": 280.41,
+      "end": 313.21,
+      "duration": 32.8
+    },
+    {
+      "id": "s11_penrose_jets",
+      "act": 4,
+      "act_title": "Act IV: Spinning Monsters & Relativistic Jets",
+      "start": 313.21,
+      "end": 343.61,
+      "duration": 30.4
+    },
+    {
+      "id": "s12_scale_monsters",
+      "act": 4,
+      "act_title": "Act IV: Spinning Monsters & Relativistic Jets",
+      "start": 343.61,
+      "end": 377.69,
+      "duration": 34.08
+    },
+    {
+      "id": "s13_quantum_vacuum",
+      "act": 5,
+      "act_title": "Act V: Hawking Radiation & The Information Paradox",
+      "start": 378.39,
+      "end": 407.19,
+      "duration": 28.8
+    },
+    {
+      "id": "s14_hawking_radiation",
+      "act": 5,
+      "act_title": "Act V: Hawking Radiation & The Information Paradox",
+      "start": 407.19,
+      "end": 439.79,
+      "duration": 32.6
+    },
+    {
+      "id": "s15_information_paradox",
+      "act": 5,
+      "act_title": "Act V: Hawking Radiation & The Information Paradox",
+      "start": 439.79,
+      "end": 471.16,
+      "duration": 31.37
+    },
+    {
+      "id": "s16_bekenstein_hologram",
+      "act": 6,
+      "act_title": "Act VI: The Rosetta Stone of Quantum Gravity",
+      "start": 471.86,
+      "end": 506.06,
+      "duration": 34.2
+    },
+    {
+      "id": "s17_page_curve",
+      "act": 6,
+      "act_title": "Act VI: The Rosetta Stone of Quantum Gravity",
+      "start": 506.06,
+      "end": 537.21,
+      "duration": 31.15
+    },
+    {
+      "id": "s18_outro",
+      "act": 6,
+      "act_title": "Act VI: The Rosetta Stone of Quantum Gravity",
+      "start": 537.21,
+      "end": 568.06,
+      "duration": 30.85
+    }
+  ],
+  "words": [
+    {
+      "word": "Right",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": "now,",
+      "start": 0.2,
+      "end": 0.8
+    },
+    {
+      "word": "twenty-six",
+      "start": 0.8,
+      "end": 1.594
+    },
+    {
+      "word": "thousand",
+      "start": 1.594,
+      "end": 2.3
+    },
+    {
+      "word": "light-years",
+      "start": 2.3,
+      "end": 2.9
+    },
+    {
+      "word": "from",
+      "start": 2.9,
+      "end": 3.1
+    },
+    {
+      "word": "where",
+      "start": 3.1,
+      "end": 3.3
+    },
+    {
+      "word": "you",
+      "start": 3.3,
+      "end": 3.4
+    },
+    {
+      "word": "sit,",
+      "start": 3.4,
+      "end": 3.8
+    },
+    {
+      "word": "an",
+      "start": 4.2,
+      "end": 4.3
+    },
+    {
+      "word": "invisible",
+      "start": 4.3,
+      "end": 4.9
+    },
+    {
+      "word": "object",
+      "start": 4.9,
+      "end": 5.3
+    },
+    {
+      "word": "four",
+      "start": 5.3,
+      "end": 5.8
+    },
+    {
+      "word": "million",
+      "start": 5.8,
+      "end": 6.3
+    },
+    {
+      "word": "times",
+      "start": 6.3,
+      "end": 6.7
+    },
+    {
+      "word": "heavier",
+      "start": 6.7,
+      "end": 7.2
+    },
+    {
+      "word": "than",
+      "start": 7.2,
+      "end": 7.4
+    },
+    {
+      "word": "our",
+      "start": 7.4,
+      "end": 7.6
+    },
+    {
+      "word": "Sun",
+      "start": 7.733,
+      "end": 8.0
+    },
+    {
+      "word": "is",
+      "start": 8.2,
+      "end": 8.4
+    },
+    {
+      "word": "bending",
+      "start": 8.4,
+      "end": 8.9
+    },
+    {
+      "word": "the",
+      "start": 8.9,
+      "end": 9.0
+    },
+    {
+      "word": "fabric",
+      "start": 9.0,
+      "end": 9.5
+    },
+    {
+      "word": "of",
+      "start": 9.5,
+      "end": 9.6
+    },
+    {
+      "word": "space",
+      "start": 9.6,
+      "end": 10.2
+    },
+    {
+      "word": "and",
+      "start": 10.2,
+      "end": 10.4
+    },
+    {
+      "word": "time",
+      "start": 10.4,
+      "end": 10.8
+    },
+    {
+      "word": "itself.",
+      "start": 10.8,
+      "end": 11.2
+    },
+    {
+      "word": "Nothing",
+      "start": 11.9,
+      "end": 12.4
+    },
+    {
+      "word": "can",
+      "start": 12.4,
+      "end": 12.5
+    },
+    {
+      "word": "escape",
+      "start": 12.5,
+      "end": 12.9
+    },
+    {
+      "word": "it.",
+      "start": 12.9,
+      "end": 13.1
+    },
+    {
+      "word": "Not",
+      "start": 13.567,
+      "end": 13.7
+    },
+    {
+      "word": "starlight.",
+      "start": 13.7,
+      "end": 14.4
+    },
+    {
+      "word": "Not",
+      "start": 14.7,
+      "end": 14.9
+    },
+    {
+      "word": "radio",
+      "start": 14.9,
+      "end": 15.3
+    },
+    {
+      "word": "signals.",
+      "start": 15.3,
+      "end": 16.0
+    },
+    {
+      "word": "Not",
+      "start": 16.233,
+      "end": 16.3
+    },
+    {
+      "word": "even",
+      "start": 16.3,
+      "end": 16.6
+    },
+    {
+      "word": "time",
+      "start": 16.6,
+      "end": 17.0
+    },
+    {
+      "word": "as",
+      "start": 17.0,
+      "end": 17.1
+    },
+    {
+      "word": "we",
+      "start": 17.1,
+      "end": 17.2
+    },
+    {
+      "word": "know",
+      "start": 17.2,
+      "end": 17.4
+    },
+    {
+      "word": "it.",
+      "start": 17.4,
+      "end": 17.6
+    },
+    {
+      "word": "Yet",
+      "start": 18.2,
+      "end": 18.6
+    },
+    {
+      "word": "according",
+      "start": 18.6,
+      "end": 19.0
+    },
+    {
+      "word": "to",
+      "start": 19.0,
+      "end": 19.1
+    },
+    {
+      "word": "Stephen",
+      "start": 19.1,
+      "end": 19.4
+    },
+    {
+      "word": "Hawking,",
+      "start": 19.4,
+      "end": 20.0
+    },
+    {
+      "word": "these",
+      "start": 20.2,
+      "end": 20.4
+    },
+    {
+      "word": "monsters",
+      "start": 20.4,
+      "end": 20.9
+    },
+    {
+      "word": "are",
+      "start": 20.9,
+      "end": 21.1
+    },
+    {
+      "word": "not",
+      "start": 21.1,
+      "end": 21.5
+    },
+    {
+      "word": "eternal",
+      "start": 21.5,
+      "end": 21.8
+    },
+    {
+      "word": "prisons",
+      "start": 21.8,
+      "end": 22.4
+    },
+    {
+      "word": "—",
+      "start": 22.4,
+      "end": 22.925
+    },
+    {
+      "word": "they",
+      "start": 22.925,
+      "end": 23.0
+    },
+    {
+      "word": "slowly",
+      "start": 23.0,
+      "end": 23.6
+    },
+    {
+      "word": "evaporate",
+      "start": 23.6,
+      "end": 24.3
+    },
+    {
+      "word": "into",
+      "start": 24.3,
+      "end": 24.6
+    },
+    {
+      "word": "nothingness.",
+      "start": 24.6,
+      "end": 25.4
+    },
+    {
+      "word": "And",
+      "start": 25.833,
+      "end": 25.9
+    },
+    {
+      "word": "when",
+      "start": 25.9,
+      "end": 26.0
+    },
+    {
+      "word": "they",
+      "start": 26.0,
+      "end": 26.1
+    },
+    {
+      "word": "vanish,",
+      "start": 26.1,
+      "end": 26.7
+    },
+    {
+      "word": "they",
+      "start": 26.9,
+      "end": 27.0
+    },
+    {
+      "word": "threaten",
+      "start": 27.0,
+      "end": 27.3
+    },
+    {
+      "word": "to",
+      "start": 27.3,
+      "end": 27.4
+    },
+    {
+      "word": "break",
+      "start": 27.4,
+      "end": 27.8
+    },
+    {
+      "word": "the",
+      "start": 27.8,
+      "end": 28.0
+    },
+    {
+      "word": "deepest",
+      "start": 28.0,
+      "end": 28.5
+    },
+    {
+      "word": "law",
+      "start": 28.5,
+      "end": 28.7
+    },
+    {
+      "word": "of",
+      "start": 28.7,
+      "end": 28.9
+    },
+    {
+      "word": "physics",
+      "start": 28.9,
+      "end": 29.3
+    },
+    {
+      "word": "in",
+      "start": 29.3,
+      "end": 29.5
+    },
+    {
+      "word": "the",
+      "start": 29.5,
+      "end": 29.6
+    },
+    {
+      "word": "entire",
+      "start": 29.6,
+      "end": 30.1
+    },
+    {
+      "word": "universe.",
+      "start": 30.1,
+      "end": 30.7
+    },
+    {
+      "word": "This",
+      "start": 31.3,
+      "end": 31.5
+    },
+    {
+      "word": "is",
+      "start": 31.5,
+      "end": 31.6
+    },
+    {
+      "word": "not",
+      "start": 31.6,
+      "end": 31.9
+    },
+    {
+      "word": "science",
+      "start": 31.9,
+      "end": 32.2
+    },
+    {
+      "word": "fiction.",
+      "start": 32.2,
+      "end": 32.6
+    },
+    {
+      "word": "In",
+      "start": 33.1,
+      "end": 33.2
+    },
+    {
+      "word": "twenty",
+      "start": 33.2,
+      "end": 33.714
+    },
+    {
+      "word": "nineteen,",
+      "start": 33.714,
+      "end": 34.4
+    },
+    {
+      "word": "humanity",
+      "start": 34.4,
+      "end": 34.9
+    },
+    {
+      "word": "photographed",
+      "start": 34.9,
+      "end": 35.4
+    },
+    {
+      "word": "the",
+      "start": 35.4,
+      "end": 35.5
+    },
+    {
+      "word": "glowing",
+      "start": 35.5,
+      "end": 36.0
+    },
+    {
+      "word": "shadow",
+      "start": 36.0,
+      "end": 36.5
+    },
+    {
+      "word": "of",
+      "start": 36.5,
+      "end": 36.6
+    },
+    {
+      "word": "a",
+      "start": 36.6,
+      "end": 36.7
+    },
+    {
+      "word": "black",
+      "start": 36.7,
+      "end": 37.0
+    },
+    {
+      "word": "hole",
+      "start": 37.0,
+      "end": 37.3
+    },
+    {
+      "word": "fifty-five",
+      "start": 37.3,
+      "end": 38.3
+    },
+    {
+      "word": "million",
+      "start": 38.3,
+      "end": 38.7
+    },
+    {
+      "word": "light-years",
+      "start": 38.7,
+      "end": 39.1
+    },
+    {
+      "word": "away.",
+      "start": 39.1,
+      "end": 39.5
+    },
+    {
+      "word": "In",
+      "start": 40.0,
+      "end": 40.2
+    },
+    {
+      "word": "twenty",
+      "start": 40.2,
+      "end": 40.662
+    },
+    {
+      "word": "fifteen,",
+      "start": 40.662,
+      "end": 41.2
+    },
+    {
+      "word": "we",
+      "start": 41.2,
+      "end": 41.3
+    },
+    {
+      "word": "heard",
+      "start": 41.3,
+      "end": 41.6
+    },
+    {
+      "word": "two",
+      "start": 41.6,
+      "end": 41.8
+    },
+    {
+      "word": "black",
+      "start": 41.8,
+      "end": 42.1
+    },
+    {
+      "word": "holes",
+      "start": 42.1,
+      "end": 42.4
+    },
+    {
+      "word": "collide",
+      "start": 42.4,
+      "end": 43.0
+    },
+    {
+      "word": "a",
+      "start": 43.0,
+      "end": 43.1
+    },
+    {
+      "word": "billion",
+      "start": 43.1,
+      "end": 43.5
+    },
+    {
+      "word": "light-years",
+      "start": 43.5,
+      "end": 44.0
+    },
+    {
+      "word": "across",
+      "start": 44.0,
+      "end": 44.3
+    },
+    {
+      "word": "the",
+      "start": 44.3,
+      "end": 44.4
+    },
+    {
+      "word": "cosmos,",
+      "start": 44.4,
+      "end": 45.0
+    },
+    {
+      "word": "sending",
+      "start": 45.2,
+      "end": 45.6
+    },
+    {
+      "word": "ripples",
+      "start": 45.6,
+      "end": 46.1
+    },
+    {
+      "word": "through",
+      "start": 46.1,
+      "end": 46.3
+    },
+    {
+      "word": "space-time",
+      "start": 46.3,
+      "end": 46.9
+    },
+    {
+      "word": "itself.",
+      "start": 46.9,
+      "end": 47.5
+    },
+    {
+      "word": "Today,",
+      "start": 48.1,
+      "end": 48.5
+    },
+    {
+      "word": "we",
+      "start": 48.5,
+      "end": 48.7
+    },
+    {
+      "word": "are",
+      "start": 48.7,
+      "end": 48.8
+    },
+    {
+      "word": "going",
+      "start": 48.8,
+      "end": 49.0
+    },
+    {
+      "word": "to",
+      "start": 49.0,
+      "end": 49.2
+    },
+    {
+      "word": "fall",
+      "start": 49.2,
+      "end": 49.6
+    },
+    {
+      "word": "inside",
+      "start": 49.6,
+      "end": 50.2
+    },
+    {
+      "word": "a",
+      "start": 50.2,
+      "end": 50.3
+    },
+    {
+      "word": "black",
+      "start": 50.3,
+      "end": 50.6
+    },
+    {
+      "word": "hole",
+      "start": 50.6,
+      "end": 50.8
+    },
+    {
+      "word": "—",
+      "start": 50.8,
+      "end": 51.3
+    },
+    {
+      "word": "not",
+      "start": 51.3,
+      "end": 51.5
+    },
+    {
+      "word": "through",
+      "start": 51.5,
+      "end": 51.7
+    },
+    {
+      "word": "Hollywood",
+      "start": 51.7,
+      "end": 52.0
+    },
+    {
+      "word": "fantasy,",
+      "start": 52.0,
+      "end": 52.6
+    },
+    {
+      "word": "but",
+      "start": 52.8,
+      "end": 52.9
+    },
+    {
+      "word": "through",
+      "start": 52.9,
+      "end": 53.2
+    },
+    {
+      "word": "Einstein's",
+      "start": 53.2,
+      "end": 53.8
+    },
+    {
+      "word": "real",
+      "start": 53.8,
+      "end": 54.1
+    },
+    {
+      "word": "equations",
+      "start": 54.1,
+      "end": 54.9
+    },
+    {
+      "word": "—",
+      "start": 54.9,
+      "end": 55.1
+    },
+    {
+      "word": "to",
+      "start": 55.1,
+      "end": 55.2
+    },
+    {
+      "word": "uncover",
+      "start": 55.2,
+      "end": 55.6
+    },
+    {
+      "word": "why",
+      "start": 55.6,
+      "end": 55.8
+    },
+    {
+      "word": "black",
+      "start": 55.8,
+      "end": 56.1
+    },
+    {
+      "word": "holes",
+      "start": 56.1,
+      "end": 56.5
+    },
+    {
+      "word": "are",
+      "start": 56.5,
+      "end": 56.6
+    },
+    {
+      "word": "the",
+      "start": 56.6,
+      "end": 56.7
+    },
+    {
+      "word": "universe's",
+      "start": 56.7,
+      "end": 57.4
+    },
+    {
+      "word": "ultimate",
+      "start": 57.4,
+      "end": 57.8
+    },
+    {
+      "word": "paradox.",
+      "start": 57.8,
+      "end": 58.5
+    },
+    {
+      "word": "To",
+      "start": 59.1,
+      "end": 59.2
+    },
+    {
+      "word": "understand",
+      "start": 59.2,
+      "end": 59.6
+    },
+    {
+      "word": "a",
+      "start": 59.6,
+      "end": 59.7
+    },
+    {
+      "word": "black",
+      "start": 59.7,
+      "end": 59.9
+    },
+    {
+      "word": "hole,",
+      "start": 59.9,
+      "end": 60.3
+    },
+    {
+      "word": "forget",
+      "start": 60.3,
+      "end": 60.7
+    },
+    {
+      "word": "the",
+      "start": 60.7,
+      "end": 60.9
+    },
+    {
+      "word": "idea",
+      "start": 60.9,
+      "end": 61.2
+    },
+    {
+      "word": "of",
+      "start": 61.2,
+      "end": 61.4
+    },
+    {
+      "word": "a",
+      "start": 61.4,
+      "end": 61.45
+    },
+    {
+      "word": "cosmic",
+      "start": 61.4,
+      "end": 61.9
+    },
+    {
+      "word": "vacuum",
+      "start": 61.9,
+      "end": 62.2
+    },
+    {
+      "word": "cleaner.",
+      "start": 62.2,
+      "end": 62.7
+    },
+    {
+      "word": "A",
+      "start": 63.0,
+      "end": 63.1
+    },
+    {
+      "word": "black",
+      "start": 63.1,
+      "end": 63.4
+    },
+    {
+      "word": "hole",
+      "start": 63.4,
+      "end": 63.6
+    },
+    {
+      "word": "does",
+      "start": 63.6,
+      "end": 63.8
+    },
+    {
+      "word": "not",
+      "start": 63.8,
+      "end": 64.1
+    },
+    {
+      "word": "suck",
+      "start": 64.1,
+      "end": 64.4
+    },
+    {
+      "word": "everything",
+      "start": 64.4,
+      "end": 64.8
+    },
+    {
+      "word": "in",
+      "start": 64.8,
+      "end": 65.0
+    },
+    {
+      "word": "from",
+      "start": 65.0,
+      "end": 65.2
+    },
+    {
+      "word": "across",
+      "start": 65.2,
+      "end": 65.5
+    },
+    {
+      "word": "the",
+      "start": 65.5,
+      "end": 65.6
+    },
+    {
+      "word": "galaxy.",
+      "start": 65.6,
+      "end": 66.1
+    },
+    {
+      "word": "If",
+      "start": 66.7,
+      "end": 66.8
+    },
+    {
+      "word": "you",
+      "start": 66.8,
+      "end": 66.9
+    },
+    {
+      "word": "replaced",
+      "start": 66.9,
+      "end": 67.4
+    },
+    {
+      "word": "our",
+      "start": 67.4,
+      "end": 67.5
+    },
+    {
+      "word": "Sun",
+      "start": 67.6,
+      "end": 67.8
+    },
+    {
+      "word": "right",
+      "start": 67.8,
+      "end": 68.0
+    },
+    {
+      "word": "now",
+      "start": 68.0,
+      "end": 68.2
+    },
+    {
+      "word": "with",
+      "start": 68.2,
+      "end": 68.4
+    },
+    {
+      "word": "a",
+      "start": 68.4,
+      "end": 68.45
+    },
+    {
+      "word": "black",
+      "start": 68.4,
+      "end": 68.7
+    },
+    {
+      "word": "hole",
+      "start": 68.7,
+      "end": 69.0
+    },
+    {
+      "word": "of",
+      "start": 69.0,
+      "end": 69.2
+    },
+    {
+      "word": "the",
+      "start": 69.2,
+      "end": 69.3
+    },
+    {
+      "word": "exact",
+      "start": 69.3,
+      "end": 69.8
+    },
+    {
+      "word": "same",
+      "start": 69.8,
+      "end": 70.0
+    },
+    {
+      "word": "mass,",
+      "start": 70.0,
+      "end": 70.5
+    },
+    {
+      "word": "Earth",
+      "start": 70.8,
+      "end": 71.1
+    },
+    {
+      "word": "would",
+      "start": 71.1,
+      "end": 71.3
+    },
+    {
+      "word": "not",
+      "start": 71.3,
+      "end": 71.5
+    },
+    {
+      "word": "fall",
+      "start": 71.5,
+      "end": 71.7
+    },
+    {
+      "word": "in.",
+      "start": 71.7,
+      "end": 72.0
+    },
+    {
+      "word": "We",
+      "start": 72.4,
+      "end": 72.5
+    },
+    {
+      "word": "would",
+      "start": 72.5,
+      "end": 72.6
+    },
+    {
+      "word": "keep",
+      "start": 72.6,
+      "end": 72.9
+    },
+    {
+      "word": "orbiting",
+      "start": 72.9,
+      "end": 73.3
+    },
+    {
+      "word": "in",
+      "start": 73.3,
+      "end": 73.5
+    },
+    {
+      "word": "total",
+      "start": 73.5,
+      "end": 73.8
+    },
+    {
+      "word": "darkness",
+      "start": 73.8,
+      "end": 74.3
+    },
+    {
+      "word": "on",
+      "start": 74.3,
+      "end": 74.4
+    },
+    {
+      "word": "the",
+      "start": 74.4,
+      "end": 74.5
+    },
+    {
+      "word": "exact",
+      "start": 74.5,
+      "end": 75.0
+    },
+    {
+      "word": "same",
+      "start": 75.0,
+      "end": 75.2
+    },
+    {
+      "word": "path.",
+      "start": 75.2,
+      "end": 75.5
+    },
+    {
+      "word": "What",
+      "start": 76.2,
+      "end": 76.4
+    },
+    {
+      "word": "makes",
+      "start": 76.4,
+      "end": 76.6
+    },
+    {
+      "word": "a",
+      "start": 76.6,
+      "end": 76.65
+    },
+    {
+      "word": "black",
+      "start": 76.6,
+      "end": 76.9
+    },
+    {
+      "word": "hole",
+      "start": 76.9,
+      "end": 77.2
+    },
+    {
+      "word": "extraordinary",
+      "start": 77.2,
+      "end": 78.1
+    },
+    {
+      "word": "is",
+      "start": 78.3,
+      "end": 78.4
+    },
+    {
+      "word": "not",
+      "start": 78.4,
+      "end": 78.6
+    },
+    {
+      "word": "its",
+      "start": 78.6,
+      "end": 78.8
+    },
+    {
+      "word": "mass",
+      "start": 78.8,
+      "end": 79.3
+    },
+    {
+      "word": "—",
+      "start": 79.3,
+      "end": 79.65
+    },
+    {
+      "word": "it",
+      "start": 79.65,
+      "end": 79.7
+    },
+    {
+      "word": "is",
+      "start": 79.7,
+      "end": 79.9
+    },
+    {
+      "word": "how",
+      "start": 79.9,
+      "end": 80.2
+    },
+    {
+      "word": "impossibly",
+      "start": 80.2,
+      "end": 80.9
+    },
+    {
+      "word": "small",
+      "start": 80.9,
+      "end": 81.3
+    },
+    {
+      "word": "a",
+      "start": 81.3,
+      "end": 81.4
+    },
+    {
+      "word": "space",
+      "start": 81.4,
+      "end": 81.8
+    },
+    {
+      "word": "that",
+      "start": 81.8,
+      "end": 82.1
+    },
+    {
+      "word": "mass",
+      "start": 82.1,
+      "end": 82.4
+    },
+    {
+      "word": "is",
+      "start": 82.4,
+      "end": 82.5
+    },
+    {
+      "word": "crushed",
+      "start": 82.5,
+      "end": 82.9
+    },
+    {
+      "word": "into.",
+      "start": 82.9,
+      "end": 83.2
+    },
+    {
+      "word": "Every",
+      "start": 90.7,
+      "end": 91.0
+    },
+    {
+      "word": "massive",
+      "start": 91.0,
+      "end": 91.4
+    },
+    {
+      "word": "star",
+      "start": 91.4,
+      "end": 91.8
+    },
+    {
+      "word": "lives",
+      "start": 91.8,
+      "end": 92.2
+    },
+    {
+      "word": "on",
+      "start": 92.2,
+      "end": 92.3
+    },
+    {
+      "word": "a",
+      "start": 92.3,
+      "end": 92.4
+    },
+    {
+      "word": "razor's",
+      "start": 92.4,
+      "end": 92.9
+    },
+    {
+      "word": "edge.",
+      "start": 92.9,
+      "end": 93.3
+    },
+    {
+      "word": "For",
+      "start": 93.8,
+      "end": 93.9
+    },
+    {
+      "word": "millions",
+      "start": 93.9,
+      "end": 94.3
+    },
+    {
+      "word": "of",
+      "start": 94.3,
+      "end": 94.4
+    },
+    {
+      "word": "years,",
+      "start": 94.4,
+      "end": 94.9
+    },
+    {
+      "word": "nuclear",
+      "start": 94.9,
+      "end": 95.4
+    },
+    {
+      "word": "fusion",
+      "start": 95.4,
+      "end": 95.9
+    },
+    {
+      "word": "in",
+      "start": 95.9,
+      "end": 95.95
+    },
+    {
+      "word": "its",
+      "start": 95.9,
+      "end": 96.1
+    },
+    {
+      "word": "core",
+      "start": 96.1,
+      "end": 96.5
+    },
+    {
+      "word": "blasts",
+      "start": 96.5,
+      "end": 97.1
+    },
+    {
+      "word": "outward,",
+      "start": 97.1,
+      "end": 97.6
+    },
+    {
+      "word": "holding",
+      "start": 97.9,
+      "end": 98.1
+    },
+    {
+      "word": "up",
+      "start": 98.1,
+      "end": 98.3
+    },
+    {
+      "word": "billions",
+      "start": 98.3,
+      "end": 98.8
+    },
+    {
+      "word": "of",
+      "start": 98.8,
+      "end": 99.0
+    },
+    {
+      "word": "trillions",
+      "start": 99.0,
+      "end": 99.5
+    },
+    {
+      "word": "of",
+      "start": 99.5,
+      "end": 99.6
+    },
+    {
+      "word": "tons",
+      "start": 99.6,
+      "end": 100.1
+    },
+    {
+      "word": "of",
+      "start": 100.1,
+      "end": 100.2
+    },
+    {
+      "word": "stellar",
+      "start": 100.2,
+      "end": 100.6
+    },
+    {
+      "word": "plasma",
+      "start": 100.6,
+      "end": 101.2
+    },
+    {
+      "word": "against",
+      "start": 101.3,
+      "end": 101.5
+    },
+    {
+      "word": "the",
+      "start": 101.5,
+      "end": 101.6
+    },
+    {
+      "word": "relentless",
+      "start": 101.6,
+      "end": 102.2
+    },
+    {
+      "word": "crush",
+      "start": 102.2,
+      "end": 102.6
+    },
+    {
+      "word": "of",
+      "start": 102.6,
+      "end": 102.7
+    },
+    {
+      "word": "gravity.",
+      "start": 102.7,
+      "end": 103.2
+    },
+    {
+      "word": "Hydrogen",
+      "start": 103.8,
+      "end": 104.4
+    },
+    {
+      "word": "fuses",
+      "start": 104.4,
+      "end": 104.8
+    },
+    {
+      "word": "into",
+      "start": 104.8,
+      "end": 105.0
+    },
+    {
+      "word": "helium.",
+      "start": 105.0,
+      "end": 105.6
+    },
+    {
+      "word": "Helium",
+      "start": 105.983,
+      "end": 106.4
+    },
+    {
+      "word": "into",
+      "start": 106.4,
+      "end": 106.6
+    },
+    {
+      "word": "carbon,",
+      "start": 106.6,
+      "end": 107.2
+    },
+    {
+      "word": "oxygen,",
+      "start": 107.3,
+      "end": 108.0
+    },
+    {
+      "word": "neon,",
+      "start": 108.1,
+      "end": 108.7
+    },
+    {
+      "word": "and",
+      "start": 108.7,
+      "end": 108.8
+    },
+    {
+      "word": "silicon.",
+      "start": 108.8,
+      "end": 109.3
+    },
+    {
+      "word": "Until",
+      "start": 109.94,
+      "end": 110.1
+    },
+    {
+      "word": "finally,",
+      "start": 110.1,
+      "end": 110.7
+    },
+    {
+      "word": "the",
+      "start": 110.9,
+      "end": 111.0
+    },
+    {
+      "word": "core",
+      "start": 111.0,
+      "end": 111.3
+    },
+    {
+      "word": "forges",
+      "start": 111.3,
+      "end": 111.9
+    },
+    {
+      "word": "iron.",
+      "start": 112.0,
+      "end": 112.4
+    },
+    {
+      "word": "Iron",
+      "start": 113.0,
+      "end": 113.5
+    },
+    {
+      "word": "refuses",
+      "start": 113.5,
+      "end": 114.1
+    },
+    {
+      "word": "to",
+      "start": 114.1,
+      "end": 114.2
+    },
+    {
+      "word": "yield",
+      "start": 114.2,
+      "end": 114.6
+    },
+    {
+      "word": "energy",
+      "start": 114.7,
+      "end": 115.0
+    },
+    {
+      "word": "when",
+      "start": 115.0,
+      "end": 115.2
+    },
+    {
+      "word": "fused.",
+      "start": 115.2,
+      "end": 115.6
+    },
+    {
+      "word": "In",
+      "start": 116.3,
+      "end": 116.4
+    },
+    {
+      "word": "less",
+      "start": 116.4,
+      "end": 116.6
+    },
+    {
+      "word": "than",
+      "start": 116.6,
+      "end": 116.7
+    },
+    {
+      "word": "a",
+      "start": 116.7,
+      "end": 116.8
+    },
+    {
+      "word": "single",
+      "start": 116.8,
+      "end": 117.2
+    },
+    {
+      "word": "second,",
+      "start": 117.2,
+      "end": 117.8
+    },
+    {
+      "word": "the",
+      "start": 117.9,
+      "end": 118.1
+    },
+    {
+      "word": "outward",
+      "start": 118.1,
+      "end": 118.4
+    },
+    {
+      "word": "pressure",
+      "start": 118.4,
+      "end": 118.9
+    },
+    {
+      "word": "vanishes",
+      "start": 119.0,
+      "end": 119.6
+    },
+    {
+      "word": "—",
+      "start": 119.6,
+      "end": 120.0
+    },
+    {
+      "word": "and",
+      "start": 120.0,
+      "end": 120.2
+    },
+    {
+      "word": "gravity",
+      "start": 120.2,
+      "end": 120.7
+    },
+    {
+      "word": "wins",
+      "start": 120.7,
+      "end": 121.1
+    },
+    {
+      "word": "completely.",
+      "start": 121.1,
+      "end": 121.6
+    },
+    {
+      "word": "The",
+      "start": 122.4,
+      "end": 122.5
+    },
+    {
+      "word": "star's",
+      "start": 122.5,
+      "end": 122.8
+    },
+    {
+      "word": "outer",
+      "start": 122.8,
+      "end": 123.1
+    },
+    {
+      "word": "layers",
+      "start": 123.1,
+      "end": 123.5
+    },
+    {
+      "word": "slam",
+      "start": 123.5,
+      "end": 123.8
+    },
+    {
+      "word": "inward",
+      "start": 123.8,
+      "end": 124.2
+    },
+    {
+      "word": "at",
+      "start": 124.2,
+      "end": 124.3
+    },
+    {
+      "word": "a",
+      "start": 124.3,
+      "end": 124.35
+    },
+    {
+      "word": "quarter",
+      "start": 124.3,
+      "end": 124.7
+    },
+    {
+      "word": "the",
+      "start": 124.7,
+      "end": 124.8
+    },
+    {
+      "word": "speed",
+      "start": 124.8,
+      "end": 125.1
+    },
+    {
+      "word": "of",
+      "start": 125.1,
+      "end": 125.2
+    },
+    {
+      "word": "light",
+      "start": 125.2,
+      "end": 125.6
+    },
+    {
+      "word": "and",
+      "start": 125.9,
+      "end": 126.0
+    },
+    {
+      "word": "rebound",
+      "start": 126.0,
+      "end": 126.5
+    },
+    {
+      "word": "in",
+      "start": 126.5,
+      "end": 126.6
+    },
+    {
+      "word": "a",
+      "start": 126.6,
+      "end": 126.7
+    },
+    {
+      "word": "cataclysmic",
+      "start": 126.7,
+      "end": 127.4
+    },
+    {
+      "word": "supernova,",
+      "start": 127.4,
+      "end": 128.1
+    },
+    {
+      "word": "briefly",
+      "start": 128.4,
+      "end": 128.9
+    },
+    {
+      "word": "outshining",
+      "start": 128.9,
+      "end": 129.5
+    },
+    {
+      "word": "an",
+      "start": 129.5,
+      "end": 129.6
+    },
+    {
+      "word": "entire",
+      "start": 129.6,
+      "end": 130.1
+    },
+    {
+      "word": "galaxy.",
+      "start": 130.1,
+      "end": 130.6
+    },
+    {
+      "word": "Left",
+      "start": 131.3,
+      "end": 131.5
+    },
+    {
+      "word": "behind",
+      "start": 131.5,
+      "end": 132.0
+    },
+    {
+      "word": "is",
+      "start": 132.0,
+      "end": 132.1
+    },
+    {
+      "word": "the",
+      "start": 132.1,
+      "end": 132.2
+    },
+    {
+      "word": "crushed",
+      "start": 132.2,
+      "end": 132.6
+    },
+    {
+      "word": "core.",
+      "start": 132.6,
+      "end": 133.0
+    },
+    {
+      "word": "If",
+      "start": 133.8,
+      "end": 133.9
+    },
+    {
+      "word": "that",
+      "start": 133.9,
+      "end": 134.0
+    },
+    {
+      "word": "core",
+      "start": 134.0,
+      "end": 134.4
+    },
+    {
+      "word": "weighs",
+      "start": 134.4,
+      "end": 134.6
+    },
+    {
+      "word": "less",
+      "start": 134.6,
+      "end": 134.9
+    },
+    {
+      "word": "than",
+      "start": 134.9,
+      "end": 135.1
+    },
+    {
+      "word": "roughly",
+      "start": 135.1,
+      "end": 135.5
+    },
+    {
+      "word": "two",
+      "start": 135.5,
+      "end": 135.8
+    },
+    {
+      "word": "to",
+      "start": 135.8,
+      "end": 135.9
+    },
+    {
+      "word": "three",
+      "start": 135.9,
+      "end": 136.2
+    },
+    {
+      "word": "times",
+      "start": 136.2,
+      "end": 136.6
+    },
+    {
+      "word": "the",
+      "start": 136.6,
+      "end": 136.7
+    },
+    {
+      "word": "mass",
+      "start": 136.7,
+      "end": 137.0
+    },
+    {
+      "word": "of",
+      "start": 137.0,
+      "end": 137.1
+    },
+    {
+      "word": "our",
+      "start": 137.1,
+      "end": 137.2
+    },
+    {
+      "word": "Sun",
+      "start": 137.333,
+      "end": 137.6
+    },
+    {
+      "word": "—",
+      "start": 137.6,
+      "end": 137.9
+    },
+    {
+      "word": "the",
+      "start": 137.9,
+      "end": 138.1
+    },
+    {
+      "word": "Tolman-Oppenheimer-Volkoff",
+      "start": 138.1,
+      "end": 139.8
+    },
+    {
+      "word": "limit",
+      "start": 139.8,
+      "end": 140.0
+    },
+    {
+      "word": "—",
+      "start": 140.0,
+      "end": 140.7
+    },
+    {
+      "word": "quantum",
+      "start": 140.7,
+      "end": 141.1
+    },
+    {
+      "word": "degeneracy",
+      "start": 141.1,
+      "end": 141.8
+    },
+    {
+      "word": "pressure",
+      "start": 141.8,
+      "end": 142.2
+    },
+    {
+      "word": "halts",
+      "start": 142.2,
+      "end": 142.6
+    },
+    {
+      "word": "the",
+      "start": 142.6,
+      "end": 142.7
+    },
+    {
+      "word": "collapse,",
+      "start": 142.7,
+      "end": 143.3
+    },
+    {
+      "word": "creating",
+      "start": 143.6,
+      "end": 143.9
+    },
+    {
+      "word": "a",
+      "start": 143.9,
+      "end": 144.0
+    },
+    {
+      "word": "city-sized",
+      "start": 144.0,
+      "end": 145.0
+    },
+    {
+      "word": "neutron",
+      "start": 145.1,
+      "end": 145.6
+    },
+    {
+      "word": "star.",
+      "start": 145.6,
+      "end": 145.9
+    },
+    {
+      "word": "Above",
+      "start": 146.8,
+      "end": 147.0
+    },
+    {
+      "word": "that",
+      "start": 147.0,
+      "end": 147.2
+    },
+    {
+      "word": "threshold,",
+      "start": 147.2,
+      "end": 147.8
+    },
+    {
+      "word": "no",
+      "start": 148.1,
+      "end": 148.3
+    },
+    {
+      "word": "known",
+      "start": 148.3,
+      "end": 148.7
+    },
+    {
+      "word": "force",
+      "start": 148.7,
+      "end": 149.0
+    },
+    {
+      "word": "in",
+      "start": 149.0,
+      "end": 149.1
+    },
+    {
+      "word": "nature",
+      "start": 149.1,
+      "end": 149.5
+    },
+    {
+      "word": "can",
+      "start": 149.5,
+      "end": 149.7
+    },
+    {
+      "word": "stop",
+      "start": 149.7,
+      "end": 150.0
+    },
+    {
+      "word": "gravity.",
+      "start": 150.0,
+      "end": 150.5
+    },
+    {
+      "word": "Collapse",
+      "start": 151.0,
+      "end": 151.5
+    },
+    {
+      "word": "becomes",
+      "start": 151.5,
+      "end": 152.0
+    },
+    {
+      "word": "total.",
+      "start": 152.0,
+      "end": 152.4
+    },
+    {
+      "word": "In",
+      "start": 153.5,
+      "end": 153.55
+    },
+    {
+      "word": "nineteen",
+      "start": 153.5,
+      "end": 154.087
+    },
+    {
+      "word": "sixteen,",
+      "start": 154.087,
+      "end": 154.6
+    },
+    {
+      "word": "while",
+      "start": 154.6,
+      "end": 154.7
+    },
+    {
+      "word": "serving",
+      "start": 154.7,
+      "end": 155.0
+    },
+    {
+      "word": "on",
+      "start": 155.0,
+      "end": 155.1
+    },
+    {
+      "word": "the",
+      "start": 155.1,
+      "end": 155.2
+    },
+    {
+      "word": "Russian",
+      "start": 155.2,
+      "end": 155.5
+    },
+    {
+      "word": "front",
+      "start": 155.5,
+      "end": 155.9
+    },
+    {
+      "word": "during",
+      "start": 155.9,
+      "end": 156.2
+    },
+    {
+      "word": "World",
+      "start": 156.2,
+      "end": 156.4
+    },
+    {
+      "word": "War",
+      "start": 156.4,
+      "end": 156.6
+    },
+    {
+      "word": "One,",
+      "start": 156.6,
+      "end": 157.5
+    },
+    {
+      "word": "German",
+      "start": 157.5,
+      "end": 157.7
+    },
+    {
+      "word": "physicist",
+      "start": 157.7,
+      "end": 158.3
+    },
+    {
+      "word": "Karl",
+      "start": 158.3,
+      "end": 158.7
+    },
+    {
+      "word": "Schwarzschild",
+      "start": 158.7,
+      "end": 159.5
+    },
+    {
+      "word": "solved",
+      "start": 159.7,
+      "end": 160.2
+    },
+    {
+      "word": "Einstein's",
+      "start": 160.2,
+      "end": 160.8
+    },
+    {
+      "word": "brand-new",
+      "start": 160.8,
+      "end": 161.3
+    },
+    {
+      "word": "field",
+      "start": 161.3,
+      "end": 161.6
+    },
+    {
+      "word": "equations",
+      "start": 161.6,
+      "end": 162.2
+    },
+    {
+      "word": "of",
+      "start": 162.2,
+      "end": 162.3
+    },
+    {
+      "word": "general",
+      "start": 162.3,
+      "end": 162.6
+    },
+    {
+      "word": "relativity.",
+      "start": 162.6,
+      "end": 163.2
+    },
+    {
+      "word": "His",
+      "start": 163.9,
+      "end": 164.0
+    },
+    {
+      "word": "formula",
+      "start": 164.0,
+      "end": 164.4
+    },
+    {
+      "word": "gave",
+      "start": 164.4,
+      "end": 164.7
+    },
+    {
+      "word": "a",
+      "start": 164.7,
+      "end": 164.8
+    },
+    {
+      "word": "critical",
+      "start": 164.8,
+      "end": 165.3
+    },
+    {
+      "word": "boundary:",
+      "start": 165.3,
+      "end": 165.8
+    },
+    {
+      "word": "the",
+      "start": 166.3,
+      "end": 166.4
+    },
+    {
+      "word": "Schwarzschild",
+      "start": 166.4,
+      "end": 167.0
+    },
+    {
+      "word": "radius,",
+      "start": 167.0,
+      "end": 167.7
+    },
+    {
+      "word": "equal",
+      "start": 168.1,
+      "end": 168.4
+    },
+    {
+      "word": "to",
+      "start": 168.4,
+      "end": 168.5
+    },
+    {
+      "word": "two",
+      "start": 168.5,
+      "end": 168.8
+    },
+    {
+      "word": "times",
+      "start": 168.8,
+      "end": 169.2
+    },
+    {
+      "word": "the",
+      "start": 169.2,
+      "end": 169.3
+    },
+    {
+      "word": "gravitational",
+      "start": 169.3,
+      "end": 170.0
+    },
+    {
+      "word": "constant",
+      "start": 170.0,
+      "end": 170.5
+    },
+    {
+      "word": "times",
+      "start": 170.5,
+      "end": 170.8
+    },
+    {
+      "word": "mass,",
+      "start": 170.8,
+      "end": 171.2
+    },
+    {
+      "word": "divided",
+      "start": 171.6,
+      "end": 171.9
+    },
+    {
+      "word": "by",
+      "start": 171.9,
+      "end": 172.0
+    },
+    {
+      "word": "the",
+      "start": 172.0,
+      "end": 172.1
+    },
+    {
+      "word": "speed",
+      "start": 172.1,
+      "end": 172.4
+    },
+    {
+      "word": "of",
+      "start": 172.4,
+      "end": 172.5
+    },
+    {
+      "word": "light",
+      "start": 172.5,
+      "end": 172.8
+    },
+    {
+      "word": "squared.",
+      "start": 172.8,
+      "end": 173.4
+    },
+    {
+      "word": "Compress",
+      "start": 174.2,
+      "end": 174.5
+    },
+    {
+      "word": "our",
+      "start": 174.5,
+      "end": 174.6
+    },
+    {
+      "word": "Sun",
+      "start": 174.7,
+      "end": 174.9
+    },
+    {
+      "word": "to",
+      "start": 174.9,
+      "end": 175.1
+    },
+    {
+      "word": "just",
+      "start": 175.1,
+      "end": 175.3
+    },
+    {
+      "word": "three",
+      "start": 175.3,
+      "end": 175.6
+    },
+    {
+      "word": "kilometers",
+      "start": 175.6,
+      "end": 176.1
+    },
+    {
+      "word": "wide",
+      "start": 176.1,
+      "end": 176.5
+    },
+    {
+      "word": "—",
+      "start": 176.5,
+      "end": 176.9
+    },
+    {
+      "word": "or",
+      "start": 176.9,
+      "end": 177.2
+    },
+    {
+      "word": "crush",
+      "start": 177.2,
+      "end": 177.5
+    },
+    {
+      "word": "the",
+      "start": 177.5,
+      "end": 177.6
+    },
+    {
+      "word": "entire",
+      "start": 177.6,
+      "end": 178.1
+    },
+    {
+      "word": "Earth",
+      "start": 178.1,
+      "end": 178.4
+    },
+    {
+      "word": "down",
+      "start": 178.4,
+      "end": 178.6
+    },
+    {
+      "word": "to",
+      "start": 178.6,
+      "end": 178.7
+    },
+    {
+      "word": "the",
+      "start": 178.7,
+      "end": 178.8
+    },
+    {
+      "word": "size",
+      "start": 178.8,
+      "end": 179.1
+    },
+    {
+      "word": "of",
+      "start": 179.1,
+      "end": 179.2
+    },
+    {
+      "word": "a",
+      "start": 179.2,
+      "end": 179.25
+    },
+    {
+      "word": "marble",
+      "start": 179.2,
+      "end": 179.7
+    },
+    {
+      "word": "—",
+      "start": 179.7,
+      "end": 180.1
+    },
+    {
+      "word": "and",
+      "start": 180.1,
+      "end": 180.3
+    },
+    {
+      "word": "its",
+      "start": 180.3,
+      "end": 180.4
+    },
+    {
+      "word": "escape",
+      "start": 180.4,
+      "end": 180.7
+    },
+    {
+      "word": "velocity",
+      "start": 180.7,
+      "end": 181.3
+    },
+    {
+      "word": "exceeds",
+      "start": 181.3,
+      "end": 181.9
+    },
+    {
+      "word": "the",
+      "start": 181.9,
+      "end": 181.95
+    },
+    {
+      "word": "speed",
+      "start": 181.9,
+      "end": 182.2
+    },
+    {
+      "word": "of",
+      "start": 182.2,
+      "end": 182.3
+    },
+    {
+      "word": "light.",
+      "start": 182.3,
+      "end": 182.5
+    },
+    {
+      "word": "An",
+      "start": 183.2,
+      "end": 183.3
+    },
+    {
+      "word": "event",
+      "start": 183.3,
+      "end": 183.5
+    },
+    {
+      "word": "horizon",
+      "start": 183.5,
+      "end": 184.2
+    },
+    {
+      "word": "is",
+      "start": 184.2,
+      "end": 184.4
+    },
+    {
+      "word": "born.",
+      "start": 184.4,
+      "end": 184.7
+    },
+    {
+      "word": "Now",
+      "start": 192.01,
+      "end": 192.21
+    },
+    {
+      "word": "imagine",
+      "start": 192.41,
+      "end": 192.91
+    },
+    {
+      "word": "piloting",
+      "start": 192.91,
+      "end": 193.41
+    },
+    {
+      "word": "a",
+      "start": 193.41,
+      "end": 193.51
+    },
+    {
+      "word": "spacecraft",
+      "start": 193.51,
+      "end": 194.21
+    },
+    {
+      "word": "straight",
+      "start": 194.21,
+      "end": 194.81
+    },
+    {
+      "word": "toward",
+      "start": 194.81,
+      "end": 195.11
+    },
+    {
+      "word": "a",
+      "start": 195.11,
+      "end": 195.21
+    },
+    {
+      "word": "supermassive",
+      "start": 195.21,
+      "end": 196.01
+    },
+    {
+      "word": "black",
+      "start": 196.01,
+      "end": 196.21
+    },
+    {
+      "word": "hole.",
+      "start": 196.21,
+      "end": 196.61
+    },
+    {
+      "word": "Before",
+      "start": 197.41,
+      "end": 197.61
+    },
+    {
+      "word": "you",
+      "start": 197.61,
+      "end": 197.71
+    },
+    {
+      "word": "ever",
+      "start": 197.71,
+      "end": 197.91
+    },
+    {
+      "word": "reach",
+      "start": 197.91,
+      "end": 198.21
+    },
+    {
+      "word": "the",
+      "start": 198.21,
+      "end": 198.31
+    },
+    {
+      "word": "event",
+      "start": 198.31,
+      "end": 198.61
+    },
+    {
+      "word": "horizon,",
+      "start": 198.61,
+      "end": 199.21
+    },
+    {
+      "word": "at",
+      "start": 199.31,
+      "end": 199.51
+    },
+    {
+      "word": "exactly",
+      "start": 199.51,
+      "end": 200.11
+    },
+    {
+      "word": "one",
+      "start": 200.11,
+      "end": 200.335
+    },
+    {
+      "word": "point",
+      "start": 200.335,
+      "end": 200.71
+    },
+    {
+      "word": "five",
+      "start": 200.71,
+      "end": 201.01
+    },
+    {
+      "word": "times",
+      "start": 201.01,
+      "end": 201.41
+    },
+    {
+      "word": "the",
+      "start": 201.41,
+      "end": 201.51
+    },
+    {
+      "word": "Schwarzschild",
+      "start": 201.51,
+      "end": 202.01
+    },
+    {
+      "word": "radius,",
+      "start": 202.01,
+      "end": 202.91
+    },
+    {
+      "word": "you",
+      "start": 203.21,
+      "end": 203.41
+    },
+    {
+      "word": "cross",
+      "start": 203.41,
+      "end": 203.81
+    },
+    {
+      "word": "the",
+      "start": 203.81,
+      "end": 203.91
+    },
+    {
+      "word": "photon",
+      "start": 203.91,
+      "end": 204.41
+    },
+    {
+      "word": "sphere.",
+      "start": 204.41,
+      "end": 204.91
+    },
+    {
+      "word": "Here,",
+      "start": 205.61,
+      "end": 206.01
+    },
+    {
+      "word": "gravity",
+      "start": 206.11,
+      "end": 206.51
+    },
+    {
+      "word": "is",
+      "start": 206.51,
+      "end": 206.71
+    },
+    {
+      "word": "so",
+      "start": 206.71,
+      "end": 207.01
+    },
+    {
+      "word": "extreme",
+      "start": 207.01,
+      "end": 207.61
+    },
+    {
+      "word": "that",
+      "start": 207.71,
+      "end": 207.91
+    },
+    {
+      "word": "light",
+      "start": 207.91,
+      "end": 208.21
+    },
+    {
+      "word": "itself",
+      "start": 208.21,
+      "end": 208.81
+    },
+    {
+      "word": "can",
+      "start": 208.81,
+      "end": 209.01
+    },
+    {
+      "word": "orbit",
+      "start": 209.11,
+      "end": 209.41
+    },
+    {
+      "word": "in",
+      "start": 209.41,
+      "end": 209.51
+    },
+    {
+      "word": "unstable",
+      "start": 209.51,
+      "end": 210.11
+    },
+    {
+      "word": "circles.",
+      "start": 210.11,
+      "end": 210.71
+    },
+    {
+      "word": "If",
+      "start": 211.61,
+      "end": 211.71
+    },
+    {
+      "word": "you",
+      "start": 211.71,
+      "end": 211.76
+    },
+    {
+      "word": "look",
+      "start": 211.71,
+      "end": 211.91
+    },
+    {
+      "word": "sideways",
+      "start": 211.91,
+      "end": 212.51
+    },
+    {
+      "word": "at",
+      "start": 212.51,
+      "end": 212.61
+    },
+    {
+      "word": "the",
+      "start": 212.61,
+      "end": 212.66
+    },
+    {
+      "word": "photon",
+      "start": 212.61,
+      "end": 213.01
+    },
+    {
+      "word": "sphere,",
+      "start": 213.01,
+      "end": 213.41
+    },
+    {
+      "word": "you",
+      "start": 213.61,
+      "end": 213.71
+    },
+    {
+      "word": "could",
+      "start": 213.71,
+      "end": 213.81
+    },
+    {
+      "word": "literally",
+      "start": 213.81,
+      "end": 214.31
+    },
+    {
+      "word": "see",
+      "start": 214.31,
+      "end": 214.51
+    },
+    {
+      "word": "the",
+      "start": 214.51,
+      "end": 214.61
+    },
+    {
+      "word": "back",
+      "start": 214.61,
+      "end": 215.01
+    },
+    {
+      "word": "of",
+      "start": 215.01,
+      "end": 215.11
+    },
+    {
+      "word": "your",
+      "start": 215.11,
+      "end": 215.31
+    },
+    {
+      "word": "own",
+      "start": 215.31,
+      "end": 215.41
+    },
+    {
+      "word": "head,",
+      "start": 215.41,
+      "end": 215.91
+    },
+    {
+      "word": "carried",
+      "start": 216.21,
+      "end": 216.61
+    },
+    {
+      "word": "around",
+      "start": 216.61,
+      "end": 217.01
+    },
+    {
+      "word": "the",
+      "start": 217.01,
+      "end": 217.11
+    },
+    {
+      "word": "black",
+      "start": 217.11,
+      "end": 217.41
+    },
+    {
+      "word": "hole",
+      "start": 217.41,
+      "end": 217.71
+    },
+    {
+      "word": "by",
+      "start": 217.71,
+      "end": 217.81
+    },
+    {
+      "word": "looped",
+      "start": 217.81,
+      "end": 218.21
+    },
+    {
+      "word": "beams",
+      "start": 218.21,
+      "end": 218.61
+    },
+    {
+      "word": "of",
+      "start": 218.61,
+      "end": 218.71
+    },
+    {
+      "word": "light.",
+      "start": 218.71,
+      "end": 219.01
+    },
+    {
+      "word": "To",
+      "start": 220.11,
+      "end": 220.21
+    },
+    {
+      "word": "a",
+      "start": 220.21,
+      "end": 220.31
+    },
+    {
+      "word": "friend",
+      "start": 220.31,
+      "end": 220.61
+    },
+    {
+      "word": "watching",
+      "start": 220.61,
+      "end": 220.91
+    },
+    {
+      "word": "you",
+      "start": 220.91,
+      "end": 221.01
+    },
+    {
+      "word": "from",
+      "start": 221.01,
+      "end": 221.21
+    },
+    {
+      "word": "a",
+      "start": 221.21,
+      "end": 221.31
+    },
+    {
+      "word": "safe",
+      "start": 221.31,
+      "end": 221.51
+    },
+    {
+      "word": "distance,",
+      "start": 221.51,
+      "end": 222.11
+    },
+    {
+      "word": "something",
+      "start": 222.41,
+      "end": 222.81
+    },
+    {
+      "word": "eerie",
+      "start": 222.81,
+      "end": 223.21
+    },
+    {
+      "word": "begins",
+      "start": 223.21,
+      "end": 223.61
+    },
+    {
+      "word": "to",
+      "start": 223.61,
+      "end": 223.71
+    },
+    {
+      "word": "happen.",
+      "start": 223.71,
+      "end": 224.11
+    },
+    {
+      "word": "According",
+      "start": 224.51,
+      "end": 224.81
+    },
+    {
+      "word": "to",
+      "start": 224.81,
+      "end": 224.91
+    },
+    {
+      "word": "general",
+      "start": 224.91,
+      "end": 225.31
+    },
+    {
+      "word": "relativity,",
+      "start": 225.31,
+      "end": 225.91
+    },
+    {
+      "word": "gravity",
+      "start": 226.01,
+      "end": 226.51
+    },
+    {
+      "word": "slows",
+      "start": 226.51,
+      "end": 227.01
+    },
+    {
+      "word": "time.",
+      "start": 227.01,
+      "end": 227.41
+    },
+    {
+      "word": "The",
+      "start": 227.71,
+      "end": 227.81
+    },
+    {
+      "word": "closer",
+      "start": 227.81,
+      "end": 228.31
+    },
+    {
+      "word": "you",
+      "start": 228.31,
+      "end": 228.41
+    },
+    {
+      "word": "fall",
+      "start": 228.41,
+      "end": 228.71
+    },
+    {
+      "word": "toward",
+      "start": 228.71,
+      "end": 228.91
+    },
+    {
+      "word": "the",
+      "start": 228.91,
+      "end": 229.01
+    },
+    {
+      "word": "horizon,",
+      "start": 229.01,
+      "end": 229.61
+    },
+    {
+      "word": "the",
+      "start": 229.71,
+      "end": 229.81
+    },
+    {
+      "word": "slower",
+      "start": 229.81,
+      "end": 230.31
+    },
+    {
+      "word": "your",
+      "start": 230.31,
+      "end": 230.41
+    },
+    {
+      "word": "clock",
+      "start": 230.41,
+      "end": 230.81
+    },
+    {
+      "word": "ticks",
+      "start": 230.81,
+      "end": 231.11
+    },
+    {
+      "word": "relative",
+      "start": 231.11,
+      "end": 231.51
+    },
+    {
+      "word": "to",
+      "start": 231.51,
+      "end": 231.61
+    },
+    {
+      "word": "theirs.",
+      "start": 231.61,
+      "end": 232.01
+    },
+    {
+      "word": "Your",
+      "start": 232.61,
+      "end": 232.71
+    },
+    {
+      "word": "radio",
+      "start": 232.71,
+      "end": 233.01
+    },
+    {
+      "word": "signals",
+      "start": 233.01,
+      "end": 233.41
+    },
+    {
+      "word": "stretch",
+      "start": 233.41,
+      "end": 233.71
+    },
+    {
+      "word": "into",
+      "start": 233.71,
+      "end": 234.01
+    },
+    {
+      "word": "lower",
+      "start": 234.01,
+      "end": 234.41
+    },
+    {
+      "word": "and",
+      "start": 234.41,
+      "end": 234.51
+    },
+    {
+      "word": "lower",
+      "start": 234.51,
+      "end": 234.81
+    },
+    {
+      "word": "frequencies,",
+      "start": 234.81,
+      "end": 235.51
+    },
+    {
+      "word": "shifting",
+      "start": 235.81,
+      "end": 236.21
+    },
+    {
+      "word": "from",
+      "start": 236.21,
+      "end": 236.41
+    },
+    {
+      "word": "blue",
+      "start": 236.41,
+      "end": 236.91
+    },
+    {
+      "word": "to",
+      "start": 236.91,
+      "end": 237.11
+    },
+    {
+      "word": "red",
+      "start": 237.11,
+      "end": 237.51
+    },
+    {
+      "word": "to",
+      "start": 237.51,
+      "end": 237.71
+    },
+    {
+      "word": "invisible",
+      "start": 237.71,
+      "end": 238.21
+    },
+    {
+      "word": "infrared.",
+      "start": 238.21,
+      "end": 238.81
+    },
+    {
+      "word": "From",
+      "start": 239.71,
+      "end": 239.81
+    },
+    {
+      "word": "your",
+      "start": 239.81,
+      "end": 239.91
+    },
+    {
+      "word": "friend's",
+      "start": 239.91,
+      "end": 240.21
+    },
+    {
+      "word": "perspective,",
+      "start": 240.21,
+      "end": 240.81
+    },
+    {
+      "word": "you",
+      "start": 241.01,
+      "end": 241.11
+    },
+    {
+      "word": "slow",
+      "start": 241.11,
+      "end": 241.41
+    },
+    {
+      "word": "down,",
+      "start": 241.41,
+      "end": 241.91
+    },
+    {
+      "word": "fade",
+      "start": 242.21,
+      "end": 242.41
+    },
+    {
+      "word": "away,",
+      "start": 242.41,
+      "end": 242.91
+    },
+    {
+      "word": "and",
+      "start": 243.11,
+      "end": 243.31
+    },
+    {
+      "word": "freeze",
+      "start": 243.31,
+      "end": 243.61
+    },
+    {
+      "word": "forever",
+      "start": 243.61,
+      "end": 244.11
+    },
+    {
+      "word": "like",
+      "start": 244.31,
+      "end": 244.51
+    },
+    {
+      "word": "a",
+      "start": 244.51,
+      "end": 244.61
+    },
+    {
+      "word": "photograph",
+      "start": 244.61,
+      "end": 245.21
+    },
+    {
+      "word": "painted",
+      "start": 245.21,
+      "end": 245.71
+    },
+    {
+      "word": "onto",
+      "start": 245.71,
+      "end": 245.81
+    },
+    {
+      "word": "the",
+      "start": 245.81,
+      "end": 246.01
+    },
+    {
+      "word": "edge",
+      "start": 246.01,
+      "end": 246.31
+    },
+    {
+      "word": "of",
+      "start": 246.31,
+      "end": 246.41
+    },
+    {
+      "word": "the",
+      "start": 246.41,
+      "end": 246.51
+    },
+    {
+      "word": "event",
+      "start": 246.51,
+      "end": 246.81
+    },
+    {
+      "word": "horizon.",
+      "start": 246.81,
+      "end": 247.21
+    },
+    {
+      "word": "Yet",
+      "start": 248.11,
+      "end": 248.21
+    },
+    {
+      "word": "from",
+      "start": 248.21,
+      "end": 248.41
+    },
+    {
+      "word": "your",
+      "start": 248.41,
+      "end": 248.51
+    },
+    {
+      "word": "own",
+      "start": 248.51,
+      "end": 248.71
+    },
+    {
+      "word": "perspective,",
+      "start": 248.71,
+      "end": 249.31
+    },
+    {
+      "word": "nothing",
+      "start": 249.61,
+      "end": 250.01
+    },
+    {
+      "word": "freezes",
+      "start": 250.01,
+      "end": 250.41
+    },
+    {
+      "word": "at",
+      "start": 250.41,
+      "end": 250.51
+    },
+    {
+      "word": "all.",
+      "start": 250.51,
+      "end": 250.81
+    },
+    {
+      "word": "Your",
+      "start": 251.21,
+      "end": 251.31
+    },
+    {
+      "word": "wristwatch",
+      "start": 251.31,
+      "end": 251.81
+    },
+    {
+      "word": "ticks",
+      "start": 251.81,
+      "end": 252.11
+    },
+    {
+      "word": "normally,",
+      "start": 252.11,
+      "end": 252.61
+    },
+    {
+      "word": "and",
+      "start": 252.91,
+      "end": 253.01
+    },
+    {
+      "word": "for",
+      "start": 253.01,
+      "end": 253.21
+    },
+    {
+      "word": "a",
+      "start": 253.21,
+      "end": 253.26
+    },
+    {
+      "word": "supermassive",
+      "start": 253.21,
+      "end": 253.81
+    },
+    {
+      "word": "black",
+      "start": 253.81,
+      "end": 254.11
+    },
+    {
+      "word": "hole,",
+      "start": 254.11,
+      "end": 254.41
+    },
+    {
+      "word": "you",
+      "start": 254.71,
+      "end": 254.81
+    },
+    {
+      "word": "glide",
+      "start": 254.81,
+      "end": 255.21
+    },
+    {
+      "word": "right",
+      "start": 255.21,
+      "end": 255.51
+    },
+    {
+      "word": "across",
+      "start": 255.51,
+      "end": 255.81
+    },
+    {
+      "word": "the",
+      "start": 255.81,
+      "end": 255.91
+    },
+    {
+      "word": "event",
+      "start": 255.91,
+      "end": 256.21
+    },
+    {
+      "word": "horizon",
+      "start": 256.21,
+      "end": 256.71
+    },
+    {
+      "word": "without",
+      "start": 256.71,
+      "end": 257.01
+    },
+    {
+      "word": "even",
+      "start": 257.01,
+      "end": 257.21
+    },
+    {
+      "word": "feeling",
+      "start": 257.21,
+      "end": 257.51
+    },
+    {
+      "word": "a",
+      "start": 257.51,
+      "end": 257.61
+    },
+    {
+      "word": "jolt.",
+      "start": 257.61,
+      "end": 257.91
+    },
+    {
+      "word": "Inside,",
+      "start": 258.81,
+      "end": 259.41
+    },
+    {
+      "word": "space",
+      "start": 259.41,
+      "end": 259.91
+    },
+    {
+      "word": "and",
+      "start": 259.91,
+      "end": 260.01
+    },
+    {
+      "word": "time",
+      "start": 260.01,
+      "end": 260.41
+    },
+    {
+      "word": "trade",
+      "start": 260.41,
+      "end": 260.81
+    },
+    {
+      "word": "roles.",
+      "start": 260.81,
+      "end": 261.21
+    },
+    {
+      "word": "The",
+      "start": 261.81,
+      "end": 261.91
+    },
+    {
+      "word": "center",
+      "start": 261.91,
+      "end": 262.21
+    },
+    {
+      "word": "is",
+      "start": 262.21,
+      "end": 262.41
+    },
+    {
+      "word": "no",
+      "start": 262.41,
+      "end": 262.61
+    },
+    {
+      "word": "longer",
+      "start": 262.61,
+      "end": 262.91
+    },
+    {
+      "word": "a",
+      "start": 262.91,
+      "end": 263.01
+    },
+    {
+      "word": "place",
+      "start": 263.01,
+      "end": 263.41
+    },
+    {
+      "word": "in",
+      "start": 263.41,
+      "end": 263.51
+    },
+    {
+      "word": "space",
+      "start": 263.51,
+      "end": 263.91
+    },
+    {
+      "word": "you",
+      "start": 263.91,
+      "end": 264.01
+    },
+    {
+      "word": "can",
+      "start": 264.01,
+      "end": 264.11
+    },
+    {
+      "word": "steer",
+      "start": 264.11,
+      "end": 264.41
+    },
+    {
+      "word": "away",
+      "start": 264.41,
+      "end": 264.71
+    },
+    {
+      "word": "from",
+      "start": 264.71,
+      "end": 265.01
+    },
+    {
+      "word": "—",
+      "start": 265.01,
+      "end": 265.51
+    },
+    {
+      "word": "it",
+      "start": 265.51,
+      "end": 265.61
+    },
+    {
+      "word": "is",
+      "start": 265.61,
+      "end": 265.71
+    },
+    {
+      "word": "an",
+      "start": 265.71,
+      "end": 265.91
+    },
+    {
+      "word": "unavoidable",
+      "start": 265.91,
+      "end": 266.61
+    },
+    {
+      "word": "moment",
+      "start": 266.61,
+      "end": 266.91
+    },
+    {
+      "word": "in",
+      "start": 266.91,
+      "end": 267.01
+    },
+    {
+      "word": "your",
+      "start": 267.01,
+      "end": 267.21
+    },
+    {
+      "word": "future,",
+      "start": 267.21,
+      "end": 267.71
+    },
+    {
+      "word": "just",
+      "start": 268.01,
+      "end": 268.21
+    },
+    {
+      "word": "like",
+      "start": 268.21,
+      "end": 268.31
+    },
+    {
+      "word": "tomorrow.",
+      "start": 268.31,
+      "end": 268.71
+    },
+    {
+      "word": "As",
+      "start": 269.51,
+      "end": 269.61
+    },
+    {
+      "word": "you",
+      "start": 269.61,
+      "end": 269.71
+    },
+    {
+      "word": "plunge",
+      "start": 269.71,
+      "end": 270.01
+    },
+    {
+      "word": "deeper,",
+      "start": 270.01,
+      "end": 270.41
+    },
+    {
+      "word": "gravity",
+      "start": 270.71,
+      "end": 271.11
+    },
+    {
+      "word": "pulls",
+      "start": 271.11,
+      "end": 271.51
+    },
+    {
+      "word": "violently",
+      "start": 271.51,
+      "end": 272.01
+    },
+    {
+      "word": "harder",
+      "start": 272.01,
+      "end": 272.31
+    },
+    {
+      "word": "on",
+      "start": 272.31,
+      "end": 272.41
+    },
+    {
+      "word": "your",
+      "start": 272.41,
+      "end": 272.61
+    },
+    {
+      "word": "feet",
+      "start": 272.61,
+      "end": 272.91
+    },
+    {
+      "word": "than",
+      "start": 272.91,
+      "end": 273.01
+    },
+    {
+      "word": "your",
+      "start": 273.01,
+      "end": 273.21
+    },
+    {
+      "word": "head,",
+      "start": 273.21,
+      "end": 273.61
+    },
+    {
+      "word": "stretching",
+      "start": 273.81,
+      "end": 274.41
+    },
+    {
+      "word": "you",
+      "start": 274.41,
+      "end": 274.61
+    },
+    {
+      "word": "into",
+      "start": 274.61,
+      "end": 274.81
+    },
+    {
+      "word": "a",
+      "start": 274.81,
+      "end": 274.86
+    },
+    {
+      "word": "single-atom",
+      "start": 274.81,
+      "end": 275.61
+    },
+    {
+      "word": "strand",
+      "start": 275.61,
+      "end": 276.21
+    },
+    {
+      "word": "in",
+      "start": 276.21,
+      "end": 276.31
+    },
+    {
+      "word": "a",
+      "start": 276.31,
+      "end": 276.41
+    },
+    {
+      "word": "process",
+      "start": 276.41,
+      "end": 277.01
+    },
+    {
+      "word": "physicists",
+      "start": 277.01,
+      "end": 277.71
+    },
+    {
+      "word": "literally",
+      "start": 277.71,
+      "end": 278.11
+    },
+    {
+      "word": "call",
+      "start": 278.11,
+      "end": 278.51
+    },
+    {
+      "word": "spaghettification.",
+      "start": 278.71,
+      "end": 279.61
+    },
+    {
+      "word": "Real",
+      "start": 280.51,
+      "end": 280.91
+    },
+    {
+      "word": "black",
+      "start": 280.91,
+      "end": 281.21
+    },
+    {
+      "word": "holes",
+      "start": 281.21,
+      "end": 281.51
+    },
+    {
+      "word": "in",
+      "start": 281.51,
+      "end": 281.61
+    },
+    {
+      "word": "our",
+      "start": 281.61,
+      "end": 281.81
+    },
+    {
+      "word": "universe",
+      "start": 281.81,
+      "end": 282.41
+    },
+    {
+      "word": "are",
+      "start": 282.41,
+      "end": 282.51
+    },
+    {
+      "word": "not",
+      "start": 282.51,
+      "end": 282.81
+    },
+    {
+      "word": "static",
+      "start": 282.81,
+      "end": 283.31
+    },
+    {
+      "word": "spheres",
+      "start": 283.31,
+      "end": 284.01
+    },
+    {
+      "word": "—",
+      "start": 284.01,
+      "end": 284.26
+    },
+    {
+      "word": "they",
+      "start": 284.26,
+      "end": 284.41
+    },
+    {
+      "word": "spin",
+      "start": 284.41,
+      "end": 285.01
+    },
+    {
+      "word": "at",
+      "start": 285.11,
+      "end": 285.21
+    },
+    {
+      "word": "mind-bending",
+      "start": 285.21,
+      "end": 286.21
+    },
+    {
+      "word": "speeds.",
+      "start": 286.21,
+      "end": 286.71
+    },
+    {
+      "word": "In",
+      "start": 287.61,
+      "end": 287.71
+    },
+    {
+      "word": "nineteen",
+      "start": 287.71,
+      "end": 288.288
+    },
+    {
+      "word": "sixty-three,",
+      "start": 288.288,
+      "end": 289.01
+    },
+    {
+      "word": "New",
+      "start": 289.01,
+      "end": 289.11
+    },
+    {
+      "word": "Zealand",
+      "start": 289.11,
+      "end": 289.61
+    },
+    {
+      "word": "mathematician",
+      "start": 289.61,
+      "end": 290.41
+    },
+    {
+      "word": "Roy",
+      "start": 290.41,
+      "end": 290.71
+    },
+    {
+      "word": "Kerr",
+      "start": 290.71,
+      "end": 291.21
+    },
+    {
+      "word": "discovered",
+      "start": 291.41,
+      "end": 291.81
+    },
+    {
+      "word": "the",
+      "start": 291.81,
+      "end": 292.01
+    },
+    {
+      "word": "exact",
+      "start": 292.01,
+      "end": 292.51
+    },
+    {
+      "word": "solution",
+      "start": 292.51,
+      "end": 293.21
+    },
+    {
+      "word": "for",
+      "start": 293.21,
+      "end": 293.41
+    },
+    {
+      "word": "rotating",
+      "start": 293.41,
+      "end": 293.91
+    },
+    {
+      "word": "black",
+      "start": 293.91,
+      "end": 294.21
+    },
+    {
+      "word": "holes.",
+      "start": 294.21,
+      "end": 294.61
+    },
+    {
+      "word": "A",
+      "start": 295.41,
+      "end": 295.51
+    },
+    {
+      "word": "spinning",
+      "start": 295.51,
+      "end": 295.81
+    },
+    {
+      "word": "black",
+      "start": 295.81,
+      "end": 296.21
+    },
+    {
+      "word": "hole",
+      "start": 296.21,
+      "end": 296.41
+    },
+    {
+      "word": "drags",
+      "start": 296.41,
+      "end": 297.01
+    },
+    {
+      "word": "the",
+      "start": 297.01,
+      "end": 297.11
+    },
+    {
+      "word": "very",
+      "start": 297.11,
+      "end": 297.51
+    },
+    {
+      "word": "fabric",
+      "start": 297.51,
+      "end": 298.01
+    },
+    {
+      "word": "of",
+      "start": 298.01,
+      "end": 298.21
+    },
+    {
+      "word": "space-time",
+      "start": 298.21,
+      "end": 298.91
+    },
+    {
+      "word": "around",
+      "start": 298.91,
+      "end": 299.41
+    },
+    {
+      "word": "with",
+      "start": 299.41,
+      "end": 299.51
+    },
+    {
+      "word": "it,",
+      "start": 299.51,
+      "end": 299.81
+    },
+    {
+      "word": "like",
+      "start": 300.01,
+      "end": 300.21
+    },
+    {
+      "word": "honey",
+      "start": 300.21,
+      "end": 300.61
+    },
+    {
+      "word": "whipped",
+      "start": 300.61,
+      "end": 301.11
+    },
+    {
+      "word": "by",
+      "start": 301.11,
+      "end": 301.21
+    },
+    {
+      "word": "a",
+      "start": 301.21,
+      "end": 301.31
+    },
+    {
+      "word": "blender.",
+      "start": 301.31,
+      "end": 301.71
+    },
+    {
+      "word": "Around",
+      "start": 302.61,
+      "end": 302.91
+    },
+    {
+      "word": "its",
+      "start": 302.91,
+      "end": 303.11
+    },
+    {
+      "word": "event",
+      "start": 303.11,
+      "end": 303.41
+    },
+    {
+      "word": "horizon",
+      "start": 303.41,
+      "end": 303.91
+    },
+    {
+      "word": "sits",
+      "start": 304.01,
+      "end": 304.21
+    },
+    {
+      "word": "a",
+      "start": 304.21,
+      "end": 304.31
+    },
+    {
+      "word": "flattened",
+      "start": 304.31,
+      "end": 304.81
+    },
+    {
+      "word": "region",
+      "start": 304.81,
+      "end": 305.31
+    },
+    {
+      "word": "called",
+      "start": 305.31,
+      "end": 305.61
+    },
+    {
+      "word": "the",
+      "start": 305.61,
+      "end": 305.81
+    },
+    {
+      "word": "ergosphere,",
+      "start": 305.81,
+      "end": 306.51
+    },
+    {
+      "word": "where",
+      "start": 306.91,
+      "end": 307.01
+    },
+    {
+      "word": "nothing",
+      "start": 307.01,
+      "end": 307.41
+    },
+    {
+      "word": "in",
+      "start": 307.41,
+      "end": 307.51
+    },
+    {
+      "word": "the",
+      "start": 307.51,
+      "end": 307.61
+    },
+    {
+      "word": "universe",
+      "start": 307.61,
+      "end": 308.11
+    },
+    {
+      "word": "can",
+      "start": 308.11,
+      "end": 308.31
+    },
+    {
+      "word": "stand",
+      "start": 308.31,
+      "end": 308.71
+    },
+    {
+      "word": "still",
+      "start": 308.71,
+      "end": 309.01
+    },
+    {
+      "word": "—",
+      "start": 309.01,
+      "end": 309.57
+    },
+    {
+      "word": "space",
+      "start": 309.57,
+      "end": 309.81
+    },
+    {
+      "word": "itself",
+      "start": 309.81,
+      "end": 310.41
+    },
+    {
+      "word": "is",
+      "start": 310.41,
+      "end": 310.61
+    },
+    {
+      "word": "forced",
+      "start": 310.61,
+      "end": 311.11
+    },
+    {
+      "word": "to",
+      "start": 311.11,
+      "end": 311.21
+    },
+    {
+      "word": "rotate",
+      "start": 311.21,
+      "end": 311.81
+    },
+    {
+      "word": "faster",
+      "start": 311.81,
+      "end": 312.21
+    },
+    {
+      "word": "than",
+      "start": 312.21,
+      "end": 312.41
+    },
+    {
+      "word": "light.",
+      "start": 312.41,
+      "end": 312.71
+    },
+    {
+      "word": "In",
+      "start": 313.71,
+      "end": 313.76
+    },
+    {
+      "word": "nineteen",
+      "start": 313.71,
+      "end": 314.416
+    },
+    {
+      "word": "sixty-nine,",
+      "start": 314.416,
+      "end": 315.21
+    },
+    {
+      "word": "Roger",
+      "start": 315.21,
+      "end": 315.51
+    },
+    {
+      "word": "Penrose",
+      "start": 315.51,
+      "end": 316.21
+    },
+    {
+      "word": "realized",
+      "start": 316.21,
+      "end": 316.71
+    },
+    {
+      "word": "you",
+      "start": 316.71,
+      "end": 316.81
+    },
+    {
+      "word": "could",
+      "start": 316.81,
+      "end": 317.01
+    },
+    {
+      "word": "steal",
+      "start": 317.01,
+      "end": 317.41
+    },
+    {
+      "word": "rotational",
+      "start": 317.41,
+      "end": 318.11
+    },
+    {
+      "word": "energy",
+      "start": 318.11,
+      "end": 318.61
+    },
+    {
+      "word": "straight",
+      "start": 318.71,
+      "end": 319.21
+    },
+    {
+      "word": "out",
+      "start": 319.21,
+      "end": 319.31
+    },
+    {
+      "word": "of",
+      "start": 319.31,
+      "end": 319.41
+    },
+    {
+      "word": "the",
+      "start": 319.41,
+      "end": 319.51
+    },
+    {
+      "word": "ergosphere.",
+      "start": 319.51,
+      "end": 320.11
+    },
+    {
+      "word": "Nature",
+      "start": 321.51,
+      "end": 321.81
+    },
+    {
+      "word": "does",
+      "start": 321.81,
+      "end": 322.11
+    },
+    {
+      "word": "this",
+      "start": 322.11,
+      "end": 322.41
+    },
+    {
+      "word": "on",
+      "start": 322.41,
+      "end": 322.51
+    },
+    {
+      "word": "a",
+      "start": 322.51,
+      "end": 322.61
+    },
+    {
+      "word": "cosmic",
+      "start": 322.61,
+      "end": 323.21
+    },
+    {
+      "word": "scale.",
+      "start": 323.21,
+      "end": 323.51
+    },
+    {
+      "word": "Magnetic",
+      "start": 324.31,
+      "end": 324.71
+    },
+    {
+      "word": "fields",
+      "start": 324.71,
+      "end": 325.21
+    },
+    {
+      "word": "twisted",
+      "start": 325.21,
+      "end": 325.71
+    },
+    {
+      "word": "by",
+      "start": 325.71,
+      "end": 325.91
+    },
+    {
+      "word": "a",
+      "start": 325.91,
+      "end": 326.01
+    },
+    {
+      "word": "spinning",
+      "start": 326.01,
+      "end": 326.51
+    },
+    {
+      "word": "supermassive",
+      "start": 326.51,
+      "end": 327.41
+    },
+    {
+      "word": "black",
+      "start": 327.41,
+      "end": 327.71
+    },
+    {
+      "word": "hole",
+      "start": 327.71,
+      "end": 328.11
+    },
+    {
+      "word": "launch",
+      "start": 328.41,
+      "end": 328.81
+    },
+    {
+      "word": "twin",
+      "start": 328.81,
+      "end": 329.21
+    },
+    {
+      "word": "relativistic",
+      "start": 329.21,
+      "end": 330.11
+    },
+    {
+      "word": "jets",
+      "start": 330.11,
+      "end": 330.51
+    },
+    {
+      "word": "of",
+      "start": 330.51,
+      "end": 330.61
+    },
+    {
+      "word": "plasma",
+      "start": 330.61,
+      "end": 331.21
+    },
+    {
+      "word": "at",
+      "start": 331.41,
+      "end": 331.61
+    },
+    {
+      "word": "ninety-nine",
+      "start": 331.61,
+      "end": 332.302
+    },
+    {
+      "word": "point",
+      "start": 332.302,
+      "end": 332.648
+    },
+    {
+      "word": "nine",
+      "start": 332.648,
+      "end": 332.925
+    },
+    {
+      "word": "percent",
+      "start": 332.925,
+      "end": 333.41
+    },
+    {
+      "word": "the",
+      "start": 333.41,
+      "end": 333.51
+    },
+    {
+      "word": "speed",
+      "start": 333.51,
+      "end": 333.81
+    },
+    {
+      "word": "of",
+      "start": 333.81,
+      "end": 333.91
+    },
+    {
+      "word": "light.",
+      "start": 333.91,
+      "end": 334.11
+    },
+    {
+      "word": "These",
+      "start": 335.01,
+      "end": 335.21
+    },
+    {
+      "word": "cosmic",
+      "start": 335.21,
+      "end": 335.71
+    },
+    {
+      "word": "blowtorches",
+      "start": 335.71,
+      "end": 336.51
+    },
+    {
+      "word": "shoot",
+      "start": 336.61,
+      "end": 336.91
+    },
+    {
+      "word": "millions",
+      "start": 336.91,
+      "end": 337.41
+    },
+    {
+      "word": "of",
+      "start": 337.41,
+      "end": 337.51
+    },
+    {
+      "word": "light-years",
+      "start": 337.51,
+      "end": 338.11
+    },
+    {
+      "word": "into",
+      "start": 338.11,
+      "end": 338.51
+    },
+    {
+      "word": "intergalactic",
+      "start": 338.51,
+      "end": 339.31
+    },
+    {
+      "word": "space,",
+      "start": 339.31,
+      "end": 339.71
+    },
+    {
+      "word": "shaping",
+      "start": 340.11,
+      "end": 340.51
+    },
+    {
+      "word": "the",
+      "start": 340.51,
+      "end": 340.61
+    },
+    {
+      "word": "birth",
+      "start": 340.61,
+      "end": 341.11
+    },
+    {
+      "word": "and",
+      "start": 341.11,
+      "end": 341.31
+    },
+    {
+      "word": "death",
+      "start": 341.31,
+      "end": 341.61
+    },
+    {
+      "word": "of",
+      "start": 341.71,
+      "end": 341.81
+    },
+    {
+      "word": "entire",
+      "start": 341.81,
+      "end": 342.41
+    },
+    {
+      "word": "galaxies.",
+      "start": 342.41,
+      "end": 343.01
+    },
+    {
+      "word": "The",
+      "start": 344.21,
+      "end": 344.26
+    },
+    {
+      "word": "scale",
+      "start": 344.21,
+      "end": 344.61
+    },
+    {
+      "word": "of",
+      "start": 344.61,
+      "end": 344.66
+    },
+    {
+      "word": "these",
+      "start": 344.61,
+      "end": 344.81
+    },
+    {
+      "word": "objects",
+      "start": 344.81,
+      "end": 345.31
+    },
+    {
+      "word": "defies",
+      "start": 345.31,
+      "end": 345.91
+    },
+    {
+      "word": "human",
+      "start": 345.91,
+      "end": 346.21
+    },
+    {
+      "word": "intuition.",
+      "start": 346.21,
+      "end": 346.81
+    },
+    {
+      "word": "Sagittarius",
+      "start": 347.51,
+      "end": 348.31
+    },
+    {
+      "word": "A-star",
+      "start": 348.31,
+      "end": 349.01
+    },
+    {
+      "word": "at",
+      "start": 349.01,
+      "end": 349.11
+    },
+    {
+      "word": "the",
+      "start": 349.11,
+      "end": 349.21
+    },
+    {
+      "word": "heart",
+      "start": 349.21,
+      "end": 349.41
+    },
+    {
+      "word": "of",
+      "start": 349.41,
+      "end": 349.51
+    },
+    {
+      "word": "our",
+      "start": 349.51,
+      "end": 349.61
+    },
+    {
+      "word": "Milky",
+      "start": 349.61,
+      "end": 350.01
+    },
+    {
+      "word": "Way",
+      "start": 350.01,
+      "end": 350.31
+    },
+    {
+      "word": "weighs",
+      "start": 350.51,
+      "end": 350.71
+    },
+    {
+      "word": "four",
+      "start": 350.71,
+      "end": 350.939
+    },
+    {
+      "word": "point",
+      "start": 350.939,
+      "end": 351.224
+    },
+    {
+      "word": "three",
+      "start": 351.224,
+      "end": 351.51
+    },
+    {
+      "word": "million",
+      "start": 351.51,
+      "end": 352.01
+    },
+    {
+      "word": "Suns.",
+      "start": 352.11,
+      "end": 352.41
+    },
+    {
+      "word": "M87-star,",
+      "start": 353.21,
+      "end": 354.41
+    },
+    {
+      "word": "the",
+      "start": 354.51,
+      "end": 354.61
+    },
+    {
+      "word": "first",
+      "start": 354.61,
+      "end": 354.91
+    },
+    {
+      "word": "black",
+      "start": 354.91,
+      "end": 355.21
+    },
+    {
+      "word": "hole",
+      "start": 355.21,
+      "end": 355.51
+    },
+    {
+      "word": "ever",
+      "start": 355.51,
+      "end": 355.71
+    },
+    {
+      "word": "imaged",
+      "start": 355.71,
+      "end": 356.11
+    },
+    {
+      "word": "by",
+      "start": 356.11,
+      "end": 356.31
+    },
+    {
+      "word": "the",
+      "start": 356.31,
+      "end": 356.41
+    },
+    {
+      "word": "Event",
+      "start": 356.41,
+      "end": 356.71
+    },
+    {
+      "word": "Horizon",
+      "start": 356.71,
+      "end": 357.21
+    },
+    {
+      "word": "Telescope,",
+      "start": 357.21,
+      "end": 357.81
+    },
+    {
+      "word": "weighs",
+      "start": 358.11,
+      "end": 358.41
+    },
+    {
+      "word": "six",
+      "start": 358.41,
+      "end": 358.685
+    },
+    {
+      "word": "point",
+      "start": 358.685,
+      "end": 359.143
+    },
+    {
+      "word": "five",
+      "start": 359.143,
+      "end": 359.51
+    },
+    {
+      "word": "billion",
+      "start": 359.51,
+      "end": 359.91
+    },
+    {
+      "word": "Suns",
+      "start": 360.035,
+      "end": 360.41
+    },
+    {
+      "word": "—",
+      "start": 360.41,
+      "end": 361.077
+    },
+    {
+      "word": "its",
+      "start": 361.077,
+      "end": 361.21
+    },
+    {
+      "word": "shadow",
+      "start": 361.21,
+      "end": 361.61
+    },
+    {
+      "word": "could",
+      "start": 361.61,
+      "end": 361.81
+    },
+    {
+      "word": "swallow",
+      "start": 361.81,
+      "end": 362.21
+    },
+    {
+      "word": "our",
+      "start": 362.21,
+      "end": 362.41
+    },
+    {
+      "word": "entire",
+      "start": 362.41,
+      "end": 362.91
+    },
+    {
+      "word": "Solar",
+      "start": 362.99,
+      "end": 363.31
+    },
+    {
+      "word": "System",
+      "start": 363.377,
+      "end": 363.71
+    },
+    {
+      "word": "several",
+      "start": 363.71,
+      "end": 364.21
+    },
+    {
+      "word": "times",
+      "start": 364.21,
+      "end": 364.61
+    },
+    {
+      "word": "over.",
+      "start": 364.61,
+      "end": 364.91
+    },
+    {
+      "word": "And",
+      "start": 365.81,
+      "end": 365.86
+    },
+    {
+      "word": "then",
+      "start": 365.81,
+      "end": 366.21
+    },
+    {
+      "word": "there",
+      "start": 366.31,
+      "end": 366.41
+    },
+    {
+      "word": "is",
+      "start": 366.41,
+      "end": 366.61
+    },
+    {
+      "word": "TON",
+      "start": 366.61,
+      "end": 367.21
+    },
+    {
+      "word": "six",
+      "start": 367.21,
+      "end": 367.619
+    },
+    {
+      "word": "eighteen,",
+      "start": 367.619,
+      "end": 368.71
+    },
+    {
+      "word": "an",
+      "start": 368.71,
+      "end": 368.81
+    },
+    {
+      "word": "ultramassive",
+      "start": 368.91,
+      "end": 369.61
+    },
+    {
+      "word": "quasar",
+      "start": 369.61,
+      "end": 370.21
+    },
+    {
+      "word": "tipping",
+      "start": 370.21,
+      "end": 370.61
+    },
+    {
+      "word": "the",
+      "start": 370.61,
+      "end": 370.71
+    },
+    {
+      "word": "scales",
+      "start": 370.71,
+      "end": 371.21
+    },
+    {
+      "word": "at",
+      "start": 371.21,
+      "end": 371.41
+    },
+    {
+      "word": "forty",
+      "start": 371.41,
+      "end": 371.81
+    },
+    {
+      "word": "billion",
+      "start": 371.81,
+      "end": 372.31
+    },
+    {
+      "word": "Suns",
+      "start": 372.435,
+      "end": 372.81
+    },
+    {
+      "word": "—",
+      "start": 372.81,
+      "end": 373.21
+    },
+    {
+      "word": "a",
+      "start": 373.21,
+      "end": 373.26
+    },
+    {
+      "word": "single",
+      "start": 373.21,
+      "end": 373.71
+    },
+    {
+      "word": "gravitational",
+      "start": 373.71,
+      "end": 374.61
+    },
+    {
+      "word": "titan",
+      "start": 374.61,
+      "end": 375.11
+    },
+    {
+      "word": "heavier",
+      "start": 375.31,
+      "end": 375.71
+    },
+    {
+      "word": "than",
+      "start": 375.71,
+      "end": 375.91
+    },
+    {
+      "word": "entire",
+      "start": 375.91,
+      "end": 376.51
+    },
+    {
+      "word": "small",
+      "start": 376.51,
+      "end": 377.01
+    },
+    {
+      "word": "galaxies.",
+      "start": 377.01,
+      "end": 377.61
+    },
+    {
+      "word": "For",
+      "start": 378.39,
+      "end": 378.59
+    },
+    {
+      "word": "half",
+      "start": 378.59,
+      "end": 378.99
+    },
+    {
+      "word": "a",
+      "start": 378.99,
+      "end": 379.09
+    },
+    {
+      "word": "century,",
+      "start": 379.09,
+      "end": 379.69
+    },
+    {
+      "word": "physicists",
+      "start": 379.79,
+      "end": 380.39
+    },
+    {
+      "word": "believed",
+      "start": 380.39,
+      "end": 380.79
+    },
+    {
+      "word": "black",
+      "start": 380.79,
+      "end": 381.19
+    },
+    {
+      "word": "holes",
+      "start": 381.19,
+      "end": 381.59
+    },
+    {
+      "word": "were",
+      "start": 381.59,
+      "end": 381.69
+    },
+    {
+      "word": "completely",
+      "start": 381.69,
+      "end": 382.39
+    },
+    {
+      "word": "black",
+      "start": 382.39,
+      "end": 382.89
+    },
+    {
+      "word": "—",
+      "start": 382.89,
+      "end": 383.01
+    },
+    {
+      "word": "forever",
+      "start": 382.89,
+      "end": 383.29
+    },
+    {
+      "word": "silent,",
+      "start": 383.29,
+      "end": 383.99
+    },
+    {
+      "word": "forever",
+      "start": 384.09,
+      "end": 384.59
+    },
+    {
+      "word": "growing.",
+      "start": 384.59,
+      "end": 384.99
+    },
+    {
+      "word": "Then",
+      "start": 385.59,
+      "end": 385.89
+    },
+    {
+      "word": "in",
+      "start": 385.89,
+      "end": 385.99
+    },
+    {
+      "word": "nineteen",
+      "start": 385.99,
+      "end": 386.622
+    },
+    {
+      "word": "seventy-four,",
+      "start": 386.622,
+      "end": 387.49
+    },
+    {
+      "word": "Stephen",
+      "start": 387.49,
+      "end": 387.79
+    },
+    {
+      "word": "Hawking",
+      "start": 387.79,
+      "end": 388.29
+    },
+    {
+      "word": "combined",
+      "start": 388.29,
+      "end": 388.79
+    },
+    {
+      "word": "Einstein's",
+      "start": 388.79,
+      "end": 389.49
+    },
+    {
+      "word": "curved",
+      "start": 389.49,
+      "end": 389.99
+    },
+    {
+      "word": "space-time",
+      "start": 389.99,
+      "end": 390.69
+    },
+    {
+      "word": "with",
+      "start": 390.69,
+      "end": 390.89
+    },
+    {
+      "word": "quantum",
+      "start": 390.89,
+      "end": 391.39
+    },
+    {
+      "word": "field",
+      "start": 391.39,
+      "end": 391.69
+    },
+    {
+      "word": "theory",
+      "start": 391.69,
+      "end": 392.09
+    },
+    {
+      "word": "and",
+      "start": 392.19,
+      "end": 392.39
+    },
+    {
+      "word": "shocked",
+      "start": 392.39,
+      "end": 392.79
+    },
+    {
+      "word": "the",
+      "start": 392.79,
+      "end": 392.84
+    },
+    {
+      "word": "world.",
+      "start": 392.79,
+      "end": 393.19
+    },
+    {
+      "word": "Empty",
+      "start": 393.99,
+      "end": 394.19
+    },
+    {
+      "word": "space",
+      "start": 394.19,
+      "end": 394.69
+    },
+    {
+      "word": "is",
+      "start": 394.69,
+      "end": 394.89
+    },
+    {
+      "word": "never",
+      "start": 394.89,
+      "end": 395.29
+    },
+    {
+      "word": "truly",
+      "start": 395.29,
+      "end": 395.69
+    },
+    {
+      "word": "empty.",
+      "start": 395.69,
+      "end": 395.99
+    },
+    {
+      "word": "Quantum",
+      "start": 396.59,
+      "end": 396.89
+    },
+    {
+      "word": "fields",
+      "start": 396.89,
+      "end": 397.29
+    },
+    {
+      "word": "constantly",
+      "start": 397.29,
+      "end": 397.99
+    },
+    {
+      "word": "jitter",
+      "start": 397.99,
+      "end": 398.39
+    },
+    {
+      "word": "with",
+      "start": 398.39,
+      "end": 398.59
+    },
+    {
+      "word": "fluctuating",
+      "start": 398.59,
+      "end": 399.19
+    },
+    {
+      "word": "energy,",
+      "start": 399.19,
+      "end": 399.59
+    },
+    {
+      "word": "creating",
+      "start": 399.99,
+      "end": 400.39
+    },
+    {
+      "word": "fleeting",
+      "start": 400.39,
+      "end": 400.79
+    },
+    {
+      "word": "pairs",
+      "start": 400.79,
+      "end": 401.19
+    },
+    {
+      "word": "of",
+      "start": 401.19,
+      "end": 401.39
+    },
+    {
+      "word": "virtual",
+      "start": 401.39,
+      "end": 401.69
+    },
+    {
+      "word": "particles",
+      "start": 401.69,
+      "end": 402.39
+    },
+    {
+      "word": "and",
+      "start": 402.39,
+      "end": 402.49
+    },
+    {
+      "word": "antiparticles",
+      "start": 402.49,
+      "end": 403.29
+    },
+    {
+      "word": "that",
+      "start": 403.29,
+      "end": 403.49
+    },
+    {
+      "word": "pop",
+      "start": 403.49,
+      "end": 403.79
+    },
+    {
+      "word": "into",
+      "start": 403.79,
+      "end": 404.09
+    },
+    {
+      "word": "existence",
+      "start": 404.09,
+      "end": 404.69
+    },
+    {
+      "word": "and",
+      "start": 404.89,
+      "end": 404.99
+    },
+    {
+      "word": "annihilate",
+      "start": 404.99,
+      "end": 405.59
+    },
+    {
+      "word": "in",
+      "start": 405.59,
+      "end": 405.79
+    },
+    {
+      "word": "a",
+      "start": 405.79,
+      "end": 405.84
+    },
+    {
+      "word": "fraction",
+      "start": 405.79,
+      "end": 406.29
+    },
+    {
+      "word": "of",
+      "start": 406.29,
+      "end": 406.39
+    },
+    {
+      "word": "a",
+      "start": 406.39,
+      "end": 406.49
+    },
+    {
+      "word": "second.",
+      "start": 406.49,
+      "end": 406.79
+    },
+    {
+      "word": "Right",
+      "start": 407.59,
+      "end": 407.89
+    },
+    {
+      "word": "at",
+      "start": 407.89,
+      "end": 407.99
+    },
+    {
+      "word": "the",
+      "start": 407.99,
+      "end": 408.19
+    },
+    {
+      "word": "razor",
+      "start": 408.19,
+      "end": 408.69
+    },
+    {
+      "word": "edge",
+      "start": 408.69,
+      "end": 408.99
+    },
+    {
+      "word": "of",
+      "start": 408.99,
+      "end": 409.09
+    },
+    {
+      "word": "an",
+      "start": 409.09,
+      "end": 409.19
+    },
+    {
+      "word": "event",
+      "start": 409.19,
+      "end": 409.49
+    },
+    {
+      "word": "horizon,",
+      "start": 409.49,
+      "end": 409.99
+    },
+    {
+      "word": "those",
+      "start": 410.29,
+      "end": 410.49
+    },
+    {
+      "word": "pairs",
+      "start": 410.49,
+      "end": 410.99
+    },
+    {
+      "word": "can",
+      "start": 410.99,
+      "end": 411.09
+    },
+    {
+      "word": "be",
+      "start": 411.09,
+      "end": 411.19
+    },
+    {
+      "word": "torn",
+      "start": 411.19,
+      "end": 411.49
+    },
+    {
+      "word": "apart.",
+      "start": 411.49,
+      "end": 411.89
+    },
+    {
+      "word": "One",
+      "start": 412.49,
+      "end": 412.79
+    },
+    {
+      "word": "partner",
+      "start": 412.79,
+      "end": 413.19
+    },
+    {
+      "word": "falls",
+      "start": 413.19,
+      "end": 413.39
+    },
+    {
+      "word": "inward",
+      "start": 413.39,
+      "end": 413.79
+    },
+    {
+      "word": "with",
+      "start": 413.79,
+      "end": 413.99
+    },
+    {
+      "word": "negative",
+      "start": 413.99,
+      "end": 414.39
+    },
+    {
+      "word": "energy",
+      "start": 414.39,
+      "end": 414.79
+    },
+    {
+      "word": "relative",
+      "start": 414.79,
+      "end": 415.39
+    },
+    {
+      "word": "to",
+      "start": 415.39,
+      "end": 415.49
+    },
+    {
+      "word": "the",
+      "start": 415.49,
+      "end": 415.59
+    },
+    {
+      "word": "outside",
+      "start": 415.59,
+      "end": 415.99
+    },
+    {
+      "word": "universe,",
+      "start": 415.99,
+      "end": 416.49
+    },
+    {
+      "word": "while",
+      "start": 416.79,
+      "end": 416.89
+    },
+    {
+      "word": "the",
+      "start": 416.89,
+      "end": 417.09
+    },
+    {
+      "word": "other",
+      "start": 417.09,
+      "end": 417.29
+    },
+    {
+      "word": "escapes",
+      "start": 417.29,
+      "end": 417.89
+    },
+    {
+      "word": "into",
+      "start": 417.89,
+      "end": 418.19
+    },
+    {
+      "word": "deep",
+      "start": 418.19,
+      "end": 418.39
+    },
+    {
+      "word": "space",
+      "start": 418.39,
+      "end": 418.89
+    },
+    {
+      "word": "as",
+      "start": 418.99,
+      "end": 419.19
+    },
+    {
+      "word": "real",
+      "start": 419.19,
+      "end": 419.49
+    },
+    {
+      "word": "radiation.",
+      "start": 419.49,
+      "end": 420.09
+    },
+    {
+      "word": "To",
+      "start": 420.59,
+      "end": 420.69
+    },
+    {
+      "word": "conserve",
+      "start": 420.69,
+      "end": 421.19
+    },
+    {
+      "word": "total",
+      "start": 421.19,
+      "end": 421.49
+    },
+    {
+      "word": "energy,",
+      "start": 421.49,
+      "end": 421.89
+    },
+    {
+      "word": "the",
+      "start": 422.09,
+      "end": 422.19
+    },
+    {
+      "word": "black",
+      "start": 422.19,
+      "end": 422.49
+    },
+    {
+      "word": "hole",
+      "start": 422.49,
+      "end": 422.69
+    },
+    {
+      "word": "loses",
+      "start": 422.69,
+      "end": 423.09
+    },
+    {
+      "word": "a",
+      "start": 423.09,
+      "end": 423.19
+    },
+    {
+      "word": "tiny",
+      "start": 423.19,
+      "end": 423.69
+    },
+    {
+      "word": "fraction",
+      "start": 423.69,
+      "end": 424.19
+    },
+    {
+      "word": "of",
+      "start": 424.19,
+      "end": 424.29
+    },
+    {
+      "word": "its",
+      "start": 424.29,
+      "end": 424.39
+    },
+    {
+      "word": "mass.",
+      "start": 424.39,
+      "end": 424.89
+    },
+    {
+      "word": "This",
+      "start": 425.29,
+      "end": 425.59
+    },
+    {
+      "word": "faint",
+      "start": 425.59,
+      "end": 425.99
+    },
+    {
+      "word": "thermal",
+      "start": 425.99,
+      "end": 426.29
+    },
+    {
+      "word": "glow",
+      "start": 426.29,
+      "end": 426.79
+    },
+    {
+      "word": "is",
+      "start": 426.99,
+      "end": 427.19
+    },
+    {
+      "word": "Hawking",
+      "start": 427.19,
+      "end": 427.59
+    },
+    {
+      "word": "radiation.",
+      "start": 427.59,
+      "end": 428.19
+    },
+    {
+      "word": "Its",
+      "start": 428.79,
+      "end": 428.89
+    },
+    {
+      "word": "temperature",
+      "start": 428.89,
+      "end": 429.39
+    },
+    {
+      "word": "is",
+      "start": 429.39,
+      "end": 429.59
+    },
+    {
+      "word": "inversely",
+      "start": 429.59,
+      "end": 430.19
+    },
+    {
+      "word": "proportional",
+      "start": 430.19,
+      "end": 430.79
+    },
+    {
+      "word": "to",
+      "start": 430.79,
+      "end": 430.89
+    },
+    {
+      "word": "mass:",
+      "start": 430.89,
+      "end": 431.39
+    },
+    {
+      "word": "giant",
+      "start": 431.65,
+      "end": 431.89
+    },
+    {
+      "word": "black",
+      "start": 431.89,
+      "end": 432.19
+    },
+    {
+      "word": "holes",
+      "start": 432.19,
+      "end": 432.49
+    },
+    {
+      "word": "are",
+      "start": 432.49,
+      "end": 432.59
+    },
+    {
+      "word": "colder",
+      "start": 432.59,
+      "end": 433.09
+    },
+    {
+      "word": "than",
+      "start": 433.09,
+      "end": 433.29
+    },
+    {
+      "word": "deep",
+      "start": 433.29,
+      "end": 433.49
+    },
+    {
+      "word": "space,",
+      "start": 433.49,
+      "end": 433.99
+    },
+    {
+      "word": "while",
+      "start": 434.19,
+      "end": 434.29
+    },
+    {
+      "word": "microscopic",
+      "start": 434.29,
+      "end": 435.09
+    },
+    {
+      "word": "black",
+      "start": 435.09,
+      "end": 435.39
+    },
+    {
+      "word": "holes",
+      "start": 435.39,
+      "end": 435.59
+    },
+    {
+      "word": "blaze",
+      "start": 435.59,
+      "end": 435.99
+    },
+    {
+      "word": "hotter",
+      "start": 435.99,
+      "end": 436.29
+    },
+    {
+      "word": "than",
+      "start": 436.29,
+      "end": 436.49
+    },
+    {
+      "word": "any",
+      "start": 436.49,
+      "end": 436.79
+    },
+    {
+      "word": "star",
+      "start": 436.79,
+      "end": 437.29
+    },
+    {
+      "word": "before",
+      "start": 437.39,
+      "end": 437.59
+    },
+    {
+      "word": "exploding",
+      "start": 437.59,
+      "end": 438.19
+    },
+    {
+      "word": "in",
+      "start": 438.19,
+      "end": 438.39
+    },
+    {
+      "word": "a",
+      "start": 438.39,
+      "end": 438.44
+    },
+    {
+      "word": "flash",
+      "start": 438.39,
+      "end": 438.79
+    },
+    {
+      "word": "of",
+      "start": 438.79,
+      "end": 438.89
+    },
+    {
+      "word": "gamma",
+      "start": 438.89,
+      "end": 439.19
+    },
+    {
+      "word": "rays.",
+      "start": 439.19,
+      "end": 439.59
+    },
+    {
+      "word": "And",
+      "start": 439.99,
+      "end": 440.09
+    },
+    {
+      "word": "here",
+      "start": 440.09,
+      "end": 440.59
+    },
+    {
+      "word": "lies",
+      "start": 440.59,
+      "end": 440.89
+    },
+    {
+      "word": "the",
+      "start": 440.89,
+      "end": 441.19
+    },
+    {
+      "word": "ultimate",
+      "start": 441.19,
+      "end": 441.59
+    },
+    {
+      "word": "paradox.",
+      "start": 441.59,
+      "end": 442.19
+    },
+    {
+      "word": "In",
+      "start": 442.49,
+      "end": 442.69
+    },
+    {
+      "word": "quantum",
+      "start": 442.69,
+      "end": 442.99
+    },
+    {
+      "word": "mechanics,",
+      "start": 442.99,
+      "end": 443.59
+    },
+    {
+      "word": "information",
+      "start": 443.69,
+      "end": 444.39
+    },
+    {
+      "word": "can",
+      "start": 444.39,
+      "end": 444.69
+    },
+    {
+      "word": "never",
+      "start": 444.69,
+      "end": 444.99
+    },
+    {
+      "word": "be",
+      "start": 444.99,
+      "end": 445.09
+    },
+    {
+      "word": "truly",
+      "start": 445.09,
+      "end": 445.49
+    },
+    {
+      "word": "destroyed.",
+      "start": 445.49,
+      "end": 445.99
+    },
+    {
+      "word": "Burn",
+      "start": 446.69,
+      "end": 446.79
+    },
+    {
+      "word": "a",
+      "start": 446.79,
+      "end": 446.89
+    },
+    {
+      "word": "book",
+      "start": 446.89,
+      "end": 447.09
+    },
+    {
+      "word": "to",
+      "start": 447.09,
+      "end": 447.29
+    },
+    {
+      "word": "ashes,",
+      "start": 447.29,
+      "end": 447.79
+    },
+    {
+      "word": "and",
+      "start": 447.89,
+      "end": 447.99
+    },
+    {
+      "word": "in",
+      "start": 447.99,
+      "end": 448.19
+    },
+    {
+      "word": "principle,",
+      "start": 448.19,
+      "end": 448.69
+    },
+    {
+      "word": "every",
+      "start": 448.79,
+      "end": 449.09
+    },
+    {
+      "word": "photon",
+      "start": 449.09,
+      "end": 449.59
+    },
+    {
+      "word": "of",
+      "start": 449.59,
+      "end": 449.79
+    },
+    {
+      "word": "smoke",
+      "start": 449.79,
+      "end": 450.19
+    },
+    {
+      "word": "and",
+      "start": 450.19,
+      "end": 450.39
+    },
+    {
+      "word": "heat",
+      "start": 450.39,
+      "end": 450.89
+    },
+    {
+      "word": "still",
+      "start": 450.89,
+      "end": 451.29
+    },
+    {
+      "word": "encodes",
+      "start": 451.29,
+      "end": 451.89
+    },
+    {
+      "word": "every",
+      "start": 451.89,
+      "end": 452.29
+    },
+    {
+      "word": "word",
+      "start": 452.29,
+      "end": 452.59
+    },
+    {
+      "word": "on",
+      "start": 452.59,
+      "end": 452.79
+    },
+    {
+      "word": "every",
+      "start": 452.79,
+      "end": 453.09
+    },
+    {
+      "word": "page.",
+      "start": 453.09,
+      "end": 453.59
+    },
+    {
+      "word": "Yet",
+      "start": 454.09,
+      "end": 454.29
+    },
+    {
+      "word": "Hawking's",
+      "start": 454.29,
+      "end": 454.69
+    },
+    {
+      "word": "calculation",
+      "start": 454.69,
+      "end": 455.39
+    },
+    {
+      "word": "suggested",
+      "start": 455.39,
+      "end": 455.99
+    },
+    {
+      "word": "his",
+      "start": 455.99,
+      "end": 456.19
+    },
+    {
+      "word": "radiation",
+      "start": 456.19,
+      "end": 456.79
+    },
+    {
+      "word": "is",
+      "start": 456.79,
+      "end": 456.99
+    },
+    {
+      "word": "purely",
+      "start": 456.99,
+      "end": 457.59
+    },
+    {
+      "word": "random",
+      "start": 457.69,
+      "end": 458.19
+    },
+    {
+      "word": "thermal",
+      "start": 458.19,
+      "end": 458.49
+    },
+    {
+      "word": "noise",
+      "start": 458.49,
+      "end": 458.99
+    },
+    {
+      "word": "—",
+      "start": 458.99,
+      "end": 459.39
+    },
+    {
+      "word": "carrying",
+      "start": 459.39,
+      "end": 459.89
+    },
+    {
+      "word": "zero",
+      "start": 459.89,
+      "end": 460.29
+    },
+    {
+      "word": "memory",
+      "start": 460.29,
+      "end": 460.69
+    },
+    {
+      "word": "of",
+      "start": 460.69,
+      "end": 460.79
+    },
+    {
+      "word": "what",
+      "start": 460.79,
+      "end": 460.99
+    },
+    {
+      "word": "fell",
+      "start": 460.99,
+      "end": 461.19
+    },
+    {
+      "word": "in.",
+      "start": 461.19,
+      "end": 461.39
+    },
+    {
+      "word": "If",
+      "start": 461.99,
+      "end": 462.04
+    },
+    {
+      "word": "a",
+      "start": 461.99,
+      "end": 462.09
+    },
+    {
+      "word": "black",
+      "start": 462.09,
+      "end": 462.39
+    },
+    {
+      "word": "hole",
+      "start": 462.39,
+      "end": 462.49
+    },
+    {
+      "word": "swallows",
+      "start": 462.49,
+      "end": 462.89
+    },
+    {
+      "word": "a",
+      "start": 462.89,
+      "end": 462.99
+    },
+    {
+      "word": "library,",
+      "start": 462.99,
+      "end": 463.69
+    },
+    {
+      "word": "a",
+      "start": 463.79,
+      "end": 463.84
+    },
+    {
+      "word": "planet,",
+      "start": 463.79,
+      "end": 464.39
+    },
+    {
+      "word": "or",
+      "start": 464.39,
+      "end": 464.59
+    },
+    {
+      "word": "a",
+      "start": 464.59,
+      "end": 464.64
+    },
+    {
+      "word": "star",
+      "start": 464.59,
+      "end": 465.19
+    },
+    {
+      "word": "and",
+      "start": 465.29,
+      "end": 465.39
+    },
+    {
+      "word": "then",
+      "start": 465.39,
+      "end": 465.59
+    },
+    {
+      "word": "completely",
+      "start": 465.59,
+      "end": 466.09
+    },
+    {
+      "word": "evaporates",
+      "start": 466.09,
+      "end": 466.79
+    },
+    {
+      "word": "over",
+      "start": 466.79,
+      "end": 466.99
+    },
+    {
+      "word": "trillions",
+      "start": 466.99,
+      "end": 467.59
+    },
+    {
+      "word": "of",
+      "start": 467.59,
+      "end": 467.79
+    },
+    {
+      "word": "trillions",
+      "start": 467.79,
+      "end": 468.29
+    },
+    {
+      "word": "of",
+      "start": 468.29,
+      "end": 468.39
+    },
+    {
+      "word": "years,",
+      "start": 468.39,
+      "end": 468.79
+    },
+    {
+      "word": "where",
+      "start": 469.39,
+      "end": 469.59
+    },
+    {
+      "word": "did",
+      "start": 469.59,
+      "end": 469.79
+    },
+    {
+      "word": "the",
+      "start": 469.79,
+      "end": 469.89
+    },
+    {
+      "word": "quantum",
+      "start": 469.89,
+      "end": 470.29
+    },
+    {
+      "word": "information",
+      "start": 470.29,
+      "end": 470.89
+    },
+    {
+      "word": "go?",
+      "start": 470.89,
+      "end": 471.09
+    },
+    {
+      "word": "A",
+      "start": 471.86,
+      "end": 471.96
+    },
+    {
+      "word": "breathtaking",
+      "start": 471.96,
+      "end": 472.76
+    },
+    {
+      "word": "clue",
+      "start": 472.76,
+      "end": 473.16
+    },
+    {
+      "word": "came",
+      "start": 473.16,
+      "end": 473.46
+    },
+    {
+      "word": "from",
+      "start": 473.46,
+      "end": 473.66
+    },
+    {
+      "word": "Jacob",
+      "start": 473.66,
+      "end": 473.96
+    },
+    {
+      "word": "Bekenstein",
+      "start": 473.96,
+      "end": 474.76
+    },
+    {
+      "word": "and",
+      "start": 474.76,
+      "end": 474.96
+    },
+    {
+      "word": "Stephen",
+      "start": 474.96,
+      "end": 475.26
+    },
+    {
+      "word": "Hawking's",
+      "start": 475.26,
+      "end": 475.76
+    },
+    {
+      "word": "entropy",
+      "start": 475.76,
+      "end": 476.16
+    },
+    {
+      "word": "formula.",
+      "start": 476.16,
+      "end": 476.66
+    },
+    {
+      "word": "Normally,",
+      "start": 477.26,
+      "end": 477.76
+    },
+    {
+      "word": "the",
+      "start": 477.76,
+      "end": 477.86
+    },
+    {
+      "word": "amount",
+      "start": 477.86,
+      "end": 478.16
+    },
+    {
+      "word": "of",
+      "start": 478.16,
+      "end": 478.26
+    },
+    {
+      "word": "information",
+      "start": 478.26,
+      "end": 478.86
+    },
+    {
+      "word": "you",
+      "start": 478.86,
+      "end": 478.96
+    },
+    {
+      "word": "can",
+      "start": 478.96,
+      "end": 479.06
+    },
+    {
+      "word": "pack",
+      "start": 479.06,
+      "end": 479.46
+    },
+    {
+      "word": "into",
+      "start": 479.46,
+      "end": 479.66
+    },
+    {
+      "word": "a",
+      "start": 479.66,
+      "end": 479.71
+    },
+    {
+      "word": "room",
+      "start": 479.66,
+      "end": 480.06
+    },
+    {
+      "word": "scales",
+      "start": 480.06,
+      "end": 480.46
+    },
+    {
+      "word": "with",
+      "start": 480.46,
+      "end": 480.56
+    },
+    {
+      "word": "its",
+      "start": 480.56,
+      "end": 480.76
+    },
+    {
+      "word": "three-dimensional",
+      "start": 480.76,
+      "end": 481.36
+    },
+    {
+      "word": "volume.",
+      "start": 481.36,
+      "end": 481.76
+    },
+    {
+      "word": "Yet",
+      "start": 482.46,
+      "end": 482.66
+    },
+    {
+      "word": "for",
+      "start": 482.66,
+      "end": 482.76
+    },
+    {
+      "word": "a",
+      "start": 482.76,
+      "end": 482.86
+    },
+    {
+      "word": "black",
+      "start": 482.86,
+      "end": 483.06
+    },
+    {
+      "word": "hole,",
+      "start": 483.06,
+      "end": 483.56
+    },
+    {
+      "word": "its",
+      "start": 483.66,
+      "end": 483.86
+    },
+    {
+      "word": "entropy",
+      "start": 483.86,
+      "end": 484.46
+    },
+    {
+      "word": "—",
+      "start": 484.46,
+      "end": 484.76
+    },
+    {
+      "word": "its",
+      "start": 484.76,
+      "end": 485.06
+    },
+    {
+      "word": "maximum",
+      "start": 485.06,
+      "end": 485.56
+    },
+    {
+      "word": "information",
+      "start": 485.56,
+      "end": 486.16
+    },
+    {
+      "word": "capacity",
+      "start": 486.16,
+      "end": 486.76
+    },
+    {
+      "word": "—",
+      "start": 486.76,
+      "end": 486.96
+    },
+    {
+      "word": "is",
+      "start": 486.96,
+      "end": 487.16
+    },
+    {
+      "word": "proportional",
+      "start": 487.16,
+      "end": 487.76
+    },
+    {
+      "word": "not",
+      "start": 487.76,
+      "end": 488.06
+    },
+    {
+      "word": "to",
+      "start": 488.06,
+      "end": 488.26
+    },
+    {
+      "word": "its",
+      "start": 488.26,
+      "end": 488.46
+    },
+    {
+      "word": "volume,",
+      "start": 488.46,
+      "end": 488.96
+    },
+    {
+      "word": "but",
+      "start": 489.06,
+      "end": 489.26
+    },
+    {
+      "word": "to",
+      "start": 489.26,
+      "end": 489.36
+    },
+    {
+      "word": "the",
+      "start": 489.36,
+      "end": 489.46
+    },
+    {
+      "word": "two-dimensional",
+      "start": 489.46,
+      "end": 490.36
+    },
+    {
+      "word": "surface",
+      "start": 490.36,
+      "end": 490.76
+    },
+    {
+      "word": "area",
+      "start": 490.76,
+      "end": 491.06
+    },
+    {
+      "word": "of",
+      "start": 491.06,
+      "end": 491.26
+    },
+    {
+      "word": "its",
+      "start": 491.26,
+      "end": 491.36
+    },
+    {
+      "word": "event",
+      "start": 491.36,
+      "end": 491.66
+    },
+    {
+      "word": "horizon,",
+      "start": 491.66,
+      "end": 492.26
+    },
+    {
+      "word": "measured",
+      "start": 492.66,
+      "end": 493.06
+    },
+    {
+      "word": "in",
+      "start": 493.06,
+      "end": 493.26
+    },
+    {
+      "word": "tiny",
+      "start": 493.26,
+      "end": 493.66
+    },
+    {
+      "word": "Planck-sized",
+      "start": 493.66,
+      "end": 494.36
+    },
+    {
+      "word": "pixels.",
+      "start": 494.36,
+      "end": 494.96
+    },
+    {
+      "word": "This",
+      "start": 495.86,
+      "end": 495.96
+    },
+    {
+      "word": "astonishing",
+      "start": 495.96,
+      "end": 496.66
+    },
+    {
+      "word": "discovery",
+      "start": 496.66,
+      "end": 497.16
+    },
+    {
+      "word": "birthed",
+      "start": 497.16,
+      "end": 497.56
+    },
+    {
+      "word": "the",
+      "start": 497.56,
+      "end": 497.76
+    },
+    {
+      "word": "holographic",
+      "start": 497.76,
+      "end": 498.46
+    },
+    {
+      "word": "principle:",
+      "start": 498.46,
+      "end": 499.06
+    },
+    {
+      "word": "the",
+      "start": 499.36,
+      "end": 499.46
+    },
+    {
+      "word": "idea",
+      "start": 499.46,
+      "end": 499.86
+    },
+    {
+      "word": "that",
+      "start": 499.86,
+      "end": 500.06
+    },
+    {
+      "word": "everything",
+      "start": 500.06,
+      "end": 500.56
+    },
+    {
+      "word": "inside",
+      "start": 500.56,
+      "end": 501.06
+    },
+    {
+      "word": "a",
+      "start": 501.06,
+      "end": 501.16
+    },
+    {
+      "word": "three-dimensional",
+      "start": 501.16,
+      "end": 501.86
+    },
+    {
+      "word": "volume",
+      "start": 501.86,
+      "end": 502.16
+    },
+    {
+      "word": "of",
+      "start": 502.16,
+      "end": 502.26
+    },
+    {
+      "word": "space",
+      "start": 502.26,
+      "end": 502.66
+    },
+    {
+      "word": "might",
+      "start": 502.66,
+      "end": 502.86
+    },
+    {
+      "word": "be",
+      "start": 502.86,
+      "end": 503.06
+    },
+    {
+      "word": "completely",
+      "start": 503.06,
+      "end": 503.66
+    },
+    {
+      "word": "encoded",
+      "start": 503.66,
+      "end": 504.26
+    },
+    {
+      "word": "on",
+      "start": 504.26,
+      "end": 504.36
+    },
+    {
+      "word": "its",
+      "start": 504.36,
+      "end": 504.56
+    },
+    {
+      "word": "two-dimensional",
+      "start": 504.56,
+      "end": 505.16
+    },
+    {
+      "word": "boundary.",
+      "start": 505.16,
+      "end": 505.66
+    },
+    {
+      "word": "Over",
+      "start": 506.46,
+      "end": 506.66
+    },
+    {
+      "word": "the",
+      "start": 506.66,
+      "end": 506.76
+    },
+    {
+      "word": "past",
+      "start": 506.76,
+      "end": 507.06
+    },
+    {
+      "word": "decade,",
+      "start": 507.06,
+      "end": 507.56
+    },
+    {
+      "word": "a",
+      "start": 507.66,
+      "end": 507.76
+    },
+    {
+      "word": "breakthrough",
+      "start": 507.76,
+      "end": 508.36
+    },
+    {
+      "word": "in",
+      "start": 508.36,
+      "end": 508.46
+    },
+    {
+      "word": "theoretical",
+      "start": 508.46,
+      "end": 508.96
+    },
+    {
+      "word": "physics",
+      "start": 508.96,
+      "end": 509.36
+    },
+    {
+      "word": "began",
+      "start": 509.36,
+      "end": 509.66
+    },
+    {
+      "word": "to",
+      "start": 509.66,
+      "end": 509.76
+    },
+    {
+      "word": "crack",
+      "start": 509.76,
+      "end": 510.16
+    },
+    {
+      "word": "the",
+      "start": 510.16,
+      "end": 510.26
+    },
+    {
+      "word": "paradox",
+      "start": 510.26,
+      "end": 510.76
+    },
+    {
+      "word": "open.",
+      "start": 510.76,
+      "end": 511.16
+    },
+    {
+      "word": "By",
+      "start": 511.81,
+      "end": 511.86
+    },
+    {
+      "word": "applying",
+      "start": 511.86,
+      "end": 512.26
+    },
+    {
+      "word": "quantum",
+      "start": 512.26,
+      "end": 512.66
+    },
+    {
+      "word": "entanglement",
+      "start": 512.66,
+      "end": 513.46
+    },
+    {
+      "word": "and",
+      "start": 513.56,
+      "end": 513.66
+    },
+    {
+      "word": "subtle",
+      "start": 513.66,
+      "end": 513.96
+    },
+    {
+      "word": "spacetime",
+      "start": 513.96,
+      "end": 514.46
+    },
+    {
+      "word": "geometries",
+      "start": 514.46,
+      "end": 514.96
+    },
+    {
+      "word": "called",
+      "start": 514.96,
+      "end": 515.26
+    },
+    {
+      "word": "quantum",
+      "start": 515.26,
+      "end": 515.66
+    },
+    {
+      "word": "extremal",
+      "start": 515.66,
+      "end": 516.26
+    },
+    {
+      "word": "islands,",
+      "start": 516.26,
+      "end": 516.76
+    },
+    {
+      "word": "physicists",
+      "start": 516.96,
+      "end": 517.46
+    },
+    {
+      "word": "derived",
+      "start": 517.46,
+      "end": 517.96
+    },
+    {
+      "word": "the",
+      "start": 517.96,
+      "end": 518.06
+    },
+    {
+      "word": "Page",
+      "start": 518.16,
+      "end": 518.46
+    },
+    {
+      "word": "curve",
+      "start": 518.46,
+      "end": 518.86
+    },
+    {
+      "word": "—",
+      "start": 518.86,
+      "end": 519.36
+    },
+    {
+      "word": "showing",
+      "start": 519.36,
+      "end": 519.66
+    },
+    {
+      "word": "that",
+      "start": 519.66,
+      "end": 519.76
+    },
+    {
+      "word": "information",
+      "start": 519.76,
+      "end": 520.46
+    },
+    {
+      "word": "does",
+      "start": 520.46,
+      "end": 520.76
+    },
+    {
+      "word": "escape,",
+      "start": 520.76,
+      "end": 521.46
+    },
+    {
+      "word": "hidden",
+      "start": 521.46,
+      "end": 521.76
+    },
+    {
+      "word": "inside",
+      "start": 521.76,
+      "end": 522.26
+    },
+    {
+      "word": "delicate",
+      "start": 522.26,
+      "end": 522.76
+    },
+    {
+      "word": "quantum",
+      "start": 522.76,
+      "end": 523.26
+    },
+    {
+      "word": "correlations",
+      "start": 523.26,
+      "end": 523.96
+    },
+    {
+      "word": "woven",
+      "start": 523.96,
+      "end": 524.26
+    },
+    {
+      "word": "into",
+      "start": 524.26,
+      "end": 524.56
+    },
+    {
+      "word": "Hawking",
+      "start": 524.56,
+      "end": 524.96
+    },
+    {
+      "word": "radiation",
+      "start": 524.96,
+      "end": 525.46
+    },
+    {
+      "word": "over",
+      "start": 525.46,
+      "end": 525.76
+    },
+    {
+      "word": "immense",
+      "start": 525.76,
+      "end": 526.16
+    },
+    {
+      "word": "timescales.",
+      "start": 526.16,
+      "end": 526.96
+    },
+    {
+      "word": "A",
+      "start": 527.86,
+      "end": 527.96
+    },
+    {
+      "word": "stellar",
+      "start": 527.96,
+      "end": 528.16
+    },
+    {
+      "word": "black",
+      "start": 528.16,
+      "end": 528.46
+    },
+    {
+      "word": "hole",
+      "start": 528.46,
+      "end": 528.66
+    },
+    {
+      "word": "takes",
+      "start": 528.66,
+      "end": 528.96
+    },
+    {
+      "word": "ten",
+      "start": 528.96,
+      "end": 529.26
+    },
+    {
+      "word": "to",
+      "start": 529.26,
+      "end": 529.31
+    },
+    {
+      "word": "the",
+      "start": 529.26,
+      "end": 529.36
+    },
+    {
+      "word": "sixty-seven",
+      "start": 529.36,
+      "end": 530.16
+    },
+    {
+      "word": "years",
+      "start": 530.16,
+      "end": 530.46
+    },
+    {
+      "word": "to",
+      "start": 530.46,
+      "end": 530.56
+    },
+    {
+      "word": "evaporate;",
+      "start": 530.56,
+      "end": 531.16
+    },
+    {
+      "word": "a",
+      "start": 531.16,
+      "end": 531.66
+    },
+    {
+      "word": "supermassive",
+      "start": 531.66,
+      "end": 532.26
+    },
+    {
+      "word": "giant",
+      "start": 532.26,
+      "end": 532.76
+    },
+    {
+      "word": "takes",
+      "start": 532.76,
+      "end": 532.96
+    },
+    {
+      "word": "ten",
+      "start": 532.96,
+      "end": 533.26
+    },
+    {
+      "word": "to",
+      "start": 533.26,
+      "end": 533.31
+    },
+    {
+      "word": "the",
+      "start": 533.26,
+      "end": 533.36
+    },
+    {
+      "word": "one",
+      "start": 533.36,
+      "end": 533.54
+    },
+    {
+      "word": "hundred",
+      "start": 533.54,
+      "end": 533.96
+    },
+    {
+      "word": "years",
+      "start": 533.96,
+      "end": 534.36
+    },
+    {
+      "word": "—",
+      "start": 534.36,
+      "end": 534.66
+    },
+    {
+      "word": "far",
+      "start": 534.66,
+      "end": 534.86
+    },
+    {
+      "word": "longer",
+      "start": 534.86,
+      "end": 535.26
+    },
+    {
+      "word": "than",
+      "start": 535.26,
+      "end": 535.46
+    },
+    {
+      "word": "the",
+      "start": 535.46,
+      "end": 535.56
+    },
+    {
+      "word": "current",
+      "start": 535.56,
+      "end": 535.86
+    },
+    {
+      "word": "age",
+      "start": 535.86,
+      "end": 536.06
+    },
+    {
+      "word": "of",
+      "start": 536.06,
+      "end": 536.16
+    },
+    {
+      "word": "the",
+      "start": 536.16,
+      "end": 536.26
+    },
+    {
+      "word": "cosmos.",
+      "start": 536.26,
+      "end": 536.76
+    },
+    {
+      "word": "Black",
+      "start": 537.66,
+      "end": 537.86
+    },
+    {
+      "word": "holes",
+      "start": 537.86,
+      "end": 538.16
+    },
+    {
+      "word": "are",
+      "start": 538.16,
+      "end": 538.26
+    },
+    {
+      "word": "not",
+      "start": 538.26,
+      "end": 538.46
+    },
+    {
+      "word": "merely",
+      "start": 538.46,
+      "end": 538.76
+    },
+    {
+      "word": "cosmic",
+      "start": 538.76,
+      "end": 539.16
+    },
+    {
+      "word": "graveyards.",
+      "start": 539.16,
+      "end": 539.96
+    },
+    {
+      "word": "They",
+      "start": 540.293,
+      "end": 540.393
+    },
+    {
+      "word": "are",
+      "start": 540.393,
+      "end": 540.46
+    },
+    {
+      "word": "nature's",
+      "start": 540.46,
+      "end": 540.96
+    },
+    {
+      "word": "ultimate",
+      "start": 540.96,
+      "end": 541.36
+    },
+    {
+      "word": "laboratory,",
+      "start": 541.36,
+      "end": 542.06
+    },
+    {
+      "word": "the",
+      "start": 542.56,
+      "end": 542.66
+    },
+    {
+      "word": "one",
+      "start": 542.66,
+      "end": 542.86
+    },
+    {
+      "word": "place",
+      "start": 542.86,
+      "end": 543.16
+    },
+    {
+      "word": "in",
+      "start": 543.16,
+      "end": 543.26
+    },
+    {
+      "word": "the",
+      "start": 543.26,
+      "end": 543.36
+    },
+    {
+      "word": "universe",
+      "start": 543.36,
+      "end": 543.76
+    },
+    {
+      "word": "where",
+      "start": 543.76,
+      "end": 543.96
+    },
+    {
+      "word": "Einstein's",
+      "start": 543.96,
+      "end": 544.46
+    },
+    {
+      "word": "smooth",
+      "start": 544.46,
+      "end": 544.86
+    },
+    {
+      "word": "geometry",
+      "start": 544.86,
+      "end": 545.46
+    },
+    {
+      "word": "of",
+      "start": 545.46,
+      "end": 545.56
+    },
+    {
+      "word": "gravity",
+      "start": 545.56,
+      "end": 546.06
+    },
+    {
+      "word": "collides",
+      "start": 546.06,
+      "end": 546.46
+    },
+    {
+      "word": "head-on",
+      "start": 546.46,
+      "end": 547.06
+    },
+    {
+      "word": "with",
+      "start": 547.26,
+      "end": 547.36
+    },
+    {
+      "word": "the",
+      "start": 547.36,
+      "end": 547.46
+    },
+    {
+      "word": "discrete,",
+      "start": 547.46,
+      "end": 548.06
+    },
+    {
+      "word": "probabilistic",
+      "start": 548.06,
+      "end": 548.96
+    },
+    {
+      "word": "world",
+      "start": 548.96,
+      "end": 549.36
+    },
+    {
+      "word": "of",
+      "start": 549.36,
+      "end": 549.46
+    },
+    {
+      "word": "quantum",
+      "start": 549.46,
+      "end": 549.86
+    },
+    {
+      "word": "mechanics.",
+      "start": 549.86,
+      "end": 550.46
+    },
+    {
+      "word": "Solving",
+      "start": 551.16,
+      "end": 551.46
+    },
+    {
+      "word": "their",
+      "start": 551.46,
+      "end": 551.56
+    },
+    {
+      "word": "secrets",
+      "start": 551.56,
+      "end": 551.96
+    },
+    {
+      "word": "may",
+      "start": 551.96,
+      "end": 552.16
+    },
+    {
+      "word": "finally",
+      "start": 552.16,
+      "end": 552.66
+    },
+    {
+      "word": "hand",
+      "start": 552.66,
+      "end": 552.96
+    },
+    {
+      "word": "us",
+      "start": 552.96,
+      "end": 553.06
+    },
+    {
+      "word": "a",
+      "start": 553.06,
+      "end": 553.16
+    },
+    {
+      "word": "unified",
+      "start": 553.16,
+      "end": 553.66
+    },
+    {
+      "word": "theory",
+      "start": 553.66,
+      "end": 554.06
+    },
+    {
+      "word": "of",
+      "start": 554.06,
+      "end": 554.16
+    },
+    {
+      "word": "quantum",
+      "start": 554.16,
+      "end": 554.66
+    },
+    {
+      "word": "gravity.",
+      "start": 554.66,
+      "end": 555.16
+    },
+    {
+      "word": "Which",
+      "start": 555.86,
+      "end": 556.06
+    },
+    {
+      "word": "mystery",
+      "start": 556.06,
+      "end": 556.36
+    },
+    {
+      "word": "of",
+      "start": 556.36,
+      "end": 556.46
+    },
+    {
+      "word": "black",
+      "start": 556.46,
+      "end": 556.66
+    },
+    {
+      "word": "holes",
+      "start": 556.66,
+      "end": 556.96
+    },
+    {
+      "word": "fascinates",
+      "start": 556.96,
+      "end": 557.46
+    },
+    {
+      "word": "you",
+      "start": 557.46,
+      "end": 557.66
+    },
+    {
+      "word": "the",
+      "start": 557.66,
+      "end": 557.71
+    },
+    {
+      "word": "most",
+      "start": 557.66,
+      "end": 558.06
+    },
+    {
+      "word": "—",
+      "start": 558.06,
+      "end": 558.535
+    },
+    {
+      "word": "time",
+      "start": 558.535,
+      "end": 558.76
+    },
+    {
+      "word": "dilation,",
+      "start": 558.76,
+      "end": 559.46
+    },
+    {
+      "word": "the",
+      "start": 559.66,
+      "end": 559.76
+    },
+    {
+      "word": "holographic",
+      "start": 559.76,
+      "end": 560.26
+    },
+    {
+      "word": "universe,",
+      "start": 560.26,
+      "end": 560.86
+    },
+    {
+      "word": "or",
+      "start": 561.16,
+      "end": 561.36
+    },
+    {
+      "word": "what",
+      "start": 561.36,
+      "end": 561.66
+    },
+    {
+      "word": "lies",
+      "start": 561.66,
+      "end": 561.96
+    },
+    {
+      "word": "beyond",
+      "start": 561.96,
+      "end": 562.26
+    },
+    {
+      "word": "the",
+      "start": 562.26,
+      "end": 562.36
+    },
+    {
+      "word": "singularity?",
+      "start": 562.36,
+      "end": 562.96
+    },
+    {
+      "word": "Share",
+      "start": 563.66,
+      "end": 563.86
+    },
+    {
+      "word": "your",
+      "start": 563.86,
+      "end": 563.96
+    },
+    {
+      "word": "thoughts",
+      "start": 563.96,
+      "end": 564.16
+    },
+    {
+      "word": "in",
+      "start": 564.16,
+      "end": 564.26
+    },
+    {
+      "word": "the",
+      "start": 564.26,
+      "end": 564.36
+    },
+    {
+      "word": "comments,",
+      "start": 564.36,
+      "end": 564.86
+    },
+    {
+      "word": "and",
+      "start": 565.06,
+      "end": 565.16
+    },
+    {
+      "word": "subscribe",
+      "start": 565.16,
+      "end": 565.66
+    },
+    {
+      "word": "for",
+      "start": 565.66,
+      "end": 565.76
+    },
+    {
+      "word": "more",
+      "start": 565.76,
+      "end": 565.96
+    },
+    {
+      "word": "four-K",
+      "start": 565.96,
+      "end": 566.36
+    },
+    {
+      "word": "journeys",
+      "start": 566.36,
+      "end": 566.86
+    },
+    {
+      "word": "to",
+      "start": 566.86,
+      "end": 566.96
+    },
+    {
+      "word": "the",
+      "start": 566.96,
+      "end": 567.06
+    },
+    {
+      "word": "frontiers",
+      "start": 567.06,
+      "end": 567.56
+    },
+    {
+      "word": "of",
+      "start": 567.56,
+      "end": 567.66
+    },
+    {
+      "word": "science.",
+      "start": 567.66,
+      "end": 568.06
+    }
+  ]
+}

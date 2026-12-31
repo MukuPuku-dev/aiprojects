@@ -18,6 +18,24 @@ import { searchAndSaveImageBatchInBrowser, searchAndSaveImageInBrowser } from '.
 import { callClaudeInBrowser, readLatestClaudeResponse } from './claude-browser.mjs';
 import { GEMINI_VIDEO_TEMPLATES, callGeminiInBrowser, generateVideoInGeminiBrowser, readLatestGeminiResponse } from './gemini-browser.mjs';
 import {
+  analyzeIqImageWithAI,
+  deleteIqJob,
+  deleteIqVideo,
+  downloadIqImageFromUrl,
+  fetchFirestoreIqQuestions,
+  getIqworksState,
+  previewIqTts,
+  publishLastIqVideoOnServer,
+  renderIqJobOnServer,
+  saveIqImage,
+  generateIqQuestionSvg,
+  listPendingSvgUpgrades,
+  applySvgBatchToFirestore,
+  saveIqJob,
+  uploadSvgAndUpdateFirestore,
+  validateIqJob,
+} from './iqworks-service.mjs';
+import {
   addEnglishQuestionsToBank,
   buildEnglishMcqAiPrompt,
   deleteEnglishQuestion,
@@ -7473,10 +7491,98 @@ async function handlePhotoExplorerRoute(req, res, url) {
   }
 }
 
+async function handleIqworksRoute(req, res, url) {
+  const p = url.pathname.slice('/api/iqworks'.length);
+  try {
+    if (p === '/state' && req.method === 'GET') {
+      return send(res, 200, getIqworksState(ROOT));
+    }
+    if (p === '/upload-image' && req.method === 'POST') {
+      const body = await readBody(req, 25 * 1024 * 1024);
+      const saved = saveIqImage(ROOT, body || {});
+      return send(res, 200, { ok: true, image: saved });
+    }
+    if (p === '/download-image-url' && req.method === 'POST') {
+      const body = await readBody(req, 2 * 1024 * 1024);
+      const saved = await downloadIqImageFromUrl(ROOT, body || {});
+      return send(res, 200, { ok: true, image: saved });
+    }
+    if (p === '/firestore-import' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const out = await fetchFirestoreIqQuestions(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/validate' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const job = body?.job || body;
+      const validation = validateIqJob(job);
+      return send(res, 200, { ok: true, validation });
+    }
+    if (p === '/tts-preview' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const out = await previewIqTts(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/generate-svg' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const out = await generateIqQuestionSvg(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/apply-svg-firestore' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const out = await uploadSvgAndUpdateFirestore(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/pending-svg-upgrades' && req.method === 'GET') {
+      return send(res, 200, { ok: true, batches: listPendingSvgUpgrades(ROOT) });
+    }
+    if (p === '/apply-svg-batch' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const out = await applySvgBatchToFirestore(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/analyze' && req.method === 'POST') {
+      const body = await readBody(req, 10 * 1024 * 1024);
+      const result = await analyzeIqImageWithAI(ROOT, {
+        ...(body || {}),
+        log: msg => console.log(`[iqworks] ${msg}`),
+      });
+      return send(res, 200, result);
+    }
+    if (p === '/jobs' && req.method === 'POST') {
+      const body = await readBody(req, 5 * 1024 * 1024);
+      const saved = saveIqJob(ROOT, body?.job || body);
+      return send(res, 200, { ok: true, job: saved });
+    }
+    if (p.startsWith('/jobs/') && req.method === 'DELETE') {
+      const id = decodeURIComponent(p.slice('/jobs/'.length));
+      return send(res, 200, deleteIqJob(ROOT, id));
+    }
+    if (p === '/render' && req.method === 'POST') {
+      const body = await readBody(req, 10 * 1024 * 1024);
+      const out = await renderIqJobOnServer(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p === '/publish-server' && req.method === 'POST') {
+      const body = await readBody(req, 2 * 1024 * 1024);
+      const out = await publishLastIqVideoOnServer(ROOT, body || {});
+      return send(res, 200, out);
+    }
+    if (p.startsWith('/videos/') && req.method === 'DELETE') {
+      const fname = decodeURIComponent(p.slice('/videos/'.length));
+      return send(res, 200, deleteIqVideo(ROOT, fname));
+    }
+    return send(res, 404, { ok: false, error: 'Unknown iqworks endpoint.' });
+  } catch (err) {
+    return send(res, 400, { ok: false, error: err?.message || String(err) });
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
-  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, schedulePostsApi: 1, agentRouterApi: 1, loksewaFbPdfApi: 1, photoExplorerApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
+  if (url.pathname === '/api/health') return send(res, 200, { ok: true, service: 'aiprojects-flow', root: ROOT, jobApi: 1, tiktokApi: 1, facebookApi: 1, telegramApi: 1, flowProjectApi: 1, serverApi: 1, explainerApi: 1, csvImagesApi: 1, loksewaApi: 1, purplestickApi: 1, cringyClipsApi: 1, fbDownloaderApi: 1, liveHostApi: 1, live4QuestionsApi: 1, videoStudioApi: 1, notebookVideosApi: 1, topicPlannerApi: 1, nepalMapStudioApi: 1, schedulePostsApi: 1, agentRouterApi: 1, loksewaFbPdfApi: 1, photoExplorerApi: 1, iqworksApi: 1, busy: queue.busy() || tiktok.busy() || facebook.busy() || telegram.busy(), models: VIDEO_MODELS, durations: DURATIONS, aspects: ASPECTS });
   if (url.pathname === '/api/server') return handleServerControl(req, res);
+  if (url.pathname.startsWith('/api/iqworks/')) return handleIqworksRoute(req, res, url);
   if (url.pathname.startsWith('/api/photo-explorer/')) return handlePhotoExplorerRoute(req, res, url);
   if (url.pathname.startsWith('/api/agent-router/')) return handleAgentRouterRoute(req, res, url);
   if (url.pathname.startsWith('/api/music-visualizer/')) return handleMusicVisualizerRoute(req, res, url);

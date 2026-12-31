@@ -1,0 +1,20 @@
+{
+  "id": "set_q21",
+  "type": "auto",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "HOW QUICK IS YOUR BRAIN?",
+  "question": "Identify the figure that completes the pattern.(X)                 (1)             (2)              (3)             (4)image_type",
+  "options": [
+    "4",
+    "1",
+    "2",
+    "3"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "sourceImage": "set_q21.png",
+  "firestoreQuestionId": "set_q21",
+  "verified": false,
+  "computedCount": 0,
+  "updatedAt": 1798533606399
+}

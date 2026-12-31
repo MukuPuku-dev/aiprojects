@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Little Learners 3D Academy · ABC, क ख ग घ, अ आ इ ई, १२३४</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: "Fredoka", "Noto Sans Devanagari", system-ui, sans-serif;
+      --ink: #1e293b;
+      --card: rgba(255, 255, 255, 0.92);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: var(--font); color: var(--ink);
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%);
+    }
+
+    #stage-3d {
+      position: fixed; inset: 0; z-index: 1;
+    }
+
+    .hud {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 12px 14px 14px;
+    }
+    .hud > * { pointer-events: auto; }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .back-link {
+      text-decoration: none; background: rgba(255,255,255,0.75); color: #334155;
+      padding: 6px 11px; border-radius: 99px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .deck-tabs {
+      display: flex; gap: 7px; flex-wrap: wrap; justify-content: center;
+      background: rgba(255,255,255,0.82); backdrop-filter: blur(8px);
+      padding: 6px; border-radius: 99px; box-shadow: var(--shadow);
+    }
+    .deck-btn {
+      border: 0; border-radius: 99px; padding: 8px 15px; cursor: pointer;
+      font: 700 15px/1.1 var(--font); color: #334155; background: transparent;
+      transition: transform .14s, background .15s, color .15s;
+    }
+    .deck-btn:hover { transform: scale(1.06); }
+    .deck-btn.active {
+      color: #fff; background: var(--deck-color, #ff6b6b);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.16);
+      transform: scale(1.05);
+    }
+
+    .star-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03; padding: 7px 15px; border-radius: 99px;
+      font-weight: 700; font-size: 18px; box-shadow: var(--shadow);
+      border: 3px solid #fff;
+    }
+    .icon-btn {
+      border: 3px solid #fff; border-radius: 99px; width: 44px; height: 44px;
+      font-size: 20px; cursor: pointer; background: #fff; box-shadow: var(--shadow);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform .12s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* FLOATING SPEECH BUBBLE */
+    .speech-row {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      margin-top: 4px; pointer-events: none;
+    }
+    .speech-bubble {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.94); border: 3px solid #fde047;
+      border-radius: 99px; padding: 8px 18px; box-shadow: var(--shadow);
+      font-size: 19px; font-weight: 700; color: #1e293b;
+      max-width: 92vw;
+    }
+    .speak-btn {
+      border: 0; border-radius: 99px; background: #38bdf8; color: #fff;
+      padding: 6px 12px; font: 700 15px var(--font); cursor: pointer;
+    }
+    .speak-btn:active { transform: scale(0.94); }
+
+    /* BOTTOM INTERACTIVE TRAY */
+    .bottom-dock {
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+      width: 100%; max-width: 980px; margin: 0 auto;
+    }
+
+    .mode-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
+    .mode-pill {
+      border: 3px solid #fff; border-radius: 99px; padding: 8px 18px;
+      font: 700 16px var(--font); cursor: pointer; background: rgba(255,255,255,0.9);
+      color: #334155; box-shadow: 0 6px 16px rgba(15,23,42,0.14);
+      transition: transform .14s, background .14s;
+    }
+    .mode-pill:hover { transform: translateY(-2px); }
+    .mode-pill.active {
+      background: linear-gradient(135deg, #fb7185, #f97316);
+      color: #fff; transform: scale(1.06);
+    }
+
+    .tray-card {
+      width: 100%; background: var(--card); backdrop-filter: blur(10px);
+      border: 4px solid #fff; border-radius: 26px; padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* LEARN GRID */
+    .learn-grid {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px;
+      scrollbar-width: thin;
+    }
+    .tile-btn {
+      flex: 0 0 auto; min-width: 72px; height: 78px;
+      border: 3px solid #fff; border-radius: 20px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: #fff; font: 800 30px/1 var(--font);
+      box-shadow: 0 6px 0 rgba(0,0,0,0.16), 0 8px 16px rgba(0,0,0,0.12);
+      transition: transform .12s;
+    }
+    .tile-btn small { font-size: 16px; line-height: 1; }
+    .tile-btn:hover { transform: translateY(-3px) scale(1.04); }
+    .tile-btn:active { transform: translateY(2px) scale(0.96); }
+    .tile-btn.selected { outline: 4px solid #fde047; transform: scale(1.08); }
+
+    /* QUIZ CARDS (3 giant cards for a 4-year-old) */
+    .quiz-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      max-width: 680px; margin: 0 auto;
+    }
+    .quiz-card {
+      border: 4px solid #fff; border-radius: 26px; padding: 14px 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      color: #fff; font: 800 54px/1.05 var(--font);
+      box-shadow: 0 8px 0 rgba(0,0,0,0.16), 0 12px 22px rgba(0,0,0,0.14);
+      transition: transform .15s;
+    }
+    .quiz-card small { font-size: 20px; font-weight: 700; opacity: 0.95; }
+    .quiz-card:hover { transform: translateY(-4px) scale(1.04); }
+    .quiz-card:active { transform: scale(0.95); }
+    .quiz-card.shake { animation: wobble .42s ease; }
+    .quiz-card.pop { animation: popWin .5s ease; }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px) rotate(-4deg); }
+      75% { transform: translateX(10px) rotate(4deg); }
+    }
+    @keyframes popWin {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16) rotate(-3deg); }
+      100% { transform: scale(1); }
+    }
+
+    /* FRIENDS PICKER */
+    .friends-row {
+      display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .friend-btn {
+      border: 3px solid #fff; border-radius: 22px; padding: 10px 14px; cursor: pointer;
+      background: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      min-width: 96px; font: 700 14px var(--font); color: #1e293b;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+      transition: transform .14s, background .14s;
+    }
+    .friend-btn .em { font-size: 34px; line-height: 1; }
+    .friend-btn.active {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      border-color: #f97316; transform: scale(1.08);
+    }
+
+    /* MAGIC RAINBOW TRACE PAD */
+    .trace-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+    }
+    .trace-box {
+      position: relative; width: 250px; height: 205px; border-radius: 24px;
+      background: #fffdf5; border: 4px dashed #f59e0b; overflow: hidden;
+      touch-action: none; box-shadow: inset 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .trace-guide {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font: 800 145px/1 var(--font); color: rgba(148, 163, 184, 0.34);
+      pointer-events: none;
+    }
+    #traceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    .trace-controls { display: flex; flex-direction: column; gap: 8px; }
+    .big-action {
+      border: 3px solid #fff; border-radius: 18px; padding: 11px 18px; cursor: pointer;
+      font: 700 17px var(--font); color: #fff; box-shadow: 0 5px 14px rgba(0,0,0,0.14);
+    }
+    .big-action.green { background: linear-gradient(135deg, #22c55e, #10b981); }
+    .big-action.blue { background: linear-gradient(135deg, #38bdf8, #3b82f6); }
+    .big-action.orange { background: linear-gradient(135deg, #fb923c, #f97316); }
+
+    @media (max-width: 680px) {
+      .deck-btn { padding: 7px 11px; font-size: 13.5px; }
+      .quiz-card { font-size: 42px; padding: 12px 6px; }
+      .speech-bubble { font-size: 15.5px; padding: 6px 12px; }
+      .tile-btn { min-width: 62px; height: 68px; font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-3d"></div>
+
+  <div class="hud">
+    <div>
+      <header class="topbar">
+        <div class="top-left">
+          <a class="back-link" href="../../index.html">← Studio</a>
+          <div class="deck-tabs" id="deckTabs"></div>
+        </div>
+        <div class="top-right">
+          <span class="star-pill" id="starPill">⭐ <span id="starCount">0</span></span>
+          <button type="button" class="icon-btn" id="btnMute" title="Toggle Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="speech-row">
+        <div class="speech-bubble">
+          <span id="buddyEmoji">🐦</span>
+          <span id="speechText">Tap any letter to learn with your 3D friends!</span>
+          <button type="button" class="speak-btn" id="btnReplay">🔊 Hear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-dock">
+      <div class="mode-bar">
+        <button type="button" class="mode-pill active" data-mode="learn">🎈 Learn</button>
+        <button type="button" class="mode-pill" data-mode="quiz">🌟 Find It!</button>
+        <button type="button" class="mode-pill" data-mode="trace">✏️ Magic Trace</button>
+        <button type="button" class="mode-pill" data-mode="friends">🐾 3D Friends</button>
+      </div>
+
+      <div class="tray-card" id="trayCard"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ANIMAL_BUDDIES, CURRICULUM } from './curriculum.js';
+    import { createLittleLearnersScene } from './scene3d.js';
+    import {
+      isMuted,
+      playAnimalSound,
+      playCelebrateFanfare,
+      playGentleBoing,
+      playTapChime,
+      setMuted,
+      speakText,
+    } from './sound.js';
+
+    const TILE_COLORS = ['#ff6b6b', '#f97316', '#f59e0b', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+    const STARS_KEY = 'little_learners_3d_stars_v1';
+
+    const state = {
+      deckId: 'abc',
+      mode: 'learn', // 'learn' | 'quiz' | 'trace' | 'friends'
+      selectedIdx: 0,
+      buddyIdx: 0,
+      stars: Number(localStorage.getItem(STARS_KEY) || 0) || 0,
+      quizTarget: null,
+      quizChoices: [],
+      quizLocked: false,
+      lastSpoken: { text: 'Hello! Tap any letter to learn!', lang: 'en' },
+    };
+
+    const sceneApi = createLittleLearnersScene(document.getElementById('stage-3d'));
+    const deckTabsEl = document.getElementById('deckTabs');
+    const trayEl = document.getElementById('trayCard');
+    const starCountEl = document.getElementById('starCount');
+    const speechTextEl = document.getElementById('speechText');
+    const buddyEmojiEl = document.getElementById('buddyEmoji');
+
+    starCountEl.textContent = String(state.stars);
+
+    function currentDeck() {
+      return CURRICULUM[state.deckId] || CURRICULUM.abc;
+    }
+
+    function currentBuddy() {
+      return ANIMAL_BUDDIES[state.buddyIdx % ANIMAL_BUDDIES.length];
+    }
+
+    function addStar(count = 1) {
+      state.stars += count;
+      localStorage.setItem(STARS_KEY, String(state.stars));
+      starCountEl.textContent = String(state.stars);
+    }
+
+    function say(displayMsg, speakMsg, lang = 'en') {
+      speechTextEl.textContent = displayMsg;
+      buddyEmojiEl.textContent = currentBuddy().emoji;
+      state.lastSpoken = { text: speakMsg || displayMsg, lang };
+      speakText(state.lastSpoken.text, lang);
+    }
+
+    function renderDeckTabs() {
+      deckTabsEl.innerHTML = Object.values(CURRICULUM).map(d => `
+        <button type="button" class="deck-btn ${d.id === state.deckId ? 'active' : ''}"
+          style="--deck-color:${d.color}" data-deck="${d.id}">
+          ${d.badge} ${d.label}
+        </button>
+      `).join('');
+    }
+
+    function selectLearnItem(idx, rotateBuddy = false) {
+      const deck = currentDeck();
+      const safeIdx = ((idx % deck.items.length) + deck.items.length) % deck.items.length;
+      state.selectedIdx = safeIdx;
+      const item = deck.items[safeIdx];
+
+      if (rotateBuddy) {
+        state.buddyIdx = (state.buddyIdx + 1) % ANIMAL_BUDDIES.length;
+        sceneApi.setAnimal(currentBuddy().id);
+      }
+
+      sceneApi.updateBoard({
+        char: item.char,
+        word: item.word,
+        emoji: item.emoji,
+        accent: '#fde047',
+      });
+      sceneApi.triggerCelebrate();
+      playTapChime(safeIdx);
+      say(`${item.char} — ${item.word} ${item.emoji}`, item.speak, deck.lang);
+      renderTray();
+    }
+
+    function startQuizRound() {
+      const deck = currentDeck();
+      const items = deck.items;
+      const targetIdx = Math.floor(Math.random() * items.length);
+      const target = items[targetIdx];
+
+      // Pick 2 distinct other choices (3 total — ideal for a 4-year-old)
+      const others = items
+        .filter((_, i) => i !== targetIdx)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 2);
+
+      state.quizTarget = target;
+      state.quizChoices = [target, ...others].sort(() => Math.random() - 0.5);
+      state.quizLocked = false;
+
+      // Rotate animal buddy every round for delight
+      state.buddyIdx = (state.buddyIdx + 1) % ANIMAL_BUDDIES.length;
+      sceneApi.setAnimal(currentBuddy().id);
+
+      const promptLabel = deck.lang === 'ne' ? 'खोज्नुहोस्!' : 'Find this!';
+      sceneApi.updateBoard({
+        char: target.char,
+        prompt: promptLabel,
+      });
+
+      const askDisplay = deck.lang === 'ne'
+        ? `${currentBuddy().neName} ले सोध्यो: "${target.char}" कहाँ छ?`
+        : `${currentBuddy().name}: Can you tap "${target.char}"?`;
+      const askVoice = deck.lang === 'ne'
+        ? `${target.char} कहाँ छ? ${target.char} थिच्नुहोस्!`
+        : `Find ${target.char}! Tap ${target.char}!`;
+      say(askDisplay, askVoice, deck.lang);
+      renderTray();
+    }
+
+    function renderTray() {
+      const deck = currentDeck();
+
+      if (state.mode === 'learn') {
+        trayEl.innerHTML = `
+          <div class="learn-grid">
+            ${deck.items.map((it, i) => `
+              <button type="button" class="tile-btn ${i === state.selectedIdx ? 'selected' : ''}"
+                style="background:${TILE_COLORS[i % TILE_COLORS.length]}" data-learn-idx="${i}">
+                <span>${it.char}</span>
+                <small>${it.emoji}</small>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.mode === 'quiz') {
+        trayEl.innerHTML = `
+          <div class="quiz-row">
+            ${state.quizChoices.map((ch, i) => `
+              <button type="button" class="quiz-card"
+                style="background:${TILE_COLORS[(i * 2 + 1) % TILE_COLORS.length]}" data-quiz-char="${ch.char}">
+                <span>${ch.char}</span>
+                <small>${ch.emoji}</small>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.mode === 'friends') {
+        trayEl.innerHTML = `
+          <div class="friends-row">
+            ${ANIMAL_BUDDIES.map((b, i) => `
+              <button type="button" class="friend-btn ${i === state.buddyIdx ? 'active' : ''}" data-buddy-idx="${i}">
+                <span class="em">${b.emoji}</span>
+                <span>${b.name.split(' ')[0]}</span>
+                <small style="color:#64748b">${b.neName}</small>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.mode === 'trace') {
+        const item = deck.items[state.selectedIdx] || deck.items[0];
+        sceneApi.updateBoard({ char: item.char, word: item.word, emoji: item.emoji });
+        trayEl.innerHTML = `
+          <div class="trace-wrap">
+            <div class="trace-box">
+              <div class="trace-guide">${item.char}</div>
+              <canvas id="traceCanvas" width="250" height="205"></canvas>
+            </div>
+            <div class="trace-controls">
+              <button type="button" class="big-action green" id="btnTraceDone">⭐ I Did It!</button>
+              <button type="button" class="big-action blue" id="btnTraceNext">Next Letter →</button>
+              <button type="button" class="big-action orange" id="btnTraceClear">🧹 Clear</button>
+            </div>
+          </div>
+        `;
+        setupTraceCanvas();
+      }
+    }
+
+    function setupTraceCanvas() {
+      const canvas = document.getElementById('traceCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let hue = 0;
+
+      const getPos = e => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height,
+        };
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const p = getPos(e);
+        hue = (hue + 5) % 360;
+        ctx.strokeStyle = `hsl(${hue}, 92%, 52%)`;
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      const stop = () => { drawing = false; };
+      canvas.addEventListener('pointerup', stop);
+      canvas.addEventListener('pointercancel', stop);
+
+      document.getElementById('btnTraceClear')?.addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        playTapChime(1);
+      });
+
+      document.getElementById('btnTraceDone')?.addEventListener('click', () => {
+        const deck = currentDeck();
+        const item = deck.items[state.selectedIdx];
+        addStar(1);
+        playCelebrateFanfare();
+        sceneApi.triggerCelebrate();
+        const msg = deck.lang === 'ne' ? `वाह! तिमीले "${item.char}" राम्रो लेख्यौ! ⭐` : `Yay! Awesome tracing "${item.char}"! ⭐`;
+        say(msg, msg, deck.lang);
+      });
+
+      document.getElementById('btnTraceNext')?.addEventListener('click', () => {
+        const deck = currentDeck();
+        state.selectedIdx = (state.selectedIdx + 1) % deck.items.length;
+        const item = deck.items[state.selectedIdx];
+        playTapChime(state.selectedIdx);
+        say(`Trace ${item.char} (${item.word})`, item.speak, deck.lang);
+        renderTray();
+      });
+    }
+
+    // Event wiring
+    deckTabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-deck]');
+      if (!btn) return;
+      state.deckId = btn.dataset.deck;
+      state.selectedIdx = 0;
+      renderDeckTabs();
+      if (state.mode === 'quiz') {
+        startQuizRound();
+      } else {
+        selectLearnItem(0, false);
+      }
+    });
+
+    document.querySelectorAll('.mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-pill').forEach(b => b.classList.toggle('active', b === btn));
+        playTapChime(3);
+        if (state.mode === 'quiz') {
+          startQuizRound();
+        } else if (state.mode === 'friends') {
+          const b = currentBuddy();
+          say(`Tap any 3D animal friend! (${b.name} ${b.emoji})`, b.greeting, 'en');
+          renderTray();
+        } else if (state.mode === 'trace') {
+          const item = currentDeck().items[state.selectedIdx];
+          say(`Draw "${item.char}" with rainbow magic! ✏️`, item.speak, currentDeck().lang);
+          renderTray();
+        } else {
+          selectLearnItem(state.selectedIdx, false);
+        }
+      });
+    });
+
+    trayEl.addEventListener('click', e => {
+      const learnBtn = e.target.closest('button[data-learn-idx]');
+      if (learnBtn) {
+        selectLearnItem(Number(learnBtn.dataset.learnIdx), false);
+        return;
+      }
+
+      const quizBtn = e.target.closest('button[data-quiz-char]');
+      if (quizBtn && !state.quizLocked && state.quizTarget) {
+        const chosen = quizBtn.dataset.quizChar;
+        const deck = currentDeck();
+        if (chosen === state.quizTarget.char) {
+          state.quizLocked = true;
+          quizBtn.classList.add('pop');
+          addStar(1);
+          playCelebrateFanfare();
+          playAnimalSound(currentBuddy().id);
+          sceneApi.triggerCelebrate();
+          const winMsg = deck.lang === 'ne'
+            ? `शाबाश! त्यो "${state.quizTarget.char}" हो! ⭐`
+            : `Hooray! That is ${state.quizTarget.char}! ⭐`;
+          say(winMsg, winMsg, deck.lang);
+          setTimeout(() => {
+            if (state.mode === 'quiz') startQuizRound();
+          }, 1900);
+        } else {
+          quizBtn.classList.remove('shake');
+          void quizBtn.offsetWidth;
+          quizBtn.classList.add('shake');
+          playGentleBoing();
+          sceneApi.triggerWiggle();
+          const tryMsg = deck.lang === 'ne'
+            ? `अर्को पटक प्रयास गर! "${state.quizTarget.char}" खोज!`
+            : `Good try! Let's find "${state.quizTarget.char}"!`;
+          say(tryMsg, tryMsg, deck.lang);
+        }
+        return;
+      }
+
+      const buddyBtn = e.target.closest('button[data-buddy-idx]');
+      if (buddyBtn) {
+        state.buddyIdx = Number(buddyBtn.dataset.buddyIdx);
+        const b = currentBuddy();
+        sceneApi.setAnimal(b.id);
+        sceneApi.triggerCelebrate();
+        playAnimalSound(b.id);
+        say(`${b.name} (${b.neName}) ${b.emoji} — ${b.greeting}`, b.greeting, 'en');
+        renderTray();
+      }
+    });
+
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      playTapChime(0);
+      speakText(state.lastSpoken.text, state.lastSpoken.lang);
+    });
+
+    document.getElementById('btnMute').addEventListener('click', e => {
+      setMuted(!isMuted());
+      e.currentTarget.textContent = isMuted() ? '🔇' : '🔊';
+    });
+
+    // Initial render
+    renderDeckTabs();
+    renderTray();
+  </script>
+</body>
+</html>

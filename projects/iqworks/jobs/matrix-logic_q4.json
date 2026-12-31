@@ -1,0 +1,20 @@
+{
+  "id": "matrix-logic_q4",
+  "type": "auto",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "random",
+  "question": "Which one will replace the question mark ?",
+  "options": [
+    "47",
+    "41",
+    "37",
+    "25"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "sourceImage": "matrix-logic_q4.png",
+  "firestoreQuestionId": "matrix-logic_q4",
+  "verified": false,
+  "computedCount": 0,
+  "updatedAt": 1798651406261
+}

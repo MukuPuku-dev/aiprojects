@@ -1,0 +1,78 @@
+{
+  "id": "iq-set_q3",
+  "type": "step_explainer",
+  "category": "Pattern Completion",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "random",
+  "question": "Select a suitable figure from the four alternatives that would complete the figure matrix.",
+  "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "answer_index": 2,
+  "think_seconds": 15,
+  "steps": [
+    {
+      "title": "Step 1",
+      "detail": "Examine the lines extending from the central dots in each row.",
+      "visual": {
+        "regions": [
+          [
+            0.01,
+            0.01,
+            0.25,
+            0.2
+          ],
+          [
+            0.26,
+            0.01,
+            0.5,
+            0.2
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Step 2",
+      "detail": "Overlapping lines cancel out; unique lines combine to form the third figure.",
+      "visual": {
+        "regions": [
+          [
+            0.01,
+            0.21,
+            0.25,
+            0.4
+          ],
+          [
+            0.26,
+            0.21,
+            0.5,
+            0.4
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Step 3",
+      "detail": "Row 3: Up + Right = Up and Right. Option (1) is the answer.",
+      "visual": {
+        "drop_in_box": [
+          0.63,
+          0.5,
+          0.25,
+          0.2
+        ]
+      }
+    }
+  ],
+  "sourceImage": "set_q3.png",
+  "firestoreQuestionId": "set_q3",
+  "verified": true,
+  "computedCount": 3,
+  "lastEngine": "gemini-api",
+  "updatedAt": 1798640652992,
+  "renderedVideo": "iq_iq-set_q3_2026-12-30T14-24-12.mp4",
+  "renderedAt": 1798640652990
+}

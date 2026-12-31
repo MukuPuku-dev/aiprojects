@@ -1,0 +1,28 @@
+{
+  "id": "set_q3",
+  "type": "step_explainer",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "random",
+  "question": "Select a suitable figure from the four alternatives that would complete the figure matrix.image_type",
+  "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "answer_index": 2,
+  "think_seconds": 15,
+  "sourceImage": "set_q3.png",
+  "firestoreQuestionId": "set_q3",
+  "verified": true,
+  "computedCount": 1,
+  "updatedAt": 1798637613692,
+  "steps": [
+    {
+      "title": "Challenge",
+      "detail": "Solve before the timer ends."
+    }
+  ],
+  "renderedVideo": "iq_set_q3_2026-12-29T12-40-31.mp4",
+  "renderedAt": 1798548031401
+}

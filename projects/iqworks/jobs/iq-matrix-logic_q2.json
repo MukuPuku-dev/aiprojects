@@ -1,0 +1,53 @@
+{
+  "id": "iq-matrix-logic_q2",
+  "type": "number_rows",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "HOW QUICK IS YOUR BRAIN?",
+  "question": "Find the missing number",
+  "rows": [
+    {
+      "cells": [
+        5,
+        4,
+        7
+      ],
+      "result": 8
+    },
+    {
+      "cells": [
+        6,
+        9,
+        5
+      ],
+      "result": 10
+    },
+    {
+      "cells": [
+        3,
+        7,
+        2
+      ],
+      "result": null
+    }
+  ],
+  "rule": {
+    "expression": "(a+b+c)/2",
+    "text": "add the row, then halve it"
+  },
+  "options": [
+    "6",
+    "4",
+    "1",
+    "3"
+  ],
+  "answer_index": 0,
+  "think_seconds": 15,
+  "sourceImage": "matrix-logic_q2.png",
+  "firestoreQuestionId": "matrix-logic_q2",
+  "verified": true,
+  "computedCount": 3,
+  "lastEngine": "gemini-api",
+  "updatedAt": 1798528487877,
+  "renderedVideo": "iq_iq-matrix-logic_q2_2026-12-29T07-14-47.mp4",
+  "renderedAt": 1798528487876
+}

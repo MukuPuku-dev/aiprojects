@@ -105,8 +105,34 @@ async function openAccountPanel(page) {
   return panel;
 }
 
-async function readMenu(page) {
-  const panel = await openAccountPanel(page);
+async function openAnyProjectForCredits(page) {
+  if (/\/project\//.test(page.url())) return false;
+  const projectsTab = page.getByRole('tab', { name: S.projectsTab }).first();
+  if (await projectsTab.isVisible({ timeout: 4000 }).catch(() => false)) {
+    const selected = await projectsTab.getAttribute('aria-selected').catch(() => null);
+    if (selected !== 'true') {
+      await projectsTab.click().catch(() => {});
+    }
+  }
+  const firstLink = page.locator(S.projectLink).first();
+  if (!(await firstLink.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false))) {
+    return false;
+  }
+  await firstLink.click();
+  await page.waitForURL(/\/project\//, { timeout: 20000 }).catch(() => {});
+  await page.locator('[aria-label="Account details"]').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+  return await page.locator('[aria-label="Account details"]').first().isVisible().catch(() => false);
+}
+
+async function readMenu(page, { requireCredits = false } = {}) {
+  let panel = await openAccountPanel(page);
+  if (!panel && requireCredits) {
+    // On the new Flow Home page, only Google OneBar is shown (no credits). Opening any project
+    // exposes the project header's [aria-label="Account details"] panel with real daily credits.
+    if (await openAnyProjectForCredits(page)) {
+      panel = await openAccountPanel(page);
+    }
+  }
   if (!panel) {
     const ob = await readOneBarAccount(page);
     if (ob) return ob;
@@ -194,7 +220,7 @@ export async function ensureAccount(page, { preferredAccount = '', log = console
  * Throws when no account has enough credits. Returns the account that will generate the video.
  */
 export async function ensureCredits(page, { accounts = [], preferredAccount = '', minCredits = MIN_CREDITS, log = console.log } = {}) {
-  let active = await readMenu(page);
+  let active = await readMenu(page, { requireCredits: true });
   log(`Flow account ${describe(active)}.`);
 
   const pref = String(preferredAccount || '').trim().toLowerCase();
@@ -203,7 +229,7 @@ export async function ensureCredits(page, { accounts = [], preferredAccount = ''
       log(`Switching to preferred Flow account ${pref}...`);
       await openAccountChooser(page);
       await pickChooserAccount(page, pref);
-      active = await readMenu(page);
+      active = await readMenu(page, { requireCredits: true });
       log(`Flow account ${describe(active)}.`);
     } catch (err) {
       log(`Could not switch to preferred account ${pref}: ${err.message}`);
@@ -233,7 +259,7 @@ export async function ensureCredits(page, { accounts = [], preferredAccount = ''
 
   while (true) {
     if (!discovered) {
-      log(`Credits below ${MIN_CREDITS}. Opening Google Account Chooser to check all signed-in accounts...`);
+      log(`Credits below ${minCredits}. Opening Google Account Chooser to check all signed-in accounts...`);
       await openAccountChooser(page);
       const found = await discoverChooserAccounts(page);
       discovered = true;
@@ -250,13 +276,13 @@ export async function ensureCredits(page, { accounts = [], preferredAccount = ''
 
     try {
       await openAccountChooser(page);
-      log(`Credits below ${MIN_CREDITS}. Switching to ${email}...`);
+      log(`Credits below ${minCredits}. Switching to ${email}...`);
       await pickChooserAccount(page, email);
-      const info = await readMenu(page);
+      const info = await readMenu(page, { requireCredits: true });
       log(`Flow account ${describe(info)}.`);
       report.push(info);
       if (info.email) checked.add(info.email);
-      if (info.credits >= MIN_CREDITS) return info;
+      if (info.credits >= minCredits) return info;
     } catch (err) {
       log(`Skipping ${email}: ${err.message}`);
       report.push({ email, credits: null, refresh: `error: ${err.message}` });
@@ -267,5 +293,5 @@ export async function ensureCredits(page, { accounts = [], preferredAccount = ''
     }
   }
 
-  throw new Error(`No Flow account has at least ${MIN_CREDITS} credits. ${report.map(describe).join('; ')}.`);
+  throw new Error(`No Flow account has at least ${minCredits} credits. ${report.map(describe).join('; ')}.`);
 }

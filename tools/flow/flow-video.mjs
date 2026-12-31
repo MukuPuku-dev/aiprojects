@@ -71,9 +71,14 @@ async function ensureDirectPromptMode(page) {
     await agentClose.click().catch(() => {});
     await page.waitForTimeout(300);
   }
+  const activeAgentSwitch = page.locator('flow-prompt-box flow-agent-mode-switch button[aria-pressed="true"], button[aria-label="Flow agent" i][aria-pressed="true"]').first();
+  if (await activeAgentSwitch.isVisible().catch(() => false)) {
+    await activeAgentSwitch.click().catch(() => {});
+    await page.waitForTimeout(300);
+  }
   const trigger = page.locator(`flow-prompt-box ${S.settingsTrigger}`).first();
   if (!(await trigger.isVisible().catch(() => false))) {
-    const agentChip = page.locator('flow-prompt-box flow-agent-mode-toggle-chip button, flow-prompt-box button.agent-mode-chip, button[aria-label="Flow Agent"]').first();
+    const agentChip = page.locator(S.agentModeSwitch).first();
     if (await agentChip.isVisible().catch(() => false)) {
       await agentChip.click().catch(() => {});
       await page.waitForTimeout(300);
@@ -103,7 +108,9 @@ function normalizeModelLabel(text) {
 async function selectModel(page, modelButton, model, { fallbackPattern = null, log = console.log } = {}) {
   if (!model) return;
   const targetLower = model.trim().toLowerCase();
-  const effectiveFallback = fallbackPattern || (/nano\s*banana/i.test(model) ? /nano\s*banana/i : null);
+  const effectiveFallback = fallbackPattern
+    || (/nano\s*banana/i.test(model) ? /nano\s*banana/i : null)
+    || (/omni\s*1\.\d+\s*flash/i.test(model) ? /omni.*flash/i : null);
   const matchesTarget = label => normalizeModelLabel(label).toLowerCase().startsWith(targetLower);
   const matchesAny = label => matchesTarget(label) || (effectiveFallback ? effectiveFallback.test(normalizeModelLabel(label)) : false);
 
@@ -310,6 +317,10 @@ async function configure(page, { model, aspect, duration, resolution }, log = co
   const modelButton = await openSettingsPanel(page);
   await setRadio(page, page.getByRole('radio', { name: S.videoModeRadio }), 'Video mode');
   await selectModel(page, modelButton, model, { log });
+  const ingRadio = page.getByRole('radio', { name: S.ingredientsRadio }).first();
+  if (await ingRadio.isVisible({ timeout: 1000 }).catch(() => false)) {
+    await setRadio(page, ingRadio, 'Ingredients mode');
+  }
   await setAspect(page, aspect, log);
   await setResolution(page, resolution, log);
   await setDuration(page, duration, log);
@@ -549,7 +560,21 @@ export async function saveOpenedVideo(page, outFile, aspect, log = console.log, 
     }
   }
 
-  if (await player.count() > 0) return saveViaVideoElement(page, outFile, aspect, log);
+  // New Flow video editor renders <video aria-label="Video preview"> without a direct currentSrc (MSE/canvas);
+  // prefer direct video element only when it already exposes a direct src, otherwise use the Download media menu immediately.
+  const hasDirectVideoSrc = await page.evaluate(selector => {
+    const v = document.querySelector(selector);
+    return Boolean(v && v.currentSrc && !v.currentSrc.startsWith('blob:'));
+  }, S.videoPlayer).catch(() => false);
+
+  if (hasDirectVideoSrc) {
+    try {
+      return await saveViaVideoElement(page, outFile, aspect, log);
+    } catch (directErr) {
+      if (!(await downloadBtn.isVisible().catch(() => false))) throw directErr;
+      log(`Direct video read failed (${directErr.message}); falling back to Download media menu...`);
+    }
+  }
   const dims = await readElementDims(page, S.editorCanvas, 'width', 'height');
   return downloadViaMenu(page, outFile, aspect, dims, 'Flow returned an empty video.', log, { wantUpscale, resolution });
 }
@@ -564,6 +589,31 @@ export async function saveOpenedImage(page, outFile, aspect, log = console.log) 
 }
 
 const normalizePrompt = text => text.replace(/\s+/g, ' ').trim();
+
+function promptsMatch(openedText, targetPrompt) {
+  const a = normalizePrompt(openedText);
+  const b = normalizePrompt(targetPrompt);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  // Handle Flow UI truncation or minor trailing formatting differences on long prompts
+  const cleanA = a.replace(/\.{3}$|…$/, '').trim();
+  if (cleanA.length >= 48 && b.startsWith(cleanA)) return true;
+  if (a.length >= 100 && b.length >= 100 && a.slice(0, 100) === b.slice(0, 100)) return true;
+  return false;
+}
+
+async function readOpenedPrompt(page, promptElement) {
+  let txt = await promptElement.innerText().catch(() => '');
+  if (!txt || txt.trim().endsWith('...') || txt.trim().endsWith('…')) {
+    const expandBtn = page.locator(S.expandPromptButton).first();
+    if (await expandBtn.isVisible().catch(() => false)) {
+      await expandBtn.click().catch(() => {});
+      await page.waitForTimeout(250);
+      txt = await promptElement.innerText().catch(() => txt);
+    }
+  }
+  return txt;
+}
 
 async function openNewMedia(page, thumbnailSelector, previousThumbnails, prompt, label, timeout) {
   const seen = new Set(previousThumbnails);
@@ -585,7 +635,7 @@ async function openNewMedia(page, thumbnailSelector, previousThumbnails, prompt,
     if (!clicked) continue;
     const promptElement = page.locator(S.videoPrompt).first();
     await promptElement.waitFor({ state: 'visible', timeout: 30000 });
-    if (normalizePrompt(await promptElement.innerText()) === normalizePrompt(prompt)) return;
+    if (promptsMatch(await readOpenedPrompt(page, promptElement), prompt)) return;
     await page.goBack({ waitUntil: 'domcontentloaded' });
   }
   throw new Error(`Timed out waiting for the generated Flow ${label}.`);
@@ -625,8 +675,8 @@ async function findExistingMatchingMedia(page, thumbnailSelector, prompt, log) {
     const promptEl = page.locator(S.videoPrompt).first();
     const visible = await promptEl.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false);
     if (visible) {
-      const txt = normalizePrompt(await promptEl.innerText().catch(() => ''));
-      if (txt === target) {
+      const txt = await readOpenedPrompt(page, promptEl);
+      if (promptsMatch(txt, prompt)) {
         log('Found already-generated matching clip in Flow — downloading without regenerating ✓');
         return true;
       }

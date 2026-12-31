@@ -1,0 +1,205 @@
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_000.png'
+duration 4.8080
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_001.png'
+duration 5.7690
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_002.png'
+duration 3.8460
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_003.png'
+duration 1.2790
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_004.png'
+duration 1.4820
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_005.png'
+duration 3.4620
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_006.png'
+duration 1.6340
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_007.png'
+duration 1.4430
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_008.png'
+duration 1.3460
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_009.png'
+duration 1.4060
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_010.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_011.png'
+duration 0.9620
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_012.png'
+duration 1.6100
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_013.png'
+duration 5.9230
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_014.png'
+duration 1.4820
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_015.png'
+duration 2.9810
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_016.png'
+duration 1.3460
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_017.png'
+duration 1.5390
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_018.png'
+duration 1.3460
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_019.png'
+duration 1.3100
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_020.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_021.png'
+duration 0.9620
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_022.png'
+duration 1.7060
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_023.png'
+duration 5.1540
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_024.png'
+duration 1.4820
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_025.png'
+duration 2.8850
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_026.png'
+duration 1.6350
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_027.png'
+duration 1.7300
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_028.png'
+duration 1.6350
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_029.png'
+duration 1.6950
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_030.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_031.png'
+duration 0.9620
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_032.png'
+duration 1.7060
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_033.png'
+duration 7.6540
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_034.png'
+duration 1.5780
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_035.png'
+duration 3.0770
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_036.png'
+duration 2.1160
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_037.png'
+duration 1.7310
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_038.png'
+duration 1.8260
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_039.png'
+duration 1.5030
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_040.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_041.png'
+duration 0.7690
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_042.png'
+duration 1.8030
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_043.png'
+duration 5.4420
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_044.png'
+duration 1.5780
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_045.png'
+duration 2.5000
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_046.png'
+duration 2.1160
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_047.png'
+duration 2.0190
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_048.png'
+duration 1.9230
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_049.png'
+duration 1.6950
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_050.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_051.png'
+duration 0.6730
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_052.png'
+duration 2.2840
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_053.png'
+duration 8.3260
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_054.png'
+duration 1.4820
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_055.png'
+duration 3.4620
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_056.png'
+duration 2.1150
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_057.png'
+duration 1.8270
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_058.png'
+duration 1.6350
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_059.png'
+duration 2.1150
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_060.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_061.png'
+duration 0.7690
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_062.png'
+duration 1.8030
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_063.png'
+duration 7.2690
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_064.png'
+duration 1.3860
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_065.png'
+duration 4.1350
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_066.png'
+duration 1.1540
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_067.png'
+duration 1.2500
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_068.png'
+duration 0.9610
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_069.png'
+duration 1.8270
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_070.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_071.png'
+duration 1.0580
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_072.png'
+duration 1.4180
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_073.png'
+duration 5.0570
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_074.png'
+duration 1.3860
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_075.png'
+duration 4.5190
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_076.png'
+duration 2.1160
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_077.png'
+duration 1.8270
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_078.png'
+duration 1.8270
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_079.png'
+duration 2.5600
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_080.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_081.png'
+duration 1.0580
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_082.png'
+duration 2.5720
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_083.png'
+duration 7.0760
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_084.png'
+duration 1.2900
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_085.png'
+duration 3.7500
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_086.png'
+duration 1.9230
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_087.png'
+duration 1.9230
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_088.png'
+duration 1.7310
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_089.png'
+duration 2.6920
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_090.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_091.png'
+duration 1.0580
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_092.png'
+duration 1.9950
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_093.png'
+duration 7.9420
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_094.png'
+duration 1.8670
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_095.png'
+duration 2.6920
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_096.png'
+duration 4.3270
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_097.png'
+duration 3.8460
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_098.png'
+duration 1.0830
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_099.png'
+duration 2.4400
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_100.png'
+duration 0.7000
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_101.png'
+duration 0.9600
+file 'C:/Users/ai genius/Documents/aiprojects/projects/loksewa-sheet/viral-reels/renders/ep01_arthatantra_yojana_bhag2/slides/slide_101.png'

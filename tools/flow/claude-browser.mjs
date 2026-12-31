@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { connect } from './flow-video.mjs';
 import { readAccountList } from './flow-accounts.mjs';
 
@@ -232,7 +234,30 @@ async function extractAssistantResponse(page, { preserveCodeBlocks = false } = {
   }, preserveCodeBlocks);
 }
 
-async function submitAndWaitClaudeResponse(page, prompt, log, { reuseSession = false, preserveCodeBlocks = false } = {}) {
+async function attachFilesToClaude(page, filePaths, log) {
+  const validFiles = (Array.isArray(filePaths) ? filePaths : [])
+    .map(p => String(p || '').trim())
+    .filter(p => p && fs.existsSync(p));
+  if (!validFiles.length) return;
+
+  log(`Attaching ${validFiles.length} file(s) to Claude (${validFiles.map(f => path.basename(f)).join(', ')})...`);
+  const directInput = page.locator('input[type="file"][data-testid="file-upload"], input[type="file"]').first();
+  if ((await directInput.count().catch(() => 0)) > 0) {
+    await directInput.setInputFiles(validFiles);
+  } else {
+    const attachBtn = page.locator('button[aria-label*="Attach" i], button[aria-label*="Upload" i], button[data-testid*="file" i]').first();
+    await attachBtn.waitFor({ state: 'visible', timeout: 10000 });
+    const chooserPromise = page.waitForEvent('filechooser', { timeout: 10000 });
+    await attachBtn.click();
+    const chooser = await chooserPromise;
+    await chooser.setFiles(validFiles);
+  }
+
+  // Give Claude a moment to parse & attach the PDF before submitting
+  await page.waitForTimeout(3000);
+}
+
+async function submitAndWaitClaudeResponse(page, prompt, log, { reuseSession = false, preserveCodeBlocks = false, filePaths = [] } = {}) {
   if (!reuseSession && !/claude\.ai\/new/i.test(page.url())) {
     await page.goto(CLAUDE_NEW_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForTimeout(2000);
@@ -247,9 +272,12 @@ async function submitAndWaitClaudeResponse(page, prompt, log, { reuseSession = f
 
   const input = page.locator('[data-testid="chat-input"]').first();
   await input.waitFor({ state: 'visible', timeout: 20000 });
+  if (Array.isArray(filePaths) && filePaths.length) {
+    await attachFilesToClaude(page, filePaths, log);
+  }
   await input.click();
   await input.fill(prompt);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(500);
 
   const sendBtn = page.locator('button[data-testid="chat-input-send"], button[aria-label="Send message"]').first();
   await sendBtn.waitFor({ state: 'visible', timeout: 10000 });
@@ -329,7 +357,7 @@ async function submitAndWaitClaudeResponse(page, prompt, log, { reuseSession = f
  * Automatically logs in with Google if signed out, and rotates through accounts in
  * tools/flow/flow-accounts.json if the active Claude account hits its usage limit.
  */
-export async function callClaudeInBrowser({ prompt, reuseSession = false, sessionUrl = '', preserveCodeBlocks = false, log = console.log }) {
+export async function callClaudeInBrowser({ prompt, filePaths = [], reuseSession = false, sessionUrl = '', preserveCodeBlocks = false, log = console.log }) {
   if (!prompt || !String(prompt).trim()) throw new Error('prompt is required.');
   const accounts = readAccountList().map(a => a.toLowerCase());
   const triedEmails = new Set();
@@ -351,7 +379,7 @@ export async function callClaudeInBrowser({ prompt, reuseSession = false, sessio
       }
 
       try {
-        const text = await submitAndWaitClaudeResponse(page, prompt, log, { reuseSession, preserveCodeBlocks });
+        const text = await submitAndWaitClaudeResponse(page, prompt, log, { reuseSession, preserveCodeBlocks, filePaths });
         return { text, account: currentEmail, url: page.url() };
       } catch (err) {
         if (err.code !== 'CLAUDE_RATE_LIMIT') throw err;

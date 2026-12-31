@@ -1,0 +1,290 @@
+{
+  "episode": 8,
+  "id": "ep08_himalayan_parks_en",
+  "language": "en",
+  "title_ne": "7 Most Extreme National Parks of Nepal",
+  "title_en": "7 Most Extreme National Parks of Nepal",
+  "brand_pill": "Explore Nepal • 3D Map",
+  "voice": "Charon",
+  "playback_speed": 1.06,
+  "fps": 30,
+  "show_fact_chip": true,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "fly_duration_direct_sec": 1.15,
+    "fly_ratio": 0.34,
+    "hold_zoom_delta": 0.14,
+    "hold_pitch_delta": 1.8,
+    "hold_bearing_delta": 3.5,
+    "terrain_exaggeration": 1.75,
+    "show_nepal_border": true,
+    "border_color": "#FDE047",
+    "border_glow_color": "#FACC15",
+    "border_width": 2.2,
+    "card_anim_style": "pop",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.16,
+    "staged_park_reveal": true,
+    "safe_area_mode": true,
+    "top_hud_y": 74,
+    "card_top_y": 144,
+    "caption_bottom_y": 250,
+    "map_padding_top": 240,
+    "map_padding_bottom": 220,
+    "spoken_district_spotlight": true,
+    "spotlight_color": "#FBBF24"
+  },
+  "beats": [
+    {
+      "kind": "nickname",
+      "id": "01_sagarmatha",
+      "index": 1,
+      "tag": "HIGHEST ON EARTH",
+      "nickname": "Sagarmatha National Park",
+      "target": "Solukhumbu",
+      "fact_chip": "Home to Mount Everest • 8,849 m",
+      "narration": "Nepal packs Earth's wildest elevation extremes into seven iconic parks. First, Sagarmatha National Park, home to Mount Everest in Solukhumbu.",
+      "highlight_parks": [
+        "sagarmatha"
+      ],
+      "highlight_districts": [
+        "solukhumbu"
+      ],
+      "pins": [
+        {
+          "ne": "Mount Everest",
+          "lon": 86.925,
+          "lat": 27.988
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 6.2,
+      "camera": {
+        "lon": 86.686,
+        "lat": 27.727,
+        "zoom": 8.47,
+        "pitch": 38,
+        "bearing": -7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "02_makalu_barun",
+      "index": 2,
+      "tag": "EXTREME ELEVATION",
+      "nickname": "Makalu Barun National Park",
+      "target": "Sankhuwasabha • Solukhumbu",
+      "fact_chip": "435 m jungle to 8,485 m peak",
+      "narration": "Next, Makalu Barun, the only park on Earth climbing from tropical valleys to eight-thousand-meter peaks across Sankhuwasabha and Solukhumbu.",
+      "highlight_parks": [
+        "makalu_barun"
+      ],
+      "highlight_districts": [
+        "sankhuwasabha",
+        "solukhumbu"
+      ],
+      "pins": [
+        {
+          "ne": "Mount Makalu",
+          "lon": 87.089,
+          "lat": 27.889
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 6.4,
+      "camera": {
+        "lon": 87.016,
+        "lat": 27.626,
+        "zoom": 7.85,
+        "pitch": 38,
+        "bearing": 7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "03_langtang",
+      "index": 3,
+      "tag": "FIRST HIMALAYAN PARK",
+      "nickname": "Langtang National Park",
+      "target": "Rasuwa • Nuwakot • Sindhupalchok",
+      "fact_chip": "Red Panda & Sacred Alpine Lakes",
+      "narration": "Third, Langtang National Park, a red panda sanctuary stretching across Rasuwa, Nuwakot, and Sindhupalchok.",
+      "highlight_parks": [
+        "langtang"
+      ],
+      "highlight_districts": [
+        "rasuwa",
+        "nuwakot",
+        "sindhupalchok"
+      ],
+      "pins": [
+        {
+          "ne": "Langtang Valley",
+          "lon": 85.52,
+          "lat": 28.215
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 5.6,
+      "camera": {
+        "lon": 85.527,
+        "lat": 27.999,
+        "zoom": 8.14,
+        "pitch": 38,
+        "bearing": -7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "04_chitwan",
+      "index": 4,
+      "tag": "UNESCO JUNGLE",
+      "nickname": "Chitwan National Park",
+      "target": "Chitwan • Nawalpur • Parsa • Makwanpur",
+      "fact_chip": "One-Horned Rhinos & Bengal Tigers",
+      "narration": "Fourth, UNESCO-listed Chitwan National Park, where wild rhinos and tigers roam across Chitwan, Nawalpur, Parsa, and Makwanpur.",
+      "highlight_parks": [
+        "chitwan"
+      ],
+      "highlight_districts": [
+        "chitwan",
+        "nawalparasi_east",
+        "parsa",
+        "makwanpur"
+      ],
+      "pins": [
+        {
+          "ne": "Chitwan Jungle",
+          "lon": 84.33,
+          "lat": 27.5
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 6.5,
+      "camera": {
+        "lon": 84.594,
+        "lat": 27.431,
+        "zoom": 7.6,
+        "pitch": 38,
+        "bearing": 7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "05_shey_phoksundo",
+      "index": 5,
+      "tag": "LARGEST PARK",
+      "nickname": "Shey Phoksundo National Park",
+      "target": "Dolpa",
+      "fact_chip": "Trans-Himalayan Turquoise Lake",
+      "narration": "Fifth, Shey Phoksundo, Nepal's largest national park, hiding a surreal turquoise alpine lake deep inside Dolpa.",
+      "highlight_parks": [
+        "shey_phoksundo"
+      ],
+      "highlight_districts": [
+        "dolpa"
+      ],
+      "pins": [
+        {
+          "ne": "Phoksundo Lake",
+          "lon": 82.95,
+          "lat": 29.195
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 5.8,
+      "camera": {
+        "lon": 83.04,
+        "lat": 29.214,
+        "zoom": 7.88,
+        "pitch": 38,
+        "bearing": -7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "06_rara",
+      "index": 6,
+      "tag": "DEEPEST ALPINE LAKE",
+      "nickname": "Rara National Park",
+      "target": "Mugu • Jumla",
+      "fact_chip": "Smallest Park • 106 sq km",
+      "narration": "Sixth, Rara National Park, Nepal's smallest protected area, cradling its deepest sapphire lake across Mugu and Jumla.",
+      "highlight_parks": [
+        "rara"
+      ],
+      "highlight_districts": [
+        "mugu",
+        "jumla"
+      ],
+      "pins": [
+        {
+          "ne": "Rara Lake",
+          "lon": 82.087,
+          "lat": 29.527
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 5.6,
+      "camera": {
+        "lon": 82.303,
+        "lat": 29.471,
+        "zoom": 8.08,
+        "pitch": 38,
+        "bearing": 7
+      }
+    },
+    {
+      "kind": "nickname",
+      "id": "07_bardiya",
+      "index": 7,
+      "tag": "TIGER STRONGHOLD",
+      "nickname": "Bardiya National Park",
+      "target": "Bardiya",
+      "fact_chip": "Wild Bengal Tigers & Elephants",
+      "narration": "And seventh, Bardiya National Park, the untamed wild west in Bardiya, one of Asia's greatest strongholds for Bengal tigers.",
+      "highlight_parks": [
+        "bardiya"
+      ],
+      "highlight_districts": [
+        "bardiya"
+      ],
+      "pins": [
+        {
+          "ne": "Bardiya Reserve",
+          "lon": 81.4,
+          "lat": 28.5
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 6.0,
+      "camera": {
+        "lon": 81.414,
+        "lat": 28.372,
+        "zoom": 8.74,
+        "pitch": 38,
+        "bearing": -7
+      }
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "DROP A COMMENT!",
+      "headline": "Which Park Would You Visit First?",
+      "subline": "Save & Follow for 3D Map Stories ✨",
+      "narration": "Which of these seven Himalayan parks would you explore first? Drop it in the comments and follow for more 3D map stories!",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.32,
+        "zoom": 5.9,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "duration_est": 5.2
+    }
+  ]
+}

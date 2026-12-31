@@ -1,0 +1,143 @@
+{
+  "id": "s2_ep02_federal_structure",
+  "episode": 2,
+  "style": "style2",
+  "title_ne": "नेपालको संघीय संरचना",
+  "subtitle_en": "Nepal Federal Structure — Exact Reference Style II",
+  "beats": [
+    {
+      "id": "b1_constitution",
+      "module": "constitution_book",
+      "title_ne": "नेपालको संघीय संरचना",
+      "duration": 9.8,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 76,
+        "cy": 570
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 82,
+        "cy": 540
+      },
+      "narration_ne": "२०७२ सालमा नयाँ संविधान जारी भएसँगै नेपालमा संघीय शासन प्रणाली लागु भयो र पुरानो प्रशासनिक संरचना परिवर्तन गरियो।"
+    },
+    {
+      "id": "b2_three_tiers",
+      "module": "tier_bars",
+      "duration": 8,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 64,
+        "cy": 410
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 66,
+        "cy": 405
+      },
+      "narration_ne": "राजनीतिक तथा प्रशासनिक विभाजनअनुसार नेपाललाई संघ, प्रदेश र स्थानीय तह गरी तीन तहमा विभाजन गरिएको छ।"
+    },
+    {
+      "id": "b3_counts",
+      "module": "counter_badges",
+      "duration": 7.5,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 74,
+        "cy": 560
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 82,
+        "cy": 560
+      },
+      "narration_ne": "त्यसपछि नेपाललाई ७ वटा प्रदेश, ७७ जिल्ला र ७५३ स्थानीय तहमा विभाजन गरियो।"
+    },
+    {
+      "id": "b4_kathmandu",
+      "module": "capital_zoom",
+      "duration": 4.2,
+      "camStart": {
+        "lon": 84.8,
+        "lat": 28,
+        "scale": 110,
+        "cy": 560
+      },
+      "camEnd": {
+        "lon": 85.32,
+        "lat": 27.72,
+        "scale": 215,
+        "cy": 560
+      },
+      "narration_ne": "राजधानी काठमाडौँ संघीय सरकारको केन्द्र हो।"
+    },
+    {
+      "id": "b5_seven_provinces",
+      "module": "province_tour",
+      "duration": 7.8,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 80,
+        "cy": 555
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 82,
+        "cy": 555
+      },
+      "narration_ne": "सात प्रदेशहरू कोशी, मधेश, बागमती, गण्डकी, लुम्बिनी, कर्णाली र सुदूरपश्चिम हुन्।"
+    },
+    {
+      "id": "b6_palika_breakdown",
+      "module": "palika_grid",
+      "duration": 10.5,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 62,
+        "cy": 385
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 64,
+        "cy": 385
+      },
+      "fx": {
+        "top_badge_num": "७५३",
+        "top_badge_sub": "स्थानीय तह"
+      },
+      "narration_ne": "७५३ स्थानीय तहमध्ये ६ वटा महानगरपालिका, ११ वटा उपमहानगरपालिका, २७६ वटा नगरपालिका र ४६० वटा गाउँपालिका रहेका छन्।"
+    },
+    {
+      "id": "b7_outro_tiers",
+      "module": "outro_tiers",
+      "duration": 7.2,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 64,
+        "cy": 410
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 66,
+        "cy": 410
+      },
+      "fx": {
+        "heading": "तीन तहका सरकार"
+      },
+      "narration_ne": "यसरी नेपालमा संघ, प्रदेश र स्थानीय गरी तीन तहका सरकार सञ्चालनमा छन्।"
+    }
+  ]
+}

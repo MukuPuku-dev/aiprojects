@@ -1,0 +1,198 @@
+{
+  "id": "s2_ep01_nepal_geography",
+  "episode": 1,
+  "style": "style2",
+  "title_ne": "नेपालको भूगोल (कहाँ छ, कति ठूलो छ?)",
+  "subtitle_en": "Nepal Geography — Exact Reference Style II",
+  "beats": [
+    {
+      "id": "b1_world_zoom",
+      "module": "world_zoom",
+      "title_ne": "नेपालको भूगोल",
+      "duration": 5.2,
+      "camStart": {
+        "lon": 82,
+        "lat": 25,
+        "scale": 16,
+        "cy": 560
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 78,
+        "cy": 560
+      },
+      "narration_ne": "नेपाल दक्षिण एसियामा अवस्थित भूपरिवेष्ठित देश हो।"
+    },
+    {
+      "id": "b2_neighbors",
+      "module": "neighbors",
+      "duration": 13,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.8,
+        "scale": 50,
+        "cy": 520
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.2,
+        "scale": 44,
+        "cy": 520
+      },
+      "narration_ne": "नेपाल उत्तरमा चीनको तिब्बत स्वशासित क्षेत्र र पूर्व, दक्षिण तथा पश्चिममा भारतका उत्तराखण्ड, उत्तर प्रदेश, बिहार, पश्चिम बङ्गाल र सिक्किम राज्यहरूले घेरिएको छ।"
+    },
+    {
+      "id": "b3_himal_border",
+      "module": "himal_border",
+      "duration": 3.8,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.5,
+        "scale": 68,
+        "cy": 540
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.5,
+        "scale": 78,
+        "cy": 540
+      },
+      "narration_ne": "नेपालको उत्तरी सिमाना हिमालय पर्वतले,"
+    },
+    {
+      "id": "b4_river_east",
+      "module": "river_east",
+      "duration": 2.6,
+      "camStart": {
+        "lon": 86.5,
+        "lat": 27.3,
+        "scale": 135,
+        "cy": 540
+      },
+      "camEnd": {
+        "lon": 87.3,
+        "lat": 27.15,
+        "scale": 185,
+        "cy": 540
+      },
+      "narration_ne": "पूर्वी सिमाना मेची नदीले"
+    },
+    {
+      "id": "b5_river_west",
+      "module": "river_west",
+      "duration": 3.4,
+      "camStart": {
+        "lon": 81.8,
+        "lat": 29.3,
+        "scale": 135,
+        "cy": 540
+      },
+      "camEnd": {
+        "lon": 80.9,
+        "lat": 29.4,
+        "scale": 185,
+        "cy": 540
+      },
+      "narration_ne": "र पश्चिमी सिमाना महाकाली नदीले छुट्याएको छ।"
+    },
+    {
+      "id": "b6_south_dasgaja",
+      "module": "south_dasgaja",
+      "duration": 9,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 76,
+        "cy": 430
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 80,
+        "cy": 410
+      },
+      "narration_ne": "दक्षिणी सिमानामा सीमा स्तम्भहरू छन् र त्यसमा १० गजको खाली जमिन छोडिएको छ, जसलाई दशगजा भनिन्छ।"
+    },
+    {
+      "id": "b7_coord_grid",
+      "module": "coord_grid",
+      "duration": 12,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 74,
+        "cy": 555
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 76,
+        "cy": 555
+      },
+      "narration_ne": "नेपाल २६ डिग्री २२ मिनेट उत्तरदेखि ३० डिग्री २७ मिनेट उत्तरी अक्षांशसम्म र ८० डिग्री ४ मिनेट पूर्वीदेखि ८८ डिग्री १२ मिनेट पूर्वी देशान्तरसम्म फैलिएको छ।"
+    },
+    {
+      "id": "b8_area_counter",
+      "module": "area_counter",
+      "duration": 6.2,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 78,
+        "cy": 480
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 84,
+        "cy": 480
+      },
+      "fx": {
+        "target_num": 147516,
+        "unit_ne": "वर्ग किलोमिटर"
+      },
+      "narration_ne": "नेपालको कुल क्षेत्रफल १ लाख ४७ हजार ५१६ वर्ग किलोमिटर छ।"
+    },
+    {
+      "id": "b9_eco_zones",
+      "module": "eco_zones",
+      "duration": 6,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 82,
+        "cy": 540
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 84,
+        "cy": 540
+      },
+      "narration_ne": "भौगोलिक बनोटअनुसार नेपाल हिमाल, पहाड र तराई गरी तीन भागमा विभाजित छ।"
+    },
+    {
+      "id": "b10_outro",
+      "module": "outro_statement",
+      "duration": 6.5,
+      "camStart": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 84,
+        "cy": 520
+      },
+      "camEnd": {
+        "lon": 84.15,
+        "lat": 28.35,
+        "scale": 88,
+        "cy": 495
+      },
+      "fx": {
+        "line1": "सानो देखिने,",
+        "line2": "तर विशाल"
+      },
+      "narration_ne": "क्षेत्रफलका हिसाबले सानो देखिने नेपाल प्राकृतिक विविधता र भौगोलिक बनोटका हिसाबले निकै विशाल छ।"
+    }
+  ]
+}

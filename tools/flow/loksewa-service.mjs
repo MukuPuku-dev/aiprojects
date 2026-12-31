@@ -1,6 +1,81 @@
 import fs from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
 import path from 'node:path';
 import { callGeminiText } from './explainer-service.mjs';
+
+function postJsonForBuffer(urlStr, headers, bodyObj, timeoutMs = 15 * 60 * 1000, redirectsLeft = 3, externalSignal = null) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlStr);
+    const lib = u.protocol === 'https:' ? https : http;
+    const payload = Buffer.from(JSON.stringify(bodyObj), 'utf8');
+    let settled = false;
+    const finish = (fn, val) => {
+      if (settled) return;
+      settled = true;
+      if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+      fn(val);
+    };
+    const req = lib.request({
+      protocol: u.protocol,
+      hostname: u.hostname,
+      port: u.port || (u.protocol === 'https:' ? 443 : 80),
+      path: `${u.pathname}${u.search}`,
+      method: 'POST',
+      headers: { ...headers, 'Content-Length': payload.length },
+    }, (res) => {
+      const status = res.statusCode || 0;
+      if ([301, 302, 307, 308].includes(status) && res.headers.location && redirectsLeft > 0) {
+        res.resume();
+        const nextUrl = new URL(res.headers.location, urlStr).toString();
+        return postJsonForBuffer(nextUrl, headers, bodyObj, timeoutMs, redirectsLeft - 1, externalSignal)
+          .then(v => finish(resolve, v), e => finish(reject, e));
+      }
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => finish(resolve, {
+        ok: status >= 200 && status < 300,
+        status,
+        statusText: res.statusMessage || '',
+        contentType: String(res.headers['content-type'] || ''),
+        buffer: Buffer.concat(chunks),
+      }));
+      res.on('error', e => finish(reject, e));
+    });
+    const onExternalAbort = () => {
+      const err = new Error('ABORTED_BY_WATCHDOG');
+      err.code = 'ABORTED_BY_WATCHDOG';
+      req.destroy(err);
+      finish(reject, err);
+    };
+    if (externalSignal) {
+      if (externalSignal.aborted) return onExternalAbort();
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+    req.setTimeout(timeoutMs, () => {
+      const err = new Error(`HF Space request timed out after ${Math.round(timeoutMs / 1000)}s.`);
+      req.destroy(err);
+      finish(reject, err);
+    });
+    req.on('error', e => finish(reject, e));
+    req.write(payload);
+    req.end();
+  });
+}
+
+async function queryHfLastVideoInfo(spaceUrl, token) {
+  try {
+    const infoUrl = resolveLoksewaEndpoint(spaceUrl, '/last-video-info');
+    const headers = { Accept: 'application/json' };
+    if (token) headers.Authorization = token.toLowerCase().startsWith('bearer ') ? token : `Bearer ${token}`;
+    const r = await fetch(infoUrl, { method: 'GET', headers, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return null;
+    const info = await r.json().catch(() => null);
+    return info && typeof info === 'object' ? info : null;
+  } catch {
+    return null;
+  }
+}
 
 export function sanitizeSetId(raw) {
   const cleaned = String(raw || '')
@@ -551,23 +626,107 @@ export async function sendLoksewaToServer(root, payload) {
     headers.Authorization = token.toLowerCase().startsWith('bearer ') ? token : `Bearer ${token}`;
   }
 
-  console.log(`[loksewa] POST ${endpoint} (${serverQuestions.length} Qs, ${clientImagesSent} client images, auth=${token ? 'yes' : 'no'})`);
+  console.log(`[loksewa] POST ${endpoint} (${serverQuestions.length} Qs, ${clientImagesSent} client images, title="${reqBody.title || ''}", auth=${token ? 'yes' : 'no'})`);
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(reqBody),
-    signal: AbortSignal.timeout(10 * 60 * 1000)
+  // Snapshot HF /last-video-info BEFORE posting so our watchdog can detect completion even if
+  // Cloudflare/HF reverse proxy silently drops a >100s idle HTTP connection after FastAPI finishes!
+  const beforeInfo = await queryHfLastVideoInfo(payload.spaceUrl, token);
+  const beforeFile = beforeInfo?.file || '';
+  const abortCtrl = new AbortController();
+  let watchdogTimer = null;
+  let recoveredInfo = null;
+
+  const postPromise = postJsonForBuffer(endpoint, headers, reqBody, 15 * 60 * 1000, 3, abortCtrl.signal);
+  const watchdogPromise = new Promise((resolve) => {
+    const startedAt = Date.now();
+    const check = async () => {
+      if (abortCtrl.signal.aborted) return;
+      if (Date.now() - startedAt < 35_000) {
+        watchdogTimer = setTimeout(check, 8_000);
+        return;
+      }
+      const info = await queryHfLastVideoInfo(payload.spaceUrl, token);
+      if (info && info.available && info.file && info.file !== beforeFile) {
+        const titleMatches = !reqBody.title || String(info.title || '').trim() === String(reqBody.title || '').trim();
+        const fbDone = !reqBody.uploadToFacebook || Boolean(info.published_facebook);
+        const ytDone = !reqBody.uploadToYoutube || Boolean(info.published_youtube);
+        if (titleMatches && fbDone && ytDone) {
+          // Give the primary POST socket 8s to finish streaming the MP4 if it's still alive
+          await new Promise(r => setTimeout(r, 8_000));
+          if (!abortCtrl.signal.aborted) {
+            recoveredInfo = info;
+            console.log(`[loksewa] ✓ HF proxy hung after 200 OK, but /last-video-info confirmed completion & upload (${info.file}) — advancing cleanly!`);
+            abortCtrl.abort();
+            return resolve({ recovered: true, info });
+          }
+          return;
+        }
+      }
+      if (!abortCtrl.signal.aborted) {
+        watchdogTimer = setTimeout(check, 10_000);
+      }
+    };
+    watchdogTimer = setTimeout(check, 35_000);
   });
 
-  const contentType = response.headers.get('content-type') || '';
-  if (!response.ok) {
-    let errText = '';
-    try {
-      errText = await response.text();
-    } catch {
-      errText = '';
+  let response = null;
+  try {
+    const raced = await Promise.race([
+      postPromise.then(r => ({ recovered: false, response: r })),
+      watchdogPromise,
+    ]);
+    if (watchdogTimer) clearTimeout(watchdogTimer);
+    if (raced.recovered) {
+      const info = raced.info || recoveredInfo || {};
+      const caption = buildLoksewaReelsCaption({
+        title: reqBody.title,
+        part_label: reqBody.part_label,
+        questions: serverQuestions
+      });
+      return {
+        ok: true,
+        recoveredViaLastVideoInfo: true,
+        endpoint,
+        endpointPath,
+        endpointMode: isKinetic ? 'kinetic' : (payload.endpointMode || 'sheet'),
+        filename: path.basename(String(info.file || `hf_${safeSet}.mp4`)),
+        videoUrl: '',
+        size: Number(info.size_bytes || 0),
+        caption,
+        clientImagesSent,
+        totalQuestions: serverQuestions.length
+      };
     }
+    response = raced.response;
+    abortCtrl.abort(); // stop watchdog cleanly
+  } catch (err) {
+    if (watchdogTimer) clearTimeout(watchdogTimer);
+    if (err?.code === 'ABORTED_BY_WATCHDOG' && recoveredInfo) {
+      const caption = buildLoksewaReelsCaption({
+        title: reqBody.title,
+        part_label: reqBody.part_label,
+        questions: serverQuestions
+      });
+      return {
+        ok: true,
+        recoveredViaLastVideoInfo: true,
+        endpoint,
+        endpointPath,
+        endpointMode: isKinetic ? 'kinetic' : (payload.endpointMode || 'sheet'),
+        filename: path.basename(String(recoveredInfo.file || `hf_${safeSet}.mp4`)),
+        videoUrl: '',
+        size: Number(recoveredInfo.size_bytes || 0),
+        caption,
+        clientImagesSent,
+        totalQuestions: serverQuestions.length
+      };
+    }
+    throw err;
+  }
+
+  const contentType = response.contentType || '';
+  if (!response.ok) {
+    const errText = response.buffer.toString('utf8');
     let detail = errText.slice(0, 500);
     try {
       const parsedErr = JSON.parse(errText);
@@ -577,8 +736,7 @@ export async function sendLoksewaToServer(root, payload) {
     throw new Error(`HF Space returned HTTP ${response.status}: ${detail || response.statusText}`);
   }
 
-  const arrayBuf = await response.arrayBuffer();
-  const buf = Buffer.from(arrayBuf);
+  const buf = response.buffer;
   if (buf.length < 1024 || (!contentType.includes('video') && !contentType.includes('octet-stream'))) {
     const preview = buf.toString('utf8', 0, Math.min(buf.length, 400));
     throw new Error(`Unexpected non-video response (${contentType || 'unknown'}): ${preview}`);
@@ -593,6 +751,7 @@ export async function sendLoksewaToServer(root, payload) {
   const outName = `${rawPrefix}_${safeSet}_${stamp}.mp4`;
   const outPath = path.join(outDir, outName);
   fs.writeFileSync(outPath, buf);
+  console.log(`[loksewa] ✓ Saved ${outName} (${(buf.length / 1e6).toFixed(2)} MB)`);
   const caption = buildLoksewaReelsCaption({
     title: reqBody.title,
     part_label: reqBody.part_label,

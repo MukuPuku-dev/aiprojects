@@ -1,0 +1,96 @@
+{
+  "id": "iq-set_q21",
+  "type": "pattern_grid",
+  "category": "Pattern Completion",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "HOW QUICK IS YOUR BRAIN?",
+  "question": "Identify the figure that completes the pattern.(X) (1) (2) (3) (4)",
+  "options": [
+    "4",
+    "1",
+    "2",
+    "3"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "grid": [
+    [
+      "black_circle",
+      "white_square",
+      "black_square",
+      "white_circle"
+    ],
+    [
+      "black_triangle",
+      "white_diamond",
+      "black_diamond",
+      "white_triangle"
+    ],
+    [
+      "white_triangle",
+      "black_diamond",
+      null,
+      null
+    ],
+    [
+      "white_square",
+      "black_circle",
+      "white_circle",
+      "black_square"
+    ]
+  ],
+  "rule": {
+    "mirror": "horizontal",
+    "invert_colors": true
+  },
+  "choices": [
+    [
+      [
+        "white_square",
+        "black_circle"
+      ],
+      [
+        "white_diamond",
+        "black_triangle"
+      ]
+    ],
+    [
+      [
+        "white_diamond",
+        "black_triangle"
+      ],
+      [
+        "white_circle",
+        "black_square"
+      ]
+    ],
+    [
+      [
+        "white_diamond",
+        "black_circle"
+      ],
+      [
+        "white_triangle",
+        "black_square"
+      ]
+    ],
+    [
+      [
+        "black_diamond",
+        "white_triangle"
+      ],
+      [
+        "black_circle",
+        "white_square"
+      ]
+    ]
+  ],
+  "sourceImage": "set_q21.png",
+  "firestoreQuestionId": "set_q21",
+  "verified": true,
+  "computedCount": 2,
+  "lastEngine": "gemini-api",
+  "updatedAt": 1798546892297,
+  "renderedVideo": "iq_iq-set_q21_2026-12-29T12-21-32.mp4",
+  "renderedAt": 1798546892296
+}

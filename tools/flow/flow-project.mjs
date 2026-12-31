@@ -10,11 +10,31 @@ function homeUrl(current) {
 async function headingMatches(page, name) {
   if (!name) return false;
   return page.evaluate(
-    n => location.pathname.includes('/project/')
-      && Boolean(document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page'))
-      && document.querySelector('.header-title-heading')?.textContent.trim() === n,
+    n => {
+      if (!location.pathname.includes('/project/')) return false;
+      if (!document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page')) return false;
+      const heading = document.querySelector('.header-title-heading')?.textContent?.trim();
+      const editable = document.querySelector('flow-editable-text input')?.value?.trim();
+      return heading === n || editable === n;
+    },
     name
   ).catch(() => false);
+}
+
+async function ensureProjectsTabOpen(page) {
+  const newBtn = page.getByRole('button', { name: S.newProjectButton }).first();
+  const projectsTab = page.getByRole('tab', { name: S.projectsTab }).first();
+  await Promise.any([
+    newBtn.waitFor({ state: 'visible', timeout: 30000 }),
+    projectsTab.waitFor({ state: 'visible', timeout: 30000 })
+  ]);
+  if (await projectsTab.isVisible().catch(() => false)) {
+    const selected = await projectsTab.getAttribute('aria-selected').catch(() => null);
+    if (selected !== 'true' && !(await newBtn.isVisible().catch(() => false))) {
+      await projectsTab.click();
+    }
+  }
+  await newBtn.waitFor({ state: 'visible', timeout: 30000 });
 }
 
 async function findProjectLink(page, name) {
@@ -24,6 +44,8 @@ async function findProjectLink(page, name) {
     const title = (await cards.nth(i).locator(S.projectTitle).first().textContent()).trim();
     if (title === name) return cards.nth(i).locator(S.projectLink).first();
   }
+  const byAria = page.locator(`a[href*="/project/"][aria-label=${JSON.stringify(`Open project: ${name}`)}]`).first();
+  if (await byAria.isVisible().catch(() => false)) return byAria;
   return null;
 }
 
@@ -47,7 +69,7 @@ export async function ensureFlowProject(page, name, { log = console.log } = {}) 
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     await page.goto(homeUrl(page.url()), { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: S.newProjectButton }).first().waitFor({ state: 'visible', timeout: 30000 });
+    await ensureProjectsTabOpen(page);
     await page.locator(S.projectCard).first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
 
     let expectedHeading = name;
@@ -61,9 +83,13 @@ export async function ensureFlowProject(page, name, { log = console.log } = {}) 
     }
 
     const opened = await page.waitForFunction(
-      n => location.pathname.includes('/project/')
-        && Boolean(document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page'))
-        && document.querySelector('.header-title-heading')?.textContent.trim() === n,
+      n => {
+        if (!location.pathname.includes('/project/')) return false;
+        if (!document.querySelector('flow-prompt-box, flow-agent-panel, flow-project-page')) return false;
+        const heading = document.querySelector('.header-title-heading')?.textContent?.trim();
+        const editable = document.querySelector('flow-editable-text input')?.value?.trim();
+        return heading === n || editable === n;
+      },
       expectedHeading,
       { timeout: 30000 }
     ).then(() => true, () => false);

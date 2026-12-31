@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
-export const SOCIAL_PROJECTS = new Set(['gk-questions', 'daily-motivations', 'teenage-love-vibes', 'maya-photos', 'jindagi-kitaab', 'kam-nalagne', 'sadhu-rani', 'tarkari-katha', 'stickman-lantern', 'ink-explainer', 'purplestick', 'cringy-clips']);
+export const SOCIAL_PROJECTS = new Set(['gk-questions', 'daily-motivations', 'teenage-love-vibes', 'maya-photos', 'jindagi-kitaab', 'kam-nalagne', 'sadhu-rani', 'tarkari-katha', 'stickman-lantern', 'ink-explainer', 'purplestick', 'cringy-clips', 'iqworks']);
 export const GEMINI_URL = 'https://mukeshpokharel-testing.hf.space/gemini';
 const STANDALONE_FILE = /^[^\\/:*?"<>|\x00-\x1f]+\.(?:mp4|png|jpe?g)$/i;
 const NUMBERED_DAY_FILE = /^day-(?:0[1-9]|[1-9]\d+)\.(?:mp4|png|jpe?g)$/i;

@@ -1,0 +1,20 @@
+{
+  "GUIDE": {
+    "code": "GUIDE",
+    "name": "सागर",
+    "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, simple expressive black ink eyes and mouth, Nepali Dhaka topi, dark blue vest over white shirt, thin black stick limbs, holding a wooden pointer, bold clean ink outlines, flat colors, no text",
+    "updatedAt": "2026-12-28T15:58:47.242Z"
+  },
+  "STUDENT": {
+    "code": "STUDENT",
+    "name": "आशा",
+    "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, two short black braids with red ribbons, big curious eyes, sky blue school shirt and navy skirt, thin black stick limbs, small red backpack, bold clean ink outlines, flat colors, no text",
+    "updatedAt": "2026-12-28T16:00:04.096Z"
+  },
+  "ELDER": {
+    "code": "ELDER",
+    "name": "हजुरबा",
+    "refPrompt": "2D flat stickman explainer character full-body on pure white background, round white head, white moustache, round glasses, black Nepali topi, grey waistcoat over cream daura suruwal, wooden walking stick, thin black stick limbs, bold clean ink outlines, flat colors, no text",
+    "updatedAt": "2026-12-28T16:00:42.948Z"
+  }
+}

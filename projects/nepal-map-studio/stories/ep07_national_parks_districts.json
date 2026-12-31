@@ -1,0 +1,499 @@
+{
+  "episode": 7,
+  "id": "ep07_national_parks_districts",
+  "title_ne": "कुन राष्ट्रिय निकुञ्ज कुन कुन जिल्लामा फैलिएको छ ?",
+  "title_en": "Nepal's National Parks and Their Districts",
+  "brand_pill": "नेपाल चिनौं • भूगोल",
+  "voice": "Charon",
+  "playback_speed": 1.05,
+  "fps": 24,
+  "show_fact_chip": true,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "hop_zoom": 5.95,
+    "hop_pitch": 36,
+    "hop_center_pull": 0.65,
+    "fly_duration_sec": 1.25,
+    "fly_duration_direct_sec": 1.15,
+    "fly_ratio": 0.34,
+    "hold_zoom_delta": 0.14,
+    "hold_pitch_delta": 1.8,
+    "hold_bearing_delta": 3.5,
+    "hook_lon_drift": 0.18,
+    "hook_zoom_drift": 0.22,
+    "hook_pitch_drift": 4,
+    "hook_bearing_drift": 5,
+    "terrain_exaggeration": 1.75,
+    "show_nepal_border": true,
+    "border_color": "#FDE047",
+    "border_glow_color": "#FACC15",
+    "border_width": 2.2,
+    "card_anim_style": "pop",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.16,
+    "staged_park_reveal": true,
+    "safe_area_mode": true,
+    "top_hud_y": 74,
+    "card_top_y": 144,
+    "caption_bottom_y": 250,
+    "spoken_district_spotlight": true,
+    "spotlight_color": "#FBBF24",
+    "map_padding_top": 240,
+    "map_padding_bottom": 220
+  },
+  "beats": [
+    {
+      "id": "01_makalu_barun",
+      "kind": "nickname",
+      "index": 1,
+      "tag": "रोचक तथ्य",
+      "nickname": "मकालु बरुण राष्ट्रिय निकुञ्ज",
+      "target": "सङ्खुवासभा र सोलुखुम्बु",
+      "fact_chip": "क्षेत्रफल: १,५०० वर्ग किमी",
+      "narration": "नेपालका तेह्र निकुञ्जको यात्रा। पहिलो, मकालु बरुण, सङ्खुवासभा र सोलुखुम्बुमा फैलिएको छ।",
+      "camera": {
+        "lon": 87.016,
+        "lat": 27.626,
+        "zoom": 7.85,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "sankhuwasabha",
+        "solukhumbu"
+      ],
+      "pins": [
+        {
+          "ne": "मकालु हिमाल",
+          "lon": 87.089,
+          "lat": 27.889
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 5.2,
+      "highlight_parks": [
+        "makalu_barun"
+      ]
+    },
+    {
+      "id": "02_sagarmatha",
+      "kind": "nickname",
+      "index": 2,
+      "tag": "हिमाली निकुञ्ज",
+      "nickname": "सगरमाथा राष्ट्रिय निकुञ्ज",
+      "target": "सोलुखुम्बु",
+      "fact_chip": "क्षेत्रफल: १,१४८ वर्ग किमी",
+      "narration": "दोस्रो, सगरमाथा निकुञ्ज। विश्वको सर्वोच्च शिखर रहेको यो निकुञ्ज सोलुखुम्बुमा पर्छ।",
+      "camera": {
+        "lon": 86.686,
+        "lat": 27.727,
+        "zoom": 8.47,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "solukhumbu"
+      ],
+      "pins": [
+        {
+          "ne": "सगरमाथा",
+          "lon": 86.925,
+          "lat": 27.988
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 4.8,
+      "highlight_parks": [
+        "sagarmatha"
+      ]
+    },
+    {
+      "id": "03_langtang",
+      "kind": "nickname",
+      "index": 3,
+      "tag": "हिमाली निकुञ्ज",
+      "nickname": "लाङटाङ राष्ट्रिय निकुञ्ज",
+      "target": "रसुवा, नुवाकोट र सिन्धुपाल्चोक",
+      "fact_chip": "क्षेत्रफल: १,७१० वर्ग किमी",
+      "narration": "तेस्रो, लाङटाङ निकुञ्ज, रसुवा, नुवाकोट र सिन्धुपाल्चोकसम्म फैलिएको छ।",
+      "camera": {
+        "lon": 85.527,
+        "lat": 27.999,
+        "zoom": 8.14,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "rasuwa",
+        "nuwakot",
+        "sindhupalchok"
+      ],
+      "pins": [
+        {
+          "ne": "लाङटाङ",
+          "lon": 85.52,
+          "lat": 28.215
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 4.6,
+      "highlight_parks": [
+        "langtang"
+      ]
+    },
+    {
+      "id": "04_shivapuri_nagarjun",
+      "kind": "nickname",
+      "index": 4,
+      "tag": "राजधानी नजिकै",
+      "nickname": "शिवपुरी नागार्जुन निकुञ्ज",
+      "target": "काठमाडौं, नुवाकोट, सिन्धुपाल्चोक र धादिङ",
+      "fact_chip": "क्षेत्रफल: १५९ वर्ग किमी",
+      "narration": "चौथो, शिवपुरी नागार्जुन, काठमाडौं, नुवाकोट, सिन्धुपाल्चोक र धादिङमा पर्छ।",
+      "camera": {
+        "lon": 85.359,
+        "lat": 27.959,
+        "zoom": 7.75,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "kathmandu",
+        "nuwakot",
+        "sindhupalchok",
+        "dhading"
+      ],
+      "pins": [
+        {
+          "ne": "शिवपुरी",
+          "lon": 85.39,
+          "lat": 27.812
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.9,
+      "highlight_parks": [
+        "shivapuri_nagarjun"
+      ]
+    },
+    {
+      "id": "05_parsa",
+      "kind": "nickname",
+      "index": 5,
+      "tag": "तराईको जंगल",
+      "nickname": "पर्सा राष्ट्रिय निकुञ्ज",
+      "target": "पर्सा, बारा र मकवानपुर",
+      "fact_chip": "वन्यजन्तु आरक्षबाट निकुञ्ज बनेको",
+      "narration": "पाँचौँ, पर्सा निकुञ्ज, पर्सा, बारा र मकवानपुर गरी तीन जिल्लामा फैलिएको छ।",
+      "camera": {
+        "lon": 84.995,
+        "lat": 27.281,
+        "zoom": 8.2,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "parsa",
+        "bara",
+        "makwanpur"
+      ],
+      "pins": [
+        {
+          "ne": "पर्सा निकुञ्ज",
+          "lon": 84.8,
+          "lat": 27.33
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 4.6,
+      "highlight_parks": [
+        "parsa"
+      ]
+    },
+    {
+      "id": "06_chitwan",
+      "kind": "nickname",
+      "index": 6,
+      "tag": "पहिलो निकुञ्ज",
+      "nickname": "चितवन राष्ट्रिय निकुञ्ज",
+      "target": "चितवन, नवलपुर, पर्सा र मकवानपुर",
+      "fact_chip": "स्थापना: वि.सं. २०३०",
+      "narration": "छैटौँ, नेपालको पहिलो निकुञ्ज चितवन। यो चितवन, नवलपुर, पर्सा र मकवानपुरमा पर्छ।",
+      "camera": {
+        "lon": 84.594,
+        "lat": 27.431,
+        "zoom": 7.6,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "chitwan",
+        "nawalparasi_east",
+        "parsa",
+        "makwanpur"
+      ],
+      "pins": [
+        {
+          "ne": "चितवन निकुञ्ज",
+          "lon": 84.33,
+          "lat": 27.5
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 5.1,
+      "highlight_parks": [
+        "chitwan"
+      ]
+    },
+    {
+      "id": "07_shey_phoksundo",
+      "kind": "nickname",
+      "index": 7,
+      "tag": "सबैभन्दा ठूलो",
+      "nickname": "शे फोक्सुण्डो राष्ट्रिय निकुञ्ज",
+      "target": "मुख्य रूपमा डोल्पा",
+      "fact_chip": "मुगुतर्फको क्षेत्र छुट्याएर छायाँनाथ निकुञ्ज बनाइएको",
+      "narration": "सातौँ, सबैभन्दा ठूलो निकुञ्ज शे फोक्सुण्डो, मुख्य रूपमा डोल्पामा फैलिएको छ।",
+      "camera": {
+        "lon": 83.04,
+        "lat": 29.214,
+        "zoom": 7.88,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "dolpa"
+      ],
+      "pins": [
+        {
+          "ne": "फोक्सुण्डो ताल",
+          "lon": 82.95,
+          "lat": 29.195
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.7,
+      "highlight_parks": [
+        "shey_phoksundo"
+      ]
+    },
+    {
+      "id": "08_chhayanath",
+      "kind": "nickname",
+      "index": 8,
+      "tag": "सबैभन्दा नयाँ",
+      "nickname": "छायाँनाथ राष्ट्रिय निकुञ्ज",
+      "target": "मुगु",
+      "fact_chip": "घोषणा निर्णय: वि.सं. २०८२",
+      "narration": "आठौँ, सबैभन्दा नयाँ छायाँनाथ निकुञ्ज। शे फोक्सुण्डोबाट छुट्याइएको यो मुगुमा पर्छ।",
+      "camera": {
+        "lon": 82.303,
+        "lat": 29.679,
+        "zoom": 8.17,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "mugu"
+      ],
+      "pins": [
+        {
+          "ne": "छायाँनाथ क्षेत्र",
+          "lon": 82.665,
+          "lat": 29.579
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 5.1,
+      "highlight_parks": [
+        "chhayanath"
+      ]
+    },
+    {
+      "id": "09_rara",
+      "kind": "nickname",
+      "index": 9,
+      "tag": "सबैभन्दा सानो",
+      "nickname": "रारा राष्ट्रिय निकुञ्ज",
+      "target": "मुगु र जुम्ला",
+      "fact_chip": "क्षेत्रफल: १०६ वर्ग किमी",
+      "narration": "नवौँ, सबैभन्दा सानो निकुञ्ज रारा, मुगु र जुम्ला जिल्लामा फैलिएको छ।",
+      "camera": {
+        "lon": 82.303,
+        "lat": 29.471,
+        "zoom": 8.08,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "mugu",
+        "jumla"
+      ],
+      "pins": [
+        {
+          "ne": "रारा ताल",
+          "lon": 82.087,
+          "lat": 29.527
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 4.4,
+      "highlight_parks": [
+        "rara"
+      ]
+    },
+    {
+      "id": "10_banke",
+      "kind": "nickname",
+      "index": 10,
+      "tag": "बाघको बासस्थान",
+      "nickname": "बाँके राष्ट्रिय निकुञ्ज",
+      "target": "बाँके, दाङ र सल्यान",
+      "fact_chip": "क्षेत्रफल: ५५० वर्ग किमी",
+      "narration": "दसौँ, बाँके निकुञ्ज, बाँके, दाङ र सल्यान गरी तीन जिल्लासम्म पुगेको छ।",
+      "camera": {
+        "lon": 82.191,
+        "lat": 28.16,
+        "zoom": 7.78,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "banke",
+        "dang",
+        "salyan"
+      ],
+      "pins": [
+        {
+          "ne": "बाँके निकुञ्ज",
+          "lon": 81.9,
+          "lat": 28.19
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.5,
+      "highlight_parks": [
+        "banke"
+      ]
+    },
+    {
+      "id": "11_bardiya",
+      "kind": "nickname",
+      "index": 11,
+      "tag": "तराईको जंगल",
+      "nickname": "बर्दिया राष्ट्रिय निकुञ्ज",
+      "target": "बर्दिया",
+      "fact_chip": "क्षेत्रफल: ९६८ वर्ग किमी",
+      "narration": "एघारौँ, बाघ र जंगली हात्तीका लागि परिचित बर्दिया निकुञ्ज, बर्दिया जिल्लामा पर्छ।",
+      "camera": {
+        "lon": 81.414,
+        "lat": 28.372,
+        "zoom": 8.74,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "bardiya"
+      ],
+      "pins": [
+        {
+          "ne": "बर्दिया निकुञ्ज",
+          "lon": 81.4,
+          "lat": 28.5
+        }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 4.9,
+      "highlight_parks": [
+        "bardiya"
+      ]
+    },
+    {
+      "id": "12_khaptad",
+      "kind": "nickname",
+      "index": 12,
+      "tag": "पहाडी निकुञ्ज",
+      "nickname": "खप्तड राष्ट्रिय निकुञ्ज",
+      "target": "बझाङ, बाजुरा, अछाम र डोटी",
+      "fact_chip": "क्षेत्रफल: २२५ वर्ग किमी",
+      "narration": "बाह्रौँ, खप्तड निकुञ्ज, बझाङ, बाजुरा, अछाम र डोटीको संगममा फैलिएको छ।",
+      "camera": {
+        "lon": 81.168,
+        "lat": 29.4,
+        "zoom": 7.68,
+        "pitch": 38,
+        "bearing": 7
+      },
+      "highlight_districts": [
+        "bajhang",
+        "bajura",
+        "achham",
+        "doti"
+      ],
+      "pins": [
+        {
+          "ne": "खप्तड",
+          "lon": 81.116,
+          "lat": 29.37
+        }
+      ],
+      "accent": "#F59E0B",
+      "duration_est": 4.7,
+      "highlight_parks": [
+        "khaptad"
+      ]
+    },
+    {
+      "id": "13_shuklaphanta",
+      "kind": "nickname",
+      "index": 13,
+      "tag": "सुदूरपश्चिमको घाँसे मैदान",
+      "nickname": "शुक्लाफाँटा राष्ट्रिय निकुञ्ज",
+      "target": "कञ्चनपुर",
+      "fact_chip": "बाह्रसिंगाका लागि प्रसिद्ध",
+      "narration": "तेह्रौँ, बाह्रसिंगाका लागि प्रसिद्ध शुक्लाफाँटा निकुञ्ज, कञ्चनपुर जिल्लामा पर्छ।",
+      "camera": {
+        "lon": 80.306,
+        "lat": 28.831,
+        "zoom": 8.93,
+        "pitch": 38,
+        "bearing": -7
+      },
+      "highlight_districts": [
+        "kanchanpur"
+      ],
+      "pins": [
+        {
+          "ne": "शुक्लाफाँटा",
+          "lon": 80.22,
+          "lat": 28.86
+        }
+      ],
+      "accent": "#38BDF8",
+      "duration_est": 4.8,
+      "highlight_parks": [
+        "shuklaphanta"
+      ]
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "कमेन्टमा लेख्नुहोस्!",
+      "headline": "तपाईं कुन निकुञ्ज घुम्नुभएको छ?",
+      "subline": "फलो र सेभ गर्नुहोस् ✨",
+      "narration": "तपाईं कुन निकुञ्ज घुम्नुभएको छ? कमेन्टमा लेख्नुहोस् र यस्तै नक्सा कथाका लागि फलो गर्नुहोस्!",
+      "camera": {
+        "lon": 84.15,
+        "lat": 28.32,
+        "zoom": 5.9,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "highlight_districts": [],
+      "accent": "#F5B82E",
+      "duration_est": 4.8
+    }
+  ]
+}

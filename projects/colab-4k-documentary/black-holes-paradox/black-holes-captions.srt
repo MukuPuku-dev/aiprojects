@@ -1,0 +1,815 @@
+1
+00:00:00,000 --> 00:00:03,300
+Right now, twenty-six thousand light-years from where
+
+2
+00:00:03,300 --> 00:00:06,300
+you sit, an invisible object four million
+
+3
+00:00:06,300 --> 00:00:08,900
+times heavier than our Sun is bending
+
+4
+00:00:08,900 --> 00:00:11,200
+the fabric of space and time itself.
+
+5
+00:00:11,900 --> 00:00:14,900
+Nothing can escape it. Not starlight. Not
+
+6
+00:00:14,900 --> 00:00:17,200
+radio signals. Not even time as we
+
+7
+00:00:17,200 --> 00:00:20,000
+know it. Yet according to Stephen Hawking,
+
+8
+00:00:20,200 --> 00:00:22,925
+these monsters are not eternal prisons —
+
+9
+00:00:22,925 --> 00:00:26,000
+they slowly evaporate into nothingness. And when
+
+10
+00:00:26,000 --> 00:00:28,000
+they vanish, they threaten to break the
+
+11
+00:00:28,000 --> 00:00:30,100
+deepest law of physics in the entire
+
+12
+00:00:30,100 --> 00:00:33,200
+universe. This is not science fiction. In
+
+13
+00:00:33,200 --> 00:00:36,500
+twenty nineteen, humanity photographed the glowing shadow
+
+14
+00:00:36,500 --> 00:00:39,100
+of a black hole fifty-five million light-years
+
+15
+00:00:39,100 --> 00:00:41,800
+away. In twenty fifteen, we heard two
+
+16
+00:00:41,800 --> 00:00:44,300
+black holes collide a billion light-years across
+
+17
+00:00:44,300 --> 00:00:47,500
+the cosmos, sending ripples through space-time itself.
+
+18
+00:00:48,100 --> 00:00:50,200
+Today, we are going to fall inside
+
+19
+00:00:50,200 --> 00:00:52,000
+a black hole — not through Hollywood
+
+20
+00:00:52,000 --> 00:00:55,100
+fantasy, but through Einstein's real equations —
+
+21
+00:00:55,100 --> 00:00:56,700
+to uncover why black holes are the
+
+22
+00:00:56,700 --> 00:00:59,900
+universe's ultimate paradox. To understand a black
+
+23
+00:00:59,900 --> 00:01:01,900
+hole, forget the idea of a cosmic
+
+24
+00:01:01,900 --> 00:01:04,100
+vacuum cleaner. A black hole does not
+
+25
+00:01:04,100 --> 00:01:06,100
+suck everything in from across the galaxy.
+
+26
+00:01:06,700 --> 00:01:08,200
+If you replaced our Sun right now
+
+27
+00:01:08,200 --> 00:01:09,800
+with a black hole of the exact
+
+28
+00:01:09,800 --> 00:01:12,000
+same mass, Earth would not fall in.
+
+29
+00:01:12,400 --> 00:01:14,300
+We would keep orbiting in total darkness
+
+30
+00:01:14,300 --> 00:01:16,600
+on the exact same path. What makes
+
+31
+00:01:16,600 --> 00:01:18,800
+a black hole extraordinary is not its
+
+32
+00:01:18,800 --> 00:01:21,300
+mass — it is how impossibly small
+
+33
+00:01:21,300 --> 00:01:23,200
+a space that mass is crushed into.
+
+34
+00:01:30,700 --> 00:01:32,900
+Every massive star lives on a razor's
+
+35
+00:01:32,900 --> 00:01:35,900
+edge. For millions of years, nuclear fusion
+
+36
+00:01:35,900 --> 00:01:38,300
+in its core blasts outward, holding up
+
+37
+00:01:38,300 --> 00:01:40,600
+billions of trillions of tons of stellar
+
+38
+00:01:40,600 --> 00:01:43,200
+plasma against the relentless crush of gravity.
+
+39
+00:01:43,800 --> 00:01:47,200
+Hydrogen fuses into helium. Helium into carbon,
+
+40
+00:01:47,300 --> 00:01:51,000
+oxygen, neon, and silicon. Until finally, the
+
+41
+00:01:51,000 --> 00:01:54,600
+core forges iron. Iron refuses to yield
+
+42
+00:01:54,700 --> 00:01:56,800
+energy when fused. In less than a
+
+43
+00:01:56,800 --> 00:02:00,000
+single second, the outward pressure vanishes —
+
+44
+00:02:00,000 --> 00:02:03,100
+and gravity wins completely. The star's outer
+
+45
+00:02:03,100 --> 00:02:04,800
+layers slam inward at a quarter the
+
+46
+00:02:04,800 --> 00:02:06,700
+speed of light and rebound in a
+
+47
+00:02:06,700 --> 00:02:10,600
+cataclysmic supernova, briefly outshining an entire galaxy.
+
+48
+00:02:11,300 --> 00:02:13,900
+Left behind is the crushed core. If
+
+49
+00:02:13,900 --> 00:02:15,800
+that core weighs less than roughly two
+
+50
+00:02:15,800 --> 00:02:17,200
+to three times the mass of our
+
+51
+00:02:17,333 --> 00:02:21,100
+Sun — the Tolman-Oppenheimer-Volkoff limit — quantum
+
+52
+00:02:21,100 --> 00:02:24,000
+degeneracy pressure halts the collapse, creating a
+
+53
+00:02:24,000 --> 00:02:28,300
+city-sized neutron star. Above that threshold, no
+
+54
+00:02:28,300 --> 00:02:30,500
+known force in nature can stop gravity.
+
+55
+00:02:31,000 --> 00:02:34,700
+Collapse becomes total. In nineteen sixteen, while
+
+56
+00:02:34,700 --> 00:02:36,400
+serving on the Russian front during World
+
+57
+00:02:36,400 --> 00:02:40,200
+War One, German physicist Karl Schwarzschild solved
+
+58
+00:02:40,200 --> 00:02:43,200
+Einstein's brand-new field equations of general relativity.
+
+59
+00:02:43,900 --> 00:02:46,400
+His formula gave a critical boundary: the
+
+60
+00:02:46,400 --> 00:02:49,300
+Schwarzschild radius, equal to two times the
+
+61
+00:02:49,300 --> 00:02:52,100
+gravitational constant times mass, divided by the
+
+62
+00:02:52,100 --> 00:02:54,900
+speed of light squared. Compress our Sun
+
+63
+00:02:54,900 --> 00:02:57,200
+to just three kilometers wide — or
+
+64
+00:02:57,200 --> 00:02:58,800
+crush the entire Earth down to the
+
+65
+00:02:58,800 --> 00:03:00,400
+size of a marble — and its
+
+66
+00:03:00,400 --> 00:03:02,500
+escape velocity exceeds the speed of light.
+
+67
+00:03:03,200 --> 00:03:12,910
+An event horizon is born. Now imagine
+
+68
+00:03:12,910 --> 00:03:16,010
+piloting a spacecraft straight toward a supermassive
+
+69
+00:03:16,010 --> 00:03:18,310
+black hole. Before you ever reach the
+
+70
+00:03:18,310 --> 00:03:21,010
+event horizon, at exactly one point five
+
+71
+00:03:21,010 --> 00:03:23,910
+times the Schwarzschild radius, you cross the
+
+72
+00:03:23,910 --> 00:03:27,610
+photon sphere. Here, gravity is so extreme
+
+73
+00:03:27,710 --> 00:03:30,110
+that light itself can orbit in unstable
+
+74
+00:03:30,110 --> 00:03:32,660
+circles. If you look sideways at the
+
+75
+00:03:32,610 --> 00:03:34,610
+photon sphere, you could literally see the
+
+76
+00:03:34,610 --> 00:03:37,010
+back of your own head, carried around
+
+77
+00:03:37,010 --> 00:03:38,710
+the black hole by looped beams of
+
+78
+00:03:38,710 --> 00:03:41,210
+light. To a friend watching you from
+
+79
+00:03:41,210 --> 00:03:43,710
+a safe distance, something eerie begins to
+
+80
+00:03:43,710 --> 00:03:47,010
+happen. According to general relativity, gravity slows
+
+81
+00:03:47,010 --> 00:03:49,010
+time. The closer you fall toward the
+
+82
+00:03:49,010 --> 00:03:51,510
+horizon, the slower your clock ticks relative
+
+83
+00:03:51,510 --> 00:03:54,010
+to theirs. Your radio signals stretch into
+
+84
+00:03:54,010 --> 00:03:56,910
+lower and lower frequencies, shifting from blue
+
+85
+00:03:56,910 --> 00:03:59,910
+to red to invisible infrared. From your
+
+86
+00:03:59,910 --> 00:04:02,910
+friend's perspective, you slow down, fade away,
+
+87
+00:04:03,110 --> 00:04:05,710
+and freeze forever like a photograph painted
+
+88
+00:04:05,710 --> 00:04:07,210
+onto the edge of the event horizon.
+
+89
+00:04:08,110 --> 00:04:10,410
+Yet from your own perspective, nothing freezes
+
+90
+00:04:10,410 --> 00:04:13,010
+at all. Your wristwatch ticks normally, and
+
+91
+00:04:13,010 --> 00:04:15,210
+for a supermassive black hole, you glide
+
+92
+00:04:15,210 --> 00:04:17,210
+right across the event horizon without even
+
+93
+00:04:17,210 --> 00:04:20,410
+feeling a jolt. Inside, space and time
+
+94
+00:04:20,410 --> 00:04:22,910
+trade roles. The center is no longer
+
+95
+00:04:22,910 --> 00:04:24,410
+a place in space you can steer
+
+96
+00:04:24,410 --> 00:04:26,610
+away from — it is an unavoidable
+
+97
+00:04:26,610 --> 00:04:28,710
+moment in your future, just like tomorrow.
+
+98
+00:04:29,510 --> 00:04:32,010
+As you plunge deeper, gravity pulls violently
+
+99
+00:04:32,010 --> 00:04:33,610
+harder on your feet than your head,
+
+100
+00:04:33,810 --> 00:04:36,310
+stretching you into a single-atom strand in
+
+101
+00:04:36,310 --> 00:04:40,910
+a process physicists literally call spaghettification. Real
+
+102
+00:04:40,910 --> 00:04:42,810
+black holes in our universe are not
+
+103
+00:04:42,810 --> 00:04:46,210
+static spheres — they spin at mind-bending
+
+104
+00:04:46,210 --> 00:04:50,410
+speeds. In nineteen sixty-three, New Zealand mathematician
+
+105
+00:04:50,410 --> 00:04:53,410
+Roy Kerr discovered the exact solution for
+
+106
+00:04:53,410 --> 00:04:56,410
+rotating black holes. A spinning black hole
+
+107
+00:04:56,410 --> 00:04:59,410
+drags the very fabric of space-time around
+
+108
+00:04:59,410 --> 00:05:01,310
+with it, like honey whipped by a
+
+109
+00:05:01,310 --> 00:05:04,310
+blender. Around its event horizon sits a
+
+110
+00:05:04,310 --> 00:05:07,410
+flattened region called the ergosphere, where nothing
+
+111
+00:05:07,410 --> 00:05:09,570
+in the universe can stand still —
+
+112
+00:05:09,570 --> 00:05:12,210
+space itself is forced to rotate faster
+
+113
+00:05:12,210 --> 00:05:16,210
+than light. In nineteen sixty-nine, Roger Penrose
+
+114
+00:05:16,210 --> 00:05:19,210
+realized you could steal rotational energy straight
+
+115
+00:05:19,210 --> 00:05:22,410
+out of the ergosphere. Nature does this
+
+116
+00:05:22,410 --> 00:05:25,710
+on a cosmic scale. Magnetic fields twisted
+
+117
+00:05:25,710 --> 00:05:28,810
+by a spinning supermassive black hole launch
+
+118
+00:05:28,810 --> 00:05:32,302
+twin relativistic jets of plasma at ninety-nine
+
+119
+00:05:32,302 --> 00:05:34,110
+point nine percent the speed of light.
+
+120
+00:05:35,010 --> 00:05:38,110
+These cosmic blowtorches shoot millions of light-years
+
+121
+00:05:38,110 --> 00:05:41,310
+into intergalactic space, shaping the birth and
+
+122
+00:05:41,310 --> 00:05:44,660
+death of entire galaxies. The scale of
+
+123
+00:05:44,610 --> 00:05:49,010
+these objects defies human intuition. Sagittarius A-star
+
+124
+00:05:49,010 --> 00:05:50,310
+at the heart of our Milky Way
+
+125
+00:05:50,510 --> 00:05:54,410
+weighs four point three million Suns. M87-star,
+
+126
+00:05:54,510 --> 00:05:56,310
+the first black hole ever imaged by
+
+127
+00:05:56,310 --> 00:05:59,143
+the Event Horizon Telescope, weighs six point
+
+128
+00:05:59,143 --> 00:06:01,810
+five billion Suns — its shadow could
+
+129
+00:06:01,810 --> 00:06:04,610
+swallow our entire Solar System several times
+
+130
+00:06:04,610 --> 00:06:07,619
+over. And then there is TON six
+
+131
+00:06:07,619 --> 00:06:11,210
+eighteen, an ultramassive quasar tipping the scales
+
+132
+00:06:11,210 --> 00:06:13,710
+at forty billion Suns — a single
+
+133
+00:06:13,710 --> 00:06:17,610
+gravitational titan heavier than entire small galaxies.
+
+134
+00:06:18,390 --> 00:06:21,190
+For half a century, physicists believed black
+
+135
+00:06:21,190 --> 00:06:23,990
+holes were completely black — forever silent,
+
+136
+00:06:24,090 --> 00:06:27,790
+forever growing. Then in nineteen seventy-four, Stephen
+
+137
+00:06:27,790 --> 00:06:31,390
+Hawking combined Einstein's curved space-time with quantum
+
+138
+00:06:31,390 --> 00:06:34,190
+field theory and shocked the world. Empty
+
+139
+00:06:34,190 --> 00:06:37,290
+space is never truly empty. Quantum fields
+
+140
+00:06:37,290 --> 00:06:40,790
+constantly jitter with fluctuating energy, creating fleeting
+
+141
+00:06:40,790 --> 00:06:43,490
+pairs of virtual particles and antiparticles that
+
+142
+00:06:43,490 --> 00:06:45,840
+pop into existence and annihilate in a
+
+143
+00:06:45,790 --> 00:06:48,190
+fraction of a second. Right at the
+
+144
+00:06:48,190 --> 00:06:50,490
+razor edge of an event horizon, those
+
+145
+00:06:50,490 --> 00:06:53,190
+pairs can be torn apart. One partner
+
+146
+00:06:53,190 --> 00:06:55,490
+falls inward with negative energy relative to
+
+147
+00:06:55,490 --> 00:06:57,890
+the outside universe, while the other escapes
+
+148
+00:06:57,890 --> 00:07:00,690
+into deep space as real radiation. To
+
+149
+00:07:00,690 --> 00:07:03,090
+conserve total energy, the black hole loses
+
+150
+00:07:03,090 --> 00:07:05,590
+a tiny fraction of its mass. This
+
+151
+00:07:05,590 --> 00:07:08,890
+faint thermal glow is Hawking radiation. Its
+
+152
+00:07:08,890 --> 00:07:11,890
+temperature is inversely proportional to mass: giant
+
+153
+00:07:11,890 --> 00:07:13,990
+black holes are colder than deep space,
+
+154
+00:07:14,190 --> 00:07:16,490
+while microscopic black holes blaze hotter than
+
+155
+00:07:16,490 --> 00:07:18,790
+any star before exploding in a flash
+
+156
+00:07:18,790 --> 00:07:21,190
+of gamma rays. And here lies the
+
+157
+00:07:21,190 --> 00:07:24,690
+ultimate paradox. In quantum mechanics, information can
+
+158
+00:07:24,690 --> 00:07:27,090
+never be truly destroyed. Burn a book
+
+159
+00:07:27,090 --> 00:07:29,590
+to ashes, and in principle, every photon
+
+160
+00:07:29,590 --> 00:07:32,290
+of smoke and heat still encodes every
+
+161
+00:07:32,290 --> 00:07:35,390
+word on every page. Yet Hawking's calculation
+
+162
+00:07:35,390 --> 00:07:38,490
+suggested his radiation is purely random thermal
+
+163
+00:07:38,490 --> 00:07:40,990
+noise — carrying zero memory of what
+
+164
+00:07:40,990 --> 00:07:42,890
+fell in. If a black hole swallows
+
+165
+00:07:42,890 --> 00:07:45,190
+a library, a planet, or a star
+
+166
+00:07:45,290 --> 00:07:47,790
+and then completely evaporates over trillions of
+
+167
+00:07:47,790 --> 00:07:50,290
+trillions of years, where did the quantum
+
+168
+00:07:50,290 --> 00:07:53,660
+information go? A breathtaking clue came from
+
+169
+00:07:53,660 --> 00:07:56,660
+Jacob Bekenstein and Stephen Hawking's entropy formula.
+
+170
+00:07:57,260 --> 00:07:59,060
+Normally, the amount of information you can
+
+171
+00:07:59,060 --> 00:08:00,760
+pack into a room scales with its
+
+172
+00:08:00,760 --> 00:08:03,560
+three-dimensional volume. Yet for a black hole,
+
+173
+00:08:03,660 --> 00:08:06,760
+its entropy — its maximum information capacity
+
+174
+00:08:06,760 --> 00:08:08,960
+— is proportional not to its volume,
+
+175
+00:08:09,060 --> 00:08:11,260
+but to the two-dimensional surface area of
+
+176
+00:08:11,260 --> 00:08:14,360
+its event horizon, measured in tiny Planck-sized
+
+177
+00:08:14,360 --> 00:08:18,460
+pixels. This astonishing discovery birthed the holographic
+
+178
+00:08:18,460 --> 00:08:21,160
+principle: the idea that everything inside a
+
+179
+00:08:21,160 --> 00:08:23,660
+three-dimensional volume of space might be completely
+
+180
+00:08:23,660 --> 00:08:26,760
+encoded on its two-dimensional boundary. Over the
+
+181
+00:08:26,760 --> 00:08:29,360
+past decade, a breakthrough in theoretical physics
+
+182
+00:08:29,360 --> 00:08:31,860
+began to crack the paradox open. By
+
+183
+00:08:31,860 --> 00:08:34,960
+applying quantum entanglement and subtle spacetime geometries
+
+184
+00:08:34,960 --> 00:08:38,060
+called quantum extremal islands, physicists derived the
+
+185
+00:08:38,160 --> 00:08:40,760
+Page curve — showing that information does
+
+186
+00:08:40,760 --> 00:08:44,260
+escape, hidden inside delicate quantum correlations woven
+
+187
+00:08:44,260 --> 00:08:47,960
+into Hawking radiation over immense timescales. A
+
+188
+00:08:47,960 --> 00:08:49,360
+stellar black hole takes ten to the
+
+189
+00:08:49,360 --> 00:08:52,760
+sixty-seven years to evaporate; a supermassive giant
+
+190
+00:08:52,760 --> 00:08:54,360
+takes ten to the one hundred years
+
+191
+00:08:54,360 --> 00:08:56,060
+— far longer than the current age
+
+192
+00:08:56,060 --> 00:08:58,460
+of the cosmos. Black holes are not
+
+193
+00:08:58,460 --> 00:09:01,360
+merely cosmic graveyards. They are nature's ultimate
+
+194
+00:09:01,360 --> 00:09:03,760
+laboratory, the one place in the universe
+
+195
+00:09:03,760 --> 00:09:06,460
+where Einstein's smooth geometry of gravity collides
+
+196
+00:09:06,460 --> 00:09:09,460
+head-on with the discrete, probabilistic world of
+
+197
+00:09:09,460 --> 00:09:12,660
+quantum mechanics. Solving their secrets may finally
+
+198
+00:09:12,660 --> 00:09:14,660
+hand us a unified theory of quantum
+
+199
+00:09:14,660 --> 00:09:17,460
+gravity. Which mystery of black holes fascinates
+
+200
+00:09:17,460 --> 00:09:19,760
+you the most — time dilation, the
+
+201
+00:09:19,760 --> 00:09:22,360
+holographic universe, or what lies beyond the
+
+202
+00:09:22,360 --> 00:09:24,860
+singularity? Share your thoughts in the comments,
+
+203
+00:09:25,060 --> 00:09:26,960
+and subscribe for more four-K journeys to
+
+204
+00:09:26,960 --> 00:09:28,060
+the frontiers of science.
