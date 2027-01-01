@@ -1,0 +1,1033 @@
+{
+  "act_id": "act5_embodied_robotics",
+  "act_title": "Act V: AI Enters the Physical World — Humanoid Robotics",
+  "duration": 98.04,
+  "words": [
+    {
+      "word": "For",
+      "start": 6.6,
+      "end": 6.65
+    },
+    {
+      "word": "decades,",
+      "start": 6.6,
+      "end": 7.3
+    },
+    {
+      "word": "robotics",
+      "start": 7.3,
+      "end": 7.9
+    },
+    {
+      "word": "lagged",
+      "start": 7.9,
+      "end": 8.4
+    },
+    {
+      "word": "far",
+      "start": 8.4,
+      "end": 8.6
+    },
+    {
+      "word": "behind",
+      "start": 8.6,
+      "end": 9.0
+    },
+    {
+      "word": "software",
+      "start": 9.0,
+      "end": 9.7
+    },
+    {
+      "word": "because",
+      "start": 9.9,
+      "end": 10.2
+    },
+    {
+      "word": "the",
+      "start": 10.2,
+      "end": 10.3
+    },
+    {
+      "word": "real",
+      "start": 10.3,
+      "end": 10.5
+    },
+    {
+      "word": "world",
+      "start": 10.5,
+      "end": 10.9
+    },
+    {
+      "word": "is",
+      "start": 10.9,
+      "end": 11.1
+    },
+    {
+      "word": "messy,",
+      "start": 11.1,
+      "end": 11.8
+    },
+    {
+      "word": "slippery,",
+      "start": 11.8,
+      "end": 12.4
+    },
+    {
+      "word": "and",
+      "start": 12.4,
+      "end": 12.7
+    },
+    {
+      "word": "unpredictable.",
+      "start": 12.7,
+      "end": 13.4
+    },
+    {
+      "word": "A",
+      "start": 14.0,
+      "end": 14.1
+    },
+    {
+      "word": "robot",
+      "start": 14.1,
+      "end": 14.5
+    },
+    {
+      "word": "arm",
+      "start": 14.5,
+      "end": 14.7
+    },
+    {
+      "word": "programmed",
+      "start": 14.7,
+      "end": 15.3
+    },
+    {
+      "word": "to",
+      "start": 15.3,
+      "end": 15.5
+    },
+    {
+      "word": "weld",
+      "start": 15.5,
+      "end": 15.9
+    },
+    {
+      "word": "one",
+      "start": 15.9,
+      "end": 16.2
+    },
+    {
+      "word": "car",
+      "start": 16.2,
+      "end": 16.5
+    },
+    {
+      "word": "door",
+      "start": 16.5,
+      "end": 17.0
+    },
+    {
+      "word": "failed",
+      "start": 17.2,
+      "end": 17.5
+    },
+    {
+      "word": "completely",
+      "start": 17.5,
+      "end": 18.3
+    },
+    {
+      "word": "if",
+      "start": 18.3,
+      "end": 18.5
+    },
+    {
+      "word": "a",
+      "start": 18.5,
+      "end": 18.55
+    },
+    {
+      "word": "bolt",
+      "start": 18.5,
+      "end": 18.8
+    },
+    {
+      "word": "shifted",
+      "start": 18.8,
+      "end": 19.2
+    },
+    {
+      "word": "by",
+      "start": 19.2,
+      "end": 19.4
+    },
+    {
+      "word": "three",
+      "start": 19.4,
+      "end": 19.9
+    },
+    {
+      "word": "millimeters.",
+      "start": 19.9,
+      "end": 21.2
+    },
+    {
+      "word": "In",
+      "start": 21.2,
+      "end": 21.3
+    },
+    {
+      "word": "twenty",
+      "start": 21.3,
+      "end": 21.82
+    },
+    {
+      "word": "twenty-six,",
+      "start": 21.82,
+      "end": 22.6
+    },
+    {
+      "word": "vision-language-action",
+      "start": 22.6,
+      "end": 24.1
+    },
+    {
+      "word": "models",
+      "start": 24.1,
+      "end": 24.6
+    },
+    {
+      "word": "shattered",
+      "start": 24.6,
+      "end": 25.2
+    },
+    {
+      "word": "that",
+      "start": 25.2,
+      "end": 25.3
+    },
+    {
+      "word": "rigidity.",
+      "start": 25.3,
+      "end": 25.9
+    },
+    {
+      "word": "By",
+      "start": 26.4,
+      "end": 26.6
+    },
+    {
+      "word": "feeding",
+      "start": 26.6,
+      "end": 26.9
+    },
+    {
+      "word": "raw",
+      "start": 26.9,
+      "end": 27.2
+    },
+    {
+      "word": "camera",
+      "start": 27.2,
+      "end": 27.6
+    },
+    {
+      "word": "streams",
+      "start": 27.6,
+      "end": 28.1
+    },
+    {
+      "word": "and",
+      "start": 28.1,
+      "end": 28.3
+    },
+    {
+      "word": "natural-language",
+      "start": 28.3,
+      "end": 29.1
+    },
+    {
+      "word": "goals",
+      "start": 29.1,
+      "end": 29.5
+    },
+    {
+      "word": "directly",
+      "start": 29.5,
+      "end": 30.1
+    },
+    {
+      "word": "into",
+      "start": 30.1,
+      "end": 30.4
+    },
+    {
+      "word": "unified",
+      "start": 30.4,
+      "end": 31.0
+    },
+    {
+      "word": "neural",
+      "start": 31.0,
+      "end": 31.3
+    },
+    {
+      "word": "policies,",
+      "start": 31.3,
+      "end": 32.0
+    },
+    {
+      "word": "robots",
+      "start": 32.5,
+      "end": 32.8
+    },
+    {
+      "word": "began",
+      "start": 32.8,
+      "end": 33.2
+    },
+    {
+      "word": "generalizing",
+      "start": 33.2,
+      "end": 34.1
+    },
+    {
+      "word": "to",
+      "start": 34.1,
+      "end": 34.3
+    },
+    {
+      "word": "unfamiliar",
+      "start": 34.3,
+      "end": 35.0
+    },
+    {
+      "word": "objects,",
+      "start": 35.0,
+      "end": 35.6
+    },
+    {
+      "word": "folding",
+      "start": 35.8,
+      "end": 36.1
+    },
+    {
+      "word": "wrinkled",
+      "start": 36.1,
+      "end": 36.5
+    },
+    {
+      "word": "laundry,",
+      "start": 36.5,
+      "end": 37.1
+    },
+    {
+      "word": "sorting",
+      "start": 37.2,
+      "end": 37.6
+    },
+    {
+      "word": "irregular",
+      "start": 37.6,
+      "end": 38.1
+    },
+    {
+      "word": "warehouse",
+      "start": 38.1,
+      "end": 38.6
+    },
+    {
+      "word": "bins,",
+      "start": 38.6,
+      "end": 39.0
+    },
+    {
+      "word": "and",
+      "start": 39.2,
+      "end": 39.4
+    },
+    {
+      "word": "recovering",
+      "start": 39.4,
+      "end": 40.0
+    },
+    {
+      "word": "gracefully",
+      "start": 40.0,
+      "end": 40.7
+    },
+    {
+      "word": "when",
+      "start": 40.7,
+      "end": 40.9
+    },
+    {
+      "word": "an",
+      "start": 40.9,
+      "end": 41.0
+    },
+    {
+      "word": "item",
+      "start": 41.0,
+      "end": 41.3
+    },
+    {
+      "word": "slipped",
+      "start": 41.3,
+      "end": 41.6
+    },
+    {
+      "word": "from",
+      "start": 41.6,
+      "end": 41.8
+    },
+    {
+      "word": "their",
+      "start": 41.8,
+      "end": 42.0
+    },
+    {
+      "word": "grip.",
+      "start": 42.0,
+      "end": 42.3
+    },
+    {
+      "word": "The",
+      "start": 42.9,
+      "end": 43.0
+    },
+    {
+      "word": "secret",
+      "start": 43.0,
+      "end": 43.4
+    },
+    {
+      "word": "sauce",
+      "start": 43.4,
+      "end": 43.9
+    },
+    {
+      "word": "was",
+      "start": 44.0,
+      "end": 44.2
+    },
+    {
+      "word": "simulation-to-reality",
+      "start": 44.2,
+      "end": 45.6
+    },
+    {
+      "word": "transfer",
+      "start": 45.6,
+      "end": 46.3
+    },
+    {
+      "word": "powered",
+      "start": 46.5,
+      "end": 46.9
+    },
+    {
+      "word": "by",
+      "start": 46.9,
+      "end": 47.1
+    },
+    {
+      "word": "GPU",
+      "start": 47.1,
+      "end": 47.7
+    },
+    {
+      "word": "physics",
+      "start": 47.7,
+      "end": 48.1
+    },
+    {
+      "word": "engines",
+      "start": 48.1,
+      "end": 48.6
+    },
+    {
+      "word": "and",
+      "start": 48.6,
+      "end": 48.8
+    },
+    {
+      "word": "neural",
+      "start": 48.8,
+      "end": 49.1
+    },
+    {
+      "word": "world",
+      "start": 49.1,
+      "end": 49.4
+    },
+    {
+      "word": "models.",
+      "start": 49.4,
+      "end": 49.8
+    },
+    {
+      "word": "A",
+      "start": 50.4,
+      "end": 50.5
+    },
+    {
+      "word": "humanoid",
+      "start": 50.5,
+      "end": 51.0
+    },
+    {
+      "word": "robot",
+      "start": 51.0,
+      "end": 51.4
+    },
+    {
+      "word": "can",
+      "start": 51.4,
+      "end": 51.6
+    },
+    {
+      "word": "now",
+      "start": 51.6,
+      "end": 51.8
+    },
+    {
+      "word": "practice",
+      "start": 51.8,
+      "end": 52.3
+    },
+    {
+      "word": "ten",
+      "start": 52.3,
+      "end": 52.573
+    },
+    {
+      "word": "thousand",
+      "start": 52.573,
+      "end": 53.3
+    },
+    {
+      "word": "years",
+      "start": 53.3,
+      "end": 53.6
+    },
+    {
+      "word": "of",
+      "start": 53.6,
+      "end": 53.8
+    },
+    {
+      "word": "walking,",
+      "start": 53.8,
+      "end": 54.5
+    },
+    {
+      "word": "balancing,",
+      "start": 54.5,
+      "end": 55.2
+    },
+    {
+      "word": "and",
+      "start": 55.2,
+      "end": 55.4
+    },
+    {
+      "word": "delicate",
+      "start": 55.4,
+      "end": 56.1
+    },
+    {
+      "word": "two-handed",
+      "start": 56.1,
+      "end": 56.7
+    },
+    {
+      "word": "manipulation",
+      "start": 56.7,
+      "end": 57.5
+    },
+    {
+      "word": "inside",
+      "start": 57.7,
+      "end": 58.1
+    },
+    {
+      "word": "accelerated",
+      "start": 58.1,
+      "end": 58.9
+    },
+    {
+      "word": "GPU",
+      "start": 58.9,
+      "end": 59.4
+    },
+    {
+      "word": "simulations",
+      "start": 59.4,
+      "end": 60.2
+    },
+    {
+      "word": "over",
+      "start": 60.2,
+      "end": 60.5
+    },
+    {
+      "word": "a",
+      "start": 60.5,
+      "end": 60.6
+    },
+    {
+      "word": "single",
+      "start": 60.6,
+      "end": 61.1
+    },
+    {
+      "word": "weekend",
+      "start": 61.1,
+      "end": 61.6
+    },
+    {
+      "word": "—",
+      "start": 61.6,
+      "end": 62.175
+    },
+    {
+      "word": "then",
+      "start": 62.175,
+      "end": 62.4
+    },
+    {
+      "word": "download",
+      "start": 62.6,
+      "end": 63.1
+    },
+    {
+      "word": "those",
+      "start": 63.1,
+      "end": 63.4
+    },
+    {
+      "word": "trained",
+      "start": 63.4,
+      "end": 63.7
+    },
+    {
+      "word": "weights",
+      "start": 63.7,
+      "end": 64.0
+    },
+    {
+      "word": "into",
+      "start": 64.0,
+      "end": 64.2
+    },
+    {
+      "word": "physical",
+      "start": 64.2,
+      "end": 64.6
+    },
+    {
+      "word": "actuators",
+      "start": 64.6,
+      "end": 65.2
+    },
+    {
+      "word": "on",
+      "start": 65.2,
+      "end": 65.4
+    },
+    {
+      "word": "Monday",
+      "start": 65.4,
+      "end": 65.7
+    },
+    {
+      "word": "morning",
+      "start": 65.7,
+      "end": 66.1
+    },
+    {
+      "word": "and",
+      "start": 66.5,
+      "end": 66.6
+    },
+    {
+      "word": "walk",
+      "start": 66.6,
+      "end": 66.9
+    },
+    {
+      "word": "smoothly",
+      "start": 66.9,
+      "end": 67.5
+    },
+    {
+      "word": "across",
+      "start": 67.5,
+      "end": 67.9
+    },
+    {
+      "word": "uneven",
+      "start": 67.9,
+      "end": 68.3
+    },
+    {
+      "word": "concrete.",
+      "start": 68.3,
+      "end": 68.8
+    },
+    {
+      "word": "By",
+      "start": 69.3,
+      "end": 69.5
+    },
+    {
+      "word": "late",
+      "start": 69.5,
+      "end": 69.7
+    },
+    {
+      "word": "twenty",
+      "start": 69.7,
+      "end": 70.22
+    },
+    {
+      "word": "twenty-six,",
+      "start": 70.22,
+      "end": 71.0
+    },
+    {
+      "word": "general-purpose",
+      "start": 71.0,
+      "end": 71.7
+    },
+    {
+      "word": "humanoids",
+      "start": 71.7,
+      "end": 72.4
+    },
+    {
+      "word": "moved",
+      "start": 72.4,
+      "end": 72.7
+    },
+    {
+      "word": "out",
+      "start": 72.7,
+      "end": 72.8
+    },
+    {
+      "word": "of",
+      "start": 72.8,
+      "end": 72.9
+    },
+    {
+      "word": "staged",
+      "start": 72.9,
+      "end": 73.4
+    },
+    {
+      "word": "demo",
+      "start": 73.4,
+      "end": 73.8
+    },
+    {
+      "word": "videos",
+      "start": 73.8,
+      "end": 74.2
+    },
+    {
+      "word": "into",
+      "start": 74.2,
+      "end": 74.5
+    },
+    {
+      "word": "paid",
+      "start": 74.5,
+      "end": 74.9
+    },
+    {
+      "word": "pilot",
+      "start": 74.9,
+      "end": 75.4
+    },
+    {
+      "word": "fleets",
+      "start": 75.4,
+      "end": 75.7
+    },
+    {
+      "word": "inside",
+      "start": 75.7,
+      "end": 76.2
+    },
+    {
+      "word": "automotive",
+      "start": 76.2,
+      "end": 76.7
+    },
+    {
+      "word": "factories,",
+      "start": 76.7,
+      "end": 77.4
+    },
+    {
+      "word": "logistics",
+      "start": 77.6,
+      "end": 78.0
+    },
+    {
+      "word": "centers,",
+      "start": 78.0,
+      "end": 78.5
+    },
+    {
+      "word": "and",
+      "start": 78.5,
+      "end": 78.7
+    },
+    {
+      "word": "semiconductor",
+      "start": 78.7,
+      "end": 79.4
+    },
+    {
+      "word": "fabs.",
+      "start": 79.4,
+      "end": 79.7
+    },
+    {
+      "word": "They",
+      "start": 80.3,
+      "end": 80.4
+    },
+    {
+      "word": "are",
+      "start": 80.4,
+      "end": 80.5
+    },
+    {
+      "word": "not",
+      "start": 80.5,
+      "end": 80.8
+    },
+    {
+      "word": "yet",
+      "start": 80.8,
+      "end": 81.0
+    },
+    {
+      "word": "folding",
+      "start": 81.0,
+      "end": 81.4
+    },
+    {
+      "word": "every",
+      "start": 81.4,
+      "end": 81.8
+    },
+    {
+      "word": "sock",
+      "start": 81.8,
+      "end": 82.2
+    },
+    {
+      "word": "in",
+      "start": 82.2,
+      "end": 82.4
+    },
+    {
+      "word": "every",
+      "start": 82.4,
+      "end": 82.9
+    },
+    {
+      "word": "suburban",
+      "start": 82.9,
+      "end": 83.4
+    },
+    {
+      "word": "living",
+      "start": 83.4,
+      "end": 83.7
+    },
+    {
+      "word": "room",
+      "start": 83.7,
+      "end": 84.0
+    },
+    {
+      "word": "—",
+      "start": 84.0,
+      "end": 84.443
+    },
+    {
+      "word": "battery",
+      "start": 84.443,
+      "end": 84.7
+    },
+    {
+      "word": "density,",
+      "start": 84.7,
+      "end": 85.4
+    },
+    {
+      "word": "tactile",
+      "start": 85.4,
+      "end": 86.0
+    },
+    {
+      "word": "fingertips,",
+      "start": 86.0,
+      "end": 86.7
+    },
+    {
+      "word": "and",
+      "start": 86.7,
+      "end": 86.9
+    },
+    {
+      "word": "unit",
+      "start": 86.9,
+      "end": 87.2
+    },
+    {
+      "word": "cost",
+      "start": 87.2,
+      "end": 87.6
+    },
+    {
+      "word": "still",
+      "start": 87.6,
+      "end": 87.9
+    },
+    {
+      "word": "have",
+      "start": 87.9,
+      "end": 88.1
+    },
+    {
+      "word": "hills",
+      "start": 88.1,
+      "end": 88.4
+    },
+    {
+      "word": "to",
+      "start": 88.4,
+      "end": 88.5
+    },
+    {
+      "word": "climb",
+      "start": 88.5,
+      "end": 88.9
+    },
+    {
+      "word": "—",
+      "start": 88.9,
+      "end": 89.567
+    },
+    {
+      "word": "yet",
+      "start": 89.567,
+      "end": 89.7
+    },
+    {
+      "word": "the",
+      "start": 89.7,
+      "end": 89.8
+    },
+    {
+      "word": "trajectory",
+      "start": 89.8,
+      "end": 90.4
+    },
+    {
+      "word": "is",
+      "start": 90.4,
+      "end": 90.5
+    },
+    {
+      "word": "unmistakable.",
+      "start": 90.5,
+      "end": 91.2
+    },
+    {
+      "word": "Intelligence",
+      "start": 91.8,
+      "end": 92.5
+    },
+    {
+      "word": "is",
+      "start": 92.5,
+      "end": 92.7
+    },
+    {
+      "word": "no",
+      "start": 92.7,
+      "end": 92.9
+    },
+    {
+      "word": "longer",
+      "start": 92.9,
+      "end": 93.3
+    },
+    {
+      "word": "trapped",
+      "start": 93.3,
+      "end": 93.7
+    },
+    {
+      "word": "behind",
+      "start": 93.7,
+      "end": 94.0
+    },
+    {
+      "word": "glass",
+      "start": 94.0,
+      "end": 94.4
+    },
+    {
+      "word": "screens;",
+      "start": 94.4,
+      "end": 94.9
+    },
+    {
+      "word": "it",
+      "start": 95.45,
+      "end": 95.5
+    },
+    {
+      "word": "is",
+      "start": 95.5,
+      "end": 95.6
+    },
+    {
+      "word": "growing",
+      "start": 95.6,
+      "end": 95.9
+    },
+    {
+      "word": "hands,",
+      "start": 95.9,
+      "end": 96.5
+    },
+    {
+      "word": "eyes,",
+      "start": 96.8,
+      "end": 97.3
+    },
+    {
+      "word": "and",
+      "start": 97.5,
+      "end": 97.7
+    },
+    {
+      "word": "legs.",
+      "start": 97.7,
+      "end": 98.0
+    }
+  ],
+  "exact_ts": true
+}

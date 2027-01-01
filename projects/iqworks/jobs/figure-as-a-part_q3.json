@@ -1,0 +1,20 @@
+{
+  "id": "figure-as-a-part_q3",
+  "type": "auto",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "random",
+  "question": "Find out the alternative figure which contains figure (X) as its part.(X)                (1)         (2)         (3)        (4)image_type",
+  "options": [
+    "2",
+    "1",
+    "4",
+    "3"
+  ],
+  "answer_index": 3,
+  "think_seconds": 15,
+  "sourceImage": "figure-as-a-part_q3.png",
+  "firestoreQuestionId": "figure-as-a-part_q3",
+  "verified": false,
+  "computedCount": 0,
+  "updatedAt": 1798720114084
+}

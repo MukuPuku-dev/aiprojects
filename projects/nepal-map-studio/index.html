@@ -1262,7 +1262,7 @@
         topHudEl.style.top = `${pos.topHudY}px`;
         topHudEl.style.display = (!story || story.show_top_hud !== false) ? '' : 'none';
       }
-      const showTopCard = !story || story.show_top_card !== false;
+      const showTopCard = !story || story.show_top_card !== false; const bp = document.querySelector('.brand-pill'); if (bp) bp.style.display = (story && story.show_brand_pill === false) ? 'none' : '';
       if (heroEl) {
         heroEl.style.top = `${pos.cardTopY + 6}px`;
         heroEl.style.display = showTopCard ? '' : 'none';

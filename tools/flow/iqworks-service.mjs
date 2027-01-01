@@ -1802,7 +1802,12 @@ function cleanQuestionText(raw) {
 function buildIqNarrationScripts(job, validation) {
   const qtype = validation?.type || job?.type || 'triangle_count';
   const hook = cleanQuestionText(resolveIqHook(job?.hook)) || 'Can you solve this IQ problem?';
-  const question = cleanQuestionText(job?.question || 'How many triangles?') || 'How many triangles?';
+  let question = cleanQuestionText(job?.question || 'How many triangles?') || 'How many triangles?';
+  const qLow = `${question} ${job?.category || ''} ${job?.id || ''}`.toLowerCase();
+  const isEmbedded = qtype === 'step_explainer' && (qLow.includes('contains') || qLow.includes('embedded') || qLow.includes('figure as a part'));
+  if (isEmbedded) {
+    question = 'Which figure contains X?';
+  }
   const think = Number(job?.think_seconds) || 15;
   const groups = validation?.groups || [];
   const ansLetter = validation?.answer_letter || 'B';
@@ -1812,7 +1817,7 @@ function buildIqNarrationScripts(job, validation) {
 
   const cues = [
     { cue: 'intro', text: `${hook} ${question} Pause the video if you need more time!` },
-    { cue: 'time_up', text: qtype === 'triangle_count' ? `Time's up! Let's count them, size by size.` : `Time's up! Let's solve it step by step.` },
+    { cue: 'time_up', text: isEmbedded ? `Time's up! Watch closely.` : (qtype === 'triangle_count' ? `Time's up! Let's count them, size by size.` : `Time's up! Let's solve it step by step.`) },
   ];
 
   if (qtype === 'pattern_grid') {
@@ -1877,6 +1882,17 @@ function buildIqNarrationScripts(job, validation) {
     cues.push({
       cue: 'answer',
       text: `The missing value is ${ansLetter}, ${ansVal}! How fast were you? Comment below, and thank you!`,
+    });
+  } else if (isEmbedded) {
+    // Embedded Figures: NO boring "Step 1 / Step 2" guide — jump straight to the single X-Ray reveal!
+    const lastStep = (validation.steps || []).slice(-1)[0];
+    const proofTxt = lastStep?.detail
+      ? lastStep.detail
+      : `The hidden shape fits right inside ${ansSpoken}!`;
+    cues.push({ cue: 'group_1', text: proofTxt });
+    cues.push({
+      cue: 'answer',
+      text: `The correct answer is ${ansSpoken}! Did you get it right? Thank you for watching!`,
     });
   } else {
     (validation.steps || []).forEach((s, idx) => cues.push({ cue: `group_${idx + 1}`, text: `${s.title}. ${s.detail}` }));

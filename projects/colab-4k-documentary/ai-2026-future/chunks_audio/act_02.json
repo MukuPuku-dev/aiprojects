@@ -1,0 +1,1308 @@
+{
+  "act_id": "act2_reasoning_scaling",
+  "act_title": "Act II: The Second Scaling Law — Test-Time Reasoning",
+  "duration": 100.59,
+  "words": [
+    {
+      "word": "For",
+      "start": 5.7,
+      "end": 5.8
+    },
+    {
+      "word": "years,",
+      "start": 5.8,
+      "end": 6.4
+    },
+    {
+      "word": "AI",
+      "start": 6.4,
+      "end": 6.7
+    },
+    {
+      "word": "progress",
+      "start": 6.7,
+      "end": 7.3
+    },
+    {
+      "word": "followed",
+      "start": 7.3,
+      "end": 7.7
+    },
+    {
+      "word": "one",
+      "start": 7.7,
+      "end": 8.0
+    },
+    {
+      "word": "simple",
+      "start": 8.0,
+      "end": 8.4
+    },
+    {
+      "word": "recipe",
+      "start": 8.4,
+      "end": 8.8
+    },
+    {
+      "word": "called",
+      "start": 8.9,
+      "end": 9.2
+    },
+    {
+      "word": "pre-training",
+      "start": 9.2,
+      "end": 10.0
+    },
+    {
+      "word": "scaling:",
+      "start": 10.0,
+      "end": 10.6
+    },
+    {
+      "word": "feed",
+      "start": 10.85,
+      "end": 11.0
+    },
+    {
+      "word": "a",
+      "start": 11.0,
+      "end": 11.1
+    },
+    {
+      "word": "massive",
+      "start": 11.1,
+      "end": 11.7
+    },
+    {
+      "word": "neural",
+      "start": 11.7,
+      "end": 12.0
+    },
+    {
+      "word": "network",
+      "start": 12.0,
+      "end": 12.4
+    },
+    {
+      "word": "more",
+      "start": 12.4,
+      "end": 12.8
+    },
+    {
+      "word": "internet",
+      "start": 12.8,
+      "end": 13.2
+    },
+    {
+      "word": "text",
+      "start": 13.2,
+      "end": 13.5
+    },
+    {
+      "word": "and",
+      "start": 13.5,
+      "end": 13.6
+    },
+    {
+      "word": "more",
+      "start": 13.6,
+      "end": 13.9
+    },
+    {
+      "word": "GPU",
+      "start": 13.9,
+      "end": 14.4
+    },
+    {
+      "word": "compute,",
+      "start": 14.4,
+      "end": 15.1
+    },
+    {
+      "word": "and",
+      "start": 15.1,
+      "end": 15.3
+    },
+    {
+      "word": "it",
+      "start": 15.3,
+      "end": 15.4
+    },
+    {
+      "word": "steadily",
+      "start": 15.4,
+      "end": 15.8
+    },
+    {
+      "word": "gets",
+      "start": 15.8,
+      "end": 16.0
+    },
+    {
+      "word": "smarter.",
+      "start": 16.0,
+      "end": 16.4
+    },
+    {
+      "word": "By",
+      "start": 17.0,
+      "end": 17.1
+    },
+    {
+      "word": "late",
+      "start": 17.1,
+      "end": 17.3
+    },
+    {
+      "word": "twenty",
+      "start": 17.3,
+      "end": 17.637
+    },
+    {
+      "word": "twenty-four,",
+      "start": 17.637,
+      "end": 18.2
+    },
+    {
+      "word": "critics",
+      "start": 18.2,
+      "end": 18.6
+    },
+    {
+      "word": "predicted",
+      "start": 18.6,
+      "end": 19.0
+    },
+    {
+      "word": "a",
+      "start": 19.0,
+      "end": 19.1
+    },
+    {
+      "word": "wall.",
+      "start": 19.1,
+      "end": 19.5
+    },
+    {
+      "word": "Humanity",
+      "start": 20.0,
+      "end": 20.3
+    },
+    {
+      "word": "was",
+      "start": 20.3,
+      "end": 20.5
+    },
+    {
+      "word": "running",
+      "start": 20.5,
+      "end": 20.8
+    },
+    {
+      "word": "out",
+      "start": 20.8,
+      "end": 21.0
+    },
+    {
+      "word": "of",
+      "start": 21.0,
+      "end": 21.1
+    },
+    {
+      "word": "high-quality",
+      "start": 21.1,
+      "end": 21.9
+    },
+    {
+      "word": "public",
+      "start": 21.9,
+      "end": 22.3
+    },
+    {
+      "word": "text",
+      "start": 22.3,
+      "end": 22.8
+    },
+    {
+      "word": "on",
+      "start": 22.8,
+      "end": 22.85
+    },
+    {
+      "word": "the",
+      "start": 22.8,
+      "end": 23.0
+    },
+    {
+      "word": "open",
+      "start": 23.0,
+      "end": 23.3
+    },
+    {
+      "word": "web.",
+      "start": 23.3,
+      "end": 23.8
+    },
+    {
+      "word": "If",
+      "start": 24.0,
+      "end": 24.1
+    },
+    {
+      "word": "you",
+      "start": 24.1,
+      "end": 24.2
+    },
+    {
+      "word": "cannot",
+      "start": 24.2,
+      "end": 24.5
+    },
+    {
+      "word": "scrape",
+      "start": 24.5,
+      "end": 24.9
+    },
+    {
+      "word": "ten",
+      "start": 24.9,
+      "end": 25.2
+    },
+    {
+      "word": "times",
+      "start": 25.2,
+      "end": 25.5
+    },
+    {
+      "word": "more",
+      "start": 25.5,
+      "end": 25.7
+    },
+    {
+      "word": "internet,",
+      "start": 25.7,
+      "end": 26.3
+    },
+    {
+      "word": "how",
+      "start": 26.5,
+      "end": 26.6
+    },
+    {
+      "word": "do",
+      "start": 26.6,
+      "end": 26.7
+    },
+    {
+      "word": "you",
+      "start": 26.7,
+      "end": 26.8
+    },
+    {
+      "word": "make",
+      "start": 26.8,
+      "end": 27.1
+    },
+    {
+      "word": "AI",
+      "start": 27.1,
+      "end": 27.5
+    },
+    {
+      "word": "ten",
+      "start": 27.5,
+      "end": 27.8
+    },
+    {
+      "word": "times",
+      "start": 27.8,
+      "end": 28.1
+    },
+    {
+      "word": "smarter?",
+      "start": 28.1,
+      "end": 28.5
+    },
+    {
+      "word": "The",
+      "start": 29.2,
+      "end": 29.3
+    },
+    {
+      "word": "answer",
+      "start": 29.3,
+      "end": 29.6
+    },
+    {
+      "word": "that",
+      "start": 29.6,
+      "end": 29.8
+    },
+    {
+      "word": "reshaped",
+      "start": 29.8,
+      "end": 30.3
+    },
+    {
+      "word": "twenty",
+      "start": 30.3,
+      "end": 30.7
+    },
+    {
+      "word": "twenty-six",
+      "start": 30.7,
+      "end": 31.3
+    },
+    {
+      "word": "came",
+      "start": 31.3,
+      "end": 31.6
+    },
+    {
+      "word": "from",
+      "start": 31.6,
+      "end": 31.8
+    },
+    {
+      "word": "flipping",
+      "start": 31.8,
+      "end": 32.2
+    },
+    {
+      "word": "the",
+      "start": 32.2,
+      "end": 32.3
+    },
+    {
+      "word": "problem",
+      "start": 32.3,
+      "end": 32.7
+    },
+    {
+      "word": "completely",
+      "start": 32.7,
+      "end": 33.3
+    },
+    {
+      "word": "upside",
+      "start": 33.3,
+      "end": 33.7
+    },
+    {
+      "word": "down.",
+      "start": 33.7,
+      "end": 34.0
+    },
+    {
+      "word": "Instead",
+      "start": 34.6,
+      "end": 34.9
+    },
+    {
+      "word": "of",
+      "start": 34.9,
+      "end": 35.0
+    },
+    {
+      "word": "only",
+      "start": 35.0,
+      "end": 35.3
+    },
+    {
+      "word": "spending",
+      "start": 35.3,
+      "end": 35.7
+    },
+    {
+      "word": "compute",
+      "start": 35.7,
+      "end": 36.2
+    },
+    {
+      "word": "while",
+      "start": 36.2,
+      "end": 36.4
+    },
+    {
+      "word": "training",
+      "start": 36.4,
+      "end": 36.8
+    },
+    {
+      "word": "the",
+      "start": 36.8,
+      "end": 36.9
+    },
+    {
+      "word": "model",
+      "start": 36.9,
+      "end": 37.2
+    },
+    {
+      "word": "once,",
+      "start": 37.2,
+      "end": 37.8
+    },
+    {
+      "word": "frontier",
+      "start": 38.05,
+      "end": 38.4
+    },
+    {
+      "word": "labs",
+      "start": 38.5,
+      "end": 38.8
+    },
+    {
+      "word": "discovered",
+      "start": 38.8,
+      "end": 39.4
+    },
+    {
+      "word": "test-time",
+      "start": 39.4,
+      "end": 40.0
+    },
+    {
+      "word": "scaling",
+      "start": 40.0,
+      "end": 40.7
+    },
+    {
+      "word": "—",
+      "start": 40.7,
+      "end": 41.0
+    },
+    {
+      "word": "giving",
+      "start": 41.0,
+      "end": 41.3
+    },
+    {
+      "word": "AI",
+      "start": 41.3,
+      "end": 41.6
+    },
+    {
+      "word": "the",
+      "start": 41.6,
+      "end": 41.7
+    },
+    {
+      "word": "freedom",
+      "start": 41.7,
+      "end": 42.0
+    },
+    {
+      "word": "to",
+      "start": 42.0,
+      "end": 42.2
+    },
+    {
+      "word": "think",
+      "start": 42.2,
+      "end": 42.5
+    },
+    {
+      "word": "longer",
+      "start": 42.5,
+      "end": 43.0
+    },
+    {
+      "word": "at",
+      "start": 43.0,
+      "end": 43.1
+    },
+    {
+      "word": "the",
+      "start": 43.1,
+      "end": 43.2
+    },
+    {
+      "word": "moment",
+      "start": 43.2,
+      "end": 43.5
+    },
+    {
+      "word": "you",
+      "start": 43.5,
+      "end": 43.6
+    },
+    {
+      "word": "ask",
+      "start": 43.6,
+      "end": 43.9
+    },
+    {
+      "word": "a",
+      "start": 43.9,
+      "end": 43.95
+    },
+    {
+      "word": "hard",
+      "start": 43.9,
+      "end": 44.2
+    },
+    {
+      "word": "question.",
+      "start": 44.2,
+      "end": 44.7
+    },
+    {
+      "word": "Using",
+      "start": 45.3,
+      "end": 45.6
+    },
+    {
+      "word": "large-scale",
+      "start": 45.6,
+      "end": 46.2
+    },
+    {
+      "word": "reinforcement",
+      "start": 46.2,
+      "end": 46.9
+    },
+    {
+      "word": "learning",
+      "start": 46.9,
+      "end": 47.2
+    },
+    {
+      "word": "over",
+      "start": 47.2,
+      "end": 47.5
+    },
+    {
+      "word": "verifiable",
+      "start": 47.5,
+      "end": 48.1
+    },
+    {
+      "word": "domains",
+      "start": 48.1,
+      "end": 48.6
+    },
+    {
+      "word": "like",
+      "start": 48.6,
+      "end": 48.8
+    },
+    {
+      "word": "mathematics,",
+      "start": 48.8,
+      "end": 49.6
+    },
+    {
+      "word": "formal",
+      "start": 49.6,
+      "end": 50.0
+    },
+    {
+      "word": "proofs,",
+      "start": 50.0,
+      "end": 50.5
+    },
+    {
+      "word": "and",
+      "start": 50.5,
+      "end": 50.6
+    },
+    {
+      "word": "real",
+      "start": 50.6,
+      "end": 50.9
+    },
+    {
+      "word": "code",
+      "start": 50.9,
+      "end": 51.2
+    },
+    {
+      "word": "execution,",
+      "start": 51.2,
+      "end": 51.8
+    },
+    {
+      "word": "models",
+      "start": 52.1,
+      "end": 52.5
+    },
+    {
+      "word": "learned",
+      "start": 52.5,
+      "end": 52.8
+    },
+    {
+      "word": "how",
+      "start": 52.8,
+      "end": 53.0
+    },
+    {
+      "word": "to",
+      "start": 53.0,
+      "end": 53.1
+    },
+    {
+      "word": "branch",
+      "start": 53.1,
+      "end": 53.5
+    },
+    {
+      "word": "hypotheses,",
+      "start": 53.5,
+      "end": 54.4
+    },
+    {
+      "word": "catch",
+      "start": 54.6,
+      "end": 54.9
+    },
+    {
+      "word": "their",
+      "start": 54.9,
+      "end": 55.1
+    },
+    {
+      "word": "own",
+      "start": 55.1,
+      "end": 55.2
+    },
+    {
+      "word": "mistakes,",
+      "start": 55.2,
+      "end": 55.9
+    },
+    {
+      "word": "backtrack",
+      "start": 56.1,
+      "end": 56.7
+    },
+    {
+      "word": "from",
+      "start": 56.7,
+      "end": 56.8
+    },
+    {
+      "word": "dead",
+      "start": 56.8,
+      "end": 57.1
+    },
+    {
+      "word": "ends,",
+      "start": 57.1,
+      "end": 57.5
+    },
+    {
+      "word": "and",
+      "start": 57.6,
+      "end": 57.8
+    },
+    {
+      "word": "self-verify",
+      "start": 57.8,
+      "end": 58.7
+    },
+    {
+      "word": "answers",
+      "start": 58.7,
+      "end": 59.1
+    },
+    {
+      "word": "before",
+      "start": 59.1,
+      "end": 59.5
+    },
+    {
+      "word": "ever",
+      "start": 59.5,
+      "end": 59.8
+    },
+    {
+      "word": "speaking",
+      "start": 59.8,
+      "end": 60.2
+    },
+    {
+      "word": "a",
+      "start": 60.2,
+      "end": 60.25
+    },
+    {
+      "word": "word.",
+      "start": 60.2,
+      "end": 60.6
+    },
+    {
+      "word": "Just",
+      "start": 61.3,
+      "end": 61.5
+    },
+    {
+      "word": "as",
+      "start": 61.5,
+      "end": 61.6
+    },
+    {
+      "word": "a",
+      "start": 61.6,
+      "end": 61.7
+    },
+    {
+      "word": "human",
+      "start": 61.7,
+      "end": 62.1
+    },
+    {
+      "word": "grandmaster",
+      "start": 62.1,
+      "end": 62.8
+    },
+    {
+      "word": "plays",
+      "start": 62.8,
+      "end": 63.1
+    },
+    {
+      "word": "better",
+      "start": 63.1,
+      "end": 63.3
+    },
+    {
+      "word": "chess",
+      "start": 63.3,
+      "end": 63.7
+    },
+    {
+      "word": "when",
+      "start": 63.7,
+      "end": 63.9
+    },
+    {
+      "word": "given",
+      "start": 63.9,
+      "end": 64.1
+    },
+    {
+      "word": "ten",
+      "start": 64.1,
+      "end": 64.3
+    },
+    {
+      "word": "minutes",
+      "start": 64.3,
+      "end": 64.7
+    },
+    {
+      "word": "instead",
+      "start": 64.7,
+      "end": 65.0
+    },
+    {
+      "word": "of",
+      "start": 65.0,
+      "end": 65.1
+    },
+    {
+      "word": "ten",
+      "start": 65.1,
+      "end": 65.3
+    },
+    {
+      "word": "seconds,",
+      "start": 65.3,
+      "end": 65.8
+    },
+    {
+      "word": "a",
+      "start": 66.1,
+      "end": 66.2
+    },
+    {
+      "word": "twenty",
+      "start": 66.2,
+      "end": 66.52
+    },
+    {
+      "word": "twenty-six",
+      "start": 66.52,
+      "end": 67.0
+    },
+    {
+      "word": "reasoning",
+      "start": 67.0,
+      "end": 67.4
+    },
+    {
+      "word": "model",
+      "start": 67.4,
+      "end": 67.7
+    },
+    {
+      "word": "grows",
+      "start": 67.7,
+      "end": 68.1
+    },
+    {
+      "word": "dramatically",
+      "start": 68.1,
+      "end": 68.7
+    },
+    {
+      "word": "sharper",
+      "start": 68.7,
+      "end": 69.2
+    },
+    {
+      "word": "the",
+      "start": 69.2,
+      "end": 69.3
+    },
+    {
+      "word": "longer",
+      "start": 69.3,
+      "end": 69.8
+    },
+    {
+      "word": "it",
+      "start": 69.8,
+      "end": 69.85
+    },
+    {
+      "word": "is",
+      "start": 69.8,
+      "end": 69.9
+    },
+    {
+      "word": "allowed",
+      "start": 69.9,
+      "end": 70.2
+    },
+    {
+      "word": "to",
+      "start": 70.2,
+      "end": 70.3
+    },
+    {
+      "word": "deliberate.",
+      "start": 70.3,
+      "end": 70.9
+    },
+    {
+      "word": "And",
+      "start": 71.5,
+      "end": 71.6
+    },
+    {
+      "word": "once",
+      "start": 71.6,
+      "end": 71.8
+    },
+    {
+      "word": "an",
+      "start": 71.8,
+      "end": 71.9
+    },
+    {
+      "word": "AI",
+      "start": 71.9,
+      "end": 72.2
+    },
+    {
+      "word": "can",
+      "start": 72.2,
+      "end": 72.3
+    },
+    {
+      "word": "verify",
+      "start": 72.3,
+      "end": 72.8
+    },
+    {
+      "word": "whether",
+      "start": 72.8,
+      "end": 73.1
+    },
+    {
+      "word": "its",
+      "start": 73.1,
+      "end": 73.2
+    },
+    {
+      "word": "own",
+      "start": 73.2,
+      "end": 73.5
+    },
+    {
+      "word": "proof",
+      "start": 73.5,
+      "end": 73.8
+    },
+    {
+      "word": "compiles,",
+      "start": 73.8,
+      "end": 74.5
+    },
+    {
+      "word": "whether",
+      "start": 74.5,
+      "end": 74.8
+    },
+    {
+      "word": "its",
+      "start": 74.8,
+      "end": 74.9
+    },
+    {
+      "word": "code",
+      "start": 74.9,
+      "end": 75.3
+    },
+    {
+      "word": "passes",
+      "start": 75.3,
+      "end": 75.7
+    },
+    {
+      "word": "every",
+      "start": 75.7,
+      "end": 76.0
+    },
+    {
+      "word": "unit",
+      "start": 76.0,
+      "end": 76.3
+    },
+    {
+      "word": "test,",
+      "start": 76.3,
+      "end": 76.7
+    },
+    {
+      "word": "or",
+      "start": 76.7,
+      "end": 76.8
+    },
+    {
+      "word": "whether",
+      "start": 76.8,
+      "end": 77.1
+    },
+    {
+      "word": "its",
+      "start": 77.1,
+      "end": 77.3
+    },
+    {
+      "word": "simulated",
+      "start": 77.3,
+      "end": 77.8
+    },
+    {
+      "word": "bridge",
+      "start": 77.8,
+      "end": 78.2
+    },
+    {
+      "word": "holds",
+      "start": 78.2,
+      "end": 78.5
+    },
+    {
+      "word": "ten",
+      "start": 78.5,
+      "end": 78.691
+    },
+    {
+      "word": "thousand",
+      "start": 78.691,
+      "end": 79.2
+    },
+    {
+      "word": "tons,",
+      "start": 79.2,
+      "end": 79.6
+    },
+    {
+      "word": "it",
+      "start": 79.9,
+      "end": 80.0
+    },
+    {
+      "word": "no",
+      "start": 80.0,
+      "end": 80.2
+    },
+    {
+      "word": "longer",
+      "start": 80.2,
+      "end": 80.5
+    },
+    {
+      "word": "depends",
+      "start": 80.5,
+      "end": 81.0
+    },
+    {
+      "word": "solely",
+      "start": 81.0,
+      "end": 81.3
+    },
+    {
+      "word": "on",
+      "start": 81.3,
+      "end": 81.5
+    },
+    {
+      "word": "human",
+      "start": 81.5,
+      "end": 81.7
+    },
+    {
+      "word": "textbooks.",
+      "start": 81.7,
+      "end": 82.3
+    },
+    {
+      "word": "It",
+      "start": 82.6,
+      "end": 82.7
+    },
+    {
+      "word": "enters",
+      "start": 82.7,
+      "end": 83.0
+    },
+    {
+      "word": "a",
+      "start": 83.0,
+      "end": 83.1
+    },
+    {
+      "word": "self-play",
+      "start": 83.1,
+      "end": 83.9
+    },
+    {
+      "word": "flywheel",
+      "start": 83.9,
+      "end": 84.7
+    },
+    {
+      "word": "—",
+      "start": 84.7,
+      "end": 84.9
+    },
+    {
+      "word": "generating",
+      "start": 84.9,
+      "end": 85.4
+    },
+    {
+      "word": "millions",
+      "start": 85.4,
+      "end": 86.0
+    },
+    {
+      "word": "of",
+      "start": 86.0,
+      "end": 86.1
+    },
+    {
+      "word": "synthetic",
+      "start": 86.1,
+      "end": 86.5
+    },
+    {
+      "word": "challenges,",
+      "start": 86.5,
+      "end": 87.2
+    },
+    {
+      "word": "solving",
+      "start": 87.4,
+      "end": 87.8
+    },
+    {
+      "word": "them,",
+      "start": 87.8,
+      "end": 88.1
+    },
+    {
+      "word": "grading",
+      "start": 88.3,
+      "end": 88.6
+    },
+    {
+      "word": "itself",
+      "start": 88.6,
+      "end": 89.0
+    },
+    {
+      "word": "against",
+      "start": 89.0,
+      "end": 89.2
+    },
+    {
+      "word": "ground",
+      "start": 89.2,
+      "end": 89.6
+    },
+    {
+      "word": "truth,",
+      "start": 89.6,
+      "end": 90.0
+    },
+    {
+      "word": "and",
+      "start": 90.1,
+      "end": 90.2
+    },
+    {
+      "word": "distilling",
+      "start": 90.2,
+      "end": 90.7
+    },
+    {
+      "word": "those",
+      "start": 90.7,
+      "end": 90.9
+    },
+    {
+      "word": "breakthroughs",
+      "start": 90.9,
+      "end": 91.4
+    },
+    {
+      "word": "into",
+      "start": 91.4,
+      "end": 91.6
+    },
+    {
+      "word": "faster,",
+      "start": 91.6,
+      "end": 92.2
+    },
+    {
+      "word": "cheaper",
+      "start": 92.2,
+      "end": 92.6
+    },
+    {
+      "word": "models.",
+      "start": 92.6,
+      "end": 93.1
+    },
+    {
+      "word": "That",
+      "start": 93.8,
+      "end": 94.0
+    },
+    {
+      "word": "is",
+      "start": 94.0,
+      "end": 94.1
+    },
+    {
+      "word": "why",
+      "start": 94.1,
+      "end": 94.2
+    },
+    {
+      "word": "in",
+      "start": 94.2,
+      "end": 94.3
+    },
+    {
+      "word": "twenty",
+      "start": 94.3,
+      "end": 94.66
+    },
+    {
+      "word": "twenty-six,",
+      "start": 94.66,
+      "end": 95.2
+    },
+    {
+      "word": "intelligence",
+      "start": 95.2,
+      "end": 95.9
+    },
+    {
+      "word": "per",
+      "start": 95.9,
+      "end": 96.0
+    },
+    {
+      "word": "dollar",
+      "start": 96.0,
+      "end": 96.4
+    },
+    {
+      "word": "plunged",
+      "start": 96.4,
+      "end": 97.0
+    },
+    {
+      "word": "by",
+      "start": 97.0,
+      "end": 97.2
+    },
+    {
+      "word": "more",
+      "start": 97.2,
+      "end": 97.4
+    },
+    {
+      "word": "than",
+      "start": 97.4,
+      "end": 97.5
+    },
+    {
+      "word": "an",
+      "start": 97.5,
+      "end": 97.7
+    },
+    {
+      "word": "order",
+      "start": 97.7,
+      "end": 98.0
+    },
+    {
+      "word": "of",
+      "start": 98.0,
+      "end": 98.1
+    },
+    {
+      "word": "magnitude",
+      "start": 98.1,
+      "end": 98.8
+    },
+    {
+      "word": "even",
+      "start": 98.9,
+      "end": 99.1
+    },
+    {
+      "word": "as",
+      "start": 99.1,
+      "end": 99.3
+    },
+    {
+      "word": "peak",
+      "start": 99.3,
+      "end": 99.7
+    },
+    {
+      "word": "reasoning",
+      "start": 99.7,
+      "end": 100.1
+    },
+    {
+      "word": "soared.",
+      "start": 100.1,
+      "end": 100.6
+    }
+  ],
+  "exact_ts": true
+}

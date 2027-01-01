@@ -1,0 +1,1168 @@
+{
+  "act_id": "act8_future_horizon",
+  "act_title": "Act VIII: 2027 to 2035 — The Next Frontier",
+  "duration": 101.03,
+  "words": [
+    {
+      "word": "So",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "where",
+      "start": 0.5,
+      "end": 0.8
+    },
+    {
+      "word": "does",
+      "start": 0.8,
+      "end": 0.9
+    },
+    {
+      "word": "this",
+      "start": 0.9,
+      "end": 1.1
+    },
+    {
+      "word": "trajectory",
+      "start": 1.1,
+      "end": 1.6
+    },
+    {
+      "word": "carry",
+      "start": 1.6,
+      "end": 2.1
+    },
+    {
+      "word": "us",
+      "start": 2.1,
+      "end": 2.4
+    },
+    {
+      "word": "from",
+      "start": 2.4,
+      "end": 2.7
+    },
+    {
+      "word": "twenty",
+      "start": 2.7,
+      "end": 3.088
+    },
+    {
+      "word": "twenty-seven",
+      "start": 3.088,
+      "end": 3.8
+    },
+    {
+      "word": "to",
+      "start": 3.8,
+      "end": 3.9
+    },
+    {
+      "word": "twenty",
+      "start": 3.9,
+      "end": 4.575
+    },
+    {
+      "word": "thirty-five?",
+      "start": 4.575,
+      "end": 5.7
+    },
+    {
+      "word": "The",
+      "start": 5.7,
+      "end": 5.8
+    },
+    {
+      "word": "defining",
+      "start": 5.8,
+      "end": 6.3
+    },
+    {
+      "word": "milestone",
+      "start": 6.3,
+      "end": 6.8
+    },
+    {
+      "word": "ahead",
+      "start": 6.8,
+      "end": 7.2
+    },
+    {
+      "word": "is",
+      "start": 7.2,
+      "end": 7.4
+    },
+    {
+      "word": "recursive",
+      "start": 7.4,
+      "end": 8.3
+    },
+    {
+      "word": "research",
+      "start": 8.3,
+      "end": 8.7
+    },
+    {
+      "word": "acceleration:",
+      "start": 8.7,
+      "end": 9.4
+    },
+    {
+      "word": "AI",
+      "start": 10.1,
+      "end": 10.4
+    },
+    {
+      "word": "systems",
+      "start": 10.4,
+      "end": 10.9
+    },
+    {
+      "word": "that",
+      "start": 10.9,
+      "end": 11.0
+    },
+    {
+      "word": "help",
+      "start": 11.0,
+      "end": 11.3
+    },
+    {
+      "word": "design",
+      "start": 11.3,
+      "end": 11.6
+    },
+    {
+      "word": "faster",
+      "start": 11.6,
+      "end": 12.0
+    },
+    {
+      "word": "chips,",
+      "start": 12.0,
+      "end": 12.6
+    },
+    {
+      "word": "invent",
+      "start": 12.9,
+      "end": 13.3
+    },
+    {
+      "word": "more",
+      "start": 13.3,
+      "end": 13.6
+    },
+    {
+      "word": "efficient",
+      "start": 13.6,
+      "end": 14.0
+    },
+    {
+      "word": "training",
+      "start": 14.0,
+      "end": 14.4
+    },
+    {
+      "word": "algorithms,",
+      "start": 14.4,
+      "end": 15.1
+    },
+    {
+      "word": "and",
+      "start": 15.4,
+      "end": 15.5
+    },
+    {
+      "word": "compress",
+      "start": 15.5,
+      "end": 15.9
+    },
+    {
+      "word": "a",
+      "start": 15.9,
+      "end": 16.0
+    },
+    {
+      "word": "century",
+      "start": 16.0,
+      "end": 16.7
+    },
+    {
+      "word": "of",
+      "start": 16.7,
+      "end": 16.8
+    },
+    {
+      "word": "scientific",
+      "start": 16.8,
+      "end": 17.4
+    },
+    {
+      "word": "discovery",
+      "start": 17.4,
+      "end": 18.0
+    },
+    {
+      "word": "into",
+      "start": 18.0,
+      "end": 18.4
+    },
+    {
+      "word": "a",
+      "start": 18.4,
+      "end": 18.5
+    },
+    {
+      "word": "single",
+      "start": 18.5,
+      "end": 19.0
+    },
+    {
+      "word": "decade.",
+      "start": 19.0,
+      "end": 19.4
+    },
+    {
+      "word": "We",
+      "start": 20.5,
+      "end": 20.55
+    },
+    {
+      "word": "are",
+      "start": 20.5,
+      "end": 20.6
+    },
+    {
+      "word": "moving",
+      "start": 20.6,
+      "end": 20.8
+    },
+    {
+      "word": "toward",
+      "start": 20.8,
+      "end": 21.1
+    },
+    {
+      "word": "a",
+      "start": 21.1,
+      "end": 21.15
+    },
+    {
+      "word": "world",
+      "start": 21.1,
+      "end": 21.4
+    },
+    {
+      "word": "of",
+      "start": 21.4,
+      "end": 21.6
+    },
+    {
+      "word": "continuous",
+      "start": 21.6,
+      "end": 22.5
+    },
+    {
+      "word": "personal",
+      "start": 22.5,
+      "end": 23.2
+    },
+    {
+      "word": "AI",
+      "start": 23.2,
+      "end": 23.5
+    },
+    {
+      "word": "companions",
+      "start": 23.5,
+      "end": 24.3
+    },
+    {
+      "word": "that",
+      "start": 24.4,
+      "end": 24.6
+    },
+    {
+      "word": "remember",
+      "start": 24.6,
+      "end": 25.1
+    },
+    {
+      "word": "your",
+      "start": 25.1,
+      "end": 25.3
+    },
+    {
+      "word": "long-term",
+      "start": 25.3,
+      "end": 25.8
+    },
+    {
+      "word": "goals,",
+      "start": 25.8,
+      "end": 26.2
+    },
+    {
+      "word": "protect",
+      "start": 26.6,
+      "end": 27.0
+    },
+    {
+      "word": "your",
+      "start": 27.0,
+      "end": 27.1
+    },
+    {
+      "word": "attention,",
+      "start": 27.1,
+      "end": 27.6
+    },
+    {
+      "word": "tutor",
+      "start": 28.0,
+      "end": 28.4
+    },
+    {
+      "word": "every",
+      "start": 28.4,
+      "end": 28.6
+    },
+    {
+      "word": "child",
+      "start": 28.6,
+      "end": 29.1
+    },
+    {
+      "word": "one-on-one",
+      "start": 29.1,
+      "end": 29.7
+    },
+    {
+      "word": "in",
+      "start": 29.7,
+      "end": 29.9
+    },
+    {
+      "word": "any",
+      "start": 29.9,
+      "end": 30.2
+    },
+    {
+      "word": "language",
+      "start": 30.2,
+      "end": 30.6
+    },
+    {
+      "word": "on",
+      "start": 30.6,
+      "end": 30.8
+    },
+    {
+      "word": "Earth,",
+      "start": 30.8,
+      "end": 31.1
+    },
+    {
+      "word": "and",
+      "start": 31.4,
+      "end": 31.5
+    },
+    {
+      "word": "bring",
+      "start": 31.5,
+      "end": 31.8
+    },
+    {
+      "word": "specialist-level",
+      "start": 31.8,
+      "end": 32.7
+    },
+    {
+      "word": "medical",
+      "start": 32.7,
+      "end": 33.0
+    },
+    {
+      "word": "diagnostics",
+      "start": 33.0,
+      "end": 33.9
+    },
+    {
+      "word": "to",
+      "start": 33.9,
+      "end": 34.0
+    },
+    {
+      "word": "the",
+      "start": 34.0,
+      "end": 34.1
+    },
+    {
+      "word": "remotest",
+      "start": 34.1,
+      "end": 34.8
+    },
+    {
+      "word": "mountain",
+      "start": 34.8,
+      "end": 35.2
+    },
+    {
+      "word": "village.",
+      "start": 35.2,
+      "end": 35.6
+    },
+    {
+      "word": "Yet",
+      "start": 36.6,
+      "end": 36.9
+    },
+    {
+      "word": "even",
+      "start": 37.0,
+      "end": 37.2
+    },
+    {
+      "word": "in",
+      "start": 37.2,
+      "end": 37.3
+    },
+    {
+      "word": "an",
+      "start": 37.3,
+      "end": 37.5
+    },
+    {
+      "word": "era",
+      "start": 37.5,
+      "end": 37.8
+    },
+    {
+      "word": "of",
+      "start": 37.8,
+      "end": 38.0
+    },
+    {
+      "word": "abundant",
+      "start": 38.0,
+      "end": 38.6
+    },
+    {
+      "word": "machine",
+      "start": 38.6,
+      "end": 38.9
+    },
+    {
+      "word": "intelligence,",
+      "start": 38.9,
+      "end": 39.5
+    },
+    {
+      "word": "one",
+      "start": 39.8,
+      "end": 40.0
+    },
+    {
+      "word": "truth",
+      "start": 40.0,
+      "end": 40.3
+    },
+    {
+      "word": "stands",
+      "start": 40.3,
+      "end": 40.8
+    },
+    {
+      "word": "taller",
+      "start": 40.8,
+      "end": 41.1
+    },
+    {
+      "word": "than",
+      "start": 41.1,
+      "end": 41.3
+    },
+    {
+      "word": "ever.",
+      "start": 41.3,
+      "end": 41.6
+    },
+    {
+      "word": "Algorithms",
+      "start": 42.5,
+      "end": 43.0
+    },
+    {
+      "word": "can",
+      "start": 43.0,
+      "end": 43.3
+    },
+    {
+      "word": "optimize",
+      "start": 43.3,
+      "end": 43.9
+    },
+    {
+      "word": "an",
+      "start": 43.9,
+      "end": 44.0
+    },
+    {
+      "word": "objective",
+      "start": 44.0,
+      "end": 44.5
+    },
+    {
+      "word": "function",
+      "start": 44.5,
+      "end": 44.9
+    },
+    {
+      "word": "at",
+      "start": 44.9,
+      "end": 45.1
+    },
+    {
+      "word": "superhuman",
+      "start": 45.1,
+      "end": 45.6
+    },
+    {
+      "word": "speed,",
+      "start": 45.6,
+      "end": 46.2
+    },
+    {
+      "word": "but",
+      "start": 46.2,
+      "end": 46.4
+    },
+    {
+      "word": "they",
+      "start": 46.4,
+      "end": 46.6
+    },
+    {
+      "word": "do",
+      "start": 46.6,
+      "end": 46.7
+    },
+    {
+      "word": "not",
+      "start": 46.7,
+      "end": 47.0
+    },
+    {
+      "word": "live",
+      "start": 47.0,
+      "end": 47.2
+    },
+    {
+      "word": "a",
+      "start": 47.2,
+      "end": 47.3
+    },
+    {
+      "word": "human",
+      "start": 47.3,
+      "end": 47.7
+    },
+    {
+      "word": "life.",
+      "start": 47.7,
+      "end": 48.0
+    },
+    {
+      "word": "Curiosity,",
+      "start": 48.7,
+      "end": 49.5
+    },
+    {
+      "word": "empathy,",
+      "start": 49.8,
+      "end": 50.4
+    },
+    {
+      "word": "moral",
+      "start": 50.6,
+      "end": 50.9
+    },
+    {
+      "word": "courage,",
+      "start": 50.9,
+      "end": 51.5
+    },
+    {
+      "word": "artistic",
+      "start": 51.6,
+      "end": 52.0
+    },
+    {
+      "word": "meaning,",
+      "start": 52.0,
+      "end": 52.4
+    },
+    {
+      "word": "and",
+      "start": 52.8,
+      "end": 52.9
+    },
+    {
+      "word": "deciding",
+      "start": 52.9,
+      "end": 53.4
+    },
+    {
+      "word": "what",
+      "start": 53.4,
+      "end": 53.7
+    },
+    {
+      "word": "future",
+      "start": 53.7,
+      "end": 54.1
+    },
+    {
+      "word": "is",
+      "start": 54.1,
+      "end": 54.3
+    },
+    {
+      "word": "actually",
+      "start": 54.3,
+      "end": 54.7
+    },
+    {
+      "word": "worth",
+      "start": 54.7,
+      "end": 55.0
+    },
+    {
+      "word": "building",
+      "start": 55.0,
+      "end": 55.6
+    },
+    {
+      "word": "remain",
+      "start": 55.6,
+      "end": 56.0
+    },
+    {
+      "word": "deeply,",
+      "start": 56.0,
+      "end": 56.6
+    },
+    {
+      "word": "irreplaceably",
+      "start": 56.9,
+      "end": 57.7
+    },
+    {
+      "word": "human",
+      "start": 57.7,
+      "end": 58.1
+    },
+    {
+      "word": "responsibilities.",
+      "start": 58.1,
+      "end": 59.1
+    },
+    {
+      "word": "Technology",
+      "start": 60.0,
+      "end": 60.7
+    },
+    {
+      "word": "amplifies",
+      "start": 60.7,
+      "end": 61.3
+    },
+    {
+      "word": "intent",
+      "start": 61.3,
+      "end": 61.8
+    },
+    {
+      "word": "—",
+      "start": 61.8,
+      "end": 62.15
+    },
+    {
+      "word": "it",
+      "start": 62.15,
+      "end": 62.2
+    },
+    {
+      "word": "does",
+      "start": 62.2,
+      "end": 62.3
+    },
+    {
+      "word": "not",
+      "start": 62.3,
+      "end": 62.6
+    },
+    {
+      "word": "choose",
+      "start": 62.6,
+      "end": 63.0
+    },
+    {
+      "word": "our",
+      "start": 63.0,
+      "end": 63.1
+    },
+    {
+      "word": "values",
+      "start": 63.1,
+      "end": 63.5
+    },
+    {
+      "word": "for",
+      "start": 63.5,
+      "end": 63.8
+    },
+    {
+      "word": "us.",
+      "start": 63.8,
+      "end": 63.9
+    },
+    {
+      "word": "Twenty",
+      "start": 63.9,
+      "end": 64.62
+    },
+    {
+      "word": "twenty-six",
+      "start": 64.62,
+      "end": 65.7
+    },
+    {
+      "word": "was",
+      "start": 65.7,
+      "end": 65.9
+    },
+    {
+      "word": "the",
+      "start": 65.9,
+      "end": 66.0
+    },
+    {
+      "word": "year",
+      "start": 66.0,
+      "end": 66.2
+    },
+    {
+      "word": "artificial",
+      "start": 66.2,
+      "end": 66.7
+    },
+    {
+      "word": "intelligence",
+      "start": 66.7,
+      "end": 67.3
+    },
+    {
+      "word": "graduated",
+      "start": 67.3,
+      "end": 68.0
+    },
+    {
+      "word": "from",
+      "start": 68.0,
+      "end": 68.3
+    },
+    {
+      "word": "an",
+      "start": 68.3,
+      "end": 68.4
+    },
+    {
+      "word": "impressive",
+      "start": 68.4,
+      "end": 69.0
+    },
+    {
+      "word": "curiosity",
+      "start": 69.0,
+      "end": 69.7
+    },
+    {
+      "word": "into",
+      "start": 70.0,
+      "end": 70.2
+    },
+    {
+      "word": "the",
+      "start": 70.2,
+      "end": 70.3
+    },
+    {
+      "word": "foundational",
+      "start": 70.3,
+      "end": 71.2
+    },
+    {
+      "word": "engine",
+      "start": 71.2,
+      "end": 71.6
+    },
+    {
+      "word": "of",
+      "start": 71.6,
+      "end": 71.8
+    },
+    {
+      "word": "the",
+      "start": 71.8,
+      "end": 71.9
+    },
+    {
+      "word": "twenty-first",
+      "start": 71.9,
+      "end": 72.4
+    },
+    {
+      "word": "century.",
+      "start": 72.4,
+      "end": 72.8
+    },
+    {
+      "word": "Whether",
+      "start": 73.6,
+      "end": 73.8
+    },
+    {
+      "word": "the",
+      "start": 73.8,
+      "end": 73.9
+    },
+    {
+      "word": "next",
+      "start": 73.9,
+      "end": 74.1
+    },
+    {
+      "word": "ten",
+      "start": 74.1,
+      "end": 74.3
+    },
+    {
+      "word": "years",
+      "start": 74.3,
+      "end": 74.6
+    },
+    {
+      "word": "bring",
+      "start": 74.6,
+      "end": 74.8
+    },
+    {
+      "word": "an",
+      "start": 74.8,
+      "end": 75.0
+    },
+    {
+      "word": "unprecedented",
+      "start": 75.0,
+      "end": 75.9
+    },
+    {
+      "word": "renaissance",
+      "start": 75.9,
+      "end": 76.6
+    },
+    {
+      "word": "in",
+      "start": 76.6,
+      "end": 76.8
+    },
+    {
+      "word": "medicine,",
+      "start": 76.8,
+      "end": 77.4
+    },
+    {
+      "word": "energy,",
+      "start": 77.7,
+      "end": 78.3
+    },
+    {
+      "word": "and",
+      "start": 78.3,
+      "end": 78.4
+    },
+    {
+      "word": "human",
+      "start": 78.4,
+      "end": 78.7
+    },
+    {
+      "word": "creativity",
+      "start": 78.7,
+      "end": 79.3
+    },
+    {
+      "word": "depends",
+      "start": 79.7,
+      "end": 80.1
+    },
+    {
+      "word": "on",
+      "start": 80.1,
+      "end": 80.2
+    },
+    {
+      "word": "the",
+      "start": 80.2,
+      "end": 80.3
+    },
+    {
+      "word": "choices",
+      "start": 80.3,
+      "end": 80.9
+    },
+    {
+      "word": "engineers,",
+      "start": 80.9,
+      "end": 81.7
+    },
+    {
+      "word": "leaders,",
+      "start": 81.8,
+      "end": 82.3
+    },
+    {
+      "word": "and",
+      "start": 82.3,
+      "end": 82.6
+    },
+    {
+      "word": "everyday",
+      "start": 82.6,
+      "end": 83.0
+    },
+    {
+      "word": "citizens",
+      "start": 83.0,
+      "end": 83.6
+    },
+    {
+      "word": "make",
+      "start": 83.6,
+      "end": 83.9
+    },
+    {
+      "word": "right",
+      "start": 83.9,
+      "end": 84.1
+    },
+    {
+      "word": "now.",
+      "start": 84.1,
+      "end": 84.4
+    },
+    {
+      "word": "What",
+      "start": 85.2,
+      "end": 85.3
+    },
+    {
+      "word": "breakthrough",
+      "start": 85.3,
+      "end": 85.7
+    },
+    {
+      "word": "from",
+      "start": 85.7,
+      "end": 85.9
+    },
+    {
+      "word": "twenty",
+      "start": 85.9,
+      "end": 86.22
+    },
+    {
+      "word": "twenty-six",
+      "start": 86.22,
+      "end": 86.7
+    },
+    {
+      "word": "surprised",
+      "start": 86.7,
+      "end": 87.3
+    },
+    {
+      "word": "you",
+      "start": 87.3,
+      "end": 87.4
+    },
+    {
+      "word": "most",
+      "start": 87.4,
+      "end": 87.8
+    },
+    {
+      "word": "—",
+      "start": 87.8,
+      "end": 88.45
+    },
+    {
+      "word": "autonomous",
+      "start": 88.45,
+      "end": 88.9
+    },
+    {
+      "word": "AI",
+      "start": 88.9,
+      "end": 89.3
+    },
+    {
+      "word": "agents,",
+      "start": 89.3,
+      "end": 89.7
+    },
+    {
+      "word": "humanoid",
+      "start": 90.1,
+      "end": 90.6
+    },
+    {
+      "word": "robots,",
+      "start": 90.6,
+      "end": 91.1
+    },
+    {
+      "word": "or",
+      "start": 91.1,
+      "end": 91.4
+    },
+    {
+      "word": "AI-accelerated",
+      "start": 91.4,
+      "end": 92.4
+    },
+    {
+      "word": "science?",
+      "start": 92.4,
+      "end": 92.9
+    },
+    {
+      "word": "Share",
+      "start": 93.6,
+      "end": 93.9
+    },
+    {
+      "word": "your",
+      "start": 93.9,
+      "end": 94.0
+    },
+    {
+      "word": "prediction",
+      "start": 94.0,
+      "end": 94.5
+    },
+    {
+      "word": "for",
+      "start": 94.5,
+      "end": 94.6
+    },
+    {
+      "word": "twenty",
+      "start": 94.6,
+      "end": 94.918
+    },
+    {
+      "word": "twenty-seven",
+      "start": 94.918,
+      "end": 95.5
+    },
+    {
+      "word": "in",
+      "start": 95.5,
+      "end": 95.6
+    },
+    {
+      "word": "the",
+      "start": 95.6,
+      "end": 95.7
+    },
+    {
+      "word": "comments,",
+      "start": 95.7,
+      "end": 96.2
+    },
+    {
+      "word": "and",
+      "start": 96.5,
+      "end": 96.7
+    },
+    {
+      "word": "subscribe",
+      "start": 96.7,
+      "end": 97.2
+    },
+    {
+      "word": "for",
+      "start": 97.2,
+      "end": 97.4
+    },
+    {
+      "word": "more",
+      "start": 97.4,
+      "end": 97.6
+    },
+    {
+      "word": "four-K",
+      "start": 97.6,
+      "end": 98.1
+    },
+    {
+      "word": "deep",
+      "start": 98.1,
+      "end": 98.4
+    },
+    {
+      "word": "dives",
+      "start": 98.4,
+      "end": 98.7
+    },
+    {
+      "word": "into",
+      "start": 98.7,
+      "end": 98.9
+    },
+    {
+      "word": "the",
+      "start": 98.9,
+      "end": 99.0
+    },
+    {
+      "word": "future",
+      "start": 99.0,
+      "end": 99.5
+    },
+    {
+      "word": "of",
+      "start": 99.5,
+      "end": 99.6
+    },
+    {
+      "word": "technology",
+      "start": 99.6,
+      "end": 100.3
+    },
+    {
+      "word": "and",
+      "start": 100.3,
+      "end": 100.5
+    },
+    {
+      "word": "science.",
+      "start": 100.5,
+      "end": 101.0
+    }
+  ],
+  "exact_ts": true
+}

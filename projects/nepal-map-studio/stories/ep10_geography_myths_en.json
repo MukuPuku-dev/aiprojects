@@ -1,0 +1,148 @@
+{
+  "episode": 10,
+  "id": "ep10_geography_myths_en",
+  "language": "en",
+  "title_ne": "6 Geography Facts That Break Your Brain",
+  "title_en": "6 Geography Facts That Break Your Brain",
+  "brand_pill": "",
+  "voice": "Charon",
+  "playback_speed": 1.07,
+  "fps": 30,
+  "show_top_card": false,
+  "show_brand_pill": false,
+  "show_fact_chip": false,
+  "show_captions": true,
+  "zoom_out_between_beats": false,
+  "motion": {
+    "zoom_out_hop": false,
+    "fly_duration_direct_sec": 1.25,
+    "fly_ratio": 0.30,
+    "hold_zoom_delta": 0.16,
+    "hold_pitch_delta": 1.8,
+    "hold_bearing_delta": 3.5,
+    "terrain_exaggeration": 1.6,
+    "show_nepal_border": false,
+    "card_anim_style": "pop",
+    "caption_chunk_size": 5,
+    "mist_opacity": 0.10,
+    "safe_area_mode": true,
+    "top_hud_y": 54,
+    "card_top_y": 144,
+    "caption_bottom_y": 250,
+    "map_padding_top": 60,
+    "map_padding_bottom": 210,
+    "spoken_district_spotlight": true,
+    "spotlight_color": "#FBBF24",
+    "word_synced_countries": true
+  },
+  "beats": [
+    {
+      "id": "01_iceland_greenland",
+      "kind": "nickname",
+      "index": 1,
+      "narration": "Six wild geography facts that will break your brain. First, Iceland is lush and green, while Greenland is eighty percent frozen ice!",
+      "camera": { "lon": -30.5, "lat": 68.5, "zoom": 2.45, "pitch": 28, "bearing": -5 },
+      "highlight_districts": [],
+      "highlight_countries": ["iceland", "greenland"],
+      "country_labels": [
+        { "key": "iceland", "label": "Iceland (Green & Volcanic)", "match": ["iceland"], "lon": -19.0, "lat": 65.0 },
+        { "key": "greenland", "label": "Greenland (80% Ice)", "match": ["greenland"], "lon": -42.0, "lat": 72.5 }
+      ],
+      "pins": [],
+      "accent": "#38BDF8",
+      "duration_est": 6.0
+    },
+    {
+      "id": "02_egypt_two_continents",
+      "kind": "nickname",
+      "index": 2,
+      "narration": "Second, Egypt actually sits on two continents — the Suez Canal slices its Sinai Peninsula into Asia while the rest lies in Africa!",
+      "camera": { "lon": 31.2, "lat": 27.5, "zoom": 4.4, "pitch": 34, "bearing": 6 },
+      "highlight_districts": [],
+      "highlight_countries": ["egypt"],
+      "country_labels": [
+        { "key": "egypt", "label": "Egypt (Africa + Asia)", "match": ["egypt"], "lon": 30.2, "lat": 26.8 }
+      ],
+      "pins": [
+        { "ne": "Sinai (Asia)", "lon": 33.8, "lat": 29.5 }
+      ],
+      "accent": "#F5B82E",
+      "duration_est": 6.0
+    },
+    {
+      "id": "03_turkey_bridge",
+      "kind": "nickname",
+      "index": 3,
+      "narration": "Third, Turkey literally bridges Europe and Asia — in Istanbul, you can cross from one continent to another in five minutes by ferry!",
+      "camera": { "lon": 34.5, "lat": 39.2, "zoom": 4.35, "pitch": 34, "bearing": -6 },
+      "highlight_districts": [],
+      "highlight_countries": ["turkey"],
+      "country_labels": [
+        { "key": "turkey", "label": "Turkey (Europe + Asia)", "match": ["turkey"], "lon": 35.2, "lat": 39.0 }
+      ],
+      "pins": [
+        { "ne": "Istanbul Strait", "lon": 29.0, "lat": 41.05 }
+      ],
+      "accent": "#10B981",
+      "duration_est": 6.0
+    },
+    {
+      "id": "04_russia_pluto",
+      "kind": "nickname",
+      "index": 4,
+      "narration": "Fourth, Russia has a larger surface area than the entire dwarf planet Pluto, stretching across eleven different time zones!",
+      "camera": { "lon": 96.0, "lat": 62.5, "zoom": 1.65, "pitch": 22, "bearing": 4 },
+      "highlight_districts": [],
+      "highlight_countries": ["russia"],
+      "country_labels": [
+        { "key": "russia", "label": "Russia (11 Time Zones • Bigger than Pluto)", "match": ["russia"], "lon": 96.0, "lat": 62.5 }
+      ],
+      "pins": [],
+      "accent": "#F59E0B",
+      "duration_est": 5.8
+    },
+    {
+      "id": "05_australia_moon",
+      "kind": "nickname",
+      "index": 5,
+      "narration": "Fifth, Australia is actually wider from east to west than the entire diameter of the Moon — four thousand kilometers across!",
+      "camera": { "lon": 134.0, "lat": -25.5, "zoom": 2.95, "pitch": 30, "bearing": -5 },
+      "highlight_districts": [],
+      "highlight_countries": ["australia"],
+      "country_labels": [
+        { "key": "australia", "label": "Australia (4,000 km > Moon's 3,474 km)", "match": ["australia"], "lon": 134.0, "lat": -25.5 }
+      ],
+      "pins": [],
+      "accent": "#38BDF8",
+      "duration_est": 6.0
+    },
+    {
+      "id": "06_brazil_hemispheres",
+      "kind": "nickname",
+      "index": 6,
+      "narration": "And sixth, Brazil is so massive that its northernmost point is closer to Canada than it is to Brazil's own southernmost border!",
+      "camera": { "lon": -53.5, "lat": -14.0, "zoom": 2.65, "pitch": 28, "bearing": 5 },
+      "highlight_districts": [],
+      "highlight_countries": ["brazil"],
+      "country_labels": [
+        { "key": "brazil", "label": "Brazil (North → Closer to Canada!)", "match": ["brazil"], "lon": -53.5, "lat": -14.0 }
+      ],
+      "pins": [],
+      "accent": "#10B981",
+      "duration_est": 6.2
+    },
+    {
+      "id": "99_outro",
+      "kind": "outro",
+      "badge": "",
+      "headline": "",
+      "subline": "",
+      "narration": "Which geography fact surprised you the most? Drop it in the comments and follow for more 3D world maps!",
+      "camera": { "lon": 15.0, "lat": 20.0, "zoom": 1.35, "pitch": 18, "bearing": 0 },
+      "highlight_districts": [],
+      "highlight_countries": [],
+      "accent": "#F5B82E",
+      "duration_est": 4.8
+    }
+  ]
+}

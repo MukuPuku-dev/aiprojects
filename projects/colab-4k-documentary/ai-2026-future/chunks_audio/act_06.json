@@ -1,0 +1,938 @@
+{
+  "act_id": "act6_ai_science",
+  "act_title": "Act VI: AI for Science — Medicine, Materials & Mathematics",
+  "duration": 83.19,
+  "words": [
+    {
+      "word": "While",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "social",
+      "start": 0.4,
+      "end": 0.8
+    },
+    {
+      "word": "media",
+      "start": 0.8,
+      "end": 1.1
+    },
+    {
+      "word": "debated",
+      "start": 1.1,
+      "end": 1.7
+    },
+    {
+      "word": "AI",
+      "start": 1.7,
+      "end": 2.0
+    },
+    {
+      "word": "chatbots,",
+      "start": 2.0,
+      "end": 3.3
+    },
+    {
+      "word": "the",
+      "start": 3.3,
+      "end": 3.5
+    },
+    {
+      "word": "quietest",
+      "start": 3.5,
+      "end": 4.2
+    },
+    {
+      "word": "and",
+      "start": 4.2,
+      "end": 4.3
+    },
+    {
+      "word": "most",
+      "start": 4.3,
+      "end": 4.6
+    },
+    {
+      "word": "profound",
+      "start": 4.6,
+      "end": 5.1
+    },
+    {
+      "word": "revolution",
+      "start": 5.1,
+      "end": 5.6
+    },
+    {
+      "word": "of",
+      "start": 5.6,
+      "end": 5.7
+    },
+    {
+      "word": "twenty",
+      "start": 5.7,
+      "end": 6.02
+    },
+    {
+      "word": "twenty-six",
+      "start": 6.02,
+      "end": 6.5
+    },
+    {
+      "word": "unfolded",
+      "start": 6.5,
+      "end": 7.2
+    },
+    {
+      "word": "inside",
+      "start": 7.2,
+      "end": 7.6
+    },
+    {
+      "word": "biology",
+      "start": 7.6,
+      "end": 8.2
+    },
+    {
+      "word": "and",
+      "start": 8.2,
+      "end": 8.3
+    },
+    {
+      "word": "medicine.",
+      "start": 8.3,
+      "end": 8.6
+    },
+    {
+      "word": "Next-generation",
+      "start": 9.4,
+      "end": 10.2
+    },
+    {
+      "word": "biomolecular",
+      "start": 10.2,
+      "end": 10.9
+    },
+    {
+      "word": "foundation",
+      "start": 10.9,
+      "end": 11.4
+    },
+    {
+      "word": "models",
+      "start": 11.4,
+      "end": 11.8
+    },
+    {
+      "word": "moved",
+      "start": 11.8,
+      "end": 12.1
+    },
+    {
+      "word": "far",
+      "start": 12.1,
+      "end": 12.4
+    },
+    {
+      "word": "beyond",
+      "start": 12.4,
+      "end": 12.8
+    },
+    {
+      "word": "predicting",
+      "start": 12.8,
+      "end": 13.3
+    },
+    {
+      "word": "static",
+      "start": 13.3,
+      "end": 13.7
+    },
+    {
+      "word": "protein",
+      "start": 13.7,
+      "end": 14.2
+    },
+    {
+      "word": "shapes",
+      "start": 14.2,
+      "end": 14.6
+    },
+    {
+      "word": "to",
+      "start": 15.0,
+      "end": 15.1
+    },
+    {
+      "word": "designing",
+      "start": 15.1,
+      "end": 15.6
+    },
+    {
+      "word": "brand-new",
+      "start": 15.6,
+      "end": 16.2
+    },
+    {
+      "word": "enzymes,",
+      "start": 16.2,
+      "end": 16.9
+    },
+    {
+      "word": "targeted",
+      "start": 16.9,
+      "end": 17.4
+    },
+    {
+      "word": "antibodies,",
+      "start": 17.4,
+      "end": 18.2
+    },
+    {
+      "word": "and",
+      "start": 18.2,
+      "end": 18.4
+    },
+    {
+      "word": "small-molecule",
+      "start": 18.4,
+      "end": 19.2
+    },
+    {
+      "word": "binders",
+      "start": 19.2,
+      "end": 19.8
+    },
+    {
+      "word": "from",
+      "start": 19.8,
+      "end": 20.0
+    },
+    {
+      "word": "scratch",
+      "start": 20.0,
+      "end": 20.6
+    },
+    {
+      "word": "—",
+      "start": 20.6,
+      "end": 21.0
+    },
+    {
+      "word": "cutting",
+      "start": 21.0,
+      "end": 21.4
+    },
+    {
+      "word": "early-stage",
+      "start": 21.4,
+      "end": 22.1
+    },
+    {
+      "word": "drug",
+      "start": 22.1,
+      "end": 22.3
+    },
+    {
+      "word": "discovery",
+      "start": 22.3,
+      "end": 22.8
+    },
+    {
+      "word": "timelines",
+      "start": 22.8,
+      "end": 23.3
+    },
+    {
+      "word": "from",
+      "start": 23.3,
+      "end": 23.5
+    },
+    {
+      "word": "years",
+      "start": 23.5,
+      "end": 23.9
+    },
+    {
+      "word": "of",
+      "start": 23.9,
+      "end": 24.0
+    },
+    {
+      "word": "trial-and-error",
+      "start": 24.0,
+      "end": 24.8
+    },
+    {
+      "word": "down",
+      "start": 25.0,
+      "end": 25.2
+    },
+    {
+      "word": "to",
+      "start": 25.2,
+      "end": 25.4
+    },
+    {
+      "word": "weeks",
+      "start": 25.4,
+      "end": 25.9
+    },
+    {
+      "word": "of",
+      "start": 25.9,
+      "end": 26.0
+    },
+    {
+      "word": "precision",
+      "start": 26.0,
+      "end": 26.6
+    },
+    {
+      "word": "computation.",
+      "start": 26.6,
+      "end": 27.3
+    },
+    {
+      "word": "The",
+      "start": 28.2,
+      "end": 28.3
+    },
+    {
+      "word": "same",
+      "start": 28.3,
+      "end": 28.5
+    },
+    {
+      "word": "paradigm",
+      "start": 28.5,
+      "end": 29.0
+    },
+    {
+      "word": "swept",
+      "start": 29.0,
+      "end": 29.3
+    },
+    {
+      "word": "materials",
+      "start": 29.3,
+      "end": 29.7
+    },
+    {
+      "word": "science",
+      "start": 29.7,
+      "end": 30.1
+    },
+    {
+      "word": "and",
+      "start": 30.1,
+      "end": 30.2
+    },
+    {
+      "word": "clean",
+      "start": 30.2,
+      "end": 30.4
+    },
+    {
+      "word": "energy.",
+      "start": 30.4,
+      "end": 30.8
+    },
+    {
+      "word": "Autonomous",
+      "start": 31.3,
+      "end": 32.0
+    },
+    {
+      "word": "self-driving",
+      "start": 32.0,
+      "end": 32.6
+    },
+    {
+      "word": "laboratories",
+      "start": 32.6,
+      "end": 33.3
+    },
+    {
+      "word": "paired",
+      "start": 33.3,
+      "end": 33.7
+    },
+    {
+      "word": "AI",
+      "start": 33.7,
+      "end": 34.0
+    },
+    {
+      "word": "hypothesis",
+      "start": 34.0,
+      "end": 34.6
+    },
+    {
+      "word": "generators",
+      "start": 34.6,
+      "end": 35.2
+    },
+    {
+      "word": "with",
+      "start": 35.4,
+      "end": 35.6
+    },
+    {
+      "word": "robotic",
+      "start": 35.6,
+      "end": 36.2
+    },
+    {
+      "word": "synthesis",
+      "start": 36.2,
+      "end": 36.7
+    },
+    {
+      "word": "benches",
+      "start": 36.7,
+      "end": 37.1
+    },
+    {
+      "word": "to",
+      "start": 37.1,
+      "end": 37.2
+    },
+    {
+      "word": "screen",
+      "start": 37.2,
+      "end": 37.6
+    },
+    {
+      "word": "millions",
+      "start": 37.6,
+      "end": 38.0
+    },
+    {
+      "word": "of",
+      "start": 38.0,
+      "end": 38.1
+    },
+    {
+      "word": "candidate",
+      "start": 38.1,
+      "end": 38.5
+    },
+    {
+      "word": "crystal",
+      "start": 38.5,
+      "end": 38.9
+    },
+    {
+      "word": "structures",
+      "start": 38.9,
+      "end": 39.4
+    },
+    {
+      "word": "for",
+      "start": 39.4,
+      "end": 39.5
+    },
+    {
+      "word": "solid-state",
+      "start": 39.5,
+      "end": 40.0
+    },
+    {
+      "word": "batteries,",
+      "start": 40.0,
+      "end": 40.6
+    },
+    {
+      "word": "carbon-capture",
+      "start": 40.8,
+      "end": 41.6
+    },
+    {
+      "word": "sorbents,",
+      "start": 41.6,
+      "end": 42.2
+    },
+    {
+      "word": "and",
+      "start": 42.2,
+      "end": 42.5
+    },
+    {
+      "word": "next-generation",
+      "start": 42.5,
+      "end": 43.2
+    },
+    {
+      "word": "solar",
+      "start": 43.2,
+      "end": 43.5
+    },
+    {
+      "word": "catalysts.",
+      "start": 43.5,
+      "end": 44.2
+    },
+    {
+      "word": "In",
+      "start": 44.5,
+      "end": 44.6
+    },
+    {
+      "word": "nuclear",
+      "start": 44.6,
+      "end": 44.9
+    },
+    {
+      "word": "fusion",
+      "start": 44.9,
+      "end": 45.2
+    },
+    {
+      "word": "reactors,",
+      "start": 45.2,
+      "end": 45.8
+    },
+    {
+      "word": "real-time",
+      "start": 45.9,
+      "end": 46.5
+    },
+    {
+      "word": "reinforcement",
+      "start": 46.5,
+      "end": 47.1
+    },
+    {
+      "word": "learning",
+      "start": 47.1,
+      "end": 47.4
+    },
+    {
+      "word": "controllers",
+      "start": 47.4,
+      "end": 47.9
+    },
+    {
+      "word": "sculpted",
+      "start": 47.9,
+      "end": 48.4
+    },
+    {
+      "word": "superheated",
+      "start": 48.4,
+      "end": 49.0
+    },
+    {
+      "word": "plasma",
+      "start": 49.0,
+      "end": 49.5
+    },
+    {
+      "word": "magnetic",
+      "start": 49.5,
+      "end": 49.9
+    },
+    {
+      "word": "fields",
+      "start": 49.9,
+      "end": 50.4
+    },
+    {
+      "word": "thousands",
+      "start": 50.4,
+      "end": 50.9
+    },
+    {
+      "word": "of",
+      "start": 50.9,
+      "end": 51.0
+    },
+    {
+      "word": "times",
+      "start": 51.0,
+      "end": 51.3
+    },
+    {
+      "word": "per",
+      "start": 51.3,
+      "end": 51.4
+    },
+    {
+      "word": "second,",
+      "start": 51.4,
+      "end": 52.0
+    },
+    {
+      "word": "preventing",
+      "start": 52.3,
+      "end": 52.7
+    },
+    {
+      "word": "instabilities",
+      "start": 52.7,
+      "end": 53.4
+    },
+    {
+      "word": "faster",
+      "start": 53.4,
+      "end": 53.8
+    },
+    {
+      "word": "than",
+      "start": 53.8,
+      "end": 54.0
+    },
+    {
+      "word": "any",
+      "start": 54.0,
+      "end": 54.2
+    },
+    {
+      "word": "human",
+      "start": 54.2,
+      "end": 54.5
+    },
+    {
+      "word": "operator",
+      "start": 54.5,
+      "end": 54.9
+    },
+    {
+      "word": "could",
+      "start": 54.9,
+      "end": 55.1
+    },
+    {
+      "word": "blink.",
+      "start": 55.1,
+      "end": 55.4
+    },
+    {
+      "word": "Even",
+      "start": 56.1,
+      "end": 56.4
+    },
+    {
+      "word": "pure",
+      "start": 56.4,
+      "end": 56.6
+    },
+    {
+      "word": "mathematics",
+      "start": 56.6,
+      "end": 57.2
+    },
+    {
+      "word": "and",
+      "start": 57.2,
+      "end": 57.4
+    },
+    {
+      "word": "theoretical",
+      "start": 57.4,
+      "end": 57.8
+    },
+    {
+      "word": "computer",
+      "start": 57.8,
+      "end": 58.2
+    },
+    {
+      "word": "science",
+      "start": 58.2,
+      "end": 58.6
+    },
+    {
+      "word": "felt",
+      "start": 58.6,
+      "end": 58.7
+    },
+    {
+      "word": "the",
+      "start": 58.7,
+      "end": 58.8
+    },
+    {
+      "word": "tremor.",
+      "start": 58.8,
+      "end": 59.1
+    },
+    {
+      "word": "AI",
+      "start": 59.8,
+      "end": 60.1
+    },
+    {
+      "word": "proof",
+      "start": 60.1,
+      "end": 60.4
+    },
+    {
+      "word": "assistants",
+      "start": 60.4,
+      "end": 60.8
+    },
+    {
+      "word": "integrated",
+      "start": 60.9,
+      "end": 61.4
+    },
+    {
+      "word": "directly",
+      "start": 61.4,
+      "end": 62.0
+    },
+    {
+      "word": "with",
+      "start": 62.0,
+      "end": 62.2
+    },
+    {
+      "word": "formal",
+      "start": 62.2,
+      "end": 62.5
+    },
+    {
+      "word": "verification",
+      "start": 62.5,
+      "end": 63.2
+    },
+    {
+      "word": "languages",
+      "start": 63.2,
+      "end": 63.6
+    },
+    {
+      "word": "like",
+      "start": 63.6,
+      "end": 63.8
+    },
+    {
+      "word": "Lean,",
+      "start": 63.8,
+      "end": 64.3
+    },
+    {
+      "word": "helping",
+      "start": 64.6,
+      "end": 64.9
+    },
+    {
+      "word": "mathematicians",
+      "start": 64.9,
+      "end": 65.6
+    },
+    {
+      "word": "uncover",
+      "start": 65.6,
+      "end": 66.0
+    },
+    {
+      "word": "hidden",
+      "start": 66.0,
+      "end": 66.3
+    },
+    {
+      "word": "lemmas,",
+      "start": 66.3,
+      "end": 66.8
+    },
+    {
+      "word": "close",
+      "start": 67.2,
+      "end": 67.6
+    },
+    {
+      "word": "decades-old",
+      "start": 67.6,
+      "end": 68.2
+    },
+    {
+      "word": "gaps",
+      "start": 68.2,
+      "end": 68.6
+    },
+    {
+      "word": "in",
+      "start": 68.6,
+      "end": 68.7
+    },
+    {
+      "word": "combinatorics,",
+      "start": 68.7,
+      "end": 69.7
+    },
+    {
+      "word": "and",
+      "start": 70.0,
+      "end": 70.2
+    },
+    {
+      "word": "verify",
+      "start": 70.2,
+      "end": 70.6
+    },
+    {
+      "word": "thousand-page",
+      "start": 70.6,
+      "end": 71.4
+    },
+    {
+      "word": "proofs",
+      "start": 71.4,
+      "end": 71.8
+    },
+    {
+      "word": "with",
+      "start": 71.8,
+      "end": 72.1
+    },
+    {
+      "word": "absolute",
+      "start": 72.1,
+      "end": 72.7
+    },
+    {
+      "word": "logical",
+      "start": 72.7,
+      "end": 73.1
+    },
+    {
+      "word": "certainty.",
+      "start": 73.1,
+      "end": 73.5
+    },
+    {
+      "word": "For",
+      "start": 74.3,
+      "end": 74.4
+    },
+    {
+      "word": "the",
+      "start": 74.4,
+      "end": 74.45
+    },
+    {
+      "word": "first",
+      "start": 74.4,
+      "end": 74.7
+    },
+    {
+      "word": "time",
+      "start": 74.7,
+      "end": 74.9
+    },
+    {
+      "word": "in",
+      "start": 74.9,
+      "end": 75.0
+    },
+    {
+      "word": "history,",
+      "start": 75.0,
+      "end": 75.5
+    },
+    {
+      "word": "humanity",
+      "start": 75.8,
+      "end": 76.2
+    },
+    {
+      "word": "gained",
+      "start": 76.2,
+      "end": 76.6
+    },
+    {
+      "word": "an",
+      "start": 76.6,
+      "end": 76.7
+    },
+    {
+      "word": "inexhaustible",
+      "start": 76.7,
+      "end": 77.5
+    },
+    {
+      "word": "scientific",
+      "start": 77.5,
+      "end": 78.1
+    },
+    {
+      "word": "collaborator",
+      "start": 78.1,
+      "end": 78.7
+    },
+    {
+      "word": "that",
+      "start": 78.7,
+      "end": 78.8
+    },
+    {
+      "word": "reads",
+      "start": 78.8,
+      "end": 79.2
+    },
+    {
+      "word": "every",
+      "start": 79.2,
+      "end": 79.5
+    },
+    {
+      "word": "paper",
+      "start": 79.5,
+      "end": 79.9
+    },
+    {
+      "word": "ever",
+      "start": 79.9,
+      "end": 80.1
+    },
+    {
+      "word": "published",
+      "start": 80.1,
+      "end": 80.7
+    },
+    {
+      "word": "and",
+      "start": 80.9,
+      "end": 81.0
+    },
+    {
+      "word": "never",
+      "start": 81.0,
+      "end": 81.3
+    },
+    {
+      "word": "tires",
+      "start": 81.3,
+      "end": 81.7
+    },
+    {
+      "word": "of",
+      "start": 81.7,
+      "end": 81.8
+    },
+    {
+      "word": "checking",
+      "start": 81.8,
+      "end": 82.2
+    },
+    {
+      "word": "one",
+      "start": 82.2,
+      "end": 82.4
+    },
+    {
+      "word": "more",
+      "start": 82.4,
+      "end": 82.6
+    },
+    {
+      "word": "conjecture.",
+      "start": 82.6,
+      "end": 83.1
+    }
+  ],
+  "exact_ts": true
+}

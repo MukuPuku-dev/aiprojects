@@ -963,4 +963,11 @@
     }
     refreshEpisodes();
   };
+  window.__viralReelsSelectEpisode = (id) => {
+    if (!initialized) {
+      initialized = true;
+      bindEvents();
+    }
+    return refreshEpisodes(id);
+  };
 })();

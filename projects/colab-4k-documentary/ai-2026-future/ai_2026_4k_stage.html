@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>2026: The Year AI Changed Everything — 4K Multi-Animation Stage</title>
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('/fonts/Inter.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('/fonts/Inter.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('/fonts/Inter.ttf') format('truetype'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url('/fonts/JetBrainsMono.ttf') format('truetype'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #030611; }
+  #glCanvas, #hudCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hudCanvas { pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+<canvas id="hudCanvas"></canvas>
+<script type="module">
+import * as THREE from '/lib/three.module.js';
+
+const W = window.innerWidth || 3840;
+const H = window.innerHeight || 2160;
+const S = W / 3840;
+
+const glCanvas = document.getElementById('glCanvas');
+const hudCanvas = document.getElementById('hudCanvas');
+hudCanvas.width = W; hudCanvas.height = H;
+const hctx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 1000);
+
+// === 0. Dynamic Cosmic Cyber-Grid & Aurora Backdrop Shader ===
+const bgMat = new THREE.ShaderMaterial({
+  depthWrite: false,
+  uniforms: {
+    uTime: { value: 0 },
+    uRes: { value: new THREE.Vector2(W, H) },
+    uColA: { value: new THREE.Color('#051126') },
+    uColB: { value: new THREE.Color('#0e2954') },
+    uAccent: { value: new THREE.Color('#38BDF8') },
+    uWarp: { value: 0.0 },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.9999,1.0); }`,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uTime, uWarp;
+    uniform vec2 uRes;
+    uniform vec3 uColA, uColB, uAccent;
+    float hash(vec2 p){ p=fract(p*vec2(127.1,311.7)); p+=dot(p,p+34.345); return fract(p.x*p.y); }
+    float noise(vec2 p){
+      vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+    }
+    void main(){
+      vec2 p = (vUv - 0.5) * vec2(uRes.x/uRes.y, 1.0);
+      float r = length(p);
+      float n1 = noise(p * 3.0 + vec2(uTime * 0.08, -uTime * 0.05));
+      float n2 = noise(p * 6.5 - vec2(uTime * 0.12, uTime * 0.07));
+      vec3 col = mix(uColA, uColB, clamp(0.55 - r * 0.55 + n1 * 0.35, 0.0, 1.0));
+      col += uAccent * smoothstep(0.55, 0.92, n1 * 0.6 + n2 * 0.4) * 0.22;
+
+      // Subtle sci-fi perspective floor grid
+      if (vUv.y < 0.48) {
+        float py = max(0.02, 0.48 - vUv.y);
+        vec2 gp = vec2(p.x / py * 1.4, 1.2 / py - uTime * (1.2 + uWarp * 3.0));
+        vec2 g = abs(fract(gp) - 0.5);
+        float line = smoothstep(0.04, 0.0, min(g.x, g.y)) * smoothstep(0.0, 0.35, py) * 0.22;
+        col += uAccent * line;
+      }
+
+      // Warp tunnel rings (Act VIII)
+      if (uWarp > 0.01) {
+        float ang = atan(p.y, p.x);
+        float ring = sin(16.0 / max(0.08, r) - uTime * 9.0) * 0.5 + 0.5;
+        float rays = pow(abs(sin(ang * 12.0 + uTime * 0.8)), 8.0);
+        col += uAccent * (pow(ring, 4.0) * 0.45 + rays * 0.35) * smoothstep(0.05, 0.6, r) * uWarp;
+      }
+
+      // Crisp stars / floating data specks
+      vec2 sg = vUv * vec2(110.0, 62.0) + vec2(uTime * 0.15, 0.0);
+      vec2 sid = floor(sg), sgv = fract(sg) - 0.5;
+      float sr = hash(sid);
+      if (sr > 0.965) {
+        float tw = 0.6 + 0.4 * sin(uTime * 4.0 + sr * 50.0);
+        col += vec3(0.85, 0.94, 1.0) * smoothstep(0.22, 0.0, length(sgv)) * tw * 0.7;
+      }
+
+      float vig = smoothstep(1.35, 0.35, r);
+      col *= (0.52 + 0.48 * vig);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+bgQuad.frustumCulled = false;
+scene.add(bgQuad);
+
+// === 1. 3D Living Neural Network (Act I & II) ===
+const netGroup = new THREE.Group();
+const netNodes = [];
+const layerX = [-5.4, -1.8, 1.8, 5.4];
+const nodeGeo = new THREE.SphereGeometry(0.16, 16, 16);
+for (let l = 0; l < layerX.length; l++) {
+  const cnt = l === 1 || l === 2 ? 12 : 8;
+  for (let i = 0; i < cnt; i++) {
+    const a = (i / cnt) * Math.PI * 2;
+    const rad = 2.6 + (l === 1 || l === 2 ? 0.8 : 0.0);
+    const m = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: l % 2 === 0 ? 0x38bdf8 : 0xf5b82e }));
+    m.position.set(layerX[l], Math.sin(a) * rad, Math.cos(a) * rad);
+    netGroup.add(m);
+    netNodes.push({ mesh: m, l, i });
+  }
+}
+const edgePts = [];
+const pulsePairs = [];
+for (const a of netNodes) {
+  for (const b of netNodes) {
+    if (b.l === a.l + 1 && ((a.i + b.i) % 3 === 0)) {
+      edgePts.push(a.mesh.position.clone(), b.mesh.position.clone());
+      pulsePairs.push([a.mesh.position, b.mesh.position, Math.random()]);
+    }
+  }
+}
+const edgeGeo = new THREE.BufferGeometry().setFromPoints(edgePts);
+netGroup.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28 })));
+const packetPos = new Float32Array(pulsePairs.length * 3);
+const packetGeo = new THREE.BufferGeometry();
+packetGeo.setAttribute('position', new THREE.BufferAttribute(packetPos, 3));
+const packetPts = new THREE.Points(packetGeo, new THREE.PointsMaterial({ color: 0xfde047, size: 0.24, transparent: true, blending: THREE.AdditiveBlending }));
+netGroup.add(packetPts);
+scene.add(netGroup);
+
+// === 2. 3D Agent Swarm Orchestration (Act III) ===
+const swarmGroup = new THREE.Group();
+const coreHex = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.35, 6), new THREE.MeshBasicMaterial({ color: 0xf5b82e, wireframe: true }));
+coreHex.rotation.x = Math.PI / 2;
+swarmGroup.add(coreHex);
+const agentNodes = [];
+const agentCols = [0x38bdf8, 0x10b981, 0xa855f7, 0xf97316, 0x22d3ee, 0xf43f5e];
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2;
+  const g = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), new THREE.MeshBasicMaterial({ color: agentCols[i], wireframe: true }));
+  g.position.set(Math.cos(a) * 4.2, Math.sin(a) * 2.5, 0);
+  swarmGroup.add(g);
+  const ln = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), g.position.clone()]),
+    new THREE.LineBasicMaterial({ color: agentCols[i], transparent: true, opacity: 0.55 })
+  );
+  swarmGroup.add(ln);
+  const pkt = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  swarmGroup.add(pkt);
+  agentNodes.push({ mesh: g, pkt, ang: a, col: agentCols[i] });
+}
+scene.add(swarmGroup);
+
+// === 3. 3D Real-Time Morphing World-Model Terrain (Act IV) ===
+const worldGroup = new THREE.Group();
+const wGeo = new THREE.PlaneGeometry(18, 12, 64, 44);
+wGeo.rotateX(-Math.PI / 2.2);
+const wMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.62 });
+const wMesh = new THREE.Mesh(wGeo, wMat);
+wMesh.position.y = -0.8;
+worldGroup.add(wMesh);
+scene.add(worldGroup);
+
+// === 4. 3D Articulated Holographic Humanoid Robot (Act V) ===
+const botGroup = new THREE.Group();
+const botMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+const jointMat = new THREE.MeshBasicMaterial({ color: 0xf5b82e });
+const torso = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.0, 0.7), botMat);
+const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), botMat); head.position.set(0, 1.65, 0);
+const lArm = new THREE.Group(); lArm.position.set(-0.95, 0.85, 0);
+const lArmM = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 1.7, 8), botMat); lArmM.position.y = -0.85; lArm.add(lArmM);
+const rArm = new THREE.Group(); rArm.position.set(0.95, 0.85, 0);
+const rArmM = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 1.7, 8), botMat); rArmM.position.y = -0.85; rArm.add(rArmM);
+const lLeg = new THREE.Group(); lLeg.position.set(-0.42, -1.0, 0);
+const lLegM = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 2.1, 8), botMat); lLegM.position.y = -1.05; lLeg.add(lLegM);
+const rLeg = new THREE.Group(); rLeg.position.set(0.42, -1.0, 0);
+const rLegM = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 2.1, 8), botMat); rLegM.position.y = -1.05; rLeg.add(rLegM);
+const radarRing = new THREE.Mesh(new THREE.RingGeometry(2.4, 2.55, 64), new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+radarRing.rotation.x = -Math.PI / 2; radarRing.position.y = -3.1;
+botGroup.add(torso, head, lArm, rArm, lLeg, rLeg, radarRing);
+for (const [x,y] of [[-0.95,0.85],[0.95,0.85],[-0.42,-1.0],[0.42,-1.0],[0,1.1]]) {
+  const j = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), jointMat); j.position.set(x,y,0); botGroup.add(j);
+}
+botGroup.position.set(2.4, 0.5, 0);
+scene.add(botGroup);
+
+// === 5. 3D Double-Helix DNA & Fusion Tokamak (Act VI) ===
+const sciGroup = new THREE.Group();
+const dnaGroup = new THREE.Group();
+for (let i = 0; i < 36; i++) {
+  const y = (i - 18) * 0.28;
+  const a = i * 0.42;
+  const p1 = new THREE.Vector3(Math.cos(a) * 1.4, y, Math.sin(a) * 1.4);
+  const p2 = new THREE.Vector3(-Math.cos(a) * 1.4, y, -Math.sin(a) * 1.4);
+  const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee })); s1.position.copy(p1);
+  const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0x10b981 })); s2.position.copy(p2);
+  const rung = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), new THREE.LineBasicMaterial({ color: 0xf5b82e, transparent: true, opacity: 0.7 }));
+  dnaGroup.add(s1, s2, rung);
+}
+const tokamak = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.85, 24, 64), new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0.75 }));
+sciGroup.add(dnaGroup, tokamak);
+sciGroup.position.set(2.2, 0.2, 0);
+scene.add(sciGroup);
+
+// === 6. 3D Global AI Compute Globe + Safety Geodesic Shield (Act VII & VIII) ===
+const globeGroup = new THREE.Group();
+const earthWire = new THREE.Mesh(new THREE.SphereGeometry(2.9, 32, 24), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.48 }));
+const shieldOuter = new THREE.Mesh(new THREE.IcosahedronGeometry(3.55, 2), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.35 }));
+globeGroup.add(earthWire, shieldOuter);
+globeGroup.position.set(2.4, 0.2, 0);
+scene.add(globeGroup);
+
+// --- Timeline ---
+let TIMELINE = { duration: 900, acts: [], scenes: [], words: [] };
+try {
+  TIMELINE = await fetch('/data/ai-2026-word-timestamps.json').then(r => r.json());
+} catch (e) { console.error(e); }
+
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const smooth = x => x * x * (3 - 2 * x);
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+function drawPanel(ctx, x, y, w, h, title, accent, alpha) {
+  ctx.save(); ctx.globalAlpha = alpha;
+  rr(ctx, x, y, w, h, 26 * S);
+  ctx.fillStyle = 'rgba(5, 10, 24, 0.84)'; ctx.fill();
+  ctx.lineWidth = 3 * S; ctx.strokeStyle = accent; ctx.stroke();
+  ctx.fillStyle = accent; ctx.font = `800 ${28 * S}px Inter, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(title, x + 40 * S, y + 32 * S);
+  ctx.restore();
+}
+
+function drawYearSlam(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  const items = [
+    { yr: '2023', lbl: 'AI TALKED', col: '#94A3B8', t0: 0.4 },
+    { yr: '2024', lbl: 'AI SAW & HEARD', col: '#38BDF8', t0: 3.2 },
+    { yr: '2025', lbl: 'AI THOUGHT', col: '#A855F7', t0: 6.2 },
+    { yr: '2026', lbl: 'AI ACTED', col: '#F5B82E', t0: 9.2 },
+  ];
+  ctx.save(); ctx.globalAlpha = alpha;
+  const y = 1320 * S, cardW = 780 * S, gap = 60 * S, startX = (W - (cardW * 4 + gap * 3)) / 2;
+  items.forEach((it, i) => {
+    const u = smooth(clamp01((localT - it.t0) / 0.65));
+    if (u <= 0.01) return;
+    const x = startX + i * (cardW + gap);
+    ctx.save(); ctx.globalAlpha = alpha * u;
+    rr(ctx, x, y + (1 - u) * 50 * S, cardW, 250 * S, 24 * S);
+    ctx.fillStyle = i === 3 ? 'rgba(245,184,46,0.18)' : 'rgba(6,12,26,0.86)'; ctx.fill();
+    ctx.lineWidth = (i === 3 ? 5 : 3) * S; ctx.strokeStyle = it.col; ctx.stroke();
+    ctx.fillStyle = it.col; ctx.font = `800 ${78 * S}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(it.yr, x + cardW / 2, y + 40 * S + (1 - u) * 50 * S);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = `800 ${36 * S}px Inter, sans-serif`;
+    ctx.fillText(it.lbl, x + cardW / 2, y + 148 * S + (1 - u) * 50 * S);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+function drawScalingChart(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  const x = 130 * S, y = 1140 * S, w = 1520 * S, h = 620 * S;
+  drawPanel(ctx, x, y, w, h, 'THE SECOND SCALING LAW  •  TEST-TIME REASONING COMPUTE', '#F5B82E', alpha);
+  ctx.save(); ctx.globalAlpha = alpha;
+  const gx = x + 100 * S, gy = y + 510 * S, gw = w - 180 * S, gh = 340 * S;
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 3 * S;
+  ctx.beginPath(); ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+  const prog = smooth(clamp01(localT / 14));
+  // Pre-training curve (flattening)
+  ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 6 * S;
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const f = (i / 60) * prog;
+    const px = gx + f * gw, py = gy - Math.log(1 + f * 6) / Math.log(7) * gh * 0.56;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  // Test-time reasoning curve (soaring!)
+  ctx.strokeStyle = '#F5B82E'; ctx.lineWidth = 9 * S;
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const f = (i / 60) * prog;
+    const px = gx + f * gw, py = gy - Math.pow(f, 1.55) * gh * 0.94;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.font = `600 ${28 * S}px "JetBrains Mono", monospace`;
+  ctx.fillStyle = '#38BDF8'; ctx.fillText('Pre-Training Scaling (Data Limited)', gx + 40 * S, gy - gh * 0.62);
+  ctx.fillStyle = '#F5B82E'; ctx.fillText('Test-Time Reasoning + Self-Play RL ↑', gx + gw * 0.35, gy - gh * 0.92);
+  ctx.restore();
+}
+
+function drawAgentHUD(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  const x = 130 * S, y = 1140 * S, w = 1380 * S, h = 580 * S;
+  drawPanel(ctx, x, y, w, h, '2026 AUTONOMOUS MULTI-AGENT ORCHESTRATION', '#10B981', alpha);
+  ctx.save(); ctx.globalAlpha = alpha;
+  const rows = [
+    { name: 'PLANNER AGENT', status: 'Decomposing architecture & tasks', col: '#F5B82E', pct: clamp01(localT / 4) },
+    { name: 'RESEARCHER SWARM', status: 'Mapping codebase & live docs', col: '#38BDF8', pct: clamp01((localT - 1.5) / 5) },
+    { name: 'BUILDER AGENTS', status: 'Editing isolated git branches', col: '#A855F7', pct: clamp01((localT - 3.5) / 6) },
+    { name: 'VERIFIER & GPU', status: 'Running tests, screenshots & ship', col: '#10B981', pct: clamp01((localT - 6.0) / 6) },
+  ];
+  rows.forEach((r, i) => {
+    const ry = y + (116 + i * 108) * S;
+    ctx.fillStyle = r.col; ctx.font = `800 ${28 * S}px "JetBrains Mono", monospace`; ctx.fillText(r.name, x + 42 * S, ry);
+    ctx.fillStyle = '#CBD5E1'; ctx.font = `400 ${26 * S}px Inter, sans-serif`; ctx.fillText(r.status, x + 420 * S, ry + 2 * S);
+    rr(ctx, x + 42 * S, ry + 44 * S, w - 84 * S, 24 * S, 12 * S);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fill();
+    rr(ctx, x + 42 * S, ry + 44 * S, Math.max(24 * S, (w - 84 * S) * smooth(r.pct)), 24 * S, 12 * S);
+    ctx.fillStyle = r.col; ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawSectorBars(ctx, localT, alpha) {
+  if (alpha <= 0.01) return;
+  const x = 130 * S, y = 1140 * S, w = 1480 * S, h = 600 * S;
+  drawPanel(ctx, x, y, w, h, '2026 REAL-WORLD TRANSFORMATION INDEX', '#38BDF8', alpha);
+  ctx.save(); ctx.globalAlpha = alpha;
+  const bars = [
+    { name: 'Software Engineering & DevOps', val: '10× Velocity', frac: 0.96, col: '#38BDF8' },
+    { name: 'Drug Discovery & Biomolecules', val: 'Years → Weeks', frac: 0.88, col: '#10B981' },
+    { name: 'Creative Cinema & 3D World Sims', val: '24 FPS Live', frac: 0.84, col: '#A855F7' },
+    { name: 'Humanoid Robotics (Sim-to-Real)', val: 'Factory Pilots', frac: 0.72, col: '#F59E0B' },
+    { name: 'Gigawatt AI Energy & Silicon', val: '100+ GW Race', frac: 0.92, col: '#EF4444' },
+  ];
+  bars.forEach((b, i) => {
+    const u = smooth(clamp01((localT - i * 1.1) / 1.5));
+    const by = y + (112 + i * 94) * S;
+    ctx.fillStyle = '#F8FAFC'; ctx.font = `600 ${28 * S}px Inter, sans-serif`; ctx.fillText(b.name, x + 42 * S, by);
+    ctx.fillStyle = b.col; ctx.font = `600 ${26 * S}px "JetBrains Mono", monospace`; ctx.textAlign = 'right';
+    ctx.fillText(b.val, x + w - 42 * S, by); ctx.textAlign = 'left';
+    rr(ctx, x + 42 * S, by + 40 * S, w - 84 * S, 20 * S, 10 * S);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fill();
+    rr(ctx, x + 42 * S, by + 40 * S, Math.max(20 * S, (w - 84 * S) * b.frac * u), 20 * S, 10 * S);
+    ctx.fillStyle = b.col; ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawCaptions(ctx, t) {
+  if (window.__noCaptions) return;
+  const words = TIMELINE.words || [];
+  if (!words.length) return;
+  let active = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.18) { active = i; break; }
+    if (t >= words[i].start) active = i;
+  }
+  if (active < 0 || t > words[words.length - 1].end + 0.8) return;
+  const cs = 8, ci = Math.floor(active / cs), sl = words.slice(ci * cs, (ci + 1) * cs);
+  ctx.save();
+  ctx.font = `700 ${52 * S}px Inter, sans-serif`; ctx.textBaseline = 'middle';
+  const spW = ctx.measureText(' ').width;
+  const ws = sl.map(w => ctx.measureText(w.word).width);
+  const totW = ws.reduce((a,b) => a+b, 0) + spW * Math.max(0, sl.length - 1);
+  const padX = 46 * S, bw = totW + padX * 2, bh = 94 * S, bx = (W - bw) / 2, by = H - 175 * S;
+  rr(ctx, bx, by, bw, bh, 22 * S);
+  ctx.fillStyle = 'rgba(4, 8, 20, 0.84)'; ctx.fill();
+  ctx.lineWidth = 2.5 * S; ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; ctx.stroke();
+  let cx = bx + padX; const cy = by + bh / 2 + 2 * S; ctx.textAlign = 'left';
+  sl.forEach((w, idx) => {
+    ctx.fillStyle = (ci * cs + idx) === active ? '#F5B82E' : '#F8FAFC';
+    ctx.fillText(w.word, cx, cy); cx += ws[idx] + spW;
+  });
+  ctx.restore();
+}
+
+function getActiveScene(t) {
+  const scs = TIMELINE.scenes || [];
+  for (let i = 0; i < scs.length; i++) if (t < scs[i].end) return { sc: scs[i], idx: i, localT: Math.max(0, t - scs[i].start) };
+  const last = scs[scs.length - 1] || { id: 's01_cold_open', act: 1, act_title: 'Act I', start: 0, end: 60, duration: 60 };
+  return { sc: last, idx: Math.max(0, scs.length - 1), localT: Math.max(0, t - last.start) };
+}
+
+window.renderAt = function(t) {
+  const { sc, localT } = getActiveScene(t);
+  const act = sc.act || 1;
+  const sid = sc.id || '';
+
+  bgMat.uniforms.uTime.value = t;
+  bgMat.uniforms.uWarp.value = act === 8 ? 1.0 : 0.0;
+  const palettes = [
+    ['#040c1f', '#0d2652', '#38BDF8'],
+    ['#0b0720', '#241454', '#F5B82E'],
+    ['#03171b', '#0b3a40', '#10B981'],
+    ['#061028', '#142d66', '#22D3EE'],
+    ['#140b06', '#3b1d0c', '#F97316'],
+    ['#041815', '#0e3f35', '#10B981'],
+    ['#080d22', '#1b2452', '#38BDF8'],
+    ['#0d061f', '#2b1054', '#F5B82E'],
+  ];
+  const pal = palettes[(act - 1) % palettes.length];
+  bgMat.uniforms.uColA.value.set(pal[0]);
+  bgMat.uniforms.uColB.value.set(pal[1]);
+  bgMat.uniforms.uAccent.value.set(pal[2]);
+
+  // Toggle & animate 3D scene engines per act!
+  netGroup.visible = (act === 1 || act === 2);
+  swarmGroup.visible = (act === 3);
+  worldGroup.visible = (act === 4);
+  botGroup.visible = (act === 5);
+  sciGroup.visible = (act === 6);
+  globeGroup.visible = (act === 7 || act === 8);
+
+  camera.position.set(Math.sin(t * 0.25) * 1.4, 1.2 + Math.cos(t * 0.18) * 0.5, 11.2);
+  camera.lookAt(0, 0, 0);
+
+  if (netGroup.visible) {
+    netGroup.rotation.y = Math.sin(t * 0.35) * 0.45;
+    netGroup.rotation.x = Math.cos(t * 0.22) * 0.15;
+    const pa = packetGeo.attributes.position;
+    for (let i = 0; i < pulsePairs.length; i++) {
+      const [pA, pB, ph] = pulsePairs[i];
+      const f = (ph + t * 0.85) % 1.0;
+      pa.setXYZ(i, pA.x + (pB.x - pA.x) * f, pA.y + (pB.y - pA.y) * f, pA.z + (pB.z - pA.z) * f);
+    }
+    pa.needsUpdate = true;
+  }
+  if (swarmGroup.visible) {
+    coreHex.rotation.z = t * 0.7;
+    swarmGroup.position.set(2.2, 0.4, 0);
+    agentNodes.forEach((an, idx) => {
+      an.mesh.rotation.y = t * 1.4 + idx;
+      an.mesh.rotation.x = t * 0.8;
+      const f = (t * 1.1 + idx * 0.17) % 1.0;
+      an.pkt.position.lerpVectors(new THREE.Vector3(0,0,0), an.mesh.position, f);
+    });
+  }
+  if (worldGroup.visible) {
+    const wp = wGeo.attributes.position;
+    for (let i = 0; i < wp.count; i++) {
+      const x = wp.getX(i), z = wp.getZ(i);
+      const y = Math.sin(x * 0.55 + t * 1.8) * Math.cos(z * 0.55 - t * 1.2) * 1.15 + Math.sin((x + z) * 0.3 + t) * 0.45;
+      wp.setY(i, y);
+    }
+    wp.needsUpdate = true;
+    worldGroup.rotation.y = Math.sin(t * 0.2) * 0.35;
+  }
+  if (botGroup.visible) {
+    botGroup.rotation.y = Math.sin(t * 0.5) * 0.65;
+    lArm.rotation.x = Math.sin(t * 3.2) * 0.55;
+    rArm.rotation.x = -Math.sin(t * 3.2) * 0.55;
+    lLeg.rotation.x = -Math.sin(t * 3.2) * 0.45;
+    rLeg.rotation.x = Math.sin(t * 3.2) * 0.45;
+    const rs = 1.0 + 0.25 * ((t * 0.8) % 1.0);
+    radarRing.scale.set(rs, rs, 1);
+  }
+  if (sciGroup.visible) {
+    const showTok = (sid === 's17_materials_energy');
+    dnaGroup.visible = !showTok;
+    tokamak.visible = showTok;
+    dnaGroup.rotation.y = t * 0.9;
+    dnaGroup.rotation.z = 0.25;
+    tokamak.rotation.x = 0.55 + Math.sin(t * 0.4) * 0.15;
+    tokamak.rotation.z = t * 0.7;
+  }
+  if (globeGroup.visible) {
+    earthWire.rotation.y = t * 0.38;
+    shieldOuter.rotation.y = -t * 0.24;
+    shieldOuter.rotation.x = t * 0.15;
+    shieldOuter.visible = (sid === 's21_safety_alignment' || act === 8);
+  }
+
+  renderer.render(scene, camera);
+
+  // === Dual-Canvas 4K Editorial HUD ===
+  hctx.clearRect(0, 0, W, H);
+
+  // Subtle top-left chapter indicator
+  if (!window.__noCaptions && t > 1.5) {
+    hctx.save();
+    const lbl = sc.act_title || '2026: The Year AI Changed Everything';
+    hctx.font = `800 ${28 * S}px Inter, sans-serif`;
+    const pw = hctx.measureText(lbl).width + 76 * S;
+    rr(hctx, 90 * S, 76 * S, pw, 60 * S, 30 * S);
+    hctx.fillStyle = 'rgba(5, 10, 24, 0.74)'; hctx.fill();
+    hctx.lineWidth = 2 * S; hctx.strokeStyle = pal[2]; hctx.stroke();
+    hctx.fillStyle = pal[2]; hctx.beginPath(); hctx.arc(124 * S, 106 * S, 8 * S, 0, Math.PI * 2); hctx.fill();
+    hctx.fillStyle = '#F8FAFC'; hctx.textAlign = 'left'; hctx.textBaseline = 'middle';
+    hctx.fillText(lbl, 148 * S, 107 * S);
+    hctx.restore();
+  }
+
+  // Hero Kinetic Title Slam (0:02 - 0:10)
+  if (t >= 1.2 && t <= 10.2) {
+    const a = smooth(clamp01((t - 1.2) / 0.7)) * (1 - smooth(clamp01((t - 8.8) / 1.2)));
+    hctx.save(); hctx.globalAlpha = a; hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+    hctx.fillStyle = '#38BDF8'; hctx.font = `800 ${34 * S}px "JetBrains Mono", monospace`;
+    hctx.fillText('4K FUTURE TECHNOLOGY DOCUMENTARY', W / 2, H * 0.32);
+    hctx.fillStyle = '#FFFFFF'; hctx.font = `800 ${168 * S}px Inter, sans-serif`;
+    hctx.shadowColor = 'rgba(0,0,0,0.85)'; hctx.shadowBlur = 40 * S;
+    hctx.fillText('AI IN 2026', W / 2, H * 0.43);
+    hctx.fillStyle = '#F5B82E'; hctx.font = `800 ${52 * S}px Inter, sans-serif`;
+    hctx.fillText('The Year Everything Changed — And What Happens Next', W / 2, H * 0.525);
+    hctx.restore();
+  }
+
+  const cardA = smooth(clamp01((localT - 1.0) / 0.8)) * (1 - smooth(clamp01((localT - (sc.duration - 1.0)) / 0.8)));
+  if (sid === 's01_cold_open') {
+    drawYearSlam(hctx, localT, smooth(clamp01((localT - 0.3) / 0.6)));
+  } else if (act === 2) {
+    drawScalingChart(hctx, localT, cardA);
+  } else if (act === 3) {
+    drawAgentHUD(hctx, localT, cardA);
+  } else if (act === 4) {
+    drawPanel(hctx, 130 * S, 1320 * S, 1340 * S, 320 * S, 'NATIVE MULTIMODALITY & 24 FPS WORLD MODELS', '#22D3EE', cardA);
+    if (cardA > 0.01) {
+      hctx.save(); hctx.globalAlpha = cardA;
+      hctx.fillStyle = '#FFFFFF'; hctx.font = `800 ${62 * S}px "JetBrains Mono", monospace`;
+      hctx.fillText('VIDEO + AUDIO + PHYSICS = 1 MODEL', 170 * S, 1418 * S);
+      hctx.fillStyle = '#CBD5E1'; hctx.font = `600 ${34 * S}px Inter, sans-serif`;
+      hctx.fillText('Real-time steerable 3D simulation & infinite robotics training gyms', 170 * S, 1515 * S);
+      hctx.restore();
+    }
+  } else if (act === 5) {
+    drawPanel(hctx, 130 * S, 1320 * S, 1320 * S, 320 * S, 'EMBODIED AI  •  VISION-LANGUAGE-ACTION (VLA)', '#F97316', cardA);
+    if (cardA > 0.01) {
+      hctx.save(); hctx.globalAlpha = cardA;
+      hctx.fillStyle = '#FFFFFF'; hctx.font = `800 ${60 * S}px "JetBrains Mono", monospace`;
+      hctx.fillText('10,000 YRS SIM / 1 WEEKEND', 170 * S, 1418 * S);
+      hctx.fillStyle = '#CBD5E1'; hctx.font = `600 ${34 * S}px Inter, sans-serif`;
+      hctx.fillText('Zero-shot physical manipulation & paid humanoid factory pilots', 170 * S, 1515 * S);
+      hctx.restore();
+    }
+  } else if (act === 6) {
+    drawPanel(hctx, 130 * S, 1320 * S, 1340 * S, 320 * S, 'AI FOR SCIENCE  •  BIOLOGY, FUSION & FORMAL MATH', '#10B981', cardA);
+    if (cardA > 0.01) {
+      hctx.save(); hctx.globalAlpha = cardA;
+      hctx.fillStyle = '#FFFFFF'; hctx.font = `800 ${58 * S}px "JetBrains Mono", monospace`;
+      hctx.fillText('DE NOVO PROTEINS • LEAN PROOFS', 170 * S, 1418 * S);
+      hctx.fillStyle = '#CBD5E1'; hctx.font = `600 ${34 * S}px Inter, sans-serif`;
+      hctx.fillText('Self-driving wet labs & millisecond fusion plasma control', 170 * S, 1515 * S);
+      hctx.restore();
+    }
+  } else if (act === 7) {
+    drawSectorBars(hctx, localT, cardA);
+  } else if (sid === 's24_outro' && localT > 14) {
+    const oa = smooth(clamp01((localT - 14) / 1.0));
+    hctx.save(); hctx.globalAlpha = oa; hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+    hctx.fillStyle = '#FFFFFF'; hctx.font = `800 ${112 * S}px Inter, sans-serif`;
+    hctx.fillText('What Happens in 2027?', W / 2, H * 0.44);
+    hctx.fillStyle = '#F5B82E'; hctx.font = `800 ${44 * S}px Inter, sans-serif`;
+    hctx.fillText('Drop your prediction in the comments & subscribe for more 4K science', W / 2, H * 0.54);
+    hctx.restore();
+  }
+
+  drawCaptions(hctx, t);
+};
+
+window.renderAt(0);
+window.__STAGE_READY__ = true;
+</script>
+</body>
+</html>

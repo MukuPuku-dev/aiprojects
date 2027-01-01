@@ -1,0 +1,1031 @@
+1
+00:00:00,300 --> 00:00:04,000
+In twenty twenty-three, artificial intelligence learned how
+
+2
+00:00:04,000 --> 00:00:07,300
+to talk. In twenty twenty-four, it learned
+
+3
+00:00:07,300 --> 00:00:10,225
+how to see and hear. In twenty
+
+4
+00:00:10,225 --> 00:00:12,800
+twenty-five, it learned how to pause and
+
+5
+00:00:12,800 --> 00:00:17,100
+think. And in twenty twenty-six, something irreversible
+
+6
+00:00:17,100 --> 00:00:20,900
+happened: artificial intelligence stopped waiting for human
+
+7
+00:00:20,900 --> 00:00:23,600
+keystrokes and started acting on the world
+
+8
+00:00:23,600 --> 00:00:27,400
+by itself. From writing entire production software
+
+9
+00:00:27,400 --> 00:00:30,600
+systems overnight to discovering new molecules in
+
+10
+00:00:30,600 --> 00:00:33,400
+wet labs and piloting humanoid robots on
+
+11
+00:00:33,400 --> 00:00:36,700
+real factory floors, twenty twenty-six became the
+
+12
+00:00:36,700 --> 00:00:40,000
+quiet inflection point where software turned into
+
+13
+00:00:40,000 --> 00:00:43,800
+an autonomous digital workforce. Most people still
+
+14
+00:00:43,800 --> 00:00:45,600
+think of AI as a clever chat
+
+15
+00:00:45,600 --> 00:00:48,000
+box in a browser tab. That mental
+
+16
+00:00:48,000 --> 00:00:51,900
+model is already obsolete. Right now, clusters
+
+17
+00:00:51,900 --> 00:00:54,700
+of hundreds of thousands of specialized silicon
+
+18
+00:00:54,700 --> 00:00:57,500
+chips are running around the clock, not
+
+19
+00:00:57,500 --> 00:00:59,100
+just predicting the next word in a
+
+20
+00:00:59,100 --> 00:01:02,800
+sentence, but planning multi-step strategies, verifying their
+
+21
+00:01:02,800 --> 00:01:06,000
+own code, running live physics simulations, and
+
+22
+00:01:06,000 --> 00:01:10,400
+coordinating fleets of specialized sub-agents. Today, we
+
+23
+00:01:10,400 --> 00:01:12,800
+are going inside the breakthroughs of twenty
+
+24
+00:01:12,800 --> 00:01:15,600
+twenty-six — how modern reasoning engines actually
+
+25
+00:01:15,600 --> 00:01:18,300
+work, what changed beneath the hood, and
+
+26
+00:01:18,300 --> 00:01:20,000
+what the next decade looks like when
+
+27
+00:01:20,000 --> 00:01:23,400
+intelligence itself becomes abundant. Look at the
+
+28
+00:01:23,400 --> 00:01:25,700
+pace of this curve. It took humanity
+
+29
+00:01:25,700 --> 00:01:27,700
+sixty-six years to go from the Wright
+
+30
+00:01:27,700 --> 00:01:29,700
+brothers' first flight to walking on the
+
+31
+00:01:29,775 --> 00:01:31,900
+Moon. It took thirty years to go
+
+32
+00:01:31,900 --> 00:01:34,000
+from the first web page to smartphones
+
+33
+00:01:34,000 --> 00:01:36,600
+in five billion pockets. Yet in less
+
+34
+00:01:36,600 --> 00:01:39,100
+than four years, frontier AI went from
+
+35
+00:01:39,100 --> 00:01:40,700
+struggling to count the letters in a
+
+36
+00:01:40,700 --> 00:01:43,600
+simple word to winning gold-medal-level scores in
+
+37
+00:01:43,600 --> 00:01:47,900
+international mathematics and programming competitions. Twenty twenty-six
+
+38
+00:01:47,900 --> 00:01:50,100
+did not just continue that trend —
+
+39
+00:01:50,100 --> 00:01:52,400
+it unlocked a brand-new axis of scaling
+
+40
+00:01:52,400 --> 00:02:01,140
+that nobody had fully tapped before. For
+
+41
+00:02:01,140 --> 00:02:04,140
+years, AI progress followed one simple recipe
+
+42
+00:02:04,240 --> 00:02:07,340
+called pre-training scaling: feed a massive neural
+
+43
+00:02:07,340 --> 00:02:09,740
+network more internet text and more GPU
+
+44
+00:02:09,740 --> 00:02:12,440
+compute, and it steadily gets smarter. By
+
+45
+00:02:12,440 --> 00:02:14,840
+late twenty twenty-four, critics predicted a wall.
+
+46
+00:02:15,340 --> 00:02:17,640
+Humanity was running out of high-quality public
+
+47
+00:02:17,640 --> 00:02:19,540
+text on the open web. If you
+
+48
+00:02:19,540 --> 00:02:21,940
+cannot scrape ten times more internet, how
+
+49
+00:02:21,940 --> 00:02:23,840
+do you make AI ten times smarter?
+
+50
+00:02:24,540 --> 00:02:26,940
+The answer that reshaped twenty twenty-six came
+
+51
+00:02:26,940 --> 00:02:29,340
+from flipping the problem completely upside down.
+
+52
+00:02:29,940 --> 00:02:32,140
+Instead of only spending compute while training
+
+53
+00:02:32,140 --> 00:02:35,340
+the model once, frontier labs discovered test-time
+
+54
+00:02:35,340 --> 00:02:37,540
+scaling — giving AI the freedom to
+
+55
+00:02:37,540 --> 00:02:39,240
+think longer at the moment you ask
+
+56
+00:02:39,240 --> 00:02:42,540
+a hard question. Using large-scale reinforcement learning
+
+57
+00:02:42,540 --> 00:02:45,840
+over verifiable domains like mathematics, formal proofs,
+
+58
+00:02:45,840 --> 00:02:48,340
+and real code execution, models learned how
+
+59
+00:02:48,340 --> 00:02:51,240
+to branch hypotheses, catch their own mistakes,
+
+60
+00:02:51,440 --> 00:02:54,440
+backtrack from dead ends, and self-verify answers
+
+61
+00:02:54,440 --> 00:02:56,940
+before ever speaking a word. Just as
+
+62
+00:02:56,940 --> 00:02:59,240
+a human grandmaster plays better chess when
+
+63
+00:02:59,240 --> 00:03:01,140
+given ten minutes instead of ten seconds,
+
+64
+00:03:01,440 --> 00:03:04,040
+a twenty twenty-six reasoning model grows dramatically
+
+65
+00:03:04,040 --> 00:03:05,640
+sharper the longer it is allowed to
+
+66
+00:03:05,640 --> 00:03:08,140
+deliberate. And once an AI can verify
+
+67
+00:03:08,140 --> 00:03:10,240
+whether its own proof compiles, whether its
+
+68
+00:03:10,240 --> 00:03:12,440
+code passes every unit test, or whether
+
+69
+00:03:12,440 --> 00:03:14,940
+its simulated bridge holds ten thousand tons,
+
+70
+00:03:15,240 --> 00:03:17,040
+it no longer depends solely on human
+
+71
+00:03:17,040 --> 00:03:20,240
+textbooks. It enters a self-play flywheel —
+
+72
+00:03:20,240 --> 00:03:23,440
+generating millions of synthetic challenges, solving them,
+
+73
+00:03:23,640 --> 00:03:26,040
+grading itself against ground truth, and distilling
+
+74
+00:03:26,040 --> 00:03:29,340
+those breakthroughs into faster, cheaper models. That
+
+75
+00:03:29,340 --> 00:03:31,340
+is why in twenty twenty-six, intelligence per
+
+76
+00:03:31,340 --> 00:03:33,340
+dollar plunged by more than an order
+
+77
+00:03:33,340 --> 00:03:35,940
+of magnitude even as peak reasoning soared.
+
+78
+00:03:36,630 --> 00:03:39,030
+The biggest shift regular users felt in
+
+79
+00:03:39,030 --> 00:03:42,330
+twenty twenty-six was the transition from single-turn
+
+80
+00:03:42,330 --> 00:03:46,630
+prompts to long-horizon autonomous agents. A chatbot
+
+81
+00:03:46,630 --> 00:03:49,230
+answers a question and stops. An agent
+
+82
+00:03:49,330 --> 00:03:52,030
+receives a goal, inspects your workspace, opens
+
+83
+00:03:52,030 --> 00:03:55,730
+a terminal, queries live documentation, edits twenty
+
+84
+00:03:55,730 --> 00:03:58,730
+files, runs the test suite, inspects visual
+
+85
+00:03:58,730 --> 00:04:01,630
+screenshots in a real browser, diagnoses a
+
+86
+00:04:01,630 --> 00:04:04,330
+failing shader, and ships a verified pull
+
+87
+00:04:04,330 --> 00:04:07,130
+request — sometimes working reliably for hours
+
+88
+00:04:07,130 --> 00:04:10,230
+without losing the thread. Even more transformative
+
+89
+00:04:10,230 --> 00:04:13,230
+was the rise of multi-agent orchestration. Rather
+
+90
+00:04:13,230 --> 00:04:15,730
+than asking one giant generalist model to
+
+91
+00:04:15,730 --> 00:04:17,830
+juggle an entire project in a single
+
+92
+00:04:17,830 --> 00:04:21,030
+context window, twenty twenty-six agent platforms spin
+
+93
+00:04:21,030 --> 00:04:23,730
+up coordinated teams: a planner breaks down
+
+94
+00:04:23,730 --> 00:04:26,630
+the architecture, parallel researcher agents map the
+
+95
+00:04:26,630 --> 00:04:30,530
+codebase, specialist builder agents edit isolated branches,
+
+96
+00:04:30,830 --> 00:04:33,330
+and an independent verifier agent audits every
+
+97
+00:04:33,330 --> 00:04:36,630
+diff before anything merges. Standardized protocols like
+
+98
+00:04:36,630 --> 00:04:39,130
+the Model Context Protocol wired these agents
+
+99
+00:04:39,130 --> 00:04:42,930
+directly into cloud GPUs, databases, design tools,
+
+100
+00:04:43,030 --> 00:04:45,830
+email, and live browsers. This turned software
+
+101
+00:04:45,830 --> 00:04:48,430
+engineering from typing syntax line by line
+
+102
+00:04:48,630 --> 00:04:51,230
+into directing an orchestra of tireless junior
+
+103
+00:04:51,230 --> 00:04:54,190
+and senior engineers. Solo creators in twenty
+
+104
+00:04:54,190 --> 00:04:58,130
+twenty-six routinely built full-stack applications, animated four-K
+
+105
+00:04:58,130 --> 00:05:01,530
+documentaries, and automated research pipelines that previously
+
+106
+00:05:01,530 --> 00:05:04,430
+required a twenty-person studio. The bottleneck was
+
+107
+00:05:04,430 --> 00:05:06,980
+no longer typing speed or boilerplate —
+
+108
+00:05:06,980 --> 00:05:09,930
+it became taste, clear problem framing, and
+
+109
+00:05:09,930 --> 00:05:14,350
+rigorous verification. Earlier AI systems bolted vision
+
+110
+00:05:14,350 --> 00:05:17,050
+and audio onto text models like clunky
+
+111
+00:05:17,050 --> 00:05:21,050
+adapters. By twenty twenty-six, frontier models became
+
+112
+00:05:21,050 --> 00:05:23,350
+natively multimodal from the ground up —
+
+113
+00:05:23,350 --> 00:05:27,750
+ingesting video streams, spatial audio, documents, code,
+
+114
+00:05:28,050 --> 00:05:30,550
+and live screen feeds inside one unified
+
+115
+00:05:30,550 --> 00:05:33,350
+neural representation. You could point a camera
+
+116
+00:05:33,350 --> 00:05:35,050
+at a broken circuit board or a
+
+117
+00:05:35,050 --> 00:05:38,150
+live math notebook, speak naturally with zero
+
+118
+00:05:38,150 --> 00:05:40,950
+awkward turn-taking delays, and watch an AI
+
+119
+00:05:40,950 --> 00:05:42,950
+guide your hands in real time with
+
+120
+00:05:42,950 --> 00:05:46,550
+sub-second latency. Creative media crossed an equally
+
+121
+00:05:46,550 --> 00:05:50,250
+astonishing threshold. Generative video models stopped producing
+
+122
+00:05:50,250 --> 00:05:53,750
+shimmering three-second fever dreams and began maintaining
+
+123
+00:05:53,750 --> 00:05:57,650
+consistent lighting, character identity, camera physics, and
+
+124
+00:05:57,650 --> 00:06:01,850
+synchronized foley audio across multi-shot scenes. Filmmakers
+
+125
+00:06:01,850 --> 00:06:04,550
+and educators could direct virtual cameras, edit
+
+126
+00:06:04,550 --> 00:06:07,950
+individual objects inside existing footage, and render
+
+127
+00:06:07,950 --> 00:06:11,150
+cinema-grade visual effects from a laptop. Beneath
+
+128
+00:06:11,150 --> 00:06:13,450
+the surface lay an even deeper breakthrough:
+
+129
+00:06:14,050 --> 00:06:17,550
+real-time interactive world models. Instead of passively
+
+130
+00:06:17,550 --> 00:06:20,650
+predicting pixels in a pre-rendered clip, neural
+
+131
+00:06:20,650 --> 00:06:24,350
+world simulators learned intuitive physics — gravity,
+
+132
+00:06:24,450 --> 00:06:28,450
+collisions, fluid motion, object permanence — generating
+
+133
+00:06:28,450 --> 00:06:31,750
+playable, steerable 3D environments at twenty-four frames
+
+134
+00:06:31,750 --> 00:06:34,250
+per second directly from a prompt or
+
+135
+00:06:34,250 --> 00:06:37,150
+a single photograph. These virtual worlds became
+
+136
+00:06:37,150 --> 00:06:40,350
+infinite training gyms where robots and autonomous
+
+137
+00:06:40,350 --> 00:06:42,550
+agents could practice millions of rare edge
+
+138
+00:06:42,550 --> 00:06:45,950
+cases safely before ever touching physical hardware.
+
+139
+00:06:53,290 --> 00:06:56,390
+For decades, robotics lagged far behind software
+
+140
+00:06:56,590 --> 00:06:59,090
+because the real world is messy, slippery,
+
+141
+00:06:59,090 --> 00:07:02,190
+and unpredictable. A robot arm programmed to
+
+142
+00:07:02,190 --> 00:07:05,190
+weld one car door failed completely if
+
+143
+00:07:05,190 --> 00:07:07,990
+a bolt shifted by three millimeters. In
+
+144
+00:07:07,990 --> 00:07:12,590
+twenty twenty-six, vision-language-action models shattered that rigidity.
+
+145
+00:07:13,090 --> 00:07:15,790
+By feeding raw camera streams and natural-language
+
+146
+00:07:15,790 --> 00:07:19,490
+goals directly into unified neural policies, robots
+
+147
+00:07:19,490 --> 00:07:23,190
+began generalizing to unfamiliar objects, folding wrinkled
+
+148
+00:07:23,190 --> 00:07:26,690
+laundry, sorting irregular warehouse bins, and recovering
+
+149
+00:07:26,690 --> 00:07:28,690
+gracefully when an item slipped from their
+
+150
+00:07:28,690 --> 00:07:32,990
+grip. The secret sauce was simulation-to-reality transfer
+
+151
+00:07:33,190 --> 00:07:35,790
+powered by GPU physics engines and neural
+
+152
+00:07:35,790 --> 00:07:38,490
+world models. A humanoid robot can now
+
+153
+00:07:38,490 --> 00:07:41,890
+practice ten thousand years of walking, balancing,
+
+154
+00:07:41,890 --> 00:07:46,090
+and delicate two-handed manipulation inside accelerated GPU
+
+155
+00:07:46,090 --> 00:07:49,090
+simulations over a single weekend — then
+
+156
+00:07:49,290 --> 00:07:51,890
+download those trained weights into physical actuators
+
+157
+00:07:51,890 --> 00:07:54,590
+on Monday morning and walk smoothly across
+
+158
+00:07:54,590 --> 00:07:58,390
+uneven concrete. By late twenty twenty-six, general-purpose
+
+159
+00:07:58,390 --> 00:08:00,890
+humanoids moved out of staged demo videos
+
+160
+00:08:00,890 --> 00:08:04,090
+into paid pilot fleets inside automotive factories,
+
+161
+00:08:04,290 --> 00:08:07,190
+logistics centers, and semiconductor fabs. They are
+
+162
+00:08:07,190 --> 00:08:09,590
+not yet folding every sock in every
+
+163
+00:08:09,590 --> 00:08:12,690
+suburban living room — battery density, tactile
+
+164
+00:08:12,690 --> 00:08:15,090
+fingertips, and unit cost still have hills
+
+165
+00:08:15,090 --> 00:08:17,190
+to climb — yet the trajectory is
+
+166
+00:08:17,190 --> 00:08:20,690
+unmistakable. Intelligence is no longer trapped behind
+
+167
+00:08:20,690 --> 00:08:23,990
+glass screens; it is growing hands, eyes,
+
+168
+00:08:24,190 --> 00:08:27,430
+and legs. While social media debated AI
+
+169
+00:08:27,430 --> 00:08:31,030
+chatbots, the quietest and most profound revolution
+
+170
+00:08:31,030 --> 00:08:33,730
+of twenty twenty-six unfolded inside biology and
+
+171
+00:08:33,730 --> 00:08:37,830
+medicine. Next-generation biomolecular foundation models moved far
+
+172
+00:08:37,830 --> 00:08:41,030
+beyond predicting static protein shapes to designing
+
+173
+00:08:41,030 --> 00:08:45,230
+brand-new enzymes, targeted antibodies, and small-molecule binders
+
+174
+00:08:45,230 --> 00:08:48,230
+from scratch — cutting early-stage drug discovery
+
+175
+00:08:48,230 --> 00:08:50,830
+timelines from years of trial-and-error down to
+
+176
+00:08:50,830 --> 00:08:54,430
+weeks of precision computation. The same paradigm
+
+177
+00:08:54,430 --> 00:08:57,430
+swept materials science and clean energy. Autonomous
+
+178
+00:08:57,430 --> 00:09:01,030
+self-driving laboratories paired AI hypothesis generators with
+
+179
+00:09:01,030 --> 00:09:03,530
+robotic synthesis benches to screen millions of
+
+180
+00:09:03,530 --> 00:09:07,030
+candidate crystal structures for solid-state batteries, carbon-capture
+
+181
+00:09:07,030 --> 00:09:10,330
+sorbents, and next-generation solar catalysts. In nuclear
+
+182
+00:09:10,330 --> 00:09:13,830
+fusion reactors, real-time reinforcement learning controllers sculpted
+
+183
+00:09:13,830 --> 00:09:16,730
+superheated plasma magnetic fields thousands of times
+
+184
+00:09:16,730 --> 00:09:19,630
+per second, preventing instabilities faster than any
+
+185
+00:09:19,630 --> 00:09:22,630
+human operator could blink. Even pure mathematics
+
+186
+00:09:22,630 --> 00:09:24,530
+and theoretical computer science felt the tremor.
+
+187
+00:09:25,230 --> 00:09:27,930
+AI proof assistants integrated directly with formal
+
+188
+00:09:27,930 --> 00:09:31,430
+verification languages like Lean, helping mathematicians uncover
+
+189
+00:09:31,430 --> 00:09:35,130
+hidden lemmas, close decades-old gaps in combinatorics,
+
+190
+00:09:35,430 --> 00:09:38,530
+and verify thousand-page proofs with absolute logical
+
+191
+00:09:38,530 --> 00:09:40,930
+certainty. For the first time in history,
+
+192
+00:09:41,230 --> 00:09:44,230
+humanity gained an inexhaustible scientific collaborator that
+
+193
+00:09:44,230 --> 00:09:46,730
+reads every paper ever published and never
+
+194
+00:09:46,730 --> 00:09:49,620
+tires of checking one more conjecture. All
+
+195
+00:09:49,620 --> 00:09:52,620
+of this digital intelligence carries a massive
+
+196
+00:09:52,620 --> 00:09:56,320
+physical footprint. Twenty twenty-six ignited the largest
+
+197
+00:09:56,320 --> 00:09:59,520
+infrastructure build-out since electrification and the interstate
+
+198
+00:09:59,520 --> 00:10:03,220
+highway system. Tech giants raced to construct
+
+199
+00:10:03,220 --> 00:10:07,620
+gigawatt-scale AI datacenters packed with liquid-cooled accelerators,
+
+200
+00:10:08,020 --> 00:10:11,320
+driving surging demand for grid upgrades, geothermal
+
+201
+00:10:11,320 --> 00:10:14,920
+plants, solar storage, and revived nuclear reactors.
+
+202
+00:10:16,020 --> 00:10:18,220
+At the same time, dramatic advances in
+
+203
+00:10:18,220 --> 00:10:22,620
+quantization, sparse mixture-of-experts architectures, and custom inference
+
+204
+00:10:22,620 --> 00:10:26,120
+silicon brought shockingly capable models straight onto
+
+205
+00:10:26,120 --> 00:10:28,820
+laptops and smartphones with zero cloud latency.
+
+206
+00:10:29,920 --> 00:10:33,020
+Economically, twenty twenty-six forced every industry to
+
+207
+00:10:33,020 --> 00:10:35,920
+confront a hard truth: AI does not
+
+208
+00:10:35,920 --> 00:10:39,620
+replace entire professions overnight, yet it unbundles
+
+209
+00:10:39,620 --> 00:10:42,520
+and transforms almost every knowledge workflow at
+
+210
+00:10:42,520 --> 00:10:47,520
+breakneck speed. Routine coding, translation, customer triage,
+
+211
+00:10:47,720 --> 00:10:50,520
+financial drafting, and basic design compressed from
+
+212
+00:10:50,520 --> 00:10:53,620
+days into minutes. The sharpest divide opened
+
+213
+00:10:53,620 --> 00:10:56,020
+not between humans and machines, but between
+
+214
+00:10:56,020 --> 00:10:58,320
+people who learned to orchestrate AI systems
+
+215
+00:10:58,320 --> 00:11:01,120
+with deep domain judgment and organizations that
+
+216
+00:11:01,120 --> 00:11:04,520
+clung to pre-AI habits. With greater autonomy
+
+217
+00:11:04,520 --> 00:11:07,420
+came urgent new stakes. As AI agents
+
+218
+00:11:07,420 --> 00:11:10,520
+gained access to bank APIs, production servers,
+
+219
+00:11:10,520 --> 00:11:15,720
+and scientific labs, cybersecurity, prompt-injection defense, watermarking,
+
+220
+00:11:15,720 --> 00:11:19,120
+and mechanistic interpretability moved from academic sidelines
+
+221
+00:11:19,120 --> 00:11:23,220
+to mission-critical engineering. Researchers began mapping internal
+
+222
+00:11:23,220 --> 00:11:25,920
+neural circuits like neuroscientists studying a living
+
+223
+00:11:25,920 --> 00:11:28,220
+brain — working to ensure that increasingly
+
+224
+00:11:28,220 --> 00:11:31,820
+capable systems remain transparent, steerable, and aligned
+
+225
+00:11:31,820 --> 00:11:34,500
+with human values. So where does this
+
+226
+00:11:34,500 --> 00:11:37,300
+trajectory carry us from twenty twenty-seven to
+
+227
+00:11:37,300 --> 00:11:40,800
+twenty thirty-five? The defining milestone ahead is
+
+228
+00:11:40,800 --> 00:11:44,700
+recursive research acceleration: AI systems that help
+
+229
+00:11:44,700 --> 00:11:47,800
+design faster chips, invent more efficient training
+
+230
+00:11:47,800 --> 00:11:50,800
+algorithms, and compress a century of scientific
+
+231
+00:11:50,800 --> 00:11:54,000
+discovery into a single decade. We are
+
+232
+00:11:54,000 --> 00:11:56,600
+moving toward a world of continuous personal
+
+233
+00:11:56,600 --> 00:11:59,600
+AI companions that remember your long-term goals,
+
+234
+00:12:00,000 --> 00:12:03,100
+protect your attention, tutor every child one-on-one
+
+235
+00:12:03,100 --> 00:12:05,200
+in any language on Earth, and bring
+
+236
+00:12:05,200 --> 00:12:08,600
+specialist-level medical diagnostics to the remotest mountain
+
+237
+00:12:08,600 --> 00:12:11,400
+village. Yet even in an era of
+
+238
+00:12:11,400 --> 00:12:14,500
+abundant machine intelligence, one truth stands taller
+
+239
+00:12:14,500 --> 00:12:17,900
+than ever. Algorithms can optimize an objective
+
+240
+00:12:17,900 --> 00:12:20,100
+function at superhuman speed, but they do
+
+241
+00:12:20,100 --> 00:12:23,800
+not live a human life. Curiosity, empathy,
+
+242
+00:12:24,000 --> 00:12:27,100
+moral courage, artistic meaning, and deciding what
+
+243
+00:12:27,100 --> 00:12:30,000
+future is actually worth building remain deeply,
+
+244
+00:12:30,300 --> 00:12:35,550
+irreplaceably human responsibilities. Technology amplifies intent —
+
+245
+00:12:35,550 --> 00:12:37,200
+it does not choose our values for
+
+246
+00:12:37,200 --> 00:12:40,100
+us. Twenty twenty-six was the year artificial
+
+247
+00:12:40,100 --> 00:12:43,600
+intelligence graduated from an impressive curiosity into
+
+248
+00:12:43,600 --> 00:12:46,200
+the foundational engine of the twenty-first century.
+
+249
+00:12:47,000 --> 00:12:48,400
+Whether the next ten years bring an
+
+250
+00:12:48,400 --> 00:12:52,100
+unprecedented renaissance in medicine, energy, and human
+
+251
+00:12:52,100 --> 00:12:55,700
+creativity depends on the choices engineers, leaders,
+
+252
+00:12:55,700 --> 00:12:58,700
+and everyday citizens make right now. What
+
+253
+00:12:58,700 --> 00:13:01,200
+breakthrough from twenty twenty-six surprised you most
+
+254
+00:13:01,200 --> 00:13:04,800
+— autonomous AI agents, humanoid robots, or
+
+255
+00:13:04,800 --> 00:13:08,318
+AI-accelerated science? Share your prediction for twenty
+
+256
+00:13:08,318 --> 00:13:10,800
+twenty-seven in the comments, and subscribe for
+
+257
+00:13:10,800 --> 00:13:12,900
+more four-K deep dives into the future
+
+258
+00:13:12,900 --> 00:13:14,400
+of technology and science.

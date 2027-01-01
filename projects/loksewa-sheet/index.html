@@ -761,6 +761,7 @@
         <div class="row">
           <button id="btnGkSavedTables" class="ghost sm" type="button" title="Open your saved handwritten study tables for editing or PNG export">📊 Saved Tables (0)</button>
           <button id="btnOpenGorkhapatra" class="primary sm" type="button">📰 Get Gorkhapatra Questions Online</button>
+          <a href="study-guides/loksewa-6month-current-affairs-2026.html" target="_blank" class="ghost sm" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; border-color:#f59e0b; color:#fde68a;" title="Open 6-Month Classified Gorkhapatra Study Guide (with Send to MCQ &amp; Viral Reels)">📚 6-Month Study Guide</a>
           <button id="btnOpenEnglish" class="gold sm" type="button">🇬🇧 English Question Studio</button>
           <button id="btnNewCustomSet" class="gold sm" type="button">+ New Custom Set</button>
           <button id="btnResetSet" class="ghost sm" type="button" title="Restore original built-in questions for this set">↺ Reset Preset</button>
@@ -4471,6 +4472,29 @@
       if (typeof window.initEnglishQuestionStudio === 'function') {
         window.initEnglishQuestionStudio();
       }
+
+      // Deep-link support from 6-Month Study Guide (?mode=gk&set=<id> or ?mode=viral-reels&episode=<id>)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const reqMode = params.get('mode');
+        const reqSet = params.get('set');
+        const reqEp = params.get('episode');
+        if (reqMode === 'viral-reels') {
+          switchStudioMode('viral-reels');
+          if (reqEp) {
+            setTimeout(() => {
+              if (typeof window.__viralReelsSelectEpisode === 'function') {
+                window.__viralReelsSelectEpisode(reqEp);
+              }
+            }, 600);
+          }
+        } else if (reqSet) {
+          switchStudioMode('gk');
+          selectSet(reqSet);
+        } else if (reqMode) {
+          switchStudioMode(reqMode);
+        }
+      } catch (_) {}
     })();
   </script>
   <script src="../../platform/server-control.js"></script>

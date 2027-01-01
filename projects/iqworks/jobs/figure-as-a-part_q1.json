@@ -1,0 +1,20 @@
+{
+  "id": "figure-as-a-part_q1",
+  "type": "auto",
+  "brand": "LOKSEWA AUTOMATIC",
+  "hook": "Can you spot the hidden shape within these complex patterns?",
+  "question": "Find out the alternative figure which contains figure (X) as its part.(X)                (1)         (2)         (3)        (4)image_type",
+  "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+  ],
+  "answer_index": 1,
+  "think_seconds": 15,
+  "sourceImage": "figure-as-a-part_q1.png",
+  "firestoreQuestionId": "figure-as-a-part_q1",
+  "verified": false,
+  "computedCount": 0,
+  "updatedAt": 1798736027005
+}
